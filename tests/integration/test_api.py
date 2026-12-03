@@ -41,7 +41,7 @@ def test_api_core_endpoints():
         json={
             "profile_a_id": "saura_paksa_burgess_v1",
             "engine_a_id": "skyfield_de440s",
-            "profile_b_id": "imd_modern_de440_lahiri_v1",
+            "profile_b_id": "imd_pac_variable_ayanamsa_de440_v1",
             "engine_b_id": "skyfield_de440s",
         },
     )
@@ -64,7 +64,7 @@ def test_api_core_endpoints():
     r_unc = client.post(
         "/api/uncertainty/runs",
         json={
-            "profile_id": "imd_modern_de440_lahiri_v1",
+            "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
             "date_iso": "2026-03-22",
             "location_id": "IMD_Central_Station",
             "coord_sigma_arcmin": 1.0,
@@ -94,10 +94,13 @@ def test_api_core_endpoints():
     assert len(exp_sum["figures"]) == 10
 
     # Smoke-test POST /api/runs and clean up synthetic run record to preserve canonical archive
+    root = Path(__file__).resolve().parents[2]
+    ledger_path = root / "results" / "raw" / "archive_ledger.jsonl"
+    ledger_before = ledger_path.read_text(encoding="utf-8") if ledger_path.exists() else None
     r_run = client.post(
         "/api/runs",
         json={
-            "profile_a_id": "imd_modern_de440_lahiri_v1",
+            "profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
             "engine_a_id": "astronomy_engine_vsop",
             "profile_b_id": "modern_de440_generic_0833_v1",
             "engine_b_id": "astronomy_engine_vsop",
@@ -110,10 +113,11 @@ def test_api_core_endpoints():
     run_id = r_run.json()["manifest"]["run_id"]
     assert run_id.startswith("RUN-")
     assert "day_a" in r_run.json()["summary"]
-    root = Path(__file__).resolve().parents[2]
     run_dir = root / "results" / "raw" / run_id
     if run_dir.exists():
         shutil.rmtree(run_dir)
     with sqlite3.connect(root / "results" / "raw" / "runs.sqlite") as conn:
         conn.execute("DELETE FROM runs WHERE run_id = ?", (run_id,))
         conn.commit()
+    if ledger_before is not None:
+        ledger_path.write_text(ledger_before, encoding="utf-8")

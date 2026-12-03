@@ -13,7 +13,7 @@ REG = ProfileRegistry(ROOT / "data" / "profiles")
 SID_ENGINE = get_engine("siddhanta_exact", ROOT)
 DE_ENGINE = get_engine("skyfield_de440s", ROOT)
 SAURA = REG.get("saura_paksa_burgess_v1")
-IMD = REG.get("imd_modern_de440_lahiri_v1")
+IMD = REG.get("imd_pac_variable_ayanamsa_de440_v1")
 
 
 @settings(max_examples=25, deadline=None)

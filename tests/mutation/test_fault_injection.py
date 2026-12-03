@@ -14,7 +14,7 @@ def test_hybrid_verifier_detects_all_13_faults_and_avoids_convention_false_posit
     locs = load_benchmark_locations(ROOT)
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", ROOT)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     dates = [date(2026, 3, 22), date(2026, 5, 17), date(2026, 6, 15)]
 
     # All 13 seeded faults must be detected

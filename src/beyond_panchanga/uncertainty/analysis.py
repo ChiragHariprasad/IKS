@@ -1,0 +1,245 @@
+"""Five-class uncertainty and sensitivity analysis (Section 6.13, JCGM 100:2008 GUM + discrete scenario separation)."""
+from __future__ import annotations
+
+import math
+from typing import Literal
+
+import numpy as np
+from pydantic import BaseModel, Field
+
+from beyond_panchanga.astronomy.base import BaseAstronomyEngine
+from beyond_panchanga.calendar.assignment import evaluate_instant_elements
+from beyond_panchanga.events.solver import find_local_sunrise_sunset, find_tithi_boundaries
+from beyond_panchanga.profiles.models import CalendarProfile, ProfileType
+from beyond_panchanga.provenance.models import EvidenceStatus
+from beyond_panchanga.time.scales import Location, gregorian_to_jd
+
+UncertaintyClass = Literal[
+    "numerical_tolerance",
+    "input_uncertainty_gum",
+    "parameter_interval",
+    "boundary_instability_scenario",
+    "discrete_convention_scenario",
+]
+
+
+class UncertaintyEstimate(BaseModel):
+    case_id: str
+    uncertainty_class: UncertaintyClass
+    epistemic_type: Literal["numerical_bound", "probabilistic_gum", "deterministic_interval", "scenario_only"]
+    quantity: str
+    nominal_value: float
+    lower_bound: float
+    upper_bound: float
+    half_width_seconds: float
+    notes: str
+    evidence_or_assumption: str
+
+
+class BoundarySensitivityRecord(BaseModel):
+    jd_ut: float
+    angular_margin_deg: float
+    phase_rate_deg_per_day: float
+    time_to_boundary_minutes: float
+    perturbation_seconds: float
+    label_instability_scenario_fraction: float
+    nominal_tithi_index: int
+    perturbed_distinct_tithis: list[int] = Field(default_factory=list)
+
+
+def solver_tolerance_sweep(
+    engine: BaseAstronomyEngine,
+    profile: CalendarProfile,
+    jd_anchor: float,
+    location_id: str,
+    tolerances_sec: tuple[float, ...] = (0.001, 0.1, 1.0, 10.0),
+) -> list[UncertaintyEstimate]:
+    """Class 1: Numerical tolerance & solver residual uncertainty."""
+    ref_events = find_tithi_boundaries(
+        engine, profile, jd_anchor - 0.5, jd_anchor + 1.5, location_id, xtol_days=1e-11
+    )
+    if not ref_events:
+        return []
+    ref = min(ref_events, key=lambda e: abs(e.jd_ut - jd_anchor))
+    results: list[UncertaintyEstimate] = []
+    for tol_s in tolerances_sec:
+        xtol_d = tol_s / 86400.0
+        evs = find_tithi_boundaries(
+            engine, profile, jd_anchor - 0.5, jd_anchor + 1.5, location_id, xtol_days=xtol_d
+        )
+        ev = min(evs, key=lambda e: abs(e.jd_ut - ref.jd_ut))
+        diff_s = (ev.jd_ut - ref.jd_ut) * 86400.0
+        bound_s = abs(ev.residual_deg / max(abs(ev.derivative_deg_per_day), 1e-6)) * 86400.0
+        results.append(
+            UncertaintyEstimate(
+                case_id=f"NUM-TOL-{tol_s}s",
+                uncertainty_class="numerical_tolerance",
+                epistemic_type="numerical_bound",
+                quantity="tithi_boundary_offset_seconds",
+                nominal_value=diff_s,
+                lower_bound=diff_s - max(bound_s, tol_s),
+                upper_bound=diff_s + max(bound_s, tol_s),
+                half_width_seconds=max(abs(diff_s), bound_s),
+                notes=f"brentq xtol={tol_s}s, iters={ev.iterations}, residual={ev.residual_deg:.2e} deg",
+                evidence_or_assumption="Numerical root solver convergence bound",
+            )
+        )
+    return results
+
+
+def sunrise_coordinate_gum_sensitivity(
+    engine: BaseAstronomyEngine,
+    profile: CalendarProfile,
+    year: int,
+    month: int,
+    day: int,
+    location: Location,
+    coord_sigma_arcmin: float | None = None,
+) -> UncertaintyEstimate:
+    """Class 2: Input uncertainty via implicit differentiation & GUM propagation for location precision."""
+    sigma_arcmin = coord_sigma_arcmin if coord_sigma_arcmin is not None else location.coordinate_precision_arcmin
+    sigma_deg = sigma_arcmin / 60.0
+    r0, _ = find_local_sunrise_sunset(engine, profile, year, month, day, location)
+
+    loc_lat = location.model_copy(update={"latitude_deg": location.latitude_deg + sigma_deg})
+    loc_lon = location.model_copy(update={"longitude_deg": location.longitude_deg + sigma_deg})
+    r_lat, _ = find_local_sunrise_sunset(engine, profile, year, month, day, loc_lat)
+    r_lon, _ = find_local_sunrise_sunset(engine, profile, year, month, day, loc_lon)
+
+    dt_dlat = (r_lat.jd_ut - r0.jd_ut) * 86400.0  # already multiplied by sigma_deg
+    dt_dlon = (r_lon.jd_ut - r0.jd_ut) * 86400.0
+    combined_sigma_s = math.sqrt(dt_dlat**2 + dt_dlon**2)
+    return UncertaintyEstimate(
+        case_id=f"GUM-LOC-{location.location_id}",
+        uncertainty_class="input_uncertainty_gum",
+        epistemic_type="probabilistic_gum",
+        quantity="sunrise_time_sigma_seconds",
+        nominal_value=0.0,
+        lower_bound=-1.96 * combined_sigma_s,
+        upper_bound=1.96 * combined_sigma_s,
+        half_width_seconds=combined_sigma_s,
+        notes=f"sigma_coord={sigma_arcmin:.2f}' (d_lat={dt_dlat:.2f}s, d_lon={dt_dlon:.2f}s)",
+        evidence_or_assumption=f"JCGM 100:2008 GUM independence assumption over +/-{sigma_arcmin}' coordinate precision",
+    )
+
+
+def historical_parameter_interval_sweep(
+    engine: BaseAstronomyEngine,
+    profile: CalendarProfile,
+    jd_anchor: float,
+    location_id: str,
+) -> list[UncertaintyEstimate]:
+    """Class 3: Deterministic epistemic interval for documented/disputed historical parameter ranges."""
+    if profile.manda is None or profile.manda.sun_apogee_deg.interval_bounds is None:
+        return []
+    lo, hi = profile.manda.sun_apogee_deg.interval_bounds
+    nominal = float(profile.manda.sun_apogee_deg.value)
+    results: list[UncertaintyEstimate] = []
+
+    def _solve_at_apogee(val: float) -> float:
+        p_mod = profile.model_copy(
+            update={
+                "profile_type": ProfileType.SYNTHETIC,
+                "manda": profile.manda.model_copy(
+                    update={
+                        "sun_apogee_deg": profile.manda.sun_apogee_deg.model_copy(
+                            update={"value": val, "status": EvidenceStatus.EXPERIMENTAL_ASSUMPTION}
+                        )
+                    }
+                ),
+            }
+        )
+        evs = find_tithi_boundaries(engine, p_mod, jd_anchor - 0.5, jd_anchor + 1.5, location_id)
+        return min(evs, key=lambda e: abs(e.jd_ut - jd_anchor)).jd_ut
+
+    t_nom = _solve_at_apogee(nominal)
+    t_lo = _solve_at_apogee(lo)
+    t_hi = _solve_at_apogee(hi)
+    deltas = [(t_lo - t_nom) * 86400.0, (t_hi - t_nom) * 86400.0]
+    results.append(
+        UncertaintyEstimate(
+            case_id=f"PARAM-INT-{profile.profile_id}",
+            uncertainty_class="parameter_interval",
+            epistemic_type="deterministic_interval",
+            quantity="tithi_boundary_shift_seconds",
+            nominal_value=0.0,
+            lower_bound=min(deltas),
+            upper_bound=max(deltas),
+            half_width_seconds=0.5 * (max(deltas) - min(deltas)),
+            notes=f"Sun mandocca interval [{lo:.4f}, {hi:.4f}] deg (no probability distribution assumed)",
+            evidence_or_assumption="; ".join(profile.manda.sun_apogee_deg.evidence_ids),
+        )
+    )
+    return results
+
+
+def evaluate_boundary_instability(
+    engine: BaseAstronomyEngine,
+    profile: CalendarProfile,
+    jd_ut: float,
+    perturbation_seconds: float = 60.0,
+    n_grid: int = 21,
+) -> BoundarySensitivityRecord:
+    """Class 4: Boundary proximity m(t), time-to-boundary tau_b, and deterministic scenario instability B."""
+    span = float(profile.calendar_rules.tithi_span_deg.value or 12.0)
+    el0 = evaluate_instant_elements(engine, profile, jd_ut)
+    rem = el0.elongation_deg % span
+    margin_deg = min(rem, span - rem)
+
+    eps_d = 1.0 / 1440.0
+    s_prev = engine.compute_state(profile, jd_ut - eps_d)
+    s_next = engine.compute_state(profile, jd_ut + eps_d)
+    rate_deg_per_day = ((s_next.elongation_deg - s_prev.elongation_deg + 180.0) % 360.0 - 180.0) / (2.0 * eps_d)
+    tau_min = (margin_deg / max(abs(rate_deg_per_day), 1e-6)) * 1440.0
+
+    # Deterministic scenario sweep across [-perturbation_seconds, +perturbation_seconds]
+    offsets_d = np.linspace(-perturbation_seconds, perturbation_seconds, n_grid) / 86400.0
+    perturbed_tithis = [
+        evaluate_instant_elements(engine, profile, jd_ut + float(dt_d)).tithi_index
+        for dt_d in offsets_d
+    ]
+    instab_frac = sum(1 for t in perturbed_tithis if t != el0.tithi_index) / len(perturbed_tithis)
+    return BoundarySensitivityRecord(
+        jd_ut=jd_ut,
+        angular_margin_deg=margin_deg,
+        phase_rate_deg_per_day=rate_deg_per_day,
+        time_to_boundary_minutes=tau_min,
+        perturbation_seconds=perturbation_seconds,
+        label_instability_scenario_fraction=instab_frac,
+        nominal_tithi_index=el0.tithi_index,
+        perturbed_distinct_tithis=sorted(set(perturbed_tithis)),
+    )
+
+
+def discrete_convention_scenarios(
+    engine: BaseAstronomyEngine,
+    profiles: list[CalendarProfile],
+    year: int,
+    month: int,
+    day: int,
+    location: Location,
+) -> list[UncertaintyEstimate]:
+    """Class 5: Discrete convention alternatives kept explicitly scenario_only (never probabilistic)."""
+    rises: list[tuple[str, float, list[str]]] = []
+    for p in profiles:
+        r, _ = find_local_sunrise_sunset(engine, p, year, month, day, location)
+        rises.append((p.profile_id, r.jd_ut * 86400.0, p.observer.sunrise_definition.evidence_ids))
+    base_val = rises[0][1]
+    out: list[UncertaintyEstimate] = []
+    for pid, val, ev in rises:
+        diff_s = val - base_val
+        out.append(
+            UncertaintyEstimate(
+                case_id=f"SCEN-{pid}",
+                uncertainty_class="discrete_convention_scenario",
+                epistemic_type="scenario_only",
+                quantity="sunrise_delta_vs_baseline_seconds",
+                nominal_value=diff_s,
+                lower_bound=diff_s,
+                upper_bound=diff_s,
+                half_width_seconds=0.0,
+                notes=f"Discrete convention branch {pid} (not a random error bar)",
+                evidence_or_assumption=", ".join(ev),
+            )
+        )
+    return out

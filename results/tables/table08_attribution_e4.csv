@@ -1,6 +1,6 @@
-Method,Graph Acc (n=48),Held-Out Acc (n=24),False Hybrid Rate,Notes
+Method,Graph Acc (n=48),Held-Out Acc (n=80),False Hybrid Rate,Notes
 B0: Raw Label Comparison,0.0,0.0,0.0,No factor isolation
-B1: Config-Aligned Diff,0.5833333333333334,0.5,0.0,Misses interactions & cross-bundle illegality
+B1: Config-Aligned Diff,0.5833333333333334,0.6,0.0,Misses interactions & cross-bundle illegality
 B2: Unprovenanced OFAT,0.5833333333333334,0.0,0.0,Fails multi-factor & coupled scenarios
-B3: Unconstrained Substitution,0.5833333333333334,0.5,0.4166666666666667,Held-out hybrid rate=0.333
-B4: Compatibility + Bundle Factorial (Ours),1.0,1.0,0.0,"Cluster Wilson CI=[0.76,1.00] / [0.61,1.00]"
+B3: Unconstrained Substitution,0.5833333333333334,0.6,0.4166666666666667,Held-out hybrid rate=0.200
+B4: Compatibility + Bundle Factorial (Ours),1.0,1.0,0.0,"Cluster Wilson CI=[0.76,1.00] / [0.84,1.00]"

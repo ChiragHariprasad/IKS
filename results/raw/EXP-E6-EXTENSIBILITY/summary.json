@@ -12,8 +12,10 @@
     "attribution",
     "uncertainty"
   ],
-  "completeness_ratio": 1.0,
+  "evidence_coverage_ratio": 1.0,
   "documented_fields": 27,
   "inferred_fields": 8,
+  "disputed_fields": 1,
+  "unresolved_fields": 0,
   "sample_output_2026_03_22": "Caitra Caturth\u012b"
 }

@@ -1,8 +1,8 @@
-profile_id,profile_type,required_fields_total,documented_count,inferred_count,disputed_count,unresolved_count,completeness_ratio,overall_status
+profile_id,profile_type,required_fields_total,documented_count,inferred_count,disputed_count,unresolved_count,evidence_coverage_ratio,overall_status
 ardharatrike_paksa_v1,historical_extensibility,36,27,8,1,0,1.0,complete_with_commentary
 arya_paksa_commentary_v1,historical_augmented,36,28,8,0,0,1.0,complete_with_commentary
 arya_paksa_strict_v1,historical_candidate,36,29,3,0,4,0.8889,partial_unresolved
-imd_modern_de440_lahiri_v1,modern_reference,14,14,0,0,0,1.0,complete
+imd_pac_variable_ayanamsa_de440_v1,modern_reference,14,14,0,0,0,1.0,complete
 modern_de440_generic_0833_v1,modern_reference,14,12,0,0,0,1.0,complete
 modern_de440_purnimanta_v1,modern_reference,14,14,0,0,0,1.0,complete
 modern_de440_sayana_v1,modern_reference,14,14,0,0,0,1.0,complete

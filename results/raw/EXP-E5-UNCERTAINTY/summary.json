@@ -434,7 +434,7 @@
   ],
   "discrete_sunrise_scenarios": [
     {
-      "case_id": "SCEN-imd_modern_de440_lahiri_v1",
+      "case_id": "SCEN-imd_pac_variable_ayanamsa_de440_v1",
       "uncertainty_class": "discrete_convention_scenario",
       "epistemic_type": "scenario_only",
       "quantity": "sunrise_delta_vs_baseline_seconds",
@@ -448,7 +448,7 @@
       "mc_q025_seconds": null,
       "mc_q975_seconds": null,
       "date_iso": null,
-      "notes": "Discrete convention branch imd_modern_de440_lahiri_v1 (not a random error bar)",
+      "notes": "Discrete convention branch imd_pac_variable_ayanamsa_de440_v1 (not a random error bar)",
       "evidence_or_assumption": "EV-IMD-02"
     },
     {

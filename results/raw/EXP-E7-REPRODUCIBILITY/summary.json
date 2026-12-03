@@ -9,32 +9,32 @@
       "days_evaluated": 120,
       "exact_hash_reproduced": 1,
       "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
-      "median_day_ms": 8.526749999873573,
-      "p95_day_ms": 10.60317500068777,
-      "events_per_sec": 116.15131457449064,
-      "peak_memory_mb": 0.5543317794799805
+      "median_day_ms": 33.265449999817065,
+      "p95_day_ms": 43.21626000028118,
+      "events_per_sec": 29.56569982637589,
+      "peak_memory_mb": 0.5487880706787109
     },
     {
       "engine_id": "skyfield_de440s",
-      "profile_id": "imd_modern_de440_lahiri_v1",
+      "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
       "days_evaluated": 120,
       "exact_hash_reproduced": 1,
-      "canonical_output_sha256": "e52da09482e741ba9ff6686c4dbf88dd8c6c46fc28ee61f7ed2115e36ea8e83c",
-      "median_day_ms": 372.9216499996255,
-      "p95_day_ms": 1076.1519300010145,
-      "events_per_sec": 2.2822776798036326,
-      "peak_memory_mb": 1.4767208099365234
+      "canonical_output_sha256": "704b726adde246c6afe83c85a6c5dc5ae94a1f4256b6fee624f627b56634ce8d",
+      "median_day_ms": 1446.0893499999656,
+      "p95_day_ms": 1651.5639999989617,
+      "events_per_sec": 0.6868135551420966,
+      "peak_memory_mb": 1.4904460906982422
     },
     {
       "engine_id": "astronomy_engine_vsop",
-      "profile_id": "imd_modern_de440_lahiri_v1",
+      "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
       "days_evaluated": 120,
       "exact_hash_reproduced": 1,
-      "canonical_output_sha256": "33731fb41da013cd66d451054c15d99af012491103476f9cdacff2a1f9c781c6",
-      "median_day_ms": 66.01235000016459,
-      "p95_day_ms": 83.17962000055556,
-      "events_per_sec": 12.35717296304103,
-      "peak_memory_mb": 1.0801725387573242
+      "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
+      "median_day_ms": 289.37299999961397,
+      "p95_day_ms": 361.2344199994368,
+      "events_per_sec": 3.429038826157707,
+      "peak_memory_mb": 1.0864191055297852
     }
   ]
 }

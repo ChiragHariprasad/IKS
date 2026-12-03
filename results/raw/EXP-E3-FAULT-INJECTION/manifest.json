@@ -1,17 +1,17 @@
 {
   "run_id": "EXP-E3-FAULT-INJECTION",
-  "created_at_utc": "2026-12-03T21:00:20.727469+00:00",
+  "created_at_utc": "2026-12-03T21:41:10.918326+00:00",
   "experiment_id": "E3_fault_injection",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
-    "imd_modern_de440_lahiri_v1@1.0.0": "c55253edac4cd01a33f7da07e17b7c1d5037bdeeb8b93b9a59048ded0eebc4ae",
+    "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
     "saura_paksa_burgess_v1@1.0.0": "62cdedafca5d19e2a43a20e15db3fb604c7d6204b654dc098b04e7ee5eb51baa"
   },
   "engine_ids_and_versions": {
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "bb19f6d4ab3819ea9df83ad0658f5e3c07a34a0b",
+  "code_git_commit": "cbb7e1c07478a8868aa5fb3db1aa069324a4865a",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -57,15 +57,15 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "0d5cec56c4cec0559450cb4c6cf06bd1943ebc32da88c9147dc02d58e6c638de",
-  "content_addressed_id": "00fb74d71b5a08bb4655df7c",
-  "ledger_chain_hash": "821824ad1ee3b922a7f0984fd605bb598638cb262a8f52c9d95a6fa33e9d9e8e",
+  "canonical_output_sha256": "a209f20df2f837a0bb01172a1e2eed3ad3d1d8a85507340c15ca12bfe69c7d1a",
+  "content_addressed_id": "13e8086b5d8f8d7162eb95c2",
+  "ledger_chain_hash": "5b321893c741eb78da10df98aacf361c89b8f5c7a304527a500cb177fbd046d3",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E3-FAULT-INJECTION/events.parquet",
       "format": "parquet",
-      "sha256": "b737c7b1611b084cfddf669977d48bd31728794dceac4794d3935eb885b2bf42",
-      "size_bytes": 6471,
+      "sha256": "98f0589daa5a45afae2304f21d90f4fb3b2f6509e4d31d1af7986133c3bc5b50",
+      "size_bytes": 6499,
       "role": "event_results"
     },
     {
@@ -76,5 +76,5 @@
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "6c9e5804d87f3745377fb10415e0837f01b632aabc181a1e5aa06eb94a3c7b63"
+  "manifest_sha256": "7f08485e59e1216811b5d6ff7e509da625daafe67dc9430855b7c05b1b03d1ef"
 }

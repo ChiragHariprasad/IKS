@@ -48,9 +48,20 @@
     "moon_trop_ut_max_arcsec": 5.23832573708205,
     "moon_trop_tt_mae_arcsec": 0.6741815789828003,
     "moon_trop_tt_max_arcsec": 3.0252210369553723,
-    "elongation_ut_mae_arcsec": 3.6079749999471336,
+    "elongation_ut_mae_arcsec": 3.6079749999549824,
     "elongation_ut_p95_arcsec": 5.180391266958395,
     "elongation_ut_max_arcsec": 5.892069185244964,
-    "sun_true_chitrapaksa_mae_arcsec": 0.6783041973956219
+    "sun_imd_var_ayanamsa_mae_arcsec": 0.6783041973964629
+  },
+  "jpl_horizons_13epoch_validation": {
+    "n_epochs": 13,
+    "de440s_vs_horizons_sun_mae_arcsec": 0.04672568962248009,
+    "de440s_vs_horizons_sun_max_arcsec": 0.04754000283355708,
+    "de440s_vs_horizons_moon_mae_arcsec": 0.04368066268468213,
+    "de440s_vs_horizons_moon_max_arcsec": 0.04591848028212553,
+    "ae_vs_horizons_sun_mae_arcsec": 0.8830307180355353,
+    "ae_vs_horizons_sun_max_arcsec": 1.555190521617078,
+    "ae_vs_horizons_moon_mae_arcsec": 0.8247745600923596,
+    "ae_vs_horizons_moon_max_arcsec": 1.769610644464592
   }
 }

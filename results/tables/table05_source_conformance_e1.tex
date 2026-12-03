@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E1: Matched-event accounting and DE440s conformance against IMD 1948 SE integer-minute tables (15 s uniform quantization floor) and 1-arcsec 00:00 TT planetary longitudes.}
+\caption{Experiment E1: Matched-event accounting and DE440s residuals against IMD 1948 SE minute-rounded tables (~15.0 s expected nearest-minute quantization) and 1-arcsec tabulated 00:00 TT (5h -29m IST) solar/lunar longitudes.}
 \label{tab:e1_conformance}
 \scriptsize
 \resizebox{\textwidth}{!}{
@@ -10,11 +10,11 @@ Benchmark Target & Total & Ahoratra & Matched & MAE & 95\% CI / Spec & p95 / Max
 \midrule
 Tithi Boundary (1-min rounded) & 365 & 11 & 354 & 15.05 s & [14.13, 15.93] s & 29.04 s \\
 Nakshatra Boundary (1-min rounded) & 365 & 15 & 350 & 14.84 s & [13.86, 15.81] s & 29.70 s \\
-Yoga Boundary (1-min rounded) & 365 & 3 & 362 & 15.19 s & [14.26, 16.11] s & 30.77 s \\
+Yoga Boundary (1-min rounded) & 365 & 3 & 362 & 15.19 s & [14.26, 16.10] s & 30.75 s \\
 Local Sunrise 47' (1-min rounded) & 365 & 0 & 365 & 16.27 s & [15.25, 17.38] s & 35.82 s \\
-Solar Rasi Transit (True Chitrapaksha) & 13 & 0 & 13 & 11.75 s & All 13 ingresses & 27.06 s max \\
-00:00 TT Daily Sun Lon (1'' IMD Table) & 365 & 0 & 365 & 0.300'' & DE440s vs 1'' table & 0.771'' max \\
-00:00 TT Daily Moon Lon (1'' IMD Table) & 365 & 0 & 365 & 0.247'' & DE440s vs 1'' table & 0.519'' max \\
+Solar Rasi Transit (IMD Var. Aya.) & 13 & 0 & 13 & 11.75 s & All 13 ingresses & 27.05 s max \\
+Daily Sun Lon (1'' Table @ 00:00 TT) & 365 & 0 & 365 & 0.299'' & DE440s vs 1'' table (5h29m IST) & 0.769'' max \\
+Daily Moon Lon (1'' Table @ 00:00 TT) & 365 & 0 & 365 & 0.247'' & DE440s vs 1'' table (5h29m IST) & 0.517'' max \\
 \bottomrule
 \end{tabular}
 }

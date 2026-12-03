@@ -1,10 +1,10 @@
 {
   "run_id": "EXP-E1-SOURCE-CONFORMANCE",
-  "created_at_utc": "2026-12-03T20:59:36.604411+00:00",
+  "created_at_utc": "2026-12-03T21:38:19.418025+00:00",
   "experiment_id": "E1_source_conformance",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
-    "imd_modern_de440_lahiri_v1@1.0.0": "c55253edac4cd01a33f7da07e17b7c1d5037bdeeb8b93b9a59048ded0eebc4ae",
+    "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
     "saura_paksa_burgess_v1@1.0.0": "62cdedafca5d19e2a43a20e15db3fb604c7d6204b654dc098b04e7ee5eb51baa",
     "arya_paksa_commentary_v1@1.0.0": "9feb899250d39ef4ecb56fa1f1d3896fb877d4ad1608a4ae93790fc40f1bd3d4"
   },
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "bb19f6d4ab3819ea9df83ad0658f5e3c07a34a0b",
+  "code_git_commit": "cbb7e1c07478a8868aa5fb3db1aa069324a4865a",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -60,24 +60,24 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "1e3706d4fdb5208895c9cb8feff8326c2175bfef115bb3fb08337332528467e8",
-  "content_addressed_id": "8f88526ab9134581ca410c41",
-  "ledger_chain_hash": "657a6f7f22039c948a3cfe266e0454e3ead355389ab62b731f96bc016fe3b068",
+  "canonical_output_sha256": "9ce506d3299d57d5f41c1f3d6991e4b9b3ef1092a41e7c4d98adfa326aaf3cbf",
+  "content_addressed_id": "4e3afb5cea7776fcf8e5dccb",
+  "ledger_chain_hash": "8263ae3c07bb32fe8b9ae9fca9a19588a00deae50e56c8b1beb2cc2f2c7c7ce3",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E1-SOURCE-CONFORMANCE/events.parquet",
       "format": "parquet",
-      "sha256": "d99a6ff650d2004d528c5cd5075470a9aeb713a7f45446fbc2a6945795c2e29a",
-      "size_bytes": 24425,
+      "sha256": "93b3bc0455d6ac21c83da139bc9913310b69fac52f8a1782ea88771a791c9495",
+      "size_bytes": 24435,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E1-SOURCE-CONFORMANCE/summary.json",
       "format": "json",
-      "sha256": "0cb7732b8bc191ed7babfc65bbfb7bd73ba1bb1156d8909a72c7bb4698a82ce4",
-      "size_bytes": 2349,
+      "sha256": "0a0128a3ba24dda91f7bebe4d3d9a8a63390863f4e050c8540c0d906b319ed87",
+      "size_bytes": 2517,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "a1f672e33c8ea5cfa0d83a459f011bdbcf096b2e6e1273bae4d543a451d1283d"
+  "manifest_sha256": "0970f8ddda86770b539625cd65ec6704f532f8bc897def11ac8132eeeea43c84"
 }

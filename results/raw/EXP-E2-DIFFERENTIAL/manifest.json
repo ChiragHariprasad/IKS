@@ -1,18 +1,18 @@
 {
   "run_id": "EXP-E2-DIFFERENTIAL",
-  "created_at_utc": "2026-12-03T20:59:51.662274+00:00",
+  "created_at_utc": "2026-12-03T21:39:20.586802+00:00",
   "experiment_id": "E2_differential",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
-    "imd_modern_de440_lahiri_v1@1.0.0": "c55253edac4cd01a33f7da07e17b7c1d5037bdeeb8b93b9a59048ded0eebc4ae",
-    "modern_de440_generic_0833_v1@1.0.0": "7d3b293a24dc97f81a1794f36bb2290a69c0163cfecebf589fbb2238d11c0302",
-    "modern_de440_purnimanta_v1@1.0.0": "1614277cfd0e1826f0436d3e8b63065daf671ccfb56845291335a3c153aa45db"
+    "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
+    "modern_de440_generic_0833_v1@1.0.0": "e91c14b84b7b564c12422a17692857ce1adf1c93fec2f08c7f6081fddb02ae8b",
+    "modern_de440_purnimanta_v1@1.0.0": "3a2e4236b32e2860dc3c49d85ebc6818a673680b21f83e98666ddb0c079b5aec"
   },
   "engine_ids_and_versions": {
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "bb19f6d4ab3819ea9df83ad0658f5e3c07a34a0b",
+  "code_git_commit": "cbb7e1c07478a8868aa5fb3db1aa069324a4865a",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -60,9 +60,9 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "600bc43a6a10c2ef17ea8569885b43db36be9af740390ac87699fd9a345a5525",
-  "content_addressed_id": "1f4b709fa1f89713ce1894cb",
-  "ledger_chain_hash": "f7e997b71955664a49403e385c8b5fa27909f44e1e5c0bb1092033cdf9eb751e",
+  "canonical_output_sha256": "2a56a7606584d6d9151634fc79ae98e6a6f0538fdcce48a7d354ef46c8fe1867",
+  "content_addressed_id": "6bc0905af5f39ccb0b693300",
+  "ledger_chain_hash": "db5fff73064a42ef3c3a9c642b7a81f7cf8a8d04c9d2ba37e15d67b14d0d2038",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/events.parquet",
@@ -74,10 +74,10 @@
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/summary.json",
       "format": "json",
-      "sha256": "82ddc71e61a57002af20df7964c8100d395d259ce6479feb41cfcbc39d51e0f5",
-      "size_bytes": 1985,
+      "sha256": "94a8853d1203d7afed837646934ab47d88a989a71cb12ad7c23625ae485bef90",
+      "size_bytes": 2537,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "fcb47fb4773d391b8c40fdef88f32c6ab2bdf4c8fb3f73630b7ba4b13e8feab5"
+  "manifest_sha256": "9eaad5db75bedc8bd14f6ad4a5a40b4e439b002aa4575e36802bdefc7795429b"
 }

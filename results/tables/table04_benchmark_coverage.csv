@@ -1,7 +1,7 @@
 Partition,Window,Cases,Location
-A1: IMD 1948 SE Daily + 0h TT Lon,2026-03-22..2027-03-21,365,"Central Station (23°11'N, 82°30'E)"
-A2: IMD Solar Rasi Transits,2026-04-14..2027-04-14,13,Geocentric Ecliptic (True Chitrapaksha)
-B: Cross-Engine (DE440s vs VSOP87),2026-03-22..2027-03-21,120,Central Station
+A1: IMD 1948 SE Daily + 0h TT (5h29m IST) Lon,2026-03-22..2027-03-21,365,"Central Station (23°11'N, 82°30'E)"
+A2: IMD Solar Rasi Transits,2026-04-14..2027-04-14,13,Geocentric Ecliptic (IMD Variable Aya.)
+B: Cross-Engine (DE440s vs AE + 13 Horizons DE441),2026-03-22..2027-03-21,120,Central Station + Geocentric 00:00 TT
 C1: Fault Injection + Legitimate,5 Anchor Dates x 38 cases,38,Central Station
-C2: Discrepancy Attribution (Graph + Held-Out),12 Graph x 4 + 6 Held-Out x 4,72,Central Station
+C2: Discrepancy Attribution (Graph + Ext. Held-Out),12 Graph x 4 + 20 Ext. Held-Out x 4,128,Central Station
 C3: Boundary & GUM Sensitivity,12 Lunations x 6 strata + 3 Seasons,72,Central Station + 4 Metro Cities

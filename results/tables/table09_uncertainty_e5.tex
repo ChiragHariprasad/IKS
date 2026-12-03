@@ -1,23 +1,24 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E5: Separated uncertainty and sensitivity strata (H4).}
+\caption{Experiment E5: Non-conflated uncertainty classes including seasonal latitudinal Jacobians, Type-B rectangular GUM (u=a/sqrt(3)), JCGM 101 Monte Carlo (N=250), and discrete textual/convention variants (H4).}
 \label{tab:e5_uncertainty}
 \scriptsize
 \resizebox{\textwidth}{!}{
-\begin{tabular}{llrll}
+\begin{tabular}{lllll}
 \toprule
-Uncertainty Class & Epistemic Type & Estimate & Interval / CI & Unit \\
+Uncertainty Class & Epistemic Type & Estimate / Sigma & 95\% Interval / Detail & Unit \\
 \midrule
 Boundary-Proximal Instability ($\pm$60s, m$\le$0.15\textdegree{}) & scenario\_only & 0.003 & [0.000, 0.007] & fraction \\
 Boundary-Distant Instability ($\pm$60s, m$\ge$1.0\textdegree{}) & scenario\_only & 0.000 & [0.000, 0.000] & fraction \\
-GUM Location $\pm$1' (GUM-LOC-IMD\_Central\_Station) & probabilistic\_gum & 3.998 & [-7.84, 7.84] & seconds \\
-GUM Location $\pm$1' (GUM-LOC-Chennai) & probabilistic\_gum & 3.998 & [-7.84, 7.84] & seconds \\
-GUM Location $\pm$1' (GUM-LOC-Delhi) & probabilistic\_gum & 3.998 & [-7.84, 7.84] & seconds \\
-GUM Location $\pm$1' (GUM-LOC-Kolkata) & probabilistic\_gum & 3.998 & [-7.84, 7.84] & seconds \\
-GUM Location $\pm$1' (GUM-LOC-Mumbai) & probabilistic\_gum & 3.998 & [-7.84, 7.84] & seconds \\
-Saura Sun Mandocca [77.13\textdegree{}, 77.283\textdegree{}] & deterministic\_interval & 3.758 & [-7.52, 0.00] & seconds \\
-Discrete Sunrise (SCEN-imd\_modern\_de440\_lahiri\_v1) & scenario\_only & 0.000 & scenario branch & seconds \\
-Discrete Sunrise (SCEN-modern\_de440\_generic\_0833\_v1) & scenario\_only & -13.047 & scenario branch & seconds \\
+GUM Rect $\pm$1' (IMD\_Central\_Station-2026-03-22) & probabilistic\_gum & u\_c=2.308 s & J=[-0.07, -4.00] s/' & seconds \\
+GUM Rect $\pm$1' (Chennai-2026-03-22) & probabilistic\_gum & u\_c=2.309 s & J=[-0.05, -4.00] s/' & seconds \\
+GUM Rect $\pm$1' (Delhi-2026-03-22) & probabilistic\_gum & u\_c=2.308 s & J=[-0.08, -4.00] s/' & seconds \\
+GUM Rect $\pm$1' (IMD\_Central\_Station-2026-06-21) & probabilistic\_gum & u\_c=2.615 s & J=[-2.12, -4.00] s/'; MC=2.648s & seconds \\
+GUM Rect $\pm$1' (Chennai-2026-06-21) & probabilistic\_gum & u\_c=2.546 s & J=[-1.85, -4.00] s/'; MC=2.572s & seconds \\
+GUM Rect $\pm$1' (Delhi-2026-06-21) & probabilistic\_gum & u\_c=2.684 s & J=[-2.37, -4.00] s/'; MC=2.724s & seconds \\
+Discrete Textual Reading (saura\_paksa\_burgess\_v1-77.2833) & discrete\_textual\_variant & -7.52 s & Deterministic branch delta & seconds \\
+Discrete Textual Reading (ardharatrike\_paksa\_v1-77.0000) & discrete\_textual\_variant & 169.43 s & Deterministic branch delta & seconds \\
+Discrete Sunrise (SCEN-modern\_de440\_generic\_0833\_v1) & scenario\_only & -13.05 s & 47' vs 50' branch & seconds \\
 \bottomrule
 \end{tabular}
 }

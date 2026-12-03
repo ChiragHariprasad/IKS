@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T01:50:36.529559</dc:date>
+    <dc:date>2026-12-04T02:33:11.049068</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 16.84224 46.264805 16.84224 49.192037
 L 16.84224 93.100517 
 Q 16.84224 96.027749 23.2704 96.027749 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 208.08 96.027749 
@@ -53,7 +53,7 @@ Q 201.65184 46.264805 201.65184 49.192037
 L 201.65184 93.100517 
 Q 201.65184 96.027749 208.08 96.027749 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 392.8896 96.027749 
@@ -66,7 +66,7 @@ Q 386.46144 46.264805 386.46144 49.192037
 L 386.46144 93.100517 
 Q 386.46144 96.027749 392.8896 96.027749 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 23.2704 178.965989 
@@ -79,7 +79,7 @@ Q 16.84224 129.203045 16.84224 132.130277
 L 16.84224 176.038757 
 Q 16.84224 178.965989 23.2704 178.965989 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 208.08 178.965989 
@@ -92,7 +92,7 @@ Q 201.65184 129.203045 201.65184 132.130277
 L 201.65184 176.038757 
 Q 201.65184 178.965989 208.08 178.965989 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 392.8896 178.965989 
@@ -105,7 +105,7 @@ Q 386.46144 129.203045 386.46144 132.130277
 L 386.46144 176.038757 
 Q 386.46144 178.965989 392.8896 178.965989 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 98.2656 259.464869 
@@ -118,7 +118,7 @@ Q 91.83744 209.701925 91.83744 212.629157
 L 91.83744 256.537637 
 Q 91.83744 259.464869 98.2656 259.464869 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 301.824 259.464869 
@@ -131,7 +131,7 @@ Q 295.39584 209.701925 295.39584 212.629157
 L 295.39584 256.537637 
 Q 295.39584 259.464869 301.824 259.464869 
 z
-" clip-path="url(#p962c8fad5c)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p0d8aab4f54)" style="fill: #f1f5f9; stroke: #0f766e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- 1. Source &amp; Evidence Ledger -->
@@ -2533,7 +2533,7 @@ L 288.455437 236.383397
   </g>
  </g>
  <defs>
-  <clipPath id="p962c8fad5c">
+  <clipPath id="p0d8aab4f54">
    <rect x="7.2" y="24.798437" width="535.68" height="243.936"/>
   </clipPath>
  </defs>

@@ -1,18 +1,18 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E4: Discrepancy attribution accuracy and false historical hybrid rate (n=48, H3).}
+\caption{Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters) and held-out multi-factor/interaction scenarios (n=24, 6 clusters, H3).}
 \label{tab:e4_attr}
 \scriptsize
 \resizebox{\textwidth}{!}{
-\begin{tabular}{lrrl}
+\begin{tabular}{lrrrl}
 \toprule
-Method & Primary/Status Acc & False Hybrid Rate & Notes \\
+Method & Graph Acc (n=48) & Held-Out Acc (n=24) & False Hybrid Rate & Notes \\
 \midrule
-B0: Raw Label Comparison & 0.000 & 0.000 & Cannot isolate factors \\
-B1: Config-Aligned Comparison & 0.583 & 0.000 & Lists differing fields only \\
-B2: Unprovenanced OFAT & 0.583 & 0.000 & Fails multi-hop \& coupled cases \\
-B3: Unconstrained Substitution & 0.583 & 0.417 & Builds invalid historical hybrids \\
-B4: Compatibility-Constrained Graph (Ours) & 1.000 & 0.000 & Mean additivity res=0.00e+00 s \\
+B0: Raw Label Comparison & 0.000 & 0.000 & 0.000 & No factor isolation \\
+B1: Config-Aligned Diff & 0.583 & 0.500 & 0.000 & Misses interactions \& cross-bundle illegality \\
+B2: Unprovenanced OFAT & 0.583 & 0.000 & 0.000 & Fails multi-factor \& coupled scenarios \\
+B3: Unconstrained Substitution & 0.583 & 0.500 & 0.417 & Held-out hybrid rate=0.333 \\
+B4: Compatibility + Bundle Factorial (Ours) & 1.000 & 1.000 & 0.000 & Cluster Wilson CI=[0.76,1.00] / [0.61,1.00] \\
 \bottomrule
 \end{tabular}
 }

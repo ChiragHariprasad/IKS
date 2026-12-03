@@ -1,6 +1,31 @@
 {
   "experiment_id": "E1_source_conformance",
   "imd_daily_count": 365,
+  "uniform_minute_quantization_floor_sec": 15.0,
+  "event_matching_tolerance_days": 0.2,
+  "event_accounting": {
+    "tithi": {
+      "total_days": 365,
+      "ahoratra_days": 11,
+      "double_ending_days": 17,
+      "matched": 354,
+      "unmatched_with_time": 0
+    },
+    "nakshatra": {
+      "total_days": 365,
+      "ahoratra_days": 15,
+      "double_ending_days": 11,
+      "matched": 350,
+      "unmatched_with_time": 0
+    },
+    "yoga": {
+      "total_days": 365,
+      "ahoratra_days": 3,
+      "double_ending_days": 26,
+      "matched": 362,
+      "unmatched_with_time": 0
+    }
+  },
   "tithi_matched_count": 354,
   "tithi_mae_sec": 15.049376073530166,
   "tithi_mae_ci95": [
@@ -10,19 +35,19 @@
   "tithi_median_sec": 14.158442616462708,
   "tithi_p95_sec": 29.035247862339016,
   "nakshatra_matched_count": 350,
-  "nakshatra_mae_sec": 15.36995129074369,
+  "nakshatra_mae_sec": 14.837101693664279,
   "nakshatra_mae_ci95": [
-    14.331099386087486,
-    16.38670084955437
+    13.86291454732418,
+    15.809887065844874
   ],
-  "nakshatra_p95_sec": 34.64770182967186,
+  "nakshatra_p95_sec": 29.69762608408928,
   "yoga_matched_count": 362,
-  "yoga_mae_sec": 18.761079610217344,
+  "yoga_mae_sec": 15.187848614559648,
   "yoga_mae_ci95": [
-    17.374350598689105,
-    20.068411988653857
+    14.263435589633264,
+    16.10545976951883
   ],
-  "yoga_p95_sec": 42.011482045054436,
+  "yoga_p95_sec": 30.765260607004166,
   "sunrise_matched_count": 365,
   "sunrise_mae_sec": 16.274133946797598,
   "sunrise_mae_ci95": [
@@ -31,11 +56,19 @@
   ],
   "sunrise_p95_sec": 35.82196694612435,
   "solar_transit_count": 13,
-  "solar_transit_mae_sec": 74.80610895615358,
-  "solar_transit_max_sec": 134.57323908805847,
+  "solar_transit_mae_sec": 11.745138466358185,
+  "solar_transit_max_sec": 27.05959975719452,
   "tithi_label_agreement_rate": 0.9945205479452055,
   "max_root_residual_deg": 8.065592282946454e-07,
+  "daily_0h_tt_longitudes_count": 365,
+  "de440_0h_tt_sun_mae_arcsec": 0.30014205284447126,
+  "de440_0h_tt_sun_max_arcsec": 0.7706957873551801,
+  "de440_0h_tt_moon_mae_arcsec": 0.24651334387733048,
+  "de440_0h_tt_moon_max_arcsec": 0.5191590815229574,
+  "vsop_0h_tt_sun_mae_arcsec": 0.740646493474013,
+  "vsop_0h_tt_moon_mae_arcsec": 0.7325690069037966,
   "siddhanta_epoch_and_yuga_conservation_err_deg": 1.502743884884694e-08,
-  "siddhanta_mean_epoch_err_deg": 2.9176887194483836,
+  "siddhanta_mean_epoch_err_deg": 0.0,
+  "siddhanta_arya_true_manda_epoch_elong_deg": 2.9176887194483836,
   "siddhanta_saura_true_manda_epoch_elong_deg": 2.924169940987486
 }

@@ -1,4 +1,5 @@
 Component / Ablation,Baseline Metric,Full Method Metric
-"Alignment (Unaligned -> Aligned, E2)",Mismatch=0.492,Mismatch=0.000
+"Alignment (Unaligned -> Aligned, E2)",Raw Disagree=0.492,Unexplained=0.000
 "Verification (Example-Only -> Hybrid, E3)","F1=0.783, FPR=0.167","F1=0.962, FPR=0.083"
-"Attribution (B3 Unconstrained -> B4 Graph, E4)","Acc=0.583, Hyb=0.417","Acc=1.000, Hyb=0.000"
+"Attribution Graph (B3 -> B4, E4)","Acc=0.583, Hyb=0.417","Acc=1.000, Hyb=0.000"
+"Held-Out Attribution (B3 -> B4, E4)","Acc=0.500, Hyb=0.333","Acc=1.000, Hyb=0.000"

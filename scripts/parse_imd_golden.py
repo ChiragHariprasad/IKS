@@ -150,18 +150,69 @@ def parse_solar_transits() -> list[dict]:
     return transits
 
 
+def parse_daily_longitudes() -> list[dict]:
+    """Parse 365 daily 1-arcsec Sun & Moon Nirayana longitudes at 00:00 TT from longitude_sun.html."""
+    html = (RAW_DIR / "longitude_sun.html").read_text(encoding="utf-8", errors="replace")
+    tables = re.findall(r"<table[^>]*>(.*?)</table>", html, re.S | re.I)
+    # First 6 tables hold the 12 months of Saka Era 1948 (Chaitra..Phalguna, paired left & right)
+    left_rows: list[tuple[str, float, float]] = []
+    right_rows: list[tuple[str, float, float]] = []
+    # Walk tables[:6] sequentially; each table corresponds to two adjacent Saka months
+    start_greg = date(2026, 3, 22)
+    ordered_entries: list[tuple[float, float]] = []
+    for tbl in tables[:6]:
+        trs = re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, re.S | re.I)
+        l_col: list[tuple[float, float]] = []
+        r_col: list[tuple[float, float]] = []
+        for tr in trs:
+            tds = [clean_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)]
+            if len(tds) == 22:
+                # Left month: indices 0..10 (date=0,1,2; sun=3,4,5,6; moon=7,8,9,10)
+                if tds[0].isdigit():
+                    s_lon = int(tds[3]) * 30.0 + int(tds[4]) + int(tds[5]) / 60.0 + int(tds[6]) / 3600.0
+                    m_lon = int(tds[7]) * 30.0 + int(tds[8]) + int(tds[9]) / 60.0 + int(tds[10]) / 3600.0
+                    l_col.append((s_lon % 360.0, m_lon % 360.0))
+                # Right month: indices 11..21
+                if tds[11].isdigit():
+                    s_lon_r = int(tds[14]) * 30.0 + int(tds[15]) + int(tds[16]) / 60.0 + int(tds[17]) / 3600.0
+                    m_lon_r = int(tds[18]) * 30.0 + int(tds[19]) + int(tds[20]) / 60.0 + int(tds[21]) / 3600.0
+                    r_col.append((s_lon_r % 360.0, m_lon_r % 360.0))
+        ordered_entries.extend(l_col)
+        ordered_entries.extend(r_col)
+
+    out: list[dict] = []
+    for idx, (s_lon, m_lon) in enumerate(ordered_entries):
+        d_iso = (start_greg + timedelta(days=idx)).isoformat()
+        out.append(
+            {
+                "case_id": f"IMD-LON-1948SE-{d_iso}",
+                "gregorian_date": d_iso,
+                "epoch_scale": "00:00_TT",
+                "sun_nirayana_deg": s_lon,
+                "moon_nirayana_deg": m_lon,
+                "resolution_arcsec": 1.0,
+                "source_url": "https://packolkata.imd.gov.in/panchang/en/longitude_sun",
+            }
+        )
+    return out
+
+
 def main() -> None:
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
     daily = parse_daily_months()
     transits = parse_solar_transits()
+    longitudes = parse_daily_longitudes()
     (GOLDEN_DIR / "imd_1948se_daily.json").write_text(json.dumps(daily, indent=2), encoding="utf-8")
     (GOLDEN_DIR / "imd_1948se_transits.json").write_text(json.dumps(transits, indent=2), encoding="utf-8")
-    print(f"Parsed {len(daily)} daily IMD 1948 SE records and {len(transits)} solar rasi transits")
+    (GOLDEN_DIR / "imd_1948se_longitudes.json").write_text(json.dumps(longitudes, indent=2), encoding="utf-8")
+    print(f"Parsed {len(daily)} daily records, {len(transits)} solar transits, {len(longitudes)} 0h-TT longitudes")
     if daily:
         print("Sample day 0:", daily[0])
         print("Sample day -1:", daily[-1])
     if transits:
         print("Sample transit 0:", transits[0])
+    if longitudes:
+        print("Sample lon 0:", longitudes[0], "last:", longitudes[-1])
 
 
 if __name__ == "__main__":

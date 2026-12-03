@@ -1,15 +1,15 @@
 {
   "run_id": "EXP-E6-EXTENSIBILITY",
-  "created_at_utc": "2026-12-03T19:46:26.916778+00:00",
+  "created_at_utc": "2026-12-03T21:01:32.797578+00:00",
   "experiment_id": "E6_extensibility",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
-    "ardharatrike_paksa_v1@1.0.0": "5e7ec05760a1df1ff1e0f92c54d6c0f1eb1f7a7af6bfb813fb4a9238d644cca1"
+    "ardharatrike_paksa_v1@1.0.0": "b65d33c53d83a34453bb3d5786cfc024d29ecb77d6779d9db65871fea6aad056"
   },
   "engine_ids_and_versions": {
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "uncommitted",
+  "code_git_commit": "bb19f6d4ab3819ea9df83ad0658f5e3c07a34a0b",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -23,21 +23,47 @@
     "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
   },
-  "dataset_version_hash": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
+  "dataset_version_hash": "aa6df5c01a51cc052799381aa04bdb7419a4000d2fc957dd6b71df8332ab5ebc",
+  "dataset_checksums": {
+    "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
+    "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
+    "data/golden_vectors/imd_1948se_transits.json": "26a660fc26d2888d8658fc1f5792952fa0f77f5848f37ce50c3221e5d65cf488",
+    "data/golden_vectors/imd_1948se_longitudes.json": "59a99e8ed2aee01755ff15570ffcef5cc0b5cda9e9cbcf6d64158ebe315cfe92"
+  },
+  "environment_metadata": {
+    "os_system": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26300",
+    "machine_arch": "AMD64",
+    "python_version": "3.12.11",
+    "packages": {
+      "skyfield": "1.55",
+      "astronomy-engine": "2.1.19",
+      "astropy": "8.0.3",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "tzdata": "2026.6"
+    }
+  },
   "solver_config": {},
   "inputs_summary": {
     "added_profile": "ardharatrike_paksa_v1"
   },
   "seed": 20261204,
   "status": "completed",
+  "canonical_output_sha256": "3bdeed4383f7e0ccc7e2e9de01ce7712a5c8b69404d6ab2e6fd2dd84a409ac7e",
+  "content_addressed_id": "4aa53207c75f272bccfcc736",
+  "ledger_chain_hash": "60db59137fda7795e43e47df3c005b6d7bf06e041b00cd8694c4a12f7c2751a8",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E6-EXTENSIBILITY/summary.json",
       "format": "json",
-      "sha256": "773ebead6b8fd66c42f0f6ad960021037266193f2b95eeeee8f7f66b4256a56e",
+      "sha256": "0e5b158b24e3fda841fafe074c1381cdd8519aca9101b2616a0aeb456c9a675f",
       "size_bytes": 506,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "308f28138faf60684ef6f32cc83509d3a686ed5bc0a21e8e36b91c2d373cb415"
+  "manifest_sha256": "e89d4d92933a98c7e641b792454d86e915ca76ea1cecd8289600eb33226435b4"
 }

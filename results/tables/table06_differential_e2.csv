@@ -1,3 +1,5 @@
-Comparison Mode,N Days,Tithi Bound MAE (s),Sunrise Delta (s),Mismatch Rate
-Unaligned (47' Amanta vs 50' Purnimanta),120,7.09217467297942,13.727361671626568,0.4916666666666667
-"Aligned (DE440s vs VSOP87, IMD Profile)",120,7.09217467297942,0.05281437188386917,0.0
+Element / Regime,Vara,Tithi,Nakshatra,Yoga,Karana,Lunar Month,Any-Element Rate
+Unaligned (50' Purnimanta VSOP vs 47' Amanta DE440s),0.0,0.0,0.0,0.0,0.0,0.4916666666666667,0.49166666666666664
+Sunrise-Aligned Only (47' Purnimanta),0.0,0.0,0.0,0.0,0.0,0.4916666666666667,0.49166666666666664
+Month-Aligned Only (50' Amanta),0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Fully Aligned (47' Amanta True Chitrapaksha),0.0,0.0,0.0,0.0,0.0,0.0,0.0

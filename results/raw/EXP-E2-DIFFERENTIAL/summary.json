@@ -16,6 +16,41 @@
   "aligned_tithi_agreement": 1.0,
   "aligned_nakshatra_agreement": 1.0,
   "aligned_month_agreement": 1.0,
-  "naive_unaligned_mismatch_rate": 0.4916666666666667,
-  "aligned_unexplained_mismatch_rate": 0.0
+  "raw_categorical_disagreement_rate": 0.49166666666666664,
+  "legitimate_convention_disagreement_rate": 0.49166666666666664,
+  "sunrise_only_aligned_disagreement_rate": 0.49166666666666664,
+  "month_only_aligned_disagreement_rate": 0.0,
+  "aligned_unexplained_discrepancy_rate": 0.0,
+  "per_element_disagreement_unaligned": {
+    "vara": 0.0,
+    "tithi": 0.0,
+    "nakshatra": 0.0,
+    "yoga": 0.0,
+    "karana": 0.0,
+    "lunar_month": 0.4916666666666667,
+    "overall_any_element": 0.49166666666666664
+  },
+  "per_element_disagreement_aligned": {
+    "vara": 0.0,
+    "tithi": 0.0,
+    "nakshatra": 0.0,
+    "yoga": 0.0,
+    "karana": 0.0,
+    "lunar_month": 0.0,
+    "overall_any_element": 0.0
+  },
+  "angular_residuals_365d_de440_vs_vsop": {
+    "sun_trop_mae_arcsec": 0.6783041973953415,
+    "sun_trop_p95_arcsec": 1.4102374440312815,
+    "sun_trop_max_arcsec": 1.7191458238926316,
+    "moon_trop_ut_mae_arcsec": 2.9808194601793283,
+    "moon_trop_ut_p95_arcsec": 4.362780238129744,
+    "moon_trop_ut_max_arcsec": 5.23832573708205,
+    "moon_trop_tt_mae_arcsec": 0.6741815789828003,
+    "moon_trop_tt_max_arcsec": 3.0252210369553723,
+    "elongation_ut_mae_arcsec": 3.6079749999471336,
+    "elongation_ut_p95_arcsec": 5.180391266958395,
+    "elongation_ut_max_arcsec": 5.892069185244964,
+    "sun_true_chitrapaksa_mae_arcsec": 0.6783041973956219
+  }
 }

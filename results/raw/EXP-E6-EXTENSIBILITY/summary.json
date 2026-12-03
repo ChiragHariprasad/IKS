@@ -1,7 +1,7 @@
 {
   "experiment_id": "E6_extensibility",
   "added_profile_id": "ardharatrike_paksa_v1",
-  "declarative_yaml_lines": 61,
+  "declarative_yaml_lines": 62,
   "core_python_lines_modified": 0,
   "calendar_python_lines_modified": 0,
   "solver_python_lines_modified": 0,
@@ -13,7 +13,7 @@
     "uncertainty"
   ],
   "completeness_ratio": 1.0,
-  "documented_fields": 28,
+  "documented_fields": 27,
   "inferred_fields": 8,
   "sample_output_2026_03_22": "Caitra Caturth\u012b"
 }

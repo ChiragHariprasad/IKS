@@ -1,11 +1,12 @@
-Uncertainty Class,Epistemic Type,Estimate,Interval / CI,Unit
-"Boundary-Proximal Instability (±60s, m<=0.15°)",scenario_only,0.0026455026455026454,"[0.000, 0.007]",fraction
-"Boundary-Distant Instability (±60s, m>=1.0°)",scenario_only,0.0,"[0.000, 0.000]",fraction
-GUM Location ±1' (GUM-LOC-IMD_Central_Station),probabilistic_gum,3.9979191213987537,"[-7.84, 7.84]",seconds
-GUM Location ±1' (GUM-LOC-Chennai),probabilistic_gum,3.998493224815044,"[-7.84, 7.84]",seconds
-GUM Location ±1' (GUM-LOC-Delhi),probabilistic_gum,3.9977004813406434,"[-7.84, 7.84]",seconds
-GUM Location ±1' (GUM-LOC-Kolkata),probabilistic_gum,3.9979274543678236,"[-7.84, 7.84]",seconds
-GUM Location ±1' (GUM-LOC-Mumbai),probabilistic_gum,3.9981980979870047,"[-7.84, 7.84]",seconds
-"Saura Sun Mandocca [77.13°, 77.283°]",deterministic_interval,3.7576138973236084,"[-7.52, 0.00]",seconds
-Discrete Sunrise (SCEN-imd_modern_de440_lahiri_v1),scenario_only,0.0,scenario branch,seconds
-Discrete Sunrise (SCEN-modern_de440_generic_0833_v1),scenario_only,-13.046875,scenario branch,seconds
+Uncertainty Class,Epistemic Type,Estimate / Sigma,95% Interval / Detail,Unit
+"Boundary-Proximal Instability (±60s, m<=0.15°)",scenario_only,0.003,"[0.000, 0.007]",fraction
+"Boundary-Distant Instability (±60s, m>=1.0°)",scenario_only,0.000,"[0.000, 0.000]",fraction
+GUM Rect ±1' (IMD_Central_Station-2026-03-22),probabilistic_gum,u_c=2.308 s,"J=[-0.07, -4.00] s/'",seconds
+GUM Rect ±1' (Chennai-2026-03-22),probabilistic_gum,u_c=2.309 s,"J=[-0.05, -4.00] s/'",seconds
+GUM Rect ±1' (Delhi-2026-03-22),probabilistic_gum,u_c=2.308 s,"J=[-0.08, -4.00] s/'",seconds
+GUM Rect ±1' (IMD_Central_Station-2026-06-21),probabilistic_gum,u_c=2.615 s,"J=[-2.12, -4.00] s/'; MC=2.648s",seconds
+GUM Rect ±1' (Chennai-2026-06-21),probabilistic_gum,u_c=2.546 s,"J=[-1.85, -4.00] s/'; MC=2.572s",seconds
+GUM Rect ±1' (Delhi-2026-06-21),probabilistic_gum,u_c=2.684 s,"J=[-2.37, -4.00] s/'; MC=2.724s",seconds
+Discrete Textual Reading (saura_paksa_burgess_v1-77.2833),discrete_textual_variant,-7.52 s,Deterministic branch delta,seconds
+Discrete Textual Reading (ardharatrike_paksa_v1-77.0000),discrete_textual_variant,169.43 s,Deterministic branch delta,seconds
+Discrete Sunrise (SCEN-modern_de440_generic_0833_v1),scenario_only,-13.05 s,47' vs 50' branch,seconds

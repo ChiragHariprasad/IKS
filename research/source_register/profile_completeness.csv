@@ -1,0 +1,13 @@
+profile_id,version,profile_type,required_fields_total,documented_count,inferred_count,disputed_count,unresolved_count,completeness_ratio,overall_status,unresolved_paths
+ardharatrike_paksa_v1,1.0.0,historical_extensibility,36,28,8,0,0,1.0,complete_with_commentary,
+arya_paksa_commentary_v1,1.0.0,historical_augmented,36,28,8,0,0,1.0,complete_with_commentary,
+arya_paksa_strict_v1,1.0.0,historical_candidate,36,29,3,0,4,0.8889,partial_unresolved,calendar_rules.yoga_span_deg; calendar_rules.karana_span_deg; calendar_rules.karana_sequence_rule; calendar_rules.month_reckoning
+imd_modern_de440_lahiri_v1,1.0.0,modern_reference,14,14,0,0,0,1.0,complete,
+modern_de440_generic_0833_v1,1.0.0,modern_reference,14,12,0,0,0,1.0,complete,
+modern_de440_purnimanta_v1,1.0.0,modern_reference,14,14,0,0,0,1.0,complete,
+modern_de440_sayana_v1,1.0.0,modern_reference,14,14,0,0,0,1.0,complete,
+saura_paksa_burgess_v1,1.0.0,historical_candidate,36,33,2,1,0,1.0,complete_with_disputed_variant,
+saura_paksa_mean_only_v1,1.0.0,historical_candidate,36,33,2,1,0,1.0,complete_with_disputed_variant,
+saura_paksa_midnight_assign_v1,1.0.0,historical_candidate,36,32,3,1,0,1.0,complete_with_disputed_variant,
+saura_paksa_rsine_midnight_v1,1.0.0,historical_candidate,36,32,3,1,0,1.0,complete_with_disputed_variant,
+saura_paksa_rsine_v1,1.0.0,historical_candidate,36,33,2,1,0,1.0,complete_with_disputed_variant,

@@ -1,0 +1,11 @@
+search_id,timestamp_utc,database_or_registry,query_string,total_hits,screened_count,relevant_count,notes
+S01,2026-12-03T19:13:00Z,OpenAlex,"Indian calendrical calculations",926,15,4,"Top hits: Dershowitz & Reingold (2009/2011) DOI 10.1007/978-0-8176-4695-0_1 and East/Southeast Asian astronomical links"
+S02,2026-12-03T19:13:02Z,OpenAlex,"Hindu calendar algorithm panchanga",15,15,2,"Low total volume; includes 2025 review of online Jyotisha resources DOI 10.22271/24564427.2025.v10.i1b.257"
+S03,2026-12-03T19:13:04Z,OpenAlex,"VedicDateTime",5,5,2,"Exact match to Bokde et al. (2023/2024) DOI 10.1007/s11042-023-16553-w and CRAN package DOI 10.32614/cran.package.vedicdatetime"
+S04,2026-12-03T19:13:06Z,OpenAlex,"Aryabhatiya Surya-Siddhanta mean motion",44,20,3,"Historical astronomy analyses; zero software verification/attribution frameworks"
+S05,2026-12-03T19:13:08Z,OpenAlex,"metamorphic testing software verification",15899,15,3,"Anchored by Chen et al. (2018) DOI 10.1145/3143561 and Segura et al. (2016) DOI 10.1109/TSE.2016.2532875"
+S06,2026-12-03T19:13:10Z,OpenAlex,"discrepancy attribution counterfactual provenance",1400,10,2,"ML SHAP / causal power systems; none for deterministic source-backed calendrical profile graphs"
+S07,2026-12-03T19:13:12Z,Crossref,"Graha-laghava Cidambi Montelle Plofker",1946,10,1,"Verified JHA 2024 article DOI 10.1177/00218286241241812"
+S08,2026-12-03T19:13:14Z,Crossref,"Survey on Metamorphic Testing Segura",1454204,10,2,"Verified IEEE TSE 2016 DOI 10.1109/TSE.2016.2532875 and MET workshop MR patterns"
+S09,2026-12-03T19:06:38Z,GitHub/CRAN,"surendrajat/panchang; webresh/drik-panchanga; jyotisham/jyotisha; CRAN VedicDateTime",4,4,4,"Pinned exact commits/versions, dependencies, and licenses via GitHub API and CRANdb"
+S10,2026-12-03T19:07:42Z,IMD-PAC,"https://packolkata.imd.gov.in/panchang/en/",1,1,1,"Verified Rashtriya Panchang Saka 1948 (2026-27 A.D.) methodology, stations, longitudes, and daily Panchanga"

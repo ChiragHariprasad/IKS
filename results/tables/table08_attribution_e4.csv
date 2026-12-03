@@ -1,0 +1,6 @@
+Method,Primary/Status Acc,False Hybrid Rate,Notes
+B0: Raw Label Comparison,0.0,0.0,Cannot isolate factors
+B1: Config-Aligned Comparison,0.5833333333333334,0.0,Lists differing fields only
+B2: Unprovenanced OFAT,0.5833333333333334,0.0,Fails multi-hop & coupled cases
+B3: Unconstrained Substitution,0.5833333333333334,0.4166666666666667,Builds invalid historical hybrids
+B4: Compatibility-Constrained Graph (Ours),1.0,0.0,Mean additivity res=0.00e+00 s

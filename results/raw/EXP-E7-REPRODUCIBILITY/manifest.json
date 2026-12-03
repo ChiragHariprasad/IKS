@@ -1,0 +1,56 @@
+{
+  "run_id": "EXP-E7-REPRODUCIBILITY",
+  "created_at_utc": "2026-12-03T19:47:28.062549+00:00",
+  "experiment_id": "E7_reproducibility_performance",
+  "is_exploratory": false,
+  "profile_ids_and_hashes": {
+    "imd_modern_de440_lahiri_v1@1.0.0": "71565597afd8deedef6b20bb83a09e39cdd2acc0c69f7856a2bdc4bf019cbbc0",
+    "saura_paksa_burgess_v1@1.0.0": "4f4891655ea7b5d74a7e97708049c0b089e339edbdefcdb2315833d516aff6d6"
+  },
+  "engine_ids_and_versions": {
+    "siddhanta_exact": "0.1.0",
+    "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
+    "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
+  },
+  "code_git_commit": "uncommitted",
+  "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
+  "python_version": "3.12.11",
+  "ephemeris_manifest": {
+    "artifact_id": "JPL-DE440S-SPK",
+    "filename": "de440s.bsp",
+    "path": "data/ephemerides/de440s.bsp",
+    "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+    "coverage_note": "JPL DE440 short-span planetary & lunar SPK kernel (~1849-2150)",
+    "citation": "R. S. Park et al., The Astronomical Journal, 161:105, 2021, DOI 10.3847/1538-3881/abd414",
+    "size_bytes": 32726016,
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
+  },
+  "dataset_version_hash": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
+  "solver_config": {
+    "repetitions": 2,
+    "days_per_engine": 30
+  },
+  "inputs_summary": {
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "seed": 20261204,
+  "status": "completed",
+  "output_artifacts": [
+    {
+      "path": "results/raw/EXP-E7-REPRODUCIBILITY/events.parquet",
+      "format": "parquet",
+      "sha256": "194e5cb7e3fa7725af2844b34649d4ddcbdb4c57855ff8ce0e974aa008446d9d",
+      "size_bytes": 6679,
+      "role": "event_results"
+    },
+    {
+      "path": "results/raw/EXP-E7-REPRODUCIBILITY/summary.json",
+      "format": "json",
+      "sha256": "b3e100c06d72cd93c430ee7398ad26078360379494465ded9cbb0bacc155ae6f",
+      "size_bytes": 1417,
+      "role": "run_summary"
+    }
+  ],
+  "manifest_sha256": "63e7650cc21cae8e435cefe31f0f9519f61eef641e6d91aa1af61d4e29f703a0"
+}

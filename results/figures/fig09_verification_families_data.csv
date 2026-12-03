@@ -1,0 +1,7 @@
+Verifier,Metric,Value
+Example-Only,Defect Recall,0.6923076923076923
+Example-Only,Legitimate FPR,0.16666666666666666
+Example-Only,F1 Score,0.7826086956521738
+Hybrid Suite (Ours),Defect Recall,0.9615384615384616
+Hybrid Suite (Ours),Legitimate FPR,0.08333333333333333
+Hybrid Suite (Ours),F1 Score,0.9615384615384616

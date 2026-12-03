@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Experiment E4: Discrepancy attribution accuracy and false historical hybrid rate (n=48, H3).}
+\label{tab:e4_attr}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lrrl}
+\toprule
+Method & Primary/Status Acc & False Hybrid Rate & Notes \\
+\midrule
+B0: Raw Label Comparison & 0.000 & 0.000 & Cannot isolate factors \\
+B1: Config-Aligned Comparison & 0.583 & 0.000 & Lists differing fields only \\
+B2: Unprovenanced OFAT & 0.583 & 0.000 & Fails multi-hop \& coupled cases \\
+B3: Unconstrained Substitution & 0.583 & 0.417 & Builds invalid historical hybrids \\
+B4: Compatibility-Constrained Graph (Ours) & 1.000 & 0.000 & Mean additivity res=0.00e+00 s \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

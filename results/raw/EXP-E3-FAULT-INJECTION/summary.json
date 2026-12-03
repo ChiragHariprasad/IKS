@@ -1,0 +1,26 @@
+{
+  "experiment_id": "E3_fault_injection",
+  "total_cases": 38,
+  "seeded_defects_count": 26,
+  "legitimate_variations_count": 12,
+  "example_only": {
+    "tp": 18,
+    "fn": 8,
+    "fp": 2,
+    "tn": 10,
+    "precision": 0.9,
+    "recall": 0.6923076923076923,
+    "f1": 0.7826086956521738,
+    "fpr_legit": 0.16666666666666666
+  },
+  "hybrid_full": {
+    "tp": 25,
+    "fn": 1,
+    "fp": 1,
+    "tn": 11,
+    "precision": 0.9615384615384616,
+    "recall": 0.9615384615384616,
+    "f1": 0.9615384615384616,
+    "fpr_legit": 0.08333333333333333
+  }
+}

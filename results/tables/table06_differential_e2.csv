@@ -1,0 +1,3 @@
+Comparison Mode,N Days,Tithi Bound MAE (s),Sunrise Delta (s),Mismatch Rate
+Unaligned (47' Amanta vs 50' Purnimanta),120,7.09217467297942,13.727361671626568,0.4916666666666667
+"Aligned (DE440s vs VSOP87, IMD Profile)",120,7.09217467297942,0.05281437188386917,0.0

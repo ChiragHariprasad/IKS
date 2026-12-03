@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Cross-experiment ablation summary demonstrating each framework layer's contribution.}
+\label{tab:ablation}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lll}
+\toprule
+Component / Ablation & Baseline Metric & Full Method Metric \\
+\midrule
+Alignment (Unaligned $\rightarrow$ Aligned, E2) & Mismatch=0.492 & Mismatch=0.000 \\
+Verification (Example-Only $\rightarrow$ Hybrid, E3) & F1=0.783, FPR=0.167 & F1=0.962, FPR=0.083 \\
+Attribution (B3 Unconstrained $\rightarrow$ B4 Graph, E4) & Acc=0.583, Hyb=0.417 & Acc=1.000, Hyb=0.000 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

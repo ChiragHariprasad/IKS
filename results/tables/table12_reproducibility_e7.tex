@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Experiment E7: Deterministic hash reproducibility and per-engine throughput (H6).}
+\label{tab:e7_perf}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrrr}
+\toprule
+engine\_id & profile\_id & days\_evaluated & exact\_hash\_reproduced & median\_day\_ms & p95\_day\_ms & events\_per\_sec & peak\_memory\_mb \\
+\midrule
+siddhanta\_exact & saura\_paksa\_burgess\_v1 & 30 & 1 & 29.115 & 32.406 & 34.055 & 0.202 \\
+skyfield\_de440s & imd\_modern\_de440\_lahiri\_v1 & 30 & 1 & 1194.586 & 2108.839 & 0.733 & 1.063 \\
+astronomy\_engine\_vsop & imd\_modern\_de440\_lahiri\_v1 & 30 & 1 & 324.176 & 827.031 & 2.592 & 0.680 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

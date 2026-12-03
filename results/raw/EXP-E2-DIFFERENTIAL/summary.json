@@ -1,0 +1,21 @@
+{
+  "experiment_id": "E2_differential",
+  "n_days": 120,
+  "capability_refusal_verified": true,
+  "vsop_imd_unsupported_fields": [
+    "de440_numerical_ephemeris"
+  ],
+  "tithi_boundary_diff_mae_sec": 7.09217467297942,
+  "tithi_boundary_diff_ci95": [
+    6.773200367530019,
+    7.4109530038500235
+  ],
+  "tithi_boundary_diff_max_sec": 11.257794499397278,
+  "sunrise_diff_aligned_mae_sec": 0.05281437188386917,
+  "sunrise_diff_unaligned_mae_sec": 13.727361671626568,
+  "aligned_tithi_agreement": 1.0,
+  "aligned_nakshatra_agreement": 1.0,
+  "aligned_month_agreement": 1.0,
+  "naive_unaligned_mismatch_rate": 0.4916666666666667,
+  "aligned_unexplained_mismatch_rate": 0.0
+}

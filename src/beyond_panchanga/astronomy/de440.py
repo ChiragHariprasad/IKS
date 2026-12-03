@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from importlib import metadata
 from pathlib import Path
 
 from skyfield.api import Loader, wgs84
@@ -18,6 +19,13 @@ from beyond_panchanga.profiles.models import CalendarProfile
 from beyond_panchanga.time.scales import Location, jd_to_datetime_utc, wrap_360
 
 
+def _skyfield_version() -> str:
+    try:
+        return metadata.version("skyfield")
+    except Exception:
+        return "unknown"
+
+
 @lru_cache(maxsize=4)
 def _load_de440s_kernel(ephem_path_str: str):
     p = Path(ephem_path_str)
@@ -30,7 +38,7 @@ def _load_de440s_kernel(ephem_path_str: str):
 class SkyfieldDE440Engine(BaseAstronomyEngine):
     engine_id = "skyfield_de440s"
     implementation_name = "Skyfield JPL DE440s Ephemeris Adapter"
-    version = "0.1.0 (skyfield 1.55 + de440s.bsp)"
+    version = f"0.1.0 (skyfield {_skyfield_version()} + de440s.bsp)"
     license = "MIT"
     independent_of_swisseph = True
 
@@ -44,19 +52,21 @@ class SkyfieldDE440Engine(BaseAstronomyEngine):
         self.earth = self.eph["earth"]
         self.sun = self.eph["sun"]
         self.moon = self.eph["moon"]
-        self._lon_cache: dict[float, tuple[float, float]] = {}
+        self._lon_cache: dict[tuple[float, str], tuple[float, float, float, float]] = {}
 
-    def _raw_tropical_lons(self, jd_ut: float) -> tuple[float, float]:
-        key = round(jd_ut, 11)
+    def _raw_ecliptic_lons(self, jd_val: float, scale: str = "UT") -> tuple[float, float]:
+        key = (round(jd_val, 11), scale)
         cached = self._lon_cache.get(key)
         if cached is not None:
             return cached
-        dt = jd_to_datetime_utc(jd_ut)
-        t = self.ts.from_datetime(dt)
+        if scale == "TT":
+            t = self.ts.tt_jd(jd_val)
+        else:
+            t = self.ts.from_datetime(jd_to_datetime_utc(jd_val))
         obs = self.earth.at(t)
-        _, sun_lon, _ = obs.observe(self.sun).apparent().frame_latlon(ecliptic_frame)
-        _, moon_lon, _ = obs.observe(self.moon).apparent().frame_latlon(ecliptic_frame)
-        res = (float(wrap_360(sun_lon.degrees)), float(wrap_360(moon_lon.degrees)))
+        _, sun_trop, _ = obs.observe(self.sun).apparent().frame_latlon(ecliptic_frame)
+        _, moon_trop, _ = obs.observe(self.moon).apparent().frame_latlon(ecliptic_frame)
+        res = (float(wrap_360(sun_trop.degrees)), float(wrap_360(moon_trop.degrees)))
         if len(self._lon_cache) > 16384:
             self._lon_cache.clear()
         self._lon_cache[key] = res
@@ -110,8 +120,8 @@ class SkyfieldDE440Engine(BaseAstronomyEngine):
             warnings=[],
         )
 
-    def compute_state(self, profile: CalendarProfile, jd_ut: float) -> SolarLunarState:
-        sun_trop, moon_trop = self._raw_tropical_lons(jd_ut)
+    def compute_state(self, profile: CalendarProfile, jd_ut: float, scale: str = "UT") -> SolarLunarState:
+        sun_trop, moon_trop = self._raw_ecliptic_lons(jd_ut, scale=scale)
         aya = ayanamsa_deg(profile, jd_ut)
         sun_sid = float(wrap_360(sun_trop - aya))
         moon_sid = float(wrap_360(moon_trop - aya))

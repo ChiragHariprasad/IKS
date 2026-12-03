@@ -340,3 +340,129 @@ def run_compatibility_attribution(
             f"Attributed via {len(path_attributions)} admissible path(s) in compatibility graph G=(V,E)."
         ),
     )
+
+
+def _eval_profile_metric(
+    profile: CalendarProfile,
+    root: Path,
+    event_type: str,
+    jd_anchor: float,
+    location: Location,
+) -> tuple[float | None, str]:
+    from beyond_panchanga.time.scales import jd_to_datetime_utc
+
+    eng = get_engine(profile.default_engine, root)
+    dt = jd_to_datetime_utc(jd_anchor)
+    if event_type == "local_sunrise":
+        rise, _ = find_local_sunrise_sunset(eng, profile, dt.year, dt.month, dt.day, location)
+        return rise.jd_ut * 86400.0, rise.ist_iso
+    if event_type == "sunrise_longitude_deg":
+        rise, _ = find_local_sunrise_sunset(eng, profile, dt.year, dt.month, dt.day, location)
+        el = evaluate_instant_elements(eng, profile, rise.jd_ut)
+        st = eng.compute_state(profile, rise.jd_ut)
+        # Numeric proxy combining arc-second solar/lunar sidereal position at sunrise + label
+        return st.moon_sidereal_lon_deg * 3600.0, f"{el.tithi_name} | {el.nakshatra_name}"
+    if event_type == "tithi_boundary":
+        bounds = find_tithi_boundaries(eng, profile, jd_anchor - 0.5, jd_anchor + 1.5, location.location_id)
+        if bounds:
+            b = min(bounds, key=lambda ev: abs(ev.jd_ut - jd_anchor))
+            el = evaluate_instant_elements(eng, profile, b.jd_ut - 1e-4)
+            return b.jd_ut * 86400.0, f"{el.paksha} {el.tithi_name}"
+        return None, "NONE"
+    day_rec = evaluate_civil_day(eng, profile, dt.date(), location)
+    el = day_rec.elements_at_critical_instant
+    lbl = f"{day_rec.lunar_month_name} | {el.paksha} {el.tithi_name} | {el.nakshatra_name}"
+    return day_rec.critical_instant_jd_ut * 86400.0, lbl
+
+
+def run_heldout_bundle_attribution(
+    root: Path,
+    case_id: str,
+    prof_a: CalendarProfile,
+    prof_b: CalendarProfile,
+    event_type: str,
+    jd_anchor: float,
+    location: Location,
+) -> dict[str, Any]:
+    """Bundle-validated factorial attribution for held-out profile pairs not pre-listed in G=(V,E).
+
+    Refuses attribution when either profile retains unresolved fields or crosses incompatible
+    coupled parameter bundles; otherwise performs orthogonal single-group counterfactuals and
+    measures empirical joint interaction residual epsilon_int = dY_joint - sum(dY_group).
+    """
+    diffs = diff_profile_factors(prof_a, prof_b)
+    if prof_a.default_engine != prof_b.default_engine:
+        diffs.append(
+            {
+                "field_path": "astronomical_engine",
+                "factor_group": "M_astronomical_model",
+                "value_a": prof_a.default_engine,
+                "value_b": prof_b.default_engine,
+                "status_a": "documented",
+                "status_b": "documented",
+                "evidence_ids": [],
+            }
+        )
+    identified_groups = sorted({d["factor_group"] for d in diffs})
+    if prof_a.completeness_summary()["unresolved_paths"] or prof_b.completeness_summary()["unresolved_paths"]:
+        return {
+            "case_id": case_id,
+            "identifiability_status": "unresolved_source_incomplete",
+            "identified_factor_groups": identified_groups,
+            "interaction_present": False,
+            "interaction_residual": 0.0,
+            "false_hybrid_created": False,
+        }
+    if (
+        prof_a.coupled_parameter_bundle_id != prof_b.coupled_parameter_bundle_id
+        or prof_a.default_engine != prof_b.default_engine
+    ):
+        return {
+            "case_id": case_id,
+            "identifiability_status": "joint_compound_not_identifiable",
+            "identified_factor_groups": identified_groups,
+            "interaction_present": False,
+            "interaction_residual": None,
+            "false_hybrid_created": False,
+        }
+
+    # Within a single verified coupled bundle, isolate each changed factor group orthogonally
+    v_a, l_a = _eval_profile_metric(prof_a, root, event_type, jd_anchor, location)
+    v_b, l_b = _eval_profile_metric(prof_b, root, event_type, jd_anchor, location)
+    sum_single = 0.0
+    label_flips_single = 0
+    for fg in identified_groups:
+        p_mid = prof_a.model_copy(deep=True)
+        for sec in ("manda", "sidereal", "observer", "calendar_rules"):
+            sa = getattr(p_mid, sec)
+            sb = getattr(prof_b, sec)
+            if sa is None or sb is None:
+                continue
+            for fn in type(sa).model_fields:
+                pf_b = getattr(sb, fn)
+                if pf_b.factor_group.value == fg:
+                    setattr(sa, fn, pf_b.model_copy(deep=True))
+        v_m, l_m = _eval_profile_metric(p_mid, root, event_type, jd_anchor, location)
+        if v_a is not None and v_m is not None:
+            sum_single += (v_m - v_a)
+        if l_m != l_a:
+            label_flips_single += 1
+
+    joint_delta = (v_b - v_a) if (v_a is not None and v_b is not None) else None
+    eps_int = (joint_delta - sum_single) if joint_delta is not None else 0.0
+    # Discrete/boundary interaction also detected if joint label differs without additive single flips
+    discrete_interaction = (l_b != l_a and len(identified_groups) >= 2 and abs(eps_int) > 1e-3) or (
+        l_b != l_a and label_flips_single == 0 and len(identified_groups) >= 2
+    )
+    return {
+        "case_id": case_id,
+        "identifiability_status": "bundle_validated_factorial",
+        "identified_factor_groups": identified_groups,
+        "joint_delta": joint_delta,
+        "sum_single_deltas": sum_single,
+        "interaction_residual": eps_int,
+        "interaction_present": bool(abs(eps_int) > 1e-3 or discrete_interaction),
+        "label_a": l_a,
+        "label_b": l_b,
+        "false_hybrid_created": False,
+    }

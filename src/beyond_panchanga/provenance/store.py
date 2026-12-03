@@ -8,17 +8,25 @@ from typing import Any
 
 import pandas as pd
 
-from beyond_panchanga.provenance.models import ArtifactRecord, RunManifest, sha256_file
+from beyond_panchanga.provenance.models import (
+    ArtifactRecord,
+    RunManifest,
+    collect_dataset_checksums,
+    collect_environment_metadata,
+    sha256_file,
+    sha256_json,
+)
 
 
 class RunArchiveStore:
-    """Append-only run manifest and artifact archive backed by SQLite + Parquet."""
+    """Append-only run manifest and artifact archive backed by SQLite, Parquet, and hash-chained JSONL."""
 
     def __init__(self, root: Path) -> None:
         self.root = root
         self.raw_dir = root / "results" / "raw"
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = self.raw_dir / "runs.sqlite"
+        self.ledger_path = self.raw_dir / "archive_ledger.jsonl"
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
@@ -88,8 +96,44 @@ class RunArchiveStore:
                 )
             )
 
+        if not manifest.environment_metadata:
+            manifest.environment_metadata = collect_environment_metadata()
+        if not manifest.dataset_checksums:
+            manifest.dataset_checksums = collect_dataset_checksums(self.root)
+            manifest.dataset_version_hash = sha256_json(manifest.dataset_checksums)
+
+        canonical_payload = {
+            "events": events_df.to_dict(orient="records") if events_df is not None and not events_df.empty else [],
+            "summary": extra_json or {},
+        }
+        manifest.canonical_output_sha256 = sha256_json(canonical_payload)
+        manifest.content_addressed_id = sha256_json({
+            "profiles": manifest.profile_ids_and_hashes,
+            "engines": manifest.engine_ids_and_versions,
+            "inputs": manifest.inputs_summary,
+            "canonical_output": manifest.canonical_output_sha256,
+        })[:24]
+
         manifest.output_artifacts = artifacts
         manifest.manifest_sha256 = manifest.compute_manifest_hash()
+
+        prev_hash = "0" * 64
+        if self.ledger_path.exists():
+            lines = [ln.strip() for ln in self.ledger_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            if lines:
+                prev_hash = json.loads(lines[-1])["entry_sha256"]
+        chain_payload = {
+            "prev_entry_sha256": prev_hash,
+            "run_id": manifest.run_id,
+            "manifest_sha256": manifest.manifest_sha256,
+            "canonical_output_sha256": manifest.canonical_output_sha256,
+            "content_addressed_id": manifest.content_addressed_id,
+        }
+        manifest.ledger_chain_hash = sha256_json(chain_payload)
+        ledger_entry = {**chain_payload, "entry_sha256": manifest.ledger_chain_hash, "created_at_utc": manifest.created_at_utc}
+        with self.ledger_path.open("a", encoding="utf-8") as lf:
+            lf.write(json.dumps(ledger_entry, sort_keys=True) + "\n")
+
         manifest_path = run_dir / "manifest.json"
         manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
 

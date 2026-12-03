@@ -4,9 +4,11 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import platform
 import subprocess
 from datetime import datetime, timezone
 from enum import StrEnum
+from importlib import metadata
 from pathlib import Path
 from typing import Any
 
@@ -77,17 +79,54 @@ class RunManifest(BaseModel):
     python_version: str
     ephemeris_manifest: dict[str, Any]
     dataset_version_hash: str | None = None
+    dataset_checksums: dict[str, str] = Field(default_factory=dict)
+    environment_metadata: dict[str, Any] = Field(default_factory=dict)
     solver_config: dict[str, Any]
     inputs_summary: dict[str, Any]
     seed: int | None = None
     status: str = "completed"
+    canonical_output_sha256: str = ""
+    content_addressed_id: str = ""
+    ledger_chain_hash: str = ""
     output_artifacts: list[ArtifactRecord] = Field(default_factory=list)
     manifest_sha256: str = ""
 
     def compute_manifest_hash(self) -> str:
-        payload = self.model_dump(exclude={"manifest_sha256"})
+        payload = self.model_dump(exclude={"manifest_sha256", "ledger_chain_hash"})
         raw = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
         return hashlib.sha256(raw).hexdigest()
+
+
+def collect_environment_metadata() -> dict[str, Any]:
+    pkgs = {}
+    for name in ("skyfield", "astronomy-engine", "astropy", "scipy", "numpy", "pydantic", "tzdata"):
+        try:
+            pkgs[name] = metadata.version(name)
+        except Exception:
+            pkgs[name] = "unavailable"
+    return {
+        "os_system": platform.system(),
+        "os_release": platform.release(),
+        "os_version": platform.version(),
+        "machine_arch": platform.machine(),
+        "python_version": platform.python_version(),
+        "packages": pkgs,
+    }
+
+
+def collect_dataset_checksums(root: Path) -> dict[str, str]:
+    targets = [
+        root / "data" / "ephemerides" / "de440s.bsp",
+        root / "data" / "benchmark" / "manifest.json",
+        root / "data" / "golden_vectors" / "imd_1948se_daily.json",
+        root / "data" / "golden_vectors" / "imd_1948se_transits.json",
+        root / "data" / "golden_vectors" / "imd_1948se_longitudes.json",
+    ]
+    out: dict[str, str] = {}
+    for p in targets:
+        if p.exists():
+            out[str(p.relative_to(root)).replace("\\", "/")] = sha256_file(p)
+    return out
 
 
 def sha256_json(obj: Any) -> str:

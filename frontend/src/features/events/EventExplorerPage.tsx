@@ -5,7 +5,7 @@ import { api } from "../../api/client";
 export const EventExplorerPage: React.FC = () => {
   const { data: profiles = [] } = useQuery({ queryKey: ["profiles"], queryFn: api.listProfiles });
   const { data: locations = [] } = useQuery({ queryKey: ["locations"], queryFn: api.getLocations });
-  const [profileId, setProfileId] = useState("imd_modern_de440_lahiri_v1");
+  const [profileId, setProfileId] = useState("imd_pac_variable_ayanamsa_de440_v1");
   const [critOverride, setCritOverride] = useState<"sunrise" | "midnight">("sunrise");
   const [dateIso, setDateIso] = useState("2026-06-15");
   const [locationId, setLocationId] = useState("IMD_Central_Station");

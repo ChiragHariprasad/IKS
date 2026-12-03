@@ -172,7 +172,7 @@ class CalendarProfile(BaseModel):
         return {
             "total_fields": total,
             "resolved_fields": resolved,
-            "completeness_ratio": round(resolved / total, 4) if total else 0.0,
+            "evidence_coverage_ratio": round(resolved / total, 4) if total else 0.0,
             "status_counts": counts,
             "unresolved_paths": unresolved_paths,
             "disputed_paths": disputed_paths,

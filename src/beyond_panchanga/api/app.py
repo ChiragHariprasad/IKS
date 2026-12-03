@@ -111,7 +111,7 @@ class AttributionRequest(BaseModel):
 
 
 class UncertaintyRequest(BaseModel):
-    profile_id: str = "imd_modern_de440_lahiri_v1"
+    profile_id: str = "imd_pac_variable_ayanamsa_de440_v1"
     date_iso: str = "2026-03-22"
     location_id: str = "IMD_Central_Station"
     coord_sigma_arcmin: float = 1.0
@@ -358,7 +358,7 @@ def api_submit_reconstruction_run(req: ReconstructionRequest) -> dict[str, Any]:
     # Optional Modern DE440s reference strip
     modern_ref = None
     if req.include_modern_ref:
-        ref_prof = reg.get("imd_modern_de440_lahiri_v1")
+        ref_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
         ref_eng = get_engine("skyfield_de440s", ROOT)
         ref_day = evaluate_civil_day(ref_eng, ref_prof, greg_d, loc)
         modern_ref = ref_day.model_dump()
@@ -507,7 +507,7 @@ def api_run_uncertainty(req: UncertaintyRequest) -> dict[str, Any]:
             x.model_dump()
             for x in discrete_convention_scenarios(
                 eng,
-                [reg.get("imd_modern_de440_lahiri_v1"), reg.get("modern_de440_generic_0833_v1")],
+                [reg.get("imd_pac_variable_ayanamsa_de440_v1"), reg.get("modern_de440_generic_0833_v1")],
                 y,
                 m,
                 d,
@@ -546,7 +546,7 @@ def api_verification_summary() -> dict[str, Any]:
     locs = load_benchmark_locations(ROOT)
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", ROOT)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     jd_test = gregorian_to_jd(2026, 3, 22.0) + 0.25
     mrs = [vars(m) for m in run_metamorphic_suite(de440, imd_prof, jd_test, central)]
     e3_df_path = ROOT / "results" / "raw" / "EXP-E3-FAULT-INJECTION" / "events.parquet"

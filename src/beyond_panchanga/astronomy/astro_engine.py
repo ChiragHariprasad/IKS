@@ -1,4 +1,4 @@
-"""Independent modern analytical ephemeris engine via astronomy-engine (MIT, VSOP87/NOVAS)."""
+"""Independent modern analytical ephemeris engine via astronomy-engine (MIT: VSOP87 / ILE 1954 / NOVAS C 3.1)."""
 from __future__ import annotations
 
 from importlib import metadata
@@ -25,7 +25,7 @@ def _ae_version() -> str:
 
 class AstronomyEngineAdapter(BaseAstronomyEngine):
     engine_id = "astronomy_engine_vsop"
-    implementation_name = "Astronomy Engine (VSOP87/ELP2000 Analytical)"
+    implementation_name = "Astronomy Engine (VSOP87 Sun / ILE-1954 Brown Moon / NOVAS C 3.1)"
     version = f"0.1.0 (astronomy-engine {_ae_version()})"
     license = "MIT"
     independent_of_swisseph = True
@@ -39,6 +39,9 @@ class AstronomyEngineAdapter(BaseAstronomyEngine):
             independent_of_swisseph=True,
             supported_features=[
                 "geocentric_apparent_ecliptic_of_date",
+                "vsop87_earth_sun_novas_c31",
+                "ile1954_brown_moon_montenbruck",
+                "imd_pac_variable_ayanamsa",
                 "lahiri_ayanamsa",
                 "tropical_sayana",
                 "topocentric_solar_altitude",
@@ -47,6 +50,7 @@ class AstronomyEngineAdapter(BaseAstronomyEngine):
             ],
             unsupported_features=[
                 "de440_numerical_ephemeris",
+                "elp2000_lunar_theory",
                 "classical_yuga_ahargana",
                 "siddhanta_manda_epicycles",
             ],
@@ -76,7 +80,7 @@ class AstronomyEngineAdapter(BaseAstronomyEngine):
             unsupported_fields=["de440_numerical_ephemeris"],
             unknown_fields=[],
             warnings=[
-                "Uses VSOP87/ELP-derived analytical theories rather than JPL DE440s SPK."
+                "Uses VSOP87 Sun, NOVAS C 3.1/IAU2000B frames, and NAO Improved Lunar Ephemeris 1954 (E. W. Brown / Montenbruck & Pfleger Moon), nominally ~±1' long-span, rather than JPL DE440s SPK."
             ],
         )
 
@@ -104,7 +108,7 @@ class AstronomyEngineAdapter(BaseAstronomyEngine):
         else:
             sun_trop, moon_trop = cached
 
-        aya = ayanamsa_deg(profile, jd_ut)
+        aya = ayanamsa_deg(profile, jd_ut, scale=scale)
         sun_sid = float(wrap_360(sun_trop - aya))
         moon_sid = float(wrap_360(moon_trop - aya))
         elong = float(wrap_360(moon_sid - sun_sid))

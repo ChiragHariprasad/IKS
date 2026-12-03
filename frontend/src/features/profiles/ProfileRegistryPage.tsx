@@ -46,7 +46,7 @@ export const ProfileRegistryPage: React.FC = () => {
               <div className="text-slate-600 dark:text-slate-400 mt-0.5 truncate">{p.tradition_label}</div>
               <div className="flex items-center justify-between mt-2">
                 <StatusBadge status={p.status} />
-                <span className="mono text-[11px]">{(p.completeness.completeness_ratio * 100).toFixed(0)}%</span>
+                <span className="mono text-[11px]">{(p.completeness.evidence_coverage_ratio * 100).toFixed(0)}% coverage</span>
               </div>
             </button>
           ))}

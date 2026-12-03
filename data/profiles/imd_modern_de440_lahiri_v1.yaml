@@ -9,7 +9,7 @@ source_bundle:
 valid_year_range: [1900, 2100]
 default_engine: skyfield_de440s
 coupled_parameter_bundle_id: bundle_modern_de440_reference
-notes: "Contemporary official conformance reference bound to IMD PAC 1948 SE (2026-27), Central Station 23°11'N 82°30'E, 47' upper-limb sunrise, and Lahiri ayanāṃśa."
+notes: "Contemporary official conformance reference bound to IMD PAC 1948 SE (2026-27), Central Station 23°11'N 82°30'E, 47' upper-limb sunrise, True variable Chitrapakṣa ayanāṃśa for Nakṣatra/Yoga/Rāśi (23°51'25.53'' at J2000; 24°13'30'' on 1 Chaitra 1948 SE), fixed 23°15'00'' (21 Mar 1956) for Saura Vaisakhadi origin, and 00:00 TT daily longitudes."
 
 epoch: null
 constants: null
@@ -17,16 +17,17 @@ manda: null
 
 sidereal:
   ayanamsa_model:
-    value: "lahiri_imd_1948"
+    value: "true_chitrapaksa_j2000"
     unit: "reference"
-    source_representation: "Chitrapaksha/Lahiri: 24° 13' 30'' on 22 Mar 2026 (1 Chaitra 1948 SE) with IAU precession ~50.29''/yr"
+    source_representation: "Variable True Chitrapaksha: J2000 inertial offset 23°51'25.53'' (equivalently mean Lahiri + IAU nutation -> 24°13'30'' on 22 Mar 2026); Tithi/Karana invariant; Saura calendar fixed 23°15' at 1956-03-21"
     evidence_ids: [EV-IMD-03]
     status: documented
     factor_group: A_sidereal_reference
+    notes: "Element-specific specification: Nakshatra, Yoga, and Nirayana Rasi transits apply True Variable Chitrapaksha; Tithi and Karana depend only on Moon-Sun elongation."
   ayanamsa_j2000_deg:
-    value: 23.85709
+    value: 23.8570917
     unit: "deg"
-    source_representation: "23° 51' 25.5'' at J2000.0 (24.225° at 2026-03-22 with 50.29''/yr)"
+    source_representation: "23° 51' 25.53'' at J2000.0 (equivalent to 24° 13' 30'' on 22 Mar 2026 under True Chitrapaksha)"
     evidence_ids: [EV-IMD-03]
     status: documented
     factor_group: A_sidereal_reference

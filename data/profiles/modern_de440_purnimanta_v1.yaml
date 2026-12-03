@@ -16,8 +16,8 @@ constants: null
 manda: null
 
 sidereal:
-  ayanamsa_model: { value: "lahiri_imd_1948", unit: "reference", source_representation: "Lahiri", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
-  ayanamsa_j2000_deg: { value: 23.85709, unit: "deg", source_representation: "23.85709°", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_model: { value: "true_chitrapaksa_j2000", unit: "reference", source_representation: "True Chitrapaksha (J2000 23°51'25.53'')", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_j2000_deg: { value: 23.8570917, unit: "deg", source_representation: "23°51'25.53''", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
   ayanamsa_rate_arcsec_per_year: { value: 50.290966, unit: "arcsec/year", source_representation: "50.290966''/yr", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
 
 observer:

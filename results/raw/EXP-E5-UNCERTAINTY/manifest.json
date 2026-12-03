@@ -1,18 +1,18 @@
 {
   "run_id": "EXP-E5-UNCERTAINTY",
-  "created_at_utc": "2026-12-03T21:01:32.678437+00:00",
+  "created_at_utc": "2026-12-03T21:45:47.740330+00:00",
   "experiment_id": "E5_boundary_sensitivity",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
-    "imd_modern_de440_lahiri_v1@1.0.0": "c55253edac4cd01a33f7da07e17b7c1d5037bdeeb8b93b9a59048ded0eebc4ae",
-    "modern_de440_generic_0833_v1@1.0.0": "7d3b293a24dc97f81a1794f36bb2290a69c0163cfecebf589fbb2238d11c0302",
+    "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
+    "modern_de440_generic_0833_v1@1.0.0": "e91c14b84b7b564c12422a17692857ce1adf1c93fec2f08c7f6081fddb02ae8b",
     "saura_paksa_burgess_v1@1.0.0": "62cdedafca5d19e2a43a20e15db3fb604c7d6204b654dc098b04e7ee5eb51baa"
   },
   "engine_ids_and_versions": {
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "bb19f6d4ab3819ea9df83ad0658f5e3c07a34a0b",
+  "code_git_commit": "cbb7e1c07478a8868aa5fb3db1aa069324a4865a",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -63,24 +63,24 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "d235ea5f18b0451916b08b5aeed532bafc31a2668f470e1d6025e06206a786aa",
-  "content_addressed_id": "ef19bfb6bad689cd791fcde8",
-  "ledger_chain_hash": "f81e774dc45062647ba86a7d771a33ee1f9e78eac69faf65a675555c1e7e1622",
+  "canonical_output_sha256": "a5e3b9c1046ef705d7a460c2908f85aabd84cc86c0414bca78f60b34e349c183",
+  "content_addressed_id": "76724e7eb93a340af3637653",
+  "ledger_chain_hash": "675c5536d8aad1a8649a26572b839d6354b7100307f5974d61432f4ba37caf6d",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E5-UNCERTAINTY/events.parquet",
       "format": "parquet",
-      "sha256": "a0eb683483bd57a6519ffe0cd8ee02f8305a2b7f8d086aa4cb295d46ff23fee8",
+      "sha256": "736f3d842c7924080ea6b5e8aea879eb4100b453233833f645e34ab7bcd4d537",
       "size_bytes": 5929,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E5-UNCERTAINTY/summary.json",
       "format": "json",
-      "sha256": "5dfb61781a10c7862160787f3b2755cd6f82a048a375f70080d2150f6d111fca",
-      "size_bytes": 21348,
+      "sha256": "43face060e5685377be400e4712494cad353fa0ad540255b423fdc0f1c4d5749",
+      "size_bytes": 21364,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "ee1b84b8cac56515b10ef31589f656008c363a65eb6a51c6814847af9ea3e91c"
+  "manifest_sha256": "c13cdf60f62111354720dde28c45e1d912051d2e70b88b967f0cd2ea807ff013"
 }

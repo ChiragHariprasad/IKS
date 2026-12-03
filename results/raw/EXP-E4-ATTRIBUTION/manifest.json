@@ -1,15 +1,15 @@
 {
   "run_id": "EXP-E4-ATTRIBUTION",
-  "created_at_utc": "2026-12-03T21:00:44.034141+00:00",
+  "created_at_utc": "2026-12-03T21:43:59.689667+00:00",
   "experiment_id": "E4_attribution",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
     "ardharatrike_paksa_v1@1.0.0": "b65d33c53d83a34453bb3d5786cfc024d29ecb77d6779d9db65871fea6aad056",
     "arya_paksa_commentary_v1@1.0.0": "9feb899250d39ef4ecb56fa1f1d3896fb877d4ad1608a4ae93790fc40f1bd3d4",
     "arya_paksa_strict_v1@1.0.0": "53b517b3091d638117a757b202ea8596340e3498beaf8fb47e2fa05a796a5cde",
-    "imd_modern_de440_lahiri_v1@1.0.0": "c55253edac4cd01a33f7da07e17b7c1d5037bdeeb8b93b9a59048ded0eebc4ae",
-    "modern_de440_generic_0833_v1@1.0.0": "7d3b293a24dc97f81a1794f36bb2290a69c0163cfecebf589fbb2238d11c0302",
-    "modern_de440_purnimanta_v1@1.0.0": "1614277cfd0e1826f0436d3e8b63065daf671ccfb56845291335a3c153aa45db",
+    "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
+    "modern_de440_generic_0833_v1@1.0.0": "e91c14b84b7b564c12422a17692857ce1adf1c93fec2f08c7f6081fddb02ae8b",
+    "modern_de440_purnimanta_v1@1.0.0": "3a2e4236b32e2860dc3c49d85ebc6818a673680b21f83e98666ddb0c079b5aec",
     "modern_de440_sayana_v1@1.0.0": "809e9ec5831f2728becd9fc9a324f6046f9a2d3abe5a6004f8d22dd8d33880f9",
     "saura_paksa_burgess_v1@1.0.0": "62cdedafca5d19e2a43a20e15db3fb604c7d6204b654dc098b04e7ee5eb51baa",
     "saura_paksa_mean_only_v1@1.0.0": "a67fef3d202ec9fdb523be8c14d77689dbf10695ccc8fa277c46d7b4deec0df5",
@@ -22,7 +22,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "bb19f6d4ab3819ea9df83ad0658f5e3c07a34a0b",
+  "code_git_commit": "cbb7e1c07478a8868aa5fb3db1aa069324a4865a",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -68,24 +68,24 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "8c023722a8a889d9d6fc17ac5f375456c8a128cc0eb13fa76d1e6a4cd0147e85",
-  "content_addressed_id": "cba92d19510dc8644ca957d1",
-  "ledger_chain_hash": "d278cfdd6c274d8993c8d801574699510553f5e1793ac2c94bb396c0f420bddc",
+  "canonical_output_sha256": "6a97a623bfde1597b4c6bfd1536e2caeda228139ae4780c9b3954dd5e505894d",
+  "content_addressed_id": "a0e367b00b4b3b1701cde955",
+  "ledger_chain_hash": "068bde514cb100931fa49f50d864461dc049cab45e03943e8121702234508542",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E4-ATTRIBUTION/events.parquet",
       "format": "parquet",
-      "sha256": "eefda238f2268d591611e2ecb3d0bc17d8b6edc0decf500973408d0942315fca",
-      "size_bytes": 11304,
+      "sha256": "c91a690f70cfd059f0a374d77e8444ebc39cf25da11306fcc86abe48adae365c",
+      "size_bytes": 11336,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E4-ATTRIBUTION/summary.json",
       "format": "json",
-      "sha256": "f4dd7f099ffc636dbaa2a6af9dfea02f4b794a7696b47370f9b14620f347bbeb",
-      "size_bytes": 12425,
+      "sha256": "7785f95b7ca53c207759269617e0d8b2118e6780db3c2cc70d3afb1c7d21e32b",
+      "size_bytes": 38717,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "f8759fdbd9f2bdd39f54346a638d8f24f02b44e16b788b1fbb17896662208ab2"
+  "manifest_sha256": "f424bafa4593ff3f91e832a58eadb460167b4066d496e5ea16e1aba9fa0f0ce8"
 }

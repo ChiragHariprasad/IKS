@@ -1,0 +1,100 @@
+{
+  "source": "NASA/JPL Horizons On-Line Ephemeris System API (https://ssd.jpl.nasa.gov/api/horizons.api)",
+  "ephemeris_kernel": "DE441",
+  "center": "500@399 (Geocentric)",
+  "time_scale": "TT (Terrestrial Time, 00:00 TT daily cadence at 30-day step)",
+  "frame_and_quantity": "QUANTITIES=31 (ObsEcLon, ObsEcLat: apparent ecliptic & true equinox of date, airless)",
+  "epochs": [
+    {
+      "jd_tt": 2461121.5,
+      "sun_ecl_lon_deg": 1.3750721,
+      "sun_ecl_lat_deg": 0.0001283,
+      "moon_ecl_lon_deg": 40.4843329,
+      "moon_ecl_lat_deg": 4.607775
+    },
+    {
+      "jd_tt": 2461151.5,
+      "sun_ecl_lon_deg": 30.908735,
+      "sun_ecl_lat_deg": 0.0001288,
+      "moon_ecl_lon_deg": 79.6112631,
+      "moon_ecl_lat_deg": 4.9871825
+    },
+    {
+      "jd_tt": 2461181.5,
+      "sun_ecl_lon_deg": 59.974658,
+      "sun_ecl_lat_deg": 7.5e-05,
+      "moon_ecl_lon_deg": 118.3230604,
+      "moon_ecl_lat_deg": 2.9891334
+    },
+    {
+      "jd_tt": 2461211.5,
+      "sun_ecl_lon_deg": 88.7102321,
+      "sun_ecl_lat_deg": -5.5e-06,
+      "moon_ecl_lon_deg": 155.3328046,
+      "moon_ecl_lat_deg": -0.3044664
+    },
+    {
+      "jd_tt": 2461241.5,
+      "sun_ecl_lon_deg": 117.3254609,
+      "sun_ecl_lat_deg": -8.07e-05,
+      "moon_ecl_lon_deg": 190.3039514,
+      "moon_ecl_lat_deg": -3.3565007
+    },
+    {
+      "jd_tt": 2461271.5,
+      "sun_ecl_lon_deg": 146.0552274,
+      "sun_ecl_lat_deg": -0.0001277,
+      "moon_ecl_lon_deg": 223.565503,
+      "moon_ecl_lat_deg": -5.072085
+    },
+    {
+      "jd_tt": 2461301.5,
+      "sun_ecl_lon_deg": 175.1106467,
+      "sun_ecl_lat_deg": -0.0001311,
+      "moon_ecl_lon_deg": 255.6716327,
+      "moon_ecl_lat_deg": -5.0271926
+    },
+    {
+      "jd_tt": 2461331.5,
+      "sun_ecl_lon_deg": 204.6313974,
+      "sun_ecl_lat_deg": -7.63e-05,
+      "moon_ecl_lon_deg": 287.2759632,
+      "moon_ecl_lat_deg": -3.3399368
+    },
+    {
+      "jd_tt": 2461361.5,
+      "sun_ecl_lon_deg": 234.6447124,
+      "sun_ecl_lat_deg": 4.38e-05,
+      "moon_ecl_lon_deg": 319.1720804,
+      "moon_ecl_lat_deg": -0.5260367
+    },
+    {
+      "jd_tt": 2461391.5,
+      "sun_ecl_lon_deg": 265.0445277,
+      "sun_ecl_lat_deg": 0.0001622,
+      "moon_ecl_lon_deg": 352.2682451,
+      "moon_ecl_lat_deg": 2.566271
+    },
+    {
+      "jd_tt": 2461421.5,
+      "sun_ecl_lon_deg": 295.6090395,
+      "sun_ecl_lat_deg": 0.0002216,
+      "moon_ecl_lon_deg": 27.3527606,
+      "moon_ecl_lat_deg": 4.819382
+    },
+    {
+      "jd_tt": 2461451.5,
+      "sun_ecl_lon_deg": 326.0640843,
+      "sun_ecl_lat_deg": 0.0001975,
+      "moon_ecl_lon_deg": 64.6464132,
+      "moon_ecl_lat_deg": 5.133973
+    },
+    {
+      "jd_tt": 2461481.5,
+      "sun_ecl_lon_deg": 356.169815,
+      "sun_ecl_lat_deg": 9.82e-05,
+      "moon_ecl_lon_deg": 103.4768254,
+      "moon_ecl_lat_deg": 3.1047597
+    }
+  ]
+}

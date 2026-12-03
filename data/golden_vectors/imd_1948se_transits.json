@@ -1,0 +1,119 @@
+[
+  {
+    "case_id": "IMD-TRANSIT-2026-04-14-Mesha",
+    "rasi": "Mesha",
+    "target_sidereal_lon_deg": 0.0,
+    "gregorian_date": "2026-04-14",
+    "ist_time_raw": "09:33",
+    "ist_hours": 9.55,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-05-15-Vrisha",
+    "rasi": "Vrisha",
+    "target_sidereal_lon_deg": 30.0,
+    "gregorian_date": "2026-05-15",
+    "ist_time_raw": "06:22",
+    "ist_hours": 6.366666666666666,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-06-15-Mithuna",
+    "rasi": "Mithuna",
+    "target_sidereal_lon_deg": 60.0,
+    "gregorian_date": "2026-06-15",
+    "ist_time_raw": "12:53",
+    "ist_hours": 12.883333333333333,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-07-16-Karkata",
+    "rasi": "Karkata",
+    "target_sidereal_lon_deg": 90.0,
+    "gregorian_date": "2026-07-16",
+    "ist_time_raw": "23:39",
+    "ist_hours": 23.65,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-08-17-Simha",
+    "rasi": "Simha",
+    "target_sidereal_lon_deg": 120.0,
+    "gregorian_date": "2026-08-17",
+    "ist_time_raw": "07:59",
+    "ist_hours": 7.983333333333333,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-09-17-Kanya",
+    "rasi": "Kanya",
+    "target_sidereal_lon_deg": 150.0,
+    "gregorian_date": "2026-09-17",
+    "ist_time_raw": "07:53",
+    "ist_hours": 7.883333333333333,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-10-17-Tula",
+    "rasi": "Tula",
+    "target_sidereal_lon_deg": 180.0,
+    "gregorian_date": "2026-10-17",
+    "ist_time_raw": "19:52",
+    "ist_hours": 19.866666666666667,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-11-16-Vrishchika",
+    "rasi": "Vrishchika",
+    "target_sidereal_lon_deg": 210.0,
+    "gregorian_date": "2026-11-16",
+    "ist_time_raw": "19:43",
+    "ist_hours": 19.716666666666665,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2026-12-16-Dhanus",
+    "rasi": "Dhanus",
+    "target_sidereal_lon_deg": 240.0,
+    "gregorian_date": "2026-12-16",
+    "ist_time_raw": "10:25",
+    "ist_hours": 10.416666666666666,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2027-01-14-Makara",
+    "rasi": "Makara",
+    "target_sidereal_lon_deg": 270.0,
+    "gregorian_date": "2027-01-14",
+    "ist_time_raw": "21:10",
+    "ist_hours": 21.166666666666668,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2027-02-13-Kumbha",
+    "rasi": "Kumbha",
+    "target_sidereal_lon_deg": 300.0,
+    "gregorian_date": "2027-02-13",
+    "ist_time_raw": "10:09",
+    "ist_hours": 10.15,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2027-03-15-Mina",
+    "rasi": "Mina",
+    "target_sidereal_lon_deg": 330.0,
+    "gregorian_date": "2027-03-15",
+    "ist_time_raw": "07:00",
+    "ist_hours": 7.0,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  },
+  {
+    "case_id": "IMD-TRANSIT-2027-04-14-Mesha",
+    "rasi": "Mesha",
+    "target_sidereal_lon_deg": 0.0,
+    "gregorian_date": "2027-04-14",
+    "ist_time_raw": "15:28",
+    "ist_hours": 15.466666666666667,
+    "source_url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis"
+  }
+]

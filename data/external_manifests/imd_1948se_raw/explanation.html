@@ -1,0 +1,448 @@
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://packolkata.imd.gov.in/panchang/assets/css/bootstrap.min.css">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://packolkata.imd.gov.in/panchang/assets/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<!-- FontAwesome Icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rashtriya Panchanga</title>
+    <style>
+        body {
+            background: url(https://packolkata.imd.gov.in/panchang/images/panchang-blog-banner.jpg) no-repeat center center fixed;
+            background-size: cover;
+        }
+        .bg-overlay {
+            background-color: rgba(119, 113, 113, 0.6);
+        }
+        .nav-link {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-link:hover {
+            background-color: rgba(230, 181, 181, 0.2);
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-overlay">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container-fluid">
+            <!-- Logo + Title -->
+            <a class="navbar-brand d-flex align-items-center gap-3" href="https://packolkata.imd.gov.in/panchang/en">
+                <!-- Rounded Logo -->
+                <img src="https://packolkata.imd.gov.in/panchang/images/goi.png"
+                    alt="GOI Logo"
+                    height="75"
+                    class="bg-light rounded-circle shadow-sm">
+                <!-- Text -->
+                <div class="lh-sm">
+                    <div class="fw-bold text-uppercase fs-5">
+                        Rashtriya Panchang
+                    </div>
+
+                    <div class="small text-warning fw-semibold">
+                        Saka Era 1948 · Kali Era 5126–27
+                    </div>
+
+                    <div class="small text-light opacity-75">
+                        (2026 – 2027 A.D.)
+                    </div>
+                </div>
+            </a>
+            <!-- Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse justify-content-end" id="mainMenu">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://packolkata.imd.gov.in/panchang/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://packolkata.imd.gov.in/panchang/en/preface">Preface</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://packolkata.imd.gov.in/panchang/en/contact">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                        href="#"
+                        id="languageDropdown"
+                        role="button"
+                        data-bs-toggle="dropdown">
+                            Language
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/en">English</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/as">Assamese</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/bn">Bengali</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/gu">Gujarati</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/hi">Hindi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/kn">Kannada</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/mr">Marathi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ml">Malayalam</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/or">Odia</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/pa">Punjabi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/sa">Sanskrit</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ta">Tamil</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/te">Telugu</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ur">Urdu</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+   <!-- Layout -->
+    <div class="container-fluid">
+        <div class="row vh-100">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block text-white shadow
+                        position-sticky top-0
+                        overflow-auto"
+                style="height: calc(100vh - 90px);">
+
+                <div class="p-3">
+                    <ul class="nav flex-column small">
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en" class="nav-link text-white">
+                                Welcome
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/festivals" class="nav-link text-white">
+                                Principal Festivals & Anniversaries
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/explanation" class="nav-link text-white">
+                                Explanation
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/zodiac-movements" class="nav-link text-white">
+                                Movements of Sun & Planets
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/eras" class="nav-link text-white">
+                                Chronological Eras
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/regional-calendars" class="nav-link text-white">
+                                Regional Calendars
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/tithi-nakshatra" class="nav-link text-white">
+                                Tithi, Nakshatra, Yoga, Karana & Rasi
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/astronomical-info" class="nav-link text-white">
+                                Astronomical Information
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/panchang" class="nav-link text-white">
+                                Star Chart & Day-to-Day Panchang
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/tables" class="nav-link text-white">
+                                Sunrise, Sunset, Moonrise & Moonset
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/lagna" class="nav-link text-white">
+                               Begining of Lagnas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/correction" class="nav-link text-white">
+                                Correction table for begining of Lagnas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_sun" class="nav-link text-white">
+                               Nirayana longitudes of Sun & Moon
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_planets" class="nav-link text-white">
+                               Nirayana longitudes of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_pluto" class="nav-link text-white">
+                               Nirayana longitudes of Uranus, Neptune , Pluto and Rahu (Mean)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/nakshatra_division" class="nav-link text-white">
+                               Nirayana positions of Principal Stars of the 27 Nakshatra Division
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/helical" class="nav-link text-white">
+                               Heliacal Rising and Setting of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/visibility" class="nav-link text-white">
+                               Visibility of planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/transist_rasis" class="nav-link text-white">
+                               Transits of Sun and Planets into Nirayana Rasis
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/transist_nakshatra" class="nav-link text-white">
+                               Transits of Sun and Planets into Nakshatras
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/retrogression" class="nav-link text-white">
+                               Retrogression of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/list_of_eclipses" class="nav-link text-white">
+                               List of Eclipses
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/bija_corrections" class="nav-link text-white">
+                               Nirayana mean longitudes of planets by Bija corrections
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/gregorian_calendar" class="nav-link text-white">
+                               National Calendar and corresponding dates of Nirayana and Gregorian calendars
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+</body>
+</html>
+<style>
+    p {
+    text-indent: 2rem;
+}
+</style>
+<!-- Main Content -->
+<main class="container p-5 col-md-9 col-lg-10 text-white overflow-auto" style="height: calc(100vh - 90px);">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Explanation</h2>
+        <hr class="w-25 mx-auto">
+    </div>
+    <p>The calendar dates shown in the daily text of this Panchang are those of National Calendar, All-India Nirayana Solar Calendar, Gregorian calendar and Islamic Calendar. The calendar known as ‘National Calendar’ was introduced by the Govt. of India with effect from 22 March 1957, corresponding to the 1st day of the year of this calendar which was 1 Chaitra 1879 Saka Era. Thereafter, with effect from 14 April 2004 or from 25 Chaitra 1926 Saka Era of the National Calendar, Govt. of India introduced a uniform All-India Nirayana Solar Calendar corresponding to 1 Vaisakha, 5105 Kali Era, Kali Era being chosen as the era for this calendar. This Nirayana Calendar has fixed number of days for its month and consequently has leap years at required intervals. The intention for introducing this calendar has been that it would progressively replace the divergent regional Nirayana Solar Calendars and bring about uniformity in our traditional calendric system.</p>
+    <p>The length of the year of the National Calendar is that of the tropical year, and its Saka Era begins from the vernal equinox day of 78 A.D. The leap years of this calendar are determined by adding 78 years to its Saka Era years and then if the sum becomes divisible by 4 then that year will be a leap year. But when this sum becomes a multiple of 100, it would be a leap year only when it is divisible by 400, otherwise it would be a common year. This method has been adopted for the reason that leap years of the National Calendar occur in the same year period as that of Gregorian Calendar so as to maintain a permanent link between the dates of these two calendars.</p>
+    <p>The epoch of Kali Era adopted for All-India Nirayana Calendar is midnight (IST) of 17/18 February of 3102 B.C. or-3101 A.D. of Julian calendar and the length of its year is reckoned on the basis of true length of sidereal or nirayana year. For calendric purposes, the All-India Nirayana Calendar has been deemed to have started from 5101 Kali Era year. The methodology for determining leap year of this calendar is given below: If a Kali Era is divisible by 4 but not divisible by 4000, then that year is considered as a leap year. Accordingly Kali Era years like 5104, 5108, 5112.... etc. are leap years but 4000, 8000, 12000... etc, are not leap years. There are also additional leap years. If a Kali Era year becomes divisible by 150 then the subsequent year of that Kali Era year will be an additional leap year. Accordingly Kali Era years like 5101, 5251, 5401... etc. are additional leap years.</p>
+    <p>In the table below, the months of National and Nirayana Calendars, number of days assigned to each month of two calendars and the dates of Gregorian Calendar corresponding to the first day of each month of these two calendars have been detailed.</p>
+    <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th colspan="3">National Calendar</th>
+                        <th colspan="3">Nirayana Calendar</th>
+                    </tr>
+                    <tr>
+                        <th>Month</th>
+                        <th>No. of Days</th>
+                        <th>Gregorian Date of 1st of the Month</th>
+                        <th>Month</th>
+                        <th>No. of Days</th>
+                        <th>Gregorian Date of 1st of the Month</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chaitra</td>
+                        <td>30 days<br><small>(31 days in leap year)</small></td>
+                        <td>22 March<br><small>(21 March in leap year)</small></td>
+                        <td>Vaisakha</td>
+                        <td>31 days</td>
+                        <td>14 April</td>
+                    </tr>
+                    <tr>
+                        <td>Vaisakha</td>
+                        <td>31 days</td>
+                        <td>21 April</td>
+                        <td>Jyaishtha</td>
+                        <td>31 days</td>
+                        <td>15 May</td>
+                    </tr>
+                    <tr>
+                        <td>Jyaishtha</td>
+                        <td>31 days</td>
+                        <td>22 May</td>
+                        <td>Ashadha</td>
+                        <td>31 days</td>
+                        <td>15 June</td>
+                    </tr>
+                    <tr>
+                        <td>Ashadha</td>
+                        <td>31 days</td>
+                        <td>22 June</td>
+                        <td>Sravana</td>
+                        <td>31 days</td>
+                        <td>16 July</td>
+                    </tr>
+                    <tr>
+                        <td>Sravana</td>
+                        <td>31 days</td>
+                        <td>23 July</td>
+                        <td>Bhadra</td>
+                        <td>31 days</td>
+                        <td>16 August</td>
+                    </tr>
+                    <tr>
+                        <td>Bhadra</td>
+                        <td>31 days</td>
+                        <td>23 August</td>
+                        <td>Asvina</td>
+                        <td>30 days</td>
+                        <td>16 September</td>
+                    </tr>
+                    <tr>
+                        <td>Asvina</td>
+                        <td>30 days</td>
+                        <td>23 September</td>
+                        <td>Kartika</td>
+                        <td>30 days</td>
+                        <td>16 October</td>
+                    </tr>
+                    <tr>
+                        <td>Kartika</td>
+                        <td>30 days</td>
+                        <td>23 October</td>
+                        <td>Agrahayana</td>
+                        <td>30 days</td>
+                        <td>15 November</td>
+                    </tr>
+                    <tr>
+                        <td>Agrahayana</td>
+                        <td>30 days</td>
+                        <td>22 November</td>
+                        <td>Pausha</td>
+                        <td>30 days</td>
+                        <td>15 December</td>
+                    </tr>
+                    <tr>
+                        <td>Pausha</td>
+                        <td>30 days</td>
+                        <td>22 December</td>
+                        <td>Magha</td>
+                        <td>30 days</td>
+                        <td>14 January</td>
+                    </tr>
+                    <tr>
+                        <td>Magha</td>
+                        <td>30 days</td>
+                        <td>21 January</td>
+                        <td>Phalguna</td>
+                        <td>30 days<br><small>(31 days in leap year)</small></td>
+                        <td>13 February</td>
+                    </tr>
+                    <tr>
+                        <td>Phalguna</td>
+                        <td>30 days</td>
+                        <td>20 February</td>
+                        <td>Chaitra</td>
+                        <td>30 days</td>
+                        <td>15 March</td>
+                    </tr>
+                </tbody>
+
+            </table>
+    </div>
+    <p>Timings of some elements in the panchang have been calculated for an adopted Central Station of India situated at 82° 30' Longitude East and 23°11' Latitude North (same as Latitude of Ujjain), and for other matters it has been done with respect  to local meridians. The timings of different phenomena given in this panchang are in local mean time of the Central Station, which is the same as Indian Standard Time. This time (I.S.T.) is 5h 30m ahead of the Universal Time or Greenwich Mean Time. In general, this panchang may be used for all regions of the country.</p>
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">DETAILS OF THE PANCHANG</h2>
+        <hr class="w-25 mx-auto">
+    </div> 
+    <p>In the beginning of each month’s daily panchang information, the data of the month of the National Calendar is provided along with the corresponding time period of the months of All-India Nirayana Calendar, kali aharganas, Julian days covering the month period of National Calendar as well as seasonal and astronomical information. In addition to five panchang elements, namely vaar, tithi, nakshatra, yoga, and karana, information is furnished for kali ahargana, Julian day, times of sunrise and sunset, and moonrise and moonset for an adopted Central Station of India , position of the moon in nirayana rasis, age of the moon corresponding to sunrise time for the adopted Central Station, declination of the sun, sidereal time (noon), equation of time, beginning of lagnas at four metropolitan cities at a time near to sunrise time at respective places, Midday times of these cities as well as Central station and all national festivals have been given for each day of the month of National Calendar. The symbols ● ☽ ○	  ☾ indicate new moon, first quarter, full moon and last quarter respectively.</p>
+    <p>Tithi is the time period during which the moon gains 12 degrees or its integral multiples in longitude on the sun. The lunar months cover the period between ending moments of two successive new moons or ending moments of two successive full moons. Nakshatra is the time taken by the moon to traverse a segment of 13° 20’ or its integral multiples of nirayana zodiac. There are in all 27 nakshatras covering 360° along the zodiac. Yoga is calculated from the sum of the nirayana longitudes of the sun and moon. When this sum amounts to 13° 20' the first yoga ends, when it amounts to 26° 40’ the second yoga ends and so on. There are in all 27 yogas covering 360°. Karana is the time period during which the moon gains 6 degrees in longitude on the sun, and thus there are two karanas covering two half periods of tithimana. There are 7 karanas which repeat in a cyclic order starting from 2nd half of sukla pratipada and ending at 1st half of Krishna chaturdasi. There are 4 sthira or non-recurring karanas which cover the period from 2nd half of Krishna chaturdasi to 1st half of sukla pratipada. The full list of names of tithi, nakshatra, yoga, karana and rasi are given in the table on page xiv of the Rashtriya Panchang.</p>
+    <p>Kali ahargana is the number of days elapsed at 0h I.S.T. since midnight of 17/18th February, 3102 B.C. or -3101 A.D.,and Julian day is the number of days elapsed at 05h - 30m I.S.T. since the Greenwich noon of January 1, 4713 B.C. The time of sunrise and sunset and also of moonrise and moonset relate to the appearance and is appearance of their upper limbs on the horizon and these are in I.S.T. These timings against a particular station given in I.S.T. can be reduced to local mean time (LMT) by applying correction, on the basis of latitude and longitude of the station. Moon’s age is the number of mean solar days elapsed since the preceding new moon (conjunction) and here it has been reckoned at the moment of sunrise for the adopted Central Station on each day. Declination of a celestial object signifies its angular distance from the celestial equator and is measured along the perpendicular arc on the equator drawn through the object. It also indicates the position of the object on the celestial sphere north or south of the equator. The sidereal time is the measure of time defined by the diurnal apparent motion of the vernal equinox. Sidereal time (noon) is the hour angle of the vernal equinox at mean noon, i.e. it is the right ascension of the fictitious mean sun. The equation of time corresponds to 12h I.S.T. and has been defined as: 12h minus time of transit of mean sun over adopted central meridian and is applicable for the whole of India without much modification for the local noon. Depending on transit time, the equation of time may be positive as well as negative. Lagna timings shown against four metropolitan cities are the timings near to sunrise time when the point of ecliptic where 1st point of the mentioned rasi is located, will arise on, or touch the eastern horizon of the place. The midday or apparent noon is the middle of the day or the time when the sun is on the meridian of the place. The timings given are the mean times in I.S.T.</p>
+    <p>*The phenomena Sayana Vyatipata is defined when the sum of the tropical longitudes of the Sun and Moon equals 180° and Sayana Vaidhriti is when the above sum amounts to 360°. </p>
+    <p>In providing information on the timings of different phenomena, the sunrise system of reckoning the day has been followed in pursuance of the Indian convention. The day has been taken to begin for this purpose from the time of sunrise of an adopted Central Station. Tithis etc. which start after this time of sunrise and end before the time of next sunrise have been shown under that day. The timings of any phenomena that continue beyond 24h, that is, beyond midnight to the time of next sunrise which may happen at a time upto 30h or so, have been indicated as 25h, 26h etc., meaning 1AM, 2AM etc of the next day of the Gregorian calendar. If the day starts at midnight it is indicated as 24h or 0h and also where 12h means noon. </p>
+    <p>The text giving daily information of different astronomical phenomena, starts by giving the day of the week and is followed by the date of National Calendar, date of Nirayana Calendar- indicated by prefixing (ni), date of Gregorian Calendar and the date of Islamic Calendar. The dates of Islamic Calendar have been reckoned from the day following the first visibility of lunar crescent at the adopted Central Station. For those who wish to consult the Rashtriya Panchang to get information on calendric dates of various regional calendars, a table is provided in the beginning of the book giving the starting dates of months of different regional calendars.</p>
+    <p>For providing information about night sky for 12 months of the year, 12 number monthly star charts have been given in the text portion. Each chart corresponds to a particular Gregorian month. From a particular place, the stars corresponding to a particular month will be seen at 21h 30m, 20h 30m and 19h 30m of local mean time on the 1st, 16th and 30th of the month. The Star Chart meant for a particular day for a given hour can be used for the next day 4 minutes earlier and for the previous day 4 minutes later.</p>
+    <p>A graphical representation showing the movements of the sun and planets in nirayana rasis for the Gregorian year has been provided. From the graph, the timings of retrogression of the planets, conjunctions among the planets and that between the sun and planets, ingress of the planets into rasi segments, etc. can be assessed.</p>
+    <p>In the calculation of sunrise and sunset, atmospheric refraction is included and the times relate to the appearance and disappearance of the upper limb of the sun on the horizon. These times are in I.S.T. The amount of horizontal refraction taken for the purpose is 31’ and that of the sun’s semi-diameter is 16’ so that at the moment when the upper limb of the sun is visible on the horizon, the centre of the sun is actually 47’ below the horizon, the time equivalent of which is about 3.5 minutes. </p>
+    <p>The timings given against tithi, nakshatra, yoga and karana are their ending moments (i.e., when the span of the phenomena is completed). These moments having been given in I.S.T. and the phenomena being geocentric ones, the timings require no correction for other places, and are applicable for any place in the country in I.S.T. as given. These timings reduced by a deduction of 5h 30m would give the UT of the phenomena and is applicable for all places on the earth. When the ending moment of a tithi, nakshatra or yoga does not occur within the period from sunrise to next sunrise i.e., when it covers the whole day, the fact is indicated by the term “ahoratra”. </p>
+    <p>The tithis have been shown along with the names of the lunar month in which they fall. The lunar months have been reckoned from the day following the new moon and have been named after the nirayana solar month in which this initial new moon falls. For this purpose the solar months are reckoned to cover the period from exact time of ingress of the sun to the concerned rasi to the exact time of its transit to the next rasi. As such amanta or sukladi system (mukhya mana) of month reckoning has been followed</p>
+    <p>The calculations of nakshatras and yogas have been done on the basis of variable ayanamsa (also called increasing ayanamsa).The value of this ayanamsa has been shown in Panchang for the first day of each month. In the calculation of the beginning of the solar months like saura vaisakhadi etc., a fixed ayanamsa of 23°15 has been used. However, calculation of nakshatras is based on the nirayana system and hence they maintain a permanent relationship with the fixed stars. For the purpose of intercalation of lunar months with the solar months, the solar samkrantis have been computed according to nirayana system, while the saura months mentioned above are based on the sayana calculation and these conform to the present seasons for all time to come.</p>
+    <p>The transits of the sun and moon into nirayana rasis calculated on the basis of the variable ayanamsa (also called increasing ayanamsa) have been given in the body of the Panchang. Those of the sun and planets have been given separately at the end. The transits of the sun and planets into nakshatras, similarly calculated, have also been given separately. For the purpose of calculation of rasis and nakshatras, an initial point which occupies a fixed position on the ecliptic has been adopted as the origin for the measurement of longitudes. The position of this initial point coincides with that of vernal equinoctial point of vernal equinox day of 285 A.D. when ayanamsa was zero. However, for the purpose of assigning a precise position to this fixed point, the tropical longitude of this initial point has been adopted as 23° 15’ 00” for 0h on 21st March, 1956. </p>
+    <p>Times of sunrise and sunset and of moonrise and moonset for four metropolitan cities, the beginning of different lagnas of the Central Station for each day of the year along with a correction table for different places and also the nirayana longitudes of the sun, moon and planets have been given at the end. The adopted mean longitude of the planets for Chaitra 1 together with appropriate bija correction to surya-siddhanta elements yielding these mean longitudes have been given on the last page. </p>
+    <p>Tables showing the heliacal rising and setting of planets (udayasta) calculated for the Central Station of India, retrogression and direct motion of the planets (vakri and margi) and a table of eclipses that are visible and invisible from India and a chart of visibility of planets have also been given at the end. </p>
+    <p>Data for 13 months of national calendar, viz. from Chaitra of current Saka Era to Chaitra of next Saka Era have been given in this Panchang so that panchang information for 12 nirayana months from Vaisakha to Chaitra covering a complete nirayana calendar year is available. All calculations are based on accurate positions of the sun, moon and planets as given in the Indian Astronomical Ephemeris which is compiled after making use of the latest available corrections.</p>
+    <hr>
+    <p>*The phenomena Sayana Vyatipata & Sayana Vaidhriti are calculated on the basis of defination given in the report of Calendar Reform Committee. These are classified as the Calendar Reform Committee view and no way related to the ‘Mahapata yoga’ defined in some Indian traditional texts (Siddhantic treatises).</p>
+</div>
+</main>
+</div>
+<footer class="text-light pt-4 pb-3 shadow bg-opacity-75">
+    <div class="container">
+        <div class="row">
+            <!-- Left -->
+            <div class="col-md-6 mb-3">
+                <h6 class="fw-bold text-uppercase">
+                    Rashtriya Panchang
+                </h6>
+                <p class="small opacity-75 mb-0">
+                    <i>PUBLISHED BY</i> <br>
+                    THE DIRECTOR GENERAL OF METEOROLOGY POSITIONAL ASTRONOMYCENTRE <br>
+                    India Meteorological Department ( Ministry of Earth Sciences )
+                </p>
+            </div>
+            <!-- Right -->
+            <div class="col-md-6 text-md-end">
+                <ul class="list-inline mb-2">
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/" class="text-light text-decoration-none small">Home</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/preface" class="text-light text-decoration-none small">Preface</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/contact" class="text-light text-decoration-none small">Contact</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/credits" class="text-light text-decoration-none small">Credits</a>
+                    </li>
+                </ul>
+                <p class="small opacity-50 mb-0">
+                    © Government of India | All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>

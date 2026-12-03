@@ -1,0 +1,1024 @@
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://packolkata.imd.gov.in/panchang/assets/css/bootstrap.min.css">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://packolkata.imd.gov.in/panchang/assets/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<!-- FontAwesome Icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rashtriya Panchanga</title>
+    <style>
+        body {
+            background: url(https://packolkata.imd.gov.in/panchang/images/panchang-blog-banner.jpg) no-repeat center center fixed;
+            background-size: cover;
+        }
+        .bg-overlay {
+            background-color: rgba(119, 113, 113, 0.6);
+        }
+        .nav-link {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-link:hover {
+            background-color: rgba(230, 181, 181, 0.2);
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-overlay">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container-fluid">
+            <!-- Logo + Title -->
+            <a class="navbar-brand d-flex align-items-center gap-3" href="https://packolkata.imd.gov.in/panchang/en">
+                <!-- Rounded Logo -->
+                <img src="https://packolkata.imd.gov.in/panchang/images/goi.png"
+                    alt="GOI Logo"
+                    height="75"
+                    class="bg-light rounded-circle shadow-sm">
+                <!-- Text -->
+                <div class="lh-sm">
+                    <div class="fw-bold text-uppercase fs-5">
+                        Rashtriya Panchang
+                    </div>
+
+                    <div class="small text-warning fw-semibold">
+                        Saka Era 1948 · Kali Era 5126–27
+                    </div>
+
+                    <div class="small text-light opacity-75">
+                        (2026 – 2027 A.D.)
+                    </div>
+                </div>
+            </a>
+            <!-- Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse justify-content-end" id="mainMenu">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://packolkata.imd.gov.in/panchang/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://packolkata.imd.gov.in/panchang/en/preface">Preface</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://packolkata.imd.gov.in/panchang/en/contact">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                        href="#"
+                        id="languageDropdown"
+                        role="button"
+                        data-bs-toggle="dropdown">
+                            Language
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/en">English</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/as">Assamese</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/bn">Bengali</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/gu">Gujarati</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/hi">Hindi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/kn">Kannada</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/mr">Marathi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ml">Malayalam</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/or">Odia</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/pa">Punjabi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/sa">Sanskrit</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ta">Tamil</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/te">Telugu</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ur">Urdu</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+   <!-- Layout -->
+    <div class="container-fluid">
+        <div class="row vh-100">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block text-white shadow
+                        position-sticky top-0
+                        overflow-auto"
+                style="height: calc(100vh - 90px);">
+
+                <div class="p-3">
+                    <ul class="nav flex-column small">
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en" class="nav-link text-white">
+                                Welcome
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/festivals" class="nav-link text-white">
+                                Principal Festivals & Anniversaries
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/explanation" class="nav-link text-white">
+                                Explanation
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/zodiac-movements" class="nav-link text-white">
+                                Movements of Sun & Planets
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/eras" class="nav-link text-white">
+                                Chronological Eras
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/regional-calendars" class="nav-link text-white">
+                                Regional Calendars
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/tithi-nakshatra" class="nav-link text-white">
+                                Tithi, Nakshatra, Yoga, Karana & Rasi
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/astronomical-info" class="nav-link text-white">
+                                Astronomical Information
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/panchang" class="nav-link text-white">
+                                Star Chart & Day-to-Day Panchang
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/tables" class="nav-link text-white">
+                                Sunrise, Sunset, Moonrise & Moonset
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/lagna" class="nav-link text-white">
+                               Begining of Lagnas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/correction" class="nav-link text-white">
+                                Correction table for begining of Lagnas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_sun" class="nav-link text-white">
+                               Nirayana longitudes of Sun & Moon
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_planets" class="nav-link text-white">
+                               Nirayana longitudes of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_pluto" class="nav-link text-white">
+                               Nirayana longitudes of Uranus, Neptune , Pluto and Rahu (Mean)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/nakshatra_division" class="nav-link text-white">
+                               Nirayana positions of Principal Stars of the 27 Nakshatra Division
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/helical" class="nav-link text-white">
+                               Heliacal Rising and Setting of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/visibility" class="nav-link text-white">
+                               Visibility of planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/transist_rasis" class="nav-link text-white">
+                               Transits of Sun and Planets into Nirayana Rasis
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/transist_nakshatra" class="nav-link text-white">
+                               Transits of Sun and Planets into Nakshatras
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/retrogression" class="nav-link text-white">
+                               Retrogression of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/list_of_eclipses" class="nav-link text-white">
+                               List of Eclipses
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/bija_corrections" class="nav-link text-white">
+                               Nirayana mean longitudes of planets by Bija corrections
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/gregorian_calendar" class="nav-link text-white">
+                               National Calendar and corresponding dates of Nirayana and Gregorian calendars
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+</body>
+</html>
+<!-- Main Content -->
+<main class="container p-5 col-md-9 col-lg-10 text-white overflow-auto" style="height: calc(100vh - 90px);">
+    <h3 class="text-center mb-4">NIRAYANA LONGITUDES OF SUN & MOON</h3>
+    <ul class="nav nav-tabs mb-3 justify-content-center flex-wrap" id="monthTabs">
+        <li class="nav-item">
+            <button class="nav-link text-dark active" data-bs-toggle="tab" data-bs-target="#tab1">
+            Chaitra – Vaisakha
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-dark" data-bs-toggle="tab" data-bs-target="#tab2">
+            Jyaishtha – Ashadha
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-dark" data-bs-toggle="tab" data-bs-target="#tab3">
+            Sravana – Bhadra
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-dark" data-bs-toggle="tab" data-bs-target="#tab4">
+            Asvina – Kartika
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-dark" data-bs-toggle="tab" data-bs-target="#tab5">
+            Agrahayana – Pausha
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-dark" data-bs-toggle="tab" data-bs-target="#tab6">
+            Magha – Phalguna
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-dark" data-bs-toggle="tab" data-bs-target="#tab7">
+             Chaitra – Vaisakha 2027
+            </button>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <!-- TAB 1 -->
+        <div class="tab-pane fade show active" id="tab1">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">CHAITRA</th>
+                        <th colspan="11">VAISAKHA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1948 S.E.</th>
+                        <th>5126 K.E.</th>
+                        <th>2026 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Chtr.</th>
+                        <th>(ni) Chtr.</th>
+                        <th>Mar.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Vysk.</th>
+                        <th>(ni) Vysk.</th>
+                        <th>Apr.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>22</td><td>11</td><td>07</td><td>09</td><td>00</td><td>0</td><td>16</td><td>15</td><td>34</td><td>1</td><td>8</td><td>21</td><td>0</td><td>06</td><td>40</td><td>58</td><td>1</td><td>25</td><td>23</td><td>07</td></tr>
+                    <tr><td>2</td><td>9</td><td>23</td><td>11</td><td>08</td><td>08</td><td>34</td><td>1</td><td>00</td><td>45</td><td>07</td><td>2</td><td>9</td><td>22</td><td>0</td><td>07</td><td>39</td><td>32</td><td>2</td><td>09</td><td>59</td><td>27</td></tr>
+                    <tr><td>3</td><td>10</td><td>24</td><td>11</td><td>09</td><td>08</td><td>06</td><td>1</td><td>15</td><td>11</td><td>46</td><td>3</td><td>10</td><td>23</td><td>0</td><td>08</td><td>38</td><td>03</td><td>2</td><td>24</td><td>17</td><td>28</td></tr>
+                    <tr><td>4</td><td>11</td><td>25</td><td>11</td><td>10</td><td>07</td><td>36</td><td>1</td><td>29</td><td>31</td><td>11</td><td>4</td><td>11</td><td>24</td><td>0</td><td>09</td><td>36</td><td>33</td><td>3</td><td>08</td><td>15</td><td>02</td></tr>
+                    <tr><td>5</td><td>12</td><td>26</td><td>11</td><td>11</td><td>07</td><td>03</td><td>2</td><td>13</td><td>40</td><td>20</td><td>5</td><td>12</td><td>25</td><td>0</td><td>10</td><td>35</td><td>00</td><td>3</td><td>21</td><td>52</td><td>12</td></tr>
+                    <tr><td>6</td><td>13</td><td>27</td><td>11</td><td>12</td><td>06</td><td>28</td><td>2</td><td>27</td><td>37</td><td>30</td><td>6</td><td>13</td><td>26</td><td>0</td><td>11</td><td>33</td><td>26</td><td>4</td><td>05</td><td>10</td><td>28</td></tr>
+                    <tr><td>7</td><td>14</td><td>28</td><td>11</td><td>13</td><td>05</td><td>51</td><td>3</td><td>11</td><td>21</td><td>58</td><td>7</td><td>14</td><td>27</td><td>0</td><td>12</td><td>31</td><td>49</td><td>4</td><td>18</td><td>12</td><td>10</td></tr>
+                    <tr><td>8</td><td>15</td><td>29</td><td>11</td><td>14</td><td>05</td><td>11</td><td>3</td><td>24</td><td>53</td><td>42</td><td>8</td><td>15</td><td>28</td><td>0</td><td>13</td><td>30</td><td>10</td><td>5</td><td>00</td><td>59</td><td>43</td></tr>
+                    <tr><td>9</td><td>16</td><td>30</td><td>11</td><td>15</td><td>04</td><td>29</td><td>4</td><td>08</td><td>12</td><td>55</td><td>9</td><td>16</td><td>29</td><td>0</td><td>14</td><td>28</td><td>29</td><td>5</td><td>13</td><td>35</td><td>21</td></tr>
+                    <tr><td>10</td><td>17</td><td>31</td><td>11</td><td>16</td><td>03</td><td>45</td><td>4</td><td>21</td><td>19</td><td>53</td><td>10</td><td>17</td><td>30</td><td>0</td><td>15</td><td>26</td><td>46</td><td>5</td><td>26</td><td>00</td><td>54</td></tr>
+                    <tr><td></td><td></td><td>Apr.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>May</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>11</td><td>18</td><td>1</td><td>11</td><td>17</td><td>02</td><td>59</td><td>5</td><td>04</td><td>14</td><td>46</td><td>11</td><td>18</td><td>1</td><td>0</td><td>16</td><td>25</td><td>01</td><td>6</td><td>08</td><td>17</td><td>44</td></tr>
+                    <tr><td>12</td><td>19</td><td>2</td><td>11</td><td>18</td><td>02</td><td>10</td><td>5</td><td>16</td><td>57</td><td>43</td><td>12</td><td>19</td><td>2</td><td>0</td><td>17</td><td>23</td><td>15</td><td>6</td><td>20</td><td>26</td><td>54</td></tr>
+                    <tr><td>13</td><td>20</td><td>3</td><td>11</td><td>19</td><td>01</td><td>20</td><td>5</td><td>29</td><td>28</td><td>56</td><td>13</td><td>20</td><td>3</td><td>0</td><td>18</td><td>21</td><td>26</td><td>7</td><td>02</td><td>29</td><td>25</td></tr>
+                    <tr><td>14</td><td>21</td><td>4</td><td>11</td><td>20</td><td>00</td><td>27</td><td>6</td><td>11</td><td>48</td><td>57</td><td>14</td><td>21</td><td>4</td><td>0</td><td>19</td><td>19</td><td>36</td><td>7</td><td>14</td><td>26</td><td>27</td></tr>
+                    <tr><td>15</td><td>22</td><td>5</td><td>11</td><td>20</td><td>59</td><td>33</td><td>6</td><td>23</td><td>58</td><td>47</td><td>15</td><td>22</td><td>5</td><td>0</td><td>20</td><td>17</td><td>45</td><td>7</td><td>26</td><td>19</td><td>35</td></tr>
+                    <tr><td>16</td><td>23</td><td>6</td><td>11</td><td>21</td><td>58</td><td>37</td><td>7</td><td>06</td><td>00</td><td>05</td><td>16</td><td>23</td><td>6</td><td>0</td><td>21</td><td>15</td><td>52</td><td>8</td><td>08</td><td>11</td><td>01</td></tr>
+                    <tr><td>17</td><td>24</td><td>7</td><td>11</td><td>22</td><td>57</td><td>39</td><td>7</td><td>17</td><td>55</td><td>16</td><td>17</td><td>24</td><td>7</td><td>0</td><td>22</td><td>13</td><td>57</td><td>8</td><td>20</td><td>03</td><td>40</td></tr>
+                    <tr><td>18</td><td>25</td><td>8</td><td>11</td><td>23</td><td>56</td><td>39</td><td>7</td><td>29</td><td>47</td><td>32</td><td>18</td><td>25</td><td>8</td><td>0</td><td>23</td><td>12</td><td>01</td><td>9</td><td>02</td><td>01</td><td>13</td></tr>
+                    <tr><td>19</td><td>26</td><td>9</td><td>11</td><td>24</td><td>55</td><td>37</td><td>8</td><td>11</td><td>40</td><td>44</td><td>19</td><td>26</td><td>9</td><td>0</td><td>24</td><td>10</td><td>04</td><td>9</td><td>14</td><td>07</td><td>59</td></tr>
+                    <tr><td>20</td><td>27</td><td>10</td><td>11</td><td>25</td><td>54</td><td>34</td><td>8</td><td>23</td><td>39</td><td>20</td><td>20</td><td>27</td><td>10</td><td>0</td><td>25</td><td>08</td><td>05</td><td>9</td><td>26</td><td>28</td><td>49</td></tr>
+                    <tr><td>21</td><td>28</td><td>11</td><td>11</td><td>26</td><td>53</td><td>29</td><td>9</td><td>05</td><td>48</td><td>10</td><td>21</td><td>28</td><td>11</td><td>0</td><td>26</td><td>06</td><td>05</td><td>10</td><td>09</td><td>08</td><td>44</td></tr>
+                    <tr><td>22</td><td>29</td><td>12</td><td>11</td><td>27</td><td>52</td><td>22</td><td>9</td><td>18</td><td>12</td><td>09</td><td>22</td><td>29</td><td>12</td><td>0</td><td>27</td><td>04</td><td>04</td><td>10</td><td>22</td><td>12</td><td>26</td></tr>
+                    <tr><td>23</td><td>30</td><td>13</td><td>11</td><td>28</td><td>51</td><td>13</td><td>10</td><td>00</td><td>55</td><td>55</td><td>23</td><td>30</td><td>13</td><td>0</td><td>28</td><td>02</td><td>01</td><td>11</td><td>05</td><td>43</td><td>37</td></tr>
+                    <tr><td></td><td>(ni) Vysk. <br> 5127 K.E.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>24</td><td>31</td><td>14</td><td>0</td><td>28</td><td>59</td><td>57</td><td>11</td><td>19</td><td>44</td><td>07</td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Jyst.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>24</td><td>1</td><td>14</td><td>11</td><td>29</td><td>50</td><td>03</td><td>10</td><td>14</td><td>03</td><td>18</td><td>25</td><td>1</td><td>15</td><td>0</td><td>29</td><td>57</td><td>52</td><td>0</td><td>04</td><td>13</td><td>00</td></tr>
+                    <tr><td>25</td><td>2</td><td>15</td><td>0</td><td>00</td><td>48</td><td>50</td><td>10</td><td>27</td><td>36</td><td>44</td><td>26</td><td>2</td><td>16</td><td>1</td><td>00</td><td>55</td><td>45</td><td>0</td><td>19</td><td>05</td><td>52</td></tr>
+                    <tr><td>26</td><td>3</td><td>16</td><td>0</td><td>01</td><td>47</td><td>36</td><td>11</td><td>11</td><td>36</td><td>31</td><td>27</td><td>3</td><td>17</td><td>1</td><td>01</td><td>53</td><td>37</td><td>1</td><td>04</td><td>14</td><td>53</td></tr>
+                    <tr><td>27</td><td>4</td><td>17</td><td>0</td><td>02</td><td>46</td><td>21</td><td>11</td><td>26</td><td>00</td><td>20</td><td>28</td><td>4</td><td>18</td><td>1</td><td>02</td><td>51</td><td>28</td><td>1</td><td>19</td><td>29</td><td>40</td></tr>
+                    <tr><td>28</td><td>5</td><td>18</td><td>0</td><td>03</td><td>45</td><td>03</td><td>0</td><td>10</td><td>43</td><td>00</td><td>29</td><td>5</td><td>19</td><td>1</td><td>03</td><td>49</td><td>17</td><td>2</td><td>04</td><td>39</td><td>09</td></tr>
+                    <tr><td>29</td><td>6</td><td>19</td><td>0</td><td>04</td><td>43</td><td>43</td><td>0</td><td>25</td><td>36</td><td>56</td><td>30</td><td>6</td><td>20</td><td>1</td><td>04</td><td>47</td><td>04</td><td>2</td><td>19</td><td>33</td><td>30</td></tr>
+                    <tr><td>30</td><td>7</td><td>20</td><td>0</td><td>05</td><td>42</td><td>21</td><td>1</td><td>10</td><td>33</td><td>13</td><td>31</td><td>7</td><td>21</td><td>1</td><td>05</td><td>44</td><td>50</td><td>3</td><td>04</td><td>05</td><td>44</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- TAB 2 -->
+        <div class="tab-pane fade" id="tab2">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">JYAISHTHA</th>
+                        <th colspan="11">ASHADHA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Jyst.</th>
+                        <th>(ni) Jyst.</th>
+                        <th>May</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Asar.</th>
+                        <th>(ni) Asar.</th>
+                        <th>Jun.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>22</td><td>1</td><td>06</td><td>42</td><td>34</td><td>3</td><td>18</td><td>12</td><td>19</td><td>1</td><td>8</td><td>22</td><td>2</td><td>06</td><td>23</td><td>25</td><td>5</td><td>07</td><td>24</td><td>14</td></tr>
+                    <tr><td>2</td><td>9</td><td>23</td><td>1</td><td>07</td><td>40</td><td>17</td><td>4</td><td>01</td><td>52</td><td>46</td><td>2</td><td>9</td><td>23</td><td>2</td><td>07</td><td>20</td><td>40</td><td>5</td><td>20</td><td>00</td><td>33</td></tr>
+                    <tr><td>3</td><td>10</td><td>24</td><td>1</td><td>08</td><td>37</td><td>58</td><td>4</td><td>15</td><td>08</td><td>55</td><td>3</td><td>10</td><td>24</td><td>2</td><td>08</td><td>17</td><td>54</td><td>6</td><td>02</td><td>20</td><td>42</td></tr>
+                    <tr><td>4</td><td>11</td><td>25</td><td>1</td><td>09</td><td>35</td><td>37</td><td>4</td><td>28</td><td>03</td><td>58</td><td>4</td><td>11</td><td>25</td><td>2</td><td>09</td><td>15</td><td>08</td><td>6</td><td>14</td><td>28</td><td>53</td></tr>
+                    <tr><td>5</td><td>12</td><td>26</td><td>1</td><td>10</td><td>33</td><td>15</td><td>5</td><td>10</td><td>41</td><td>38</td><td>5</td><td>12</td><td>26</td><td>2</td><td>10</td><td>12</td><td>21</td><td>6</td><td>26</td><td>28</td><td>52</td></tr>
+                    <tr><td>6</td><td>13</td><td>27</td><td>1</td><td>11</td><td>30</td><td>52</td><td>5</td><td>23</td><td>05</td><td>37</td><td>6</td><td>13</td><td>27</td><td>2</td><td>11</td><td>09</td><td>34</td><td>7</td><td>08</td><td>23</td><td>49</td></tr>
+                    <tr><td>7</td><td>14</td><td>28</td><td>1</td><td>12</td><td>28</td><td>27</td><td>6</td><td>05</td><td>19</td><td>09</td><td>7</td><td>14</td><td>28</td><td>2</td><td>12</td><td>06</td><td>46</td><td>7</td><td>20</td><td>16</td><td>22</td></tr>
+                    <tr><td>8</td><td>15</td><td>29</td><td>1</td><td>13</td><td>26</td><td>01</td><td>6</td><td>17</td><td>24</td><td>56</td><td>8</td><td>15</td><td>29</td><td>2</td><td>13</td><td>03</td><td>58</td><td>8</td><td>02</td><td>08</td><td>34</td></tr>
+                    <tr><td>9</td><td>16</td><td>30</td><td>1</td><td>14</td><td>23</td><td>33</td><td>6</td><td>29</td><td>25</td><td>02</td><td>9</td><td>16</td><td>30</td><td>2</td><td>14</td><td>01</td><td>10</td><td>8</td><td>14</td><td>02</td><td>09</td></tr>
+                    <tr><td>10</td><td>17</td><td>31</td><td>1</td><td>15</td><td>21</td><td>05</td><td>7</td><td>11</td><td>21</td><td>06</td><td></td><td></td><td>Jul.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td>Jun.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>10</td><td>17</td><td>1</td><td>2</td><td>14</td><td>58</td><td>21</td><td>8</td><td>25</td><td>58</td><td>42</td></tr>
+                    <tr><td>11</td><td>18</td><td>1</td><td>1</td><td>16</td><td>18</td><td>35</td><td>7</td><td>23</td><td>14</td><td>29</td><td>11</td><td>18</td><td>2</td><td>2</td><td>15</td><td>55</td><td>33</td><td>9</td><td>07</td><td>59</td><td>52</td></tr>
+                    <tr><td>12</td><td>19</td><td>2</td><td>1</td><td>17</td><td>16</td><td>04</td><td>8</td><td>05</td><td>06</td><td>34</td><td>12</td><td>19</td><td>3</td><td>2</td><td>16</td><td>52</td><td>44</td><td>9</td><td>20</td><td>07</td><td>34</td></tr>
+                    <tr><td>13</td><td>20</td><td>3</td><td>1</td><td>18</td><td>13</td><td>32</td><td>8</td><td>16</td><td>58</td><td>58</td><td>13</td><td>20</td><td>4</td><td>2</td><td>17</td><td>49</td><td>56</td><td>10</td><td>02</td><td>24</td><td>09</td></tr>
+                    <tr><td>14</td><td>21</td><td>4</td><td>1</td><td>19</td><td>11</td><td>00</td><td>8</td><td>28</td><td>53</td><td>47</td><td>14</td><td>21</td><td>5</td><td>2</td><td>18</td><td>47</td><td>07</td><td>10</td><td>14</td><td>52</td><td>25</td></tr>
+                    <tr><td>15</td><td>22</td><td>5</td><td>1</td><td>20</td><td>08</td><td>26</td><td>9</td><td>10</td><td>53</td><td>46</td><td>15</td><td>22</td><td>6</td><td>2</td><td>19</td><td>44</td><td>19</td><td>10</td><td>27</td><td>35</td><td>38</td></tr>
+                    <tr><td>16</td><td>23</td><td>6</td><td>1</td><td>21</td><td>05</td><td>52</td><td>9</td><td>23</td><td>02</td><td>18</td><td>16</td><td>23</td><td>7</td><td>2</td><td>20</td><td>41</td><td>31</td><td>11</td><td>10</td><td>37</td><td>11</td></tr>
+                    <tr><td>17</td><td>24</td><td>7</td><td>1</td><td>22</td><td>03</td><td>17</td><td>10</td><td>05</td><td>23</td><td>27</td><td>17</td><td>24</td><td>8</td><td>2</td><td>21</td><td>38</td><td>44</td><td>11</td><td>24</td><td>00</td><td>17</td></tr>
+                    <tr><td>18</td><td>25</td><td>8</td><td>1</td><td>23</td><td>00</td><td>42</td><td>10</td><td>18</td><td>01</td><td>42</td><td>18</td><td>25</td><td>9</td><td>2</td><td>22</td><td>35</td><td>57</td><td>0</td><td>07</td><td>47</td><td>16</td></tr>
+                    <tr><td>19</td><td>26</td><td>9</td><td>1</td><td>23</td><td>58</td><td>06</td><td>11</td><td>01</td><td>01</td><td>36</td><td>19</td><td>26</td><td>10</td><td>2</td><td>23</td><td>33</td><td>10</td><td>0</td><td>21</td><td>58</td><td>55</td></tr>
+                    <tr><td>20</td><td>27</td><td>10</td><td>1</td><td>24</td><td>55</td><td>29</td><td>11</td><td>14</td><td>27</td><td>08</td><td>20</td><td>27</td><td>11</td><td>2</td><td>24</td><td>30</td><td>24</td><td>1</td><td>06</td><td>33</td><td>39</td></tr>
+                    <tr><td>21</td><td>28</td><td>11</td><td>1</td><td>25</td><td>52</td><td>52</td><td>11</td><td>28</td><td>20</td><td>59</td><td>21</td><td>28</td><td>12</td><td>2</td><td>25</td><td>27</td><td>38</td><td>1</td><td>21</td><td>27</td><td>01</td></tr>
+                    <tr><td>22</td><td>29</td><td>12</td><td>1</td><td>26</td><td>50</td><td>15</td><td>0</td><td>12</td><td>43</td><td>30</td><td>22</td><td>29</td><td>13</td><td>2</td><td>26</td><td>24</td><td>52</td><td>2</td><td>06</td><td>31</td><td>47</td></tr>
+                    <tr><td>23</td><td>30</td><td>13</td><td>1</td><td>27</td><td>47</td><td>37</td><td>0</td><td>27</td><td>31</td><td>53</td><td>23</td><td>30</td><td>14</td><td>2</td><td>27</td><td>22</td><td>07</td><td>2</td><td>21</td><td>38</td><td>43</td></tr>
+                    <tr><td>24</td><td>31</td><td>14</td><td>1</td><td>28</td><td>44</td><td>58</td><td>1</td><td>12</td><td>39</td><td>43</td><td>24</td><td>31</td><td>15</td><td>2</td><td>28</td><td>19</td><td>23</td><td>3</td><td>06</td><td>38</td><td>03</td></tr>
+                    <tr><td></td><td>(ni) Asar.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Srvn.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>25</td><td>1</td><td>15</td><td>1</td><td>29</td><td>42</td><td>19</td><td>1</td><td>27</td><td>57</td><td>26</td><td>25</td><td>1</td><td>16</td><td>2</td><td>29</td><td>16</td><td>38</td><td>3</td><td>21</td><td>21</td><td>02</td></tr>
+                    <tr><td>26</td><td>2</td><td>16</td><td>2</td><td>00</td><td>39</td><td>39</td><td>2</td><td>13</td><td>13</td><td>47</td><td>26</td><td>2</td><td>17</td><td>3</td><td>00</td><td>13</td><td>54</td><td>4</td><td>05</td><td>41</td><td>18</td></tr>
+                    <tr><td>27</td><td>3</td><td>17</td><td>2</td><td>01</td><td>36</td><td>58</td><td>2</td><td>28</td><td>17</td><td>51</td><td>27</td><td>3</td><td>18</td><td>3</td><td>01</td><td>11</td><td>10</td><td>4</td><td>19</td><td>35</td><td>22</td></tr>
+                    <tr><td>28</td><td>4</td><td>18</td><td>2</td><td>02</td><td>34</td><td>17</td><td>3</td><td>13</td><td>00</td><td>56</td><td>28</td><td>4</td><td>19</td><td>3</td><td>02</td><td>08</td><td>26</td><td>5</td><td>03</td><td>02</td><td>33</td></tr>
+                    <tr><td>29</td><td>5</td><td>19</td><td>2</td><td>03</td><td>31</td><td>35</td><td>3</td><td>27</td><td>17</td><td>43</td><td>29</td><td>5</td><td>20</td><td>3</td><td>03</td><td>05</td><td>42</td><td>5</td><td>16</td><td>04</td><td>25</td></tr>
+                    <tr><td>30</td><td>6</td><td>20</td><td>2</td><td>04</td><td>28</td><td>52</td><td>4</td><td>11</td><td>06</td><td>14</td><td>30</td><td>6</td><td>21</td><td>3</td><td>04</td><td>02</td><td>58</td><td>5</td><td>28</td><td>44</td><td>08</td></tr></tbody>
+                    <tr><td>31</td><td>7</td><td>21</td><td>2</td><td>05</td><td>26</td><td>09</td><td>4</td><td>24</td><td>27</td><td>27</td><td>31</td><td>7</td><td>22</td><td>3</td><td>05</td><td>00</td><td>15</td><td>6</td><td>11</td><td>05</td><td>45</td></tr>
+                </tbody>            
+            </table>
+        </div>
+        <!-- TAB 3 -->
+        <div class="tab-pane fade" id="tab3">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">SRAVANA</th>
+                        <th colspan="11">BHADRA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Srvn.</th>
+                        <th>(ni) Srvn.</th>
+                        <th>Jul.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Bhdr.</th>
+                        <th>(ni) Bhdr.</th>
+                        <th>Aug.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>23</td><td>3</td><td>05</td><td>57</td><td>32</td><td>6</td><td>23</td><td>13</td><td>41</td><td>1</td><td>8</td><td>23</td><td>4</td><td>05</td><td>40</td><td>28</td><td>8</td><td>07</td><td>15</td><td>05</td></tr>
+                    <tr><td>2</td><td>9</td><td>24</td><td>3</td><td>06</td><td>54</td><td>49</td><td>7</td><td>05</td><td>12</td><td>19</td><td>2</td><td>9</td><td>24</td><td>4</td><td>06</td><td>38</td><td>17</td><td>8</td><td>19</td><td>10</td><td>11</td></tr>
+                    <tr><td>3</td><td>10</td><td>25</td><td>3</td><td>07</td><td>52</td><td>07</td><td>7</td><td>17</td><td>05</td><td>45</td><td>3</td><td>10</td><td>25</td><td>4</td><td>07</td><td>36</td><td>07</td><td>9</td><td>01</td><td>11</td><td>45</td></tr>
+                    <tr><td>4</td><td>11</td><td>26</td><td>3</td><td>08</td><td>49</td><td>25</td><td>7</td><td>28</td><td>57</td><td>36</td><td>4</td><td>11</td><td>26</td><td>4</td><td>08</td><td>33</td><td>58</td><td>9</td><td>13</td><td>22</td><td>50</td></tr>
+                    <tr><td>5</td><td>12</td><td>27</td><td>3</td><td>09</td><td>46</td><td>43</td><td>8</td><td>10</td><td>50</td><td>58</td><td>5</td><td>12</td><td>27</td><td>4</td><td>09</td><td>31</td><td>51</td><td>9</td><td>25</td><td>45</td><td>48</td></tr>
+                    <tr><td>6</td><td>13</td><td>28</td><td>3</td><td>10</td><td>44</td><td>03</td><td>8</td><td>22</td><td>48</td><td>23</td><td>6</td><td>13</td><td>28</td><td>4</td><td>10</td><td>29</td><td>45</td><td>10</td><td>08</td><td>22</td><td>16</td></tr>
+                    <tr><td>7</td><td>14</td><td>29</td><td>3</td><td>11</td><td>41</td><td>22</td><td>9</td><td>04</td><td>51</td><td>57</td><td>7</td><td>14</td><td>29</td><td>4</td><td>11</td><td>27</td><td>40</td><td>10</td><td>21</td><td>13</td><td>06</td></tr>
+                    <tr><td>8</td><td>15</td><td>30</td><td>3</td><td>12</td><td>38</td><td>43</td><td>9</td><td>17</td><td>03</td><td>20</td><td>8</td><td>15</td><td>30</td><td>4</td><td>12</td><td>25</td><td>38</td><td>11</td><td>04</td><td>18</td><td>31</td></tr>
+                    <tr><td>9</td><td>16</td><td>31</td><td>3</td><td>13</td><td>36</td><td>04</td><td>9</td><td>29</td><td>24</td><td>02</td><td>9</td><td>16</td><td>31</td><td>4</td><td>13</td><td>23</td><td>37</td><td>11</td><td>17</td><td>38</td><td>06</td></tr>
+                    <tr><td></td><td></td><td>Aug.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Sept.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>10</td><td>17</td><td>1</td><td>3</td><td>14</td><td>33</td><td>26</td><td>10</td><td>11</td><td>55</td><td>26</td><td>10</td><td>17</td><td>1</td><td>4</td><td>14</td><td>21</td><td>37</td><td>0</td><td>01</td><td>10</td><td>58</td></tr>
+                    <tr><td>11</td><td>18</td><td>2</td><td>3</td><td>15</td><td>30</td><td>49</td><td>10</td><td>24</td><td>38</td><td>56</td><td>11</td><td>18</td><td>2</td><td>4</td><td>15</td><td>19</td><td>40</td><td>0</td><td>14</td><td>55</td><td>56</td></tr>
+                    <tr><td>12</td><td>19</td><td>3</td><td>3</td><td>16</td><td>28</td><td>13</td><td>11</td><td>07</td><td>36</td><td>03</td><td>12</td><td>19</td><td>3</td><td>4</td><td>16</td><td>17</td><td>44</td><td>0</td><td>28</td><td>51</td><td>33</td></tr>
+                    <tr><td>13</td><td>20</td><td>4</td><td>3</td><td>17</td><td>25</td><td>38</td><td>11</td><td>20</td><td>48</td><td>20</td><td>13</td><td>20</td><td>4</td><td>4</td><td>17</td><td>15</td><td>51</td><td>1</td><td>12</td><td>56</td><td>11</td></tr>
+                    <tr><td>14</td><td>21</td><td>5</td><td>3</td><td>18</td><td>23</td><td>05</td><td>0</td><td>04</td><td>17</td><td>08</td><td>14</td><td>21</td><td>5</td><td>4</td><td>18</td><td>13</td><td>59</td><td>1</td><td>27</td><td>07</td><td>58</td></tr>
+                    <tr><td>15</td><td>22</td><td>6</td><td>3</td><td>19</td><td>20</td><td>32</td><td>0</td><td>18</td><td>03</td><td>25</td><td>15</td><td>22</td><td>6</td><td>4</td><td>19</td><td>12</td><td>09</td><td>2</td><td>11</td><td>24</td><td>39</td></tr>
+                    <tr><td>16</td><td>23</td><td>7</td><td>3</td><td>20</td><td>18</td><td>01</td><td>1</td><td>02</td><td>07</td><td>14</td><td>16</td><td>23</td><td>7</td><td>4</td><td>20</td><td>10</td><td>22</td><td>2</td><td>25</td><td>43</td><td>35</td></tr>
+                    <tr><td>17</td><td>24</td><td>8</td><td>3</td><td>21</td><td>15</td><td>31</td><td>1</td><td>16</td><td>27</td><td>20</td><td>17</td><td>24</td><td>8</td><td>4</td><td>21</td><td>08</td><td>36</td><td>3</td><td>10</td><td>01</td><td>35</td></tr>
+                    <tr><td>18</td><td>25</td><td>9</td><td>3</td><td>22</td><td>13</td><td>03</td><td>2</td><td>01</td><td>00</td><td>49</td><td>18</td><td>25</td><td>9</td><td>4</td><td>22</td><td>06</td><td>53</td><td>3</td><td>24</td><td>15</td><td>02</td></tr>
+                    <tr><td>19</td><td>26</td><td>10</td><td>3</td><td>23</td><td>10</td><td>36</td><td>2</td><td>15</td><td>43</td><td>00</td><td>19</td><td>26</td><td>10</td><td>4</td><td>23</td><td>05</td><td>11</td><td>4</td><td>08</td><td>20</td><td>02</td></tr>
+                    <tr><td>20</td><td>27</td><td>11</td><td>3</td><td>24</td><td>08</td><td>10</td><td>3</td><td>00</td><td>27</td><td>45</td><td>20</td><td>27</td><td>11</td><td>4</td><td>24</td><td>03</td><td>31</td><td>4</td><td>22</td><td>12</td><td>48</td></tr>
+                    <tr><td>21</td><td>28</td><td>12</td><td>3</td><td>25</td><td>05</td><td>45</td><td>3</td><td>15</td><td>08</td><td>07</td><td>21</td><td>28</td><td>12</td><td>4</td><td>25</td><td>01</td><td>53</td><td>5</td><td>05</td><td>50</td><td>04</td></tr>
+                    <tr><td>22</td><td>29</td><td>13</td><td>3</td><td>26</td><td>03</td><td>22</td><td>3</td><td>29</td><td>37</td><td>16</td><td>22</td><td>29</td><td>13</td><td>4</td><td>26</td><td>00</td><td>17</td><td>5</td><td>19</td><td>09</td><td>29</td></tr>
+                    <tr><td>23</td><td>30</td><td>14</td><td>3</td><td>27</td><td>01</td><td>00</td><td>4</td><td>13</td><td>49</td><td>22</td><td>23</td><td>30</td><td>14</td><td>4</td><td>26</td><td>58</td><td>42</td><td>6</td><td>02</td><td>09</td><td>57</td></tr>
+                    <tr><td>24</td><td>31</td><td>15</td><td>3</td><td>27</td><td>58</td><td>39</td><td>4</td><td>27</td><td>40</td><td>21</td><td>24</td><td>31</td><td>15</td><td>4</td><td>27</td><td>57</td><td>09</td><td>6</td><td>14</td><td>51</td><td>43</td></tr>
+                    <tr><td></td><td>(ni) Bhdr.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Asvn.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>25</td><td>1</td><td>16</td><td>3</td><td>28</td><td>56</td><td>19</td><td>5</td><td>11</td><td>08</td><td>08</td><td>25</td><td>1</td><td>16</td><td>4</td><td>28</td><td>55</td><td>38</td><td>6</td><td>27</td><td>16</td><td>22</td></tr>
+                    <tr><td>26</td><td>2</td><td>17</td><td>3</td><td>29</td><td>54</td><td>00</td><td>5</td><td>24</td><td>12</td><td>40</td><td>26</td><td>2</td><td>17</td><td>4</td><td>29</td><td>54</td><td>09</td><td>7</td><td>09</td><td>26</td><td>40</td></tr>
+                    <tr><td>27</td><td>3</td><td>18</td><td>4</td><td>00</td><td>51</td><td>42</td><td>6</td><td>06</td><td>55</td><td>38</td><td>27</td><td>3</td><td>18</td><td>5</td><td>00</td><td>52</td><td>41</td><td>7</td><td>21</td><td>26</td><td>20</td></tr>
+                    <tr><td>28</td><td>4</td><td>19</td><td>4</td><td>01</td><td>49</td><td>25</td><td>6</td><td>19</td><td>20</td><td>02</td><td>28</td><td>4</td><td>19</td><td>5</td><td>01</td><td>51</td><td>14</td><td>8</td><td>03</td><td>19</td><td>45</td></tr>
+                    <tr><td>29</td><td>5</td><td>20</td><td>4</td><td>02</td><td>47</td><td>09</td><td>7</td><td>01</td><td>29</td><td>45</td><td>29</td><td>5</td><td>20</td><td>5</td><td>02</td><td>49</td><td>50</td><td>8</td><td>15</td><td>11</td><td>40</td></tr>
+                    <tr><td>30</td><td>6</td><td>21</td><td>4</td><td>03</td><td>44</td><td>54</td><td>7</td><td>13</td><td>29</td><td>09</td><td>30</td><td>6</td><td>21</td><td>5</td><td>03</td><td>48</td><td>27</td><td>8</td><td>27</td><td>06</td><td>56</td></tr>
+                    <tr><td>31</td><td>7</td><td>22</td><td>4</td><td>04</td><td>42</td><td>41</td><td>7</td><td>25</td><td>22</td><td>47</td><td>31</td><td>7</td><td>22</td><td>5</td><td>04</td><td>47</td><td>05</td><td>9</td><td>09</td><td>10</td><td>17</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- TAB 4 -->
+        <div class="tab-pane fade" id="tab4">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">ASVINA</th>
+                        <th colspan="11">KARTIKA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Asvn.</th>
+                        <th>(ni) Asvn.</th>
+                        <th>Mar.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Krtk.</th>
+                        <th>(ni) Krtk.</th>
+                        <th>Apr.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>23</td><td>5</td><td>05</td><td>45</td><td>46</td><td>9</td><td>21</td><td>26</td><td>01</td><td>1</td><td>8</td><td>23</td><td>6</td><td>05</td><td>21</td><td>58</td><td>10</td><td>24</td><td>42</td><td>57</td></tr>
+                    <tr><td>2</td><td>9</td><td>24</td><td>5</td><td>06</td><td>44</td><td>28</td><td>10</td><td>03</td><td>57</td><td>41</td><td>2</td><td>9</td><td>24</td><td>6</td><td>06</td><td>21</td><td>40</td><td>11</td><td>08</td><td>04</td><td>17</td></tr>
+                    <tr><td>3</td><td>10</td><td>25</td><td>5</td><td>07</td><td>43</td><td>12</td><td>10</td><td>16</td><td>47</td><td>48</td><td>3</td><td>10</td><td>25</td><td>6</td><td>07</td><td>21</td><td>25</td><td>11</td><td>21</td><td>50</td><td>50</td></tr>
+                    <tr><td>4</td><td>11</td><td>26</td><td>5</td><td>08</td><td>41</td><td>58</td><td>10</td><td>29</td><td>57</td><td>34</td><td>4</td><td>11</td><td>26</td><td>6</td><td>08</td><td>21</td><td>11</td><td>0</td><td>06</td><td>00</td><td>23</td></tr>
+                    <tr><td>5</td><td>12</td><td>27</td><td>5</td><td>09</td><td>40</td><td>46</td><td>11</td><td>13</td><td>26</td><td>38</td><td>5</td><td>12</td><td>27</td><td>6</td><td>09</td><td>20</td><td>59</td><td>0</td><td>20</td><td>28</td><td>10</td></tr>
+                    <tr><td>6</td><td>13</td><td>28</td><td>5</td><td>10</td><td>39</td><td>36</td><td>11</td><td>27</td><td>13</td><td>05</td><td>6</td><td>13</td><td>28</td><td>6</td><td>10</td><td>20</td><td>49</td><td>1</td><td>05</td><td>07</td><td>20</td></tr>
+                    <tr><td>7</td><td>14</td><td>29</td><td>5</td><td>11</td><td>38</td><td>27</td><td>0</td><td>11</td><td>13</td><td>37</td><td>7</td><td>14</td><td>29</td><td>6</td><td>11</td><td>20</td><td>41</td><td>1</td><td>19</td><td>50</td><td>06</td></tr>
+                    <tr><td>8</td><td>15</td><td>30</td><td>5</td><td>12</td><td>37</td><td>21</td><td>0</td><td>25</td><td>24</td><td>01</td><td>8</td><td>15</td><td>30</td><td>6</td><td>12</td><td>20</td><td>36</td><td>2</td><td>04</td><td>29</td><td>01</td></tr>
+                    <tr><td></td><td></td><td>Oct.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>9</td><td>16</td><td>31</td><td>6</td><td>13</td><td>20</td><td>32</td><td>2</td><td>18</td><td>58</td><td>06</td></tr>
+                    <tr><td>9</td><td>16</td><td>1</td><td>5</td><td>13</td><td>36</td><td>18</td><td>1</td><td>09</td><td>39</td><td>44</td><td></td><td></td><td>May</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>10</td><td>17</td><td>2</td><td>5</td><td>14</td><td>35</td><td>16</td><td>1</td><td>23</td><td>56</td><td>32</td><td>10</td><td>17</td><td>1</td><td>6</td><td>14</td><td>20</td><td>31</td><td>3</td><td>03</td><td>13</td><td>31</td></tr>
+                    <tr><td>11</td><td>18</td><td>3</td><td>5</td><td>15</td><td>34</td><td>17</td><td>2</td><td>08</td><td>10</td><td>58</td><td>11</td><td>18</td><td>2</td><td>6</td><td>15</td><td>20</td><td>32</td><td>3</td><td>17</td><td>13</td><td>31</td></tr>
+                    <tr><td>12</td><td>19</td><td>4</td><td>5</td><td>16</td><td>33</td><td>20</td><td>2</td><td>22</td><td>20</td><td>34</td><td>12</td><td>19</td><td>3</td><td>6</td><td>16</td><td>20</td><td>35</td><td>4</td><td>00</td><td>58</td><td>04</td></tr>
+                    <tr><td>13</td><td>20</td><td>5</td><td>5</td><td>17</td><td>32</td><td>26</td><td>3</td><td>06</td><td>23</td><td>42</td><td>13</td><td>20</td><td>4</td><td>6</td><td>17</td><td>20</td><td>40</td><td>4</td><td>14</td><td>28</td><td>09</td></tr>
+                    <tr><td>14</td><td>21</td><td>6</td><td>5</td><td>18</td><td>31</td><td>34</td><td>3</td><td>20</td><td>19</td><td>23</td><td>14</td><td>21</td><td>5</td><td>6</td><td>18</td><td>20</td><td>47</td><td>4</td><td>27</td><td>45</td><td>07</td></tr>
+                    <tr><td>15</td><td>22</td><td>7</td><td>5</td><td>19</td><td>30</td><td>44</td><td>4</td><td>04</td><td>06</td><td>46</td><td>15</td><td>22</td><td>6</td><td>6</td><td>19</td><td>20</td><td>57</td><td>5</td><td>10</td><td>50</td><td>12</td></tr>
+                    <tr><td>16</td><td>23</td><td>8</td><td>5</td><td>20</td><td>29</td><td>56</td><td>4</td><td>17</td><td>44</td><td>57</td><td>16</td><td>23</td><td>7</td><td>6</td><td>20</td><td>21</td><td>08</td><td>5</td><td>23</td><td>44</td><td>12</td></tr>
+                    <tr><td>17</td><td>24</td><td>9</td><td>5</td><td>21</td><td>29</td><td>11</td><td>5</td><td>01</td><td>12</td><td>47</td><td>17</td><td>24</td><td>8</td><td>6</td><td>21</td><td>21</td><td>21</td><td>6</td><td>06</td><td>27</td><td>29</td></tr>
+                    <tr><td>18</td><td>25</td><td>10</td><td>5</td><td>22</td><td>28</td><td>28</td><td>5</td><td>14</td><td>28</td><td>52</td><td>18</td><td>25</td><td>9</td><td>6</td><td>22</td><td>21</td><td>36</td><td>6</td><td>19</td><td>00</td><td>07</td></tr>
+                    <tr><td>19</td><td>26</td><td>11</td><td>5</td><td>23</td><td>27</td><td>46</td><td>5</td><td>27</td><td>31</td><td>51</td><td>19</td><td>26</td><td>10</td><td>6</td><td>23</td><td>21</td><td>53</td><td>7</td><td>01</td><td>22</td><td>08</td></tr>
+                    <tr><td>20</td><td>27</td><td>12</td><td>5</td><td>24</td><td>27</td><td>07</td><td>6</td><td>10</td><td>20</td><td>41</td><td>20</td><td>27</td><td>11</td><td>6</td><td>24</td><td>22</td><td>12</td><td>7</td><td>13</td><td>33</td><td>49</td></tr>
+                    <tr><td>21</td><td>28</td><td>13</td><td>5</td><td>25</td><td>26</td><td>30</td><td>6</td><td>22</td><td>54</td><td>56</td><td>21</td><td>28</td><td>12</td><td>6</td><td>25</td><td>22</td><td>32</td><td>7</td><td>25</td><td>36</td><td>03</td></tr>
+                    <tr><td>22</td><td>29</td><td>14</td><td>5</td><td>26</td><td>25</td><td>55</td><td>7</td><td>05</td><td>15</td><td>09</td><td>22</td><td>29</td><td>13</td><td>6</td><td>26</td><td>22</td><td>54</td><td>8</td><td>07</td><td>30</td><td>31</td></tr>
+                    <tr><td>23</td><td>30</td><td>15</td><td>5</td><td>27</td><td>25</td><td>21</td><td>7</td><td>17</td><td>22</td><td>55</td><td>23</td><td>30</td><td>14</td><td>6</td><td>27</td><td>23</td><td>17</td><td>8</td><td>19</td><td>19</td><td>51</td></tr>
+                    <tr><td></td><td>(ni) Krtk.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Aghn.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>24</td><td>1</td><td>16</td><td>5</td><td>28</td><td>24</td><td>50</td><td>7</td><td>29</td><td>20</td><td>52</td><td>24</td><td>1</td><td>15</td><td>6</td><td>28</td><td>23</td><td>42</td><td>9</td><td>01</td><td>07</td><td>34</td></tr>
+                    <tr><td>25</td><td>2</td><td>17</td><td>5</td><td>29</td><td>24</td><td>20</td><td>8</td><td>11</td><td>12</td><td>36</td><td>25</td><td>2</td><td>16</td><td>6</td><td>29</td><td>24</td><td>08</td><td>9</td><td>12</td><td>58</td><td>01</td></tr>
+                    <tr><td>26</td><td>3</td><td>18</td><td>6</td><td>00</td><td>23</td><td>52</td><td>8</td><td>23</td><td>02</td><td>33</td><td>26</td><td>3</td><td>17</td><td>7</td><td>00</td><td>24</td><td>35</td><td>9</td><td>24</td><td>56</td><td>14</td></tr>
+                    <tr><td>27</td><td>4</td><td>19</td><td>6</td><td>01</td><td>23</td><td>26</td><td>9</td><td>04</td><td>55</td><td>40</td><td>27</td><td>4</td><td>18</td><td>7</td><td>01</td><td>25</td><td>04</td><td>10</td><td>07</td><td>07</td><td>42</td></tr>
+                    <tr><td>28</td><td>5</td><td>20</td><td>6</td><td>02</td><td>23</td><td>01</td><td>9</td><td>16</td><td>57</td><td>16</td><td>28</td><td>5</td><td>19</td><td>7</td><td>02</td><td>25</td><td>34</td><td>10</td><td>19</td><td>37</td><td>53</td></tr>
+                    <tr><td>29</td><td>6</td><td>21</td><td>6</td><td>03</td><td>22</td><td>38</td><td>9</td><td>29</td><td>12</td><td>36</td><td>29</td><td>6</td><td>20</td><td>7</td><td>03</td><td>26</td><td>06</td><td>11</td><td>02</td><td>31</td><td>51</td></tr>
+                    <tr><td>30</td><td>7</td><td>22</td><td>6</td><td>04</td><td>22</td><td>17</td><td>10</td><td>11</td><td>46</td><td>32</td><td>30</td><td>7</td><td>21</td><td>7</td><td>04</td><td>26</td><td>38</td><td>11</td><td>15</td><td>53</td><td>27</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- TAB 5 -->
+        <div class="tab-pane fade" id="tab5">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">AGRAHAYANA</th>
+                        <th colspan="11">PAUSHA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2026 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Aghn.</th>
+                        <th>(ni) Aghn.</th>
+                        <th>Mar.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Paus.</th>
+                        <th>(ni) Paus.</th>
+                        <th>Apr.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>22</td><td>7</td><td>05</td><td>27</td><td>12</td><td>11</td><td>29</td><td>44</td><td>34</td><td>1</td><td>8</td><td>22</td><td>8</td><td>05</td><td>53</td><td>48</td><td>1</td><td>06</td><td>42</td><td>43</td></tr>
+                    <tr><td>2</td><td>9</td><td>23</td><td>7</td><td>06</td><td>27</td><td>47</td><td>0</td><td>14</td><td>04</td><td>11</td><td>2</td><td>9</td><td>23</td><td>8</td><td>06</td><td>54</td><td>53</td><td>1</td><td>21</td><td>46</td><td>18</td></tr>
+                    <tr><td>3</td><td>10</td><td>24</td><td>7</td><td>07</td><td>28</td><td>24</td><td>0</td><td>28</td><td>47</td><td>59</td><td>3</td><td>10</td><td>24</td><td>8</td><td>07</td><td>55</td><td>58</td><td>2</td><td>07</td><td>02</td><td>42</td></tr>
+                    <tr><td>4</td><td>11</td><td>25</td><td>7</td><td>08</td><td>29</td><td>01</td><td>1</td><td>13</td><td>48</td><td>22</td><td>4</td><td>11</td><td>25</td><td>8</td><td>08</td><td>57</td><td>04</td><td>2</td><td>22</td><td>20</td><td>58</td></tr>
+                    <tr><td>5</td><td>12</td><td>26</td><td>7</td><td>09</td><td>29</td><td>41</td><td>1</td><td>28</td><td>55</td><td>32</td><td>5</td><td>12</td><td>26</td><td>8</td><td>09</td><td>58</td><td>10</td><td>3</td><td>07</td><td>30</td><td>12</td></tr>
+                    <tr><td>6</td><td>13</td><td>27</td><td>7</td><td>10</td><td>30</td><td>21</td><td>2</td><td>13</td><td>59</td><td>10</td><td>6</td><td>13</td><td>27</td><td>8</td><td>10</td><td>59</td><td>16</td><td>3</td><td>22</td><td>21</td><td>26</td></tr>
+                    <tr><td>7</td><td>14</td><td>28</td><td>7</td><td>11</td><td>31</td><td>03</td><td>2</td><td>28</td><td>50</td><td>16</td><td>7</td><td>14</td><td>28</td><td>8</td><td>12</td><td>00</td><td>23</td><td>4</td><td>06</td><td>48</td><td>44</td></tr>
+                    <tr><td>8</td><td>15</td><td>29</td><td>7</td><td>12</td><td>31</td><td>47</td><td>3</td><td>13</td><td>22</td><td>32</td><td>8</td><td>15</td><td>29</td><td>8</td><td>13</td><td>01</td><td>31</td><td>4</td><td>20</td><td>49</td><td>25</td></tr>
+                    <tr><td>9</td><td>16</td><td>30</td><td>7</td><td>13</td><td>32</td><td>32</td><td>3</td><td>27</td><td>32</td><td>37</td><td>9</td><td>16</td><td>30</td><td>8</td><td>14</td><td>02</td><td>39</td><td>5</td><td>04</td><td>23</td><td>37</td></tr>
+                    <tr><td></td><td></td><td>Dec.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>10</td><td>17</td><td>31</td><td>8</td><td>15</td><td>03</td><td>47</td><td>5</td><td>17</td><td>33</td><td>24</td></tr>
+                    <tr><td>10</td><td>17</td><td>1</td><td>7</td><td>14</td><td>33</td><td>19</td><td>4</td><td>11</td><td>19</td><td>59</td><td></td><td></td><td>Jan. 2027 A.D.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>11</td><td>18</td><td>2</td><td>7</td><td>15</td><td>34</td><td>08</td><td>4</td><td>24</td><td>46</td><td>00</td><td>11</td><td>18</td><td>1</td><td>8</td><td>16</td><td>04</td><td>56</td><td>6</td><td>00</td><td>22</td><td>00</td></tr>
+                    <tr><td>12</td><td>19</td><td>3</td><td>7</td><td>16</td><td>34</td><td>57</td><td>5</td><td>07</td><td>53</td><td>08</td><td>12</td><td>19</td><td>2</td><td>8</td><td>17</td><td>06</td><td>06</td><td>6</td><td>12</td><td>53</td><td>06</td></tr>
+                    <tr><td>13</td><td>20</td><td>4</td><td>7</td><td>17</td><td>35</td><td>49</td><td>5</td><td>20</td><td>44</td><td>12</td><td>13</td><td>20</td><td>3</td><td>8</td><td>18</td><td>07</td><td>16</td><td>6</td><td>25</td><td>10</td><td>21</td></tr>
+                    <tr><td>14</td><td>21</td><td>5</td><td>7</td><td>18</td><td>36</td><td>41</td><td>6</td><td>03</td><td>21</td><td>52</td><td>14</td><td>21</td><td>4</td><td>8</td><td>19</td><td>08</td><td>26</td><td>7</td><td>07</td><td>17</td><td>04</td></tr>
+                    <tr><td>15</td><td>22</td><td>6</td><td>7</td><td>19</td><td>37</td><td>35</td><td>6</td><td>15</td><td>48</td><td>24</td><td>15</td><td>22</td><td>5</td><td>8</td><td>20</td><td>09</td><td>36</td><td>7</td><td>19</td><td>16</td><td>09</td></tr>
+                    <tr><td>16</td><td>23</td><td>7</td><td>7</td><td>20</td><td>38</td><td>30</td><td>6</td><td>28</td><td>05</td><td>29</td><td>16</td><td>23</td><td>6</td><td>8</td><td>21</td><td>10</td><td>46</td><td>8</td><td>01</td><td>09</td><td>57</td></tr>
+                    <tr><td>17</td><td>24</td><td>8</td><td>7</td><td>21</td><td>39</td><td>26</td><td>7</td><td>10</td><td>14</td><td>25</td><td>17</td><td>24</td><td>7</td><td>8</td><td>22</td><td>11</td><td>56</td><td>8</td><td>13</td><td>00</td><td>30</td></tr>
+                    <tr><td>18</td><td>25</td><td>9</td><td>7</td><td>22</td><td>40</td><td>24</td><td>7</td><td>22</td><td>16</td><td>12</td><td>18</td><td>25</td><td>8</td><td>8</td><td>23</td><td>13</td><td>07</td><td>8</td><td>24</td><td>49</td><td>35</td></tr>
+                    <tr><td>19</td><td>26</td><td>10</td><td>7</td><td>23</td><td>41</td><td>22</td><td>8</td><td>04</td><td>11</td><td>54</td><td>19</td><td>26</td><td>9</td><td>8</td><td>24</td><td>14</td><td>17</td><td>9</td><td>06</td><td>38</td><td>59</td></tr>
+                    <tr><td>20</td><td>27</td><td>11</td><td>7</td><td>24</td><td>42</td><td>21</td><td>8</td><td>16</td><td>02</td><td>50</td><td>20</td><td>27</td><td>10</td><td>8</td><td>25</td><td>15</td><td>27</td><td>9</td><td>18</td><td>30</td><td>38</td></tr>
+                    <tr><td>21</td><td>28</td><td>12</td><td>7</td><td>25</td><td>43</td><td>21</td><td>8</td><td>27</td><td>50</td><td>52</td><td>21</td><td>28</td><td>11</td><td>8</td><td>26</td><td>16</td><td>36</td><td>10</td><td>00</td><td>26</td><td>48</td></tr>
+                    <tr><td>22</td><td>29</td><td>13</td><td>7</td><td>26</td><td>44</td><td>21</td><td>9</td><td>09</td><td>38</td><td>32</td><td>22</td><td>29</td><td>12</td><td>8</td><td>27</td><td>17</td><td>45</td><td>10</td><td>12</td><td>30</td><td>16</td></tr>
+                    <tr><td>23</td><td>30</td><td>14</td><td>7</td><td>27</td><td>45</td><td>23</td><td>9</td><td>21</td><td>29</td><td>08</td><td>23</td><td>30</td><td>13</td><td>8</td><td>28</td><td>18</td><td>54</td><td>10</td><td>24</td><td>44</td><td>15</td></tr>
+                    <tr><td></td><td>(ni) Paush.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Magh.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>24</td><td>1</td><td>15</td><td>7</td><td>28</td><td>46</td><td>24</td><td>10</td><td>03</td><td>26</td><td>43</td><td>24</td><td>1</td><td>14</td><td>8</td><td>29</td><td>20</td><td>02</td><td>11</td><td>07</td><td>12</td><td>27</td></tr>
+                    <tr><td>25</td><td>2</td><td>16</td><td>7</td><td>29</td><td>47</td><td>27</td><td>10</td><td>15</td><td>35</td><td>57</td><td>25</td><td>2</td><td>15</td><td>9</td><td>00</td><td>21</td><td>09</td><td>11</td><td>19</td><td>58</td><td>45</td></tr>
+                    <tr><td>26</td><td>3</td><td>17</td><td>8</td><td>00</td><td>48</td><td>29</td><td>10</td><td>28</td><td>01</td><td>55</td><td>26</td><td>3</td><td>16</td><td>9</td><td>01</td><td>22</td><td>16</td><td>0</td><td>03</td><td>06</td><td>54</td></tr>
+                    <tr><td>27</td><td>4</td><td>18</td><td>8</td><td>01</td><td>49</td><td>33</td><td>11</td><td>10</td><td>49</td><td>42</td><td>27</td><td>4</td><td>17</td><td>9</td><td>02</td><td>23</td><td>22</td><td>0</td><td>16</td><td>39</td><td>58</td></tr>
+                    <tr><td>28</td><td>5</td><td>19</td><td>8</td><td>02</td><td>50</td><td>36</td><td>11</td><td>24</td><td>03</td><td>48</td><td>28</td><td>5</td><td>18</td><td>9</td><td>03</td><td>24</td><td>27</td><td>1</td><td>00</td><td>39</td><td>37</td></tr>
+                    <tr><td>29</td><td>6</td><td>20</td><td>8</td><td>03</td><td>51</td><td>40</td><td>0</td><td>07</td><td>47</td><td>19</td><td>29</td><td>6</td><td>19</td><td>9</td><td>04</td><td>25</td><td>32</td><td>1</td><td>15</td><td>05</td><td>21</td></tr>
+                    <tr><td>30</td><td>7</td><td>21</td><td>8</td><td>04</td><td>52</td><td>44</td><td>0</td><td>22</td><td>01</td><td>05</td><td>30</td><td>7</td><td>20</td><td>9</td><td>05</td><td>26</td><td>35</td><td>1</td><td>29</td><td>53</td><td>53</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- TAB 6 -->
+        <div class="tab-pane fade" id="tab6">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">MAGHA</th>
+                        <th colspan="11">PHALGUNA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2027 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1948 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2027 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Magh.</th>
+                        <th>(ni) Magh.</th>
+                        <th>Mar.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Phgn.</th>
+                        <th>(ni) Phgn.</th>
+                        <th>Apr.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>21</td><td>9</td><td>06</td><td>27</td><td>38</td><td>2</td><td>14</td><td>58</td><td>59</td><td>1</td><td>8</td><td>20</td><td>10</td><td>06</td><td>52</td><td>13</td><td>3</td><td>23</td><td>24</td><td>47</td></tr>
+                    <tr><td>2</td><td>9</td><td>22</td><td>9</td><td>07</td><td>28</td><td>40</td><td>3</td><td>00</td><td>11</td><td>56</td><td>2</td><td>9</td><td>21</td><td>10</td><td>07</td><td>52</td><td>41</td><td>4</td><td>08</td><td>12</td><td>48</td></tr>
+                    <tr><td>3</td><td>10</td><td>23</td><td>9</td><td>08</td><td>29</td><td>41</td><td>3</td><td>15</td><td>22</td><td>45</td><td>3</td><td>10</td><td>22</td><td>10</td><td>08</td><td>53</td><td>07</td><td>4</td><td>22</td><td>48</td><td>11</td></tr>
+                    <tr><td>4</td><td>11</td><td>24</td><td>9</td><td>09</td><td>30</td><td>42</td><td>4</td><td>00</td><td>21</td><td>48</td><td>4</td><td>11</td><td>23</td><td>10</td><td>09</td><td>53</td><td>32</td><td>5</td><td>07</td><td>04</td><td>38</td></tr>
+                    <tr><td>5</td><td>12</td><td>25</td><td>9</td><td>10</td><td>31</td><td>42</td><td>4</td><td>15</td><td>01</td><td>07</td><td>5</td><td>12</td><td>24</td><td>10</td><td>10</td><td>53</td><td>55</td><td>5</td><td>20</td><td>57</td><td>44</td></tr>
+                    <tr><td>6</td><td>13</td><td>26</td><td>9</td><td>11</td><td>32</td><td>41</td><td>4</td><td>29</td><td>15</td><td>28</td><td>6</td><td>13</td><td>25</td><td>10</td><td>11</td><td>54</td><td>17</td><td>6</td><td>04</td><td>25</td><td>28</td></tr>
+                    <tr><td>7</td><td>14</td><td>27</td><td>9</td><td>12</td><td>33</td><td>40</td><td>5</td><td>13</td><td>02</td><td>29</td><td>7</td><td>14</td><td>26</td><td>10</td><td>12</td><td>54</td><td>37</td><td>6</td><td>17</td><td>28</td><td>01</td></tr>
+                    <tr><td>8</td><td>15</td><td>28</td><td>9</td><td>13</td><td>34</td><td>38</td><td>5</td><td>26</td><td>22</td><td>23</td><td>8</td><td>15</td><td>27</td><td>10</td><td>13</td><td>54</td><td>56</td><td>7</td><td>00</td><td>07</td><td>32</td></tr>
+                    <tr><td>9</td><td>16</td><td>29</td><td>9</td><td>14</td><td>35</td><td>36</td><td>6</td><td>09</td><td>17</td><td>22</td><td>9</td><td>16</td><td>28</td><td>10</td><td>14</td><td>55</td><td>13</td><td>7</td><td>12</td><td>27</td><td>30</td></tr>
+                    <tr><td>10</td><td>17</td><td>30</td><td>9</td><td>15</td><td>36</td><td>33</td><td>6</td><td>21</td><td>50</td><td>55</td><td></td><td></td><td>Mar.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>11</td><td>18</td><td>31</td><td>9</td><td>16</td><td>37</td><td>30</td><td>7</td><td>04</td><td>07</td><td>10</td><td>10</td><td>17</td><td>1</td><td>10</td><td>15</td><td>55</td><td>29</td><td>7</td><td>24</td><td>32</td><td>18</td></tr>
+                    <tr><td></td><td></td><td>Feb.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>11</td><td>18</td><td>2</td><td>10</td><td>16</td><td>55</td><td>44</td><td>8</td><td>06</td><td>26</td><td>46</td></tr>
+                    <tr><td>12</td><td>19</td><td>1</td><td>9</td><td>17</td><td>38</td><td>25</td><td>7</td><td>16</td><td>10</td><td>27</td><td>12</td><td>19</td><td>3</td><td>10</td><td>17</td><td>55</td><td>56</td><td>8</td><td>18</td><td>15</td><td>45</td></tr>
+                    <tr><td>13</td><td>20</td><td>2</td><td>9</td><td>18</td><td>39</td><td>20</td><td>7</td><td>28</td><td>04</td><td>59</td><td>13</td><td>20</td><td>4</td><td>10</td><td>18</td><td>56</td><td>08</td><td>9</td><td>00</td><td>03</td><td>54</td></tr>
+                    <tr><td>14</td><td>21</td><td>3</td><td>9</td><td>19</td><td>40</td><td>14</td><td>8</td><td>09</td><td>54</td><td>38</td><td>14</td><td>21</td><td>5</td><td>10</td><td>19</td><td>56</td><td>17</td><td>9</td><td>11</td><td>55</td><td>29</td></tr>
+                    <tr><td>15</td><td>22</td><td>4</td><td>9</td><td>20</td><td>41</td><td>07</td><td>8</td><td>21</td><td>42</td><td>48</td><td>15</td><td>22</td><td>6</td><td>10</td><td>20</td><td>56</td><td>25</td><td>9</td><td>23</td><td>54</td><td>05</td></tr>
+                    <tr><td>16</td><td>23</td><td>5</td><td>9</td><td>21</td><td>41</td><td>59</td><td>9</td><td>03</td><td>32</td><td>23</td><td>16</td><td>23</td><td>7</td><td>10</td><td>21</td><td>56</td><td>32</td><td>10</td><td>06</td><td>02</td><td>38</td></tr>
+                    <tr><td>17</td><td>24</td><td>6</td><td>9</td><td>22</td><td>42</td><td>50</td><td>9</td><td>15</td><td>25</td><td>50</td><td>17</td><td>24</td><td>8</td><td>10</td><td>22</td><td>56</td><td>36</td><td>10</td><td>18</td><td>23</td><td>15</td></tr>
+                    <tr><td>18</td><td>25</td><td>7</td><td>9</td><td>23</td><td>43</td><td>40</td><td>9</td><td>27</td><td>25</td><td>13</td><td>18</td><td>25</td><td>9</td><td>10</td><td>23</td><td>56</td><td>39</td><td>11</td><td>00</td><td>57</td><td>17</td></tr>
+                    <tr><td>19</td><td>26</td><td>8</td><td>9</td><td>24</td><td>44</td><td>29</td><td>10</td><td>09</td><td>32</td><td>22</td><td>19</td><td>26</td><td>10</td><td>10</td><td>24</td><td>56</td><td>40</td><td>11</td><td>13</td><td>45</td><td>16</td></tr>
+                    <tr><td>20</td><td>27</td><td>9</td><td>9</td><td>25</td><td>45</td><td>16</td><td>10</td><td>21</td><td>48</td><td>58</td><td>20</td><td>27</td><td>11</td><td>10</td><td>25</td><td>56</td><td>39</td><td>11</td><td>26</td><td>47</td><td>12</td></tr>
+                    <tr><td>21</td><td>28</td><td>10</td><td>9</td><td>26</td><td>46</td><td>03</td><td>11</td><td>04</td><td>16</td><td>41</td><td>21</td><td>28</td><td>12</td><td>10</td><td>26</td><td>56</td><td>35</td><td>0</td><td>10</td><td>02</td><td>33</td></tr>
+                    <tr><td>22</td><td>29</td><td>11</td><td>9</td><td>27</td><td>46</td><td>47</td><td>11</td><td>16</td><td>57</td><td>19</td><td>22</td><td>29</td><td>13</td><td>10</td><td>27</td><td>56</td><td>30</td><td>0</td><td>23</td><td>30</td><td>37</td></tr>
+                    <tr><td>23</td><td>30</td><td>12</td><td>9</td><td>28</td><td>47</td><td>30</td><td>11</td><td>29</td><td>52</td><td>42</td><td>23</td><td>30</td><td>14</td><td>10</td><td>28</td><td>56</td><td>22</td><td>1</td><td>07</td><td>10</td><td>38</td></tr>
+                    <tr><td></td><td>(ni) Phgn.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Chtr.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    
+                    <tr><td>24</td><td>1</td><td>13</td><td>9</td><td>29</td><td>48</td><td>12</td><td>0</td><td>13</td><td>04</td><td>42</td><td>24</td><td>1</td><td>15</td><td>10</td><td>29</td><td>56</td><td>13</td><td>1</td><td>21</td><td>01</td><td>49</td></tr>
+                    <tr><td>25</td><td>2</td><td>14</td><td>10</td><td>00</td><td>48</td><td>51</td><td>0</td><td>26</td><td>34</td><td>56</td><td>25</td><td>2</td><td>16</td><td>11</td><td>00</td><td>56</td><td>01</td><td>2</td><td>05</td><td>03</td><td>21</td></tr>
+                    <tr><td>26</td><td>3</td><td>15</td><td>10</td><td>01</td><td>49</td><td>29</td><td>1</td><td>10</td><td>24</td><td>26</td><td>26</td><td>3</td><td>17</td><td>11</td><td>01</td><td>55</td><td>46</td><td>2</td><td>19</td><td>14</td><td>12</td></tr>
+                    <tr><td>27</td><td>4</td><td>16</td><td>10</td><td>02</td><td>50</td><td>06</td><td>1</td><td>24</td><td>33</td><td>14</td><td>27</td><td>4</td><td>18</td><td>11</td><td>02</td><td>55</td><td>29</td><td>3</td><td>03</td><td>32</td><td>47</td></tr>
+                    <tr><td>28</td><td>5</td><td>17</td><td>10</td><td>03</td><td>50</td><td>40</td><td>2</td><td>08</td><td>59</td><td>53</td><td>28</td><td>5</td><td>19</td><td>11</td><td>03</td><td>55</td><td>11</td><td>3</td><td>17</td><td>56</td><td>41</td></tr>
+                    <tr><td>29</td><td>6</td><td>18</td><td>10</td><td>04</td><td>51</td><td>13</td><td>2</td><td>23</td><td>41</td><td>05</td><td>29</td><td>6</td><td>20</td><td>11</td><td>04</td><td>54</td><td>49</td><td>4</td><td>02</td><td>22</td><td>30</td></tr>
+                    <tr><td>30</td><td>7</td><td>19</td><td>10</td><td>05</td><td>51</td><td>44</td><td>3</td><td>08</td><td>31</td><td>39</td><td>30</td><td>7</td><td>21</td><td>11</td><td>05</td><td>54</td><td>26</td><td>4</td><td>16</td><td>45</td><td>45</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- TAB 7 -->
+        <div class="tab-pane fade" id="tab7">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th colspan="11">CHAITRA</th>
+                        <th colspan="11">VAISAKHA</th>
+                    </tr>
+                    <tr>
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+
+                        <th colspan = "3">Date</th>
+                        <th colspan = "4">Sun</th>
+                        <th colspan = "4">Moon</th>
+                    </tr>
+                    <tr>
+                        <th>1949 S.E.</th>
+                        <th>5127 K.E.</th>
+                        <th>2027 A.D.</th>
+                        
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+
+                        <th>1949 S.E.</th>
+                        <th>5128 K.E.</th>
+                        <th>2027 A.D.</th>
+
+                        <th colspan = "4"></th>
+                        <th colspan = "4"></th>
+                    </tr>
+                    <tr>
+                        <th>Chtr.</th>
+                        <th>(ni) Chtr.</th>
+                        <th>Mar.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>Vysk.</th>
+                        <th>(ni) Vysk.</th>
+                        <th>Apr.</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+
+                        <th>s</th>
+                        <th>°</th>
+                        <th>′</th>
+                        <th>″</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>8</td><td>22</td><td>11</td><td>06</td><td>54</td><td>01</td><td>5</td><td>01</td><td>01</td><td>21</td><td>1</td><td>8</td><td>21</td><td>0</td><td>06</td><td>26</td><td>14</td><td>6</td><td>07</td><td>13</td><td>25</td></tr>
+                    <tr><td>2</td><td>9</td><td>23</td><td>11</td><td>07</td><td>53</td><td>33</td><td>5</td><td>15</td><td>04</td><td>07</td><td>2</td><td>9</td><td>22</td><td>0</td><td>07</td><td>24</td><td>47</td><td>6</td><td>20</td><td>24</td><td>16</td></tr>
+                    <tr><td>3</td><td>10</td><td>24</td><td>11</td><td>08</td><td>53</td><td>04</td><td>5</td><td>28</td><td>49</td><td>33</td><td>3</td><td>10</td><td>23</td><td>0</td><td>08</td><td>23</td><td>17</td><td>7</td><td>03</td><td>17</td><td>58</td></tr>
+                    <tr><td>4</td><td>11</td><td>25</td><td>11</td><td>09</td><td>52</td><td>32</td><td>6</td><td>12</td><td>14</td><td>30</td><td>4</td><td>11</td><td>24</td><td>0</td><td>09</td><td>21</td><td>45</td><td>7</td><td>15</td><td>54</td><td>10</td></tr>
+                    <tr><td>5</td><td>12</td><td>26</td><td>11</td><td>10</td><td>51</td><td>59</td><td>6</td><td>25</td><td>17</td><td>36</td><td>5</td><td>12</td><td>25</td><td>0</td><td>10</td><td>20</td><td>12</td><td>7</td><td>28</td><td>13</td><td>56</td></tr>
+                    <tr><td>6</td><td>13</td><td>27</td><td>11</td><td>11</td><td>51</td><td>24</td><td>7</td><td>07</td><td>59</td><td>20</td><td>6</td><td>13</td><td>26</td><td>0</td><td>11</td><td>18</td><td>37</td><td>8</td><td>10</td><td>19</td><td>43</td></tr>
+                    <tr><td>7</td><td>14</td><td>28</td><td>11</td><td>12</td><td>50</td><td>47</td><td>7</td><td>20</td><td>21</td><td>52</td><td>7</td><td>14</td><td>27</td><td>0</td><td>12</td><td>17</td><td>01</td><td>8</td><td>22</td><td>15</td><td>09</td></tr>
+                    <tr><td>8</td><td>15</td><td>29</td><td>11</td><td>13</td><td>50</td><td>08</td><td>8</td><td>02</td><td>28</td><td>45</td><td>8</td><td>15</td><td>28</td><td>0</td><td>13</td><td>15</td><td>23</td><td>9</td><td>04</td><td>04</td><td>46</td></tr>
+                    <tr><td>9</td><td>16</td><td>30</td><td>11</td><td>14</td><td>49</td><td>28</td><td>8</td><td>14</td><td>24</td><td>30</td><td>9</td><td>16</td><td>29</td><td>0</td><td>14</td><td>13</td><td>43</td><td>9</td><td>15</td><td>53</td><td>45</td></tr>
+                    <tr><td>10</td><td>17</td><td>31</td><td>11</td><td>15</td><td>48</td><td>45</td><td>8</td><td>26</td><td>14</td><td>12</td><td>10</td><td>17</td><td>30</td><td>0</td><td>15</td><td>12</td><td>02</td><td>9</td><td>27</td><td>47</td><td>33</td></tr>
+                    <tr><td></td><td></td><td>Apr.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>May</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>11</td><td>18</td><td>1</td><td>11</td><td>16</td><td>48</td><td>01</td><td>9</td><td>08</td><td>03</td><td>08</td><td>11</td><td>18</td><td>1</td><td>0</td><td>16</td><td>10</td><td>20</td><td>10</td><td>09</td><td>51</td><td>37</td></tr>
+                    <tr><td>12</td><td>19</td><td>2</td><td>11</td><td>17</td><td>47</td><td>15</td><td>9</td><td>19</td><td>56</td><td>30</td><td>12</td><td>19</td><td>2</td><td>0</td><td>17</td><td>08</td><td>35</td><td>10</td><td>22</td><td>11</td><td>00</td></tr>
+                    <tr><td>13</td><td>20</td><td>3</td><td>11</td><td>18</td><td>46</td><td>28</td><td>10</td><td>01</td><td>59</td><td>06</td><td>13</td><td>20</td><td>3</td><td>0</td><td>18</td><td>06</td><td>50</td><td>11</td><td>04</td><td>49</td><td>53</td></tr>
+                    <tr><td>14</td><td>21</td><td>4</td><td>11</td><td>19</td><td>45</td><td>38</td><td>10</td><td>14</td><td>15</td><td>00</td><td>14</td><td>21</td><td>4</td><td>0</td><td>19</td><td>05</td><td>02</td><td>11</td><td>17</td><td>51</td><td>07</td></tr>
+                    <tr><td>15</td><td>22</td><td>5</td><td>11</td><td>20</td><td>44</td><td>47</td><td>10</td><td>26</td><td>47</td><td>19</td><td>15</td><td>22</td><td>5</td><td>0</td><td>20</td><td>03</td><td>14</td><td>0</td><td>01</td><td>15</td><td>44</td></tr>
+                    <tr><td>16</td><td>23</td><td>6</td><td>11</td><td>21</td><td>43</td><td>54</td><td>11</td><td>09</td><td>37</td><td>51</td><td>16</td><td>23</td><td>6</td><td>0</td><td>21</td><td>01</td><td>23</td><td>0</td><td>15</td><td>02</td><td>35</td></tr>
+                    <tr><td>17</td><td>24</td><td>7</td><td>11</td><td>22</td><td>42</td><td>58</td><td>11</td><td>22</td><td>46</td><td>55</td><td>17</td><td>24</td><td>7</td><td>0</td><td>21</td><td>59</td><td>31</td><td>0</td><td>29</td><td>08</td><td>19</td></tr>
+                    <tr><td>18</td><td>25</td><td>8</td><td>11</td><td>23</td><td>42</td><td>01</td><td>0</td><td>06</td><td>13</td><td>22</td><td>18</td><td>25</td><td>8</td><td>0</td><td>22</td><td>57</td><td>37</td><td>1</td><td>13</td><td>27</td><td>45</td></tr>
+                    <tr><td>19</td><td>26</td><td>9</td><td>11</td><td>24</td><td>41</td><td>02</td><td>0</td><td>19</td><td>54</td><td>45</td><td>19</td><td>26</td><td>9</td><td>0</td><td>23</td><td>55</td><td>41</td><td>1</td><td>27</td><td>54</td><td>43</td></tr>
+                    <tr><td>20</td><td>27</td><td>10</td><td>11</td><td>25</td><td>40</td><td>00</td><td>1</td><td>03</td><td>47</td><td>44</td><td>20</td><td>27</td><td>10</td><td>0</td><td>24</td><td>53</td><td>44</td><td>2</td><td>12</td><td>23</td><td>05</td></tr>
+                    <tr><td>21</td><td>28</td><td>11</td><td>11</td><td>26</td><td>38</td><td>56</td><td>1</td><td>17</td><td>48</td><td>42</td><td>21</td><td>28</td><td>11</td><td>0</td><td>25</td><td>51</td><td>45</td><td>2</td><td>26</td><td>47</td><td>41</td></tr>
+                    <tr><td>22</td><td>29</td><td>12</td><td>11</td><td>27</td><td>37</td><td>50</td><td>2</td><td>01</td><td>54</td><td>18</td><td>22</td><td>29</td><td>12</td><td>0</td><td>26</td><td>49</td><td>44</td><td>3</td><td>11</td><td>04</td><td>52</td></tr>
+                    <tr><td>23</td><td>30</td><td>13</td><td>11</td><td>28</td><td>36</td><td>42</td><td>2</td><td>16</td><td>01</td><td>53</td><td>23</td><td>30</td><td>13</td><td>0</td><td>27</td><td>47</td><td>41</td><td>3</td><td>25</td><td>12</td><td>34</td></tr>
+                    <tr><td></td><td>(ni) Vysk. <br> 5128 K.E.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>24</td><td>31</td><td>14</td><td>0</td><td>28</td><td>45</td><td>36</td><td>4</td><td>09</td><td>09</td><td>57</td></tr>
+                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(ni) Jyst.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>24</td><td>1</td><td>14</td><td>11</td><td>29</td><td>35</td><td>31</td><td>3</td><td>00</td><td>09</td><td>35</td><td>25</td><td>1</td><td>15</td><td>0</td><td>29</td><td>43</td><td>29</td><td>4</td><td>22</td><td>56</td><td>55</td></tr>
+                    <tr><td>25</td><td>2</td><td>15</td><td>0</td><td>00</td><td>34</td><td>18</td><td>3</td><td>14</td><td>16</td><td>11</td><td>26</td><td>2</td><td>16</td><td>1</td><td>00</td><td>41</td><td>21</td><td>5</td><td>06</td><td>33</td><td>35</td></tr>
+                    <tr><td>26</td><td>3</td><td>16</td><td>0</td><td>01</td><td>33</td><td>03</td><td>3</td><td>28</td><td>20</td><td>42</td><td>27</td><td>3</td><td>17</td><td>1</td><td>01</td><td>39</td><td>11</td><td>5</td><td>19</td><td>59</td><td>50</td></tr>
+                    <tr><td>27</td><td>4</td><td>17</td><td>0</td><td>02</td><td>31</td><td>46</td><td>4</td><td>12</td><td>22</td><td>01</td><td>28</td><td>4</td><td>18</td><td>1</td><td>02</td><td>36</td><td>59</td><td>6</td><td>03</td><td>15</td><td>11</td></tr>
+                    <tr><td>28</td><td>5</td><td>18</td><td>0</td><td>03</td><td>30</td><td>26</td><td>4</td><td>26</td><td>18</td><td>29</td><td>29</td><td>5</td><td>19</td><td>1</td><td>03</td><td>34</td><td>45</td><td>6</td><td>16</td><td>18</td><td>51</td></tr>
+                    <tr><td>29</td><td>6</td><td>19</td><td>0</td><td>04</td><td>29</td><td>04</td><td>5</td><td>10</td><td>07</td><td>47</td><td>30</td><td>6</td><td>20</td><td>1</td><td>04</td><td>32</td><td>31</td><td>6</td><td>29</td><td>09</td><td>54</td></tr>
+                    <tr><td>30</td><td>7</td><td>20</td><td>0</td><td>05</td><td>27</td><td>40</td><td>5</td><td>23</td><td>47</td><td>04</td><td>31</td><td>7</td><td>21</td><td>1</td><td>05</td><td>30</td><td>14</td><td>7</td><td>11</td><td>47</td><td>41</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+<footer class="text-light pt-4 pb-3 shadow bg-opacity-75">
+    <div class="container">
+        <div class="row">
+            <!-- Left -->
+            <div class="col-md-6 mb-3">
+                <h6 class="fw-bold text-uppercase">
+                    Rashtriya Panchang
+                </h6>
+                <p class="small opacity-75 mb-0">
+                    <i>PUBLISHED BY</i> <br>
+                    THE DIRECTOR GENERAL OF METEOROLOGY POSITIONAL ASTRONOMYCENTRE <br>
+                    India Meteorological Department ( Ministry of Earth Sciences )
+                </p>
+            </div>
+            <!-- Right -->
+            <div class="col-md-6 text-md-end">
+                <ul class="list-inline mb-2">
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/" class="text-light text-decoration-none small">Home</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/preface" class="text-light text-decoration-none small">Preface</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/contact" class="text-light text-decoration-none small">Contact</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/credits" class="text-light text-decoration-none small">Credits</a>
+                    </li>
+                </ul>
+                <p class="small opacity-50 mb-0">
+                    © Government of India | All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>

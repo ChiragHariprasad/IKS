@@ -1,0 +1,82 @@
+{
+  "benchmark_version": "1.0.0",
+  "window": {
+    "modern_start_date": "2026-03-22",
+    "modern_end_date": "2027-03-21",
+    "modern_span_description": "Full Saka Era 1948 (2026-27 A.D.) within JPL DE440s optimal range",
+    "historical_anchors": ["-3101-02-18", "0499-03-21"]
+  },
+  "locations": [
+    {
+      "location_id": "IMD_Central_Station",
+      "name": "IMD Adopted Central Station (Ujjain Latitude / IST Meridian)",
+      "latitude_deg": 23.183333333333334,
+      "longitude_deg": 82.5,
+      "elevation_m": 0.0,
+      "timezone": "Asia/Kolkata",
+      "utc_offset_hours": 5.5,
+      "coordinate_precision_arcmin": 1.0,
+      "source": "IMD Rashtriya Panchang 1948 SE en/explanation (23°11'N, 82°30'E)"
+    },
+    {
+      "location_id": "Chennai",
+      "name": "Chennai (IMD PAC Table Station)",
+      "latitude_deg": 13.066666666666666,
+      "longitude_deg": 80.25,
+      "elevation_m": 6.0,
+      "timezone": "Asia/Kolkata",
+      "utc_offset_hours": 5.5,
+      "coordinate_precision_arcmin": 1.0,
+      "source": "IMD Rashtriya Panchang 1948 SE en/correction (13°04'N, 80°15'E)"
+    },
+    {
+      "location_id": "Delhi",
+      "name": "Delhi (IMD PAC Table Station)",
+      "latitude_deg": 28.65,
+      "longitude_deg": 77.21666666666667,
+      "elevation_m": 216.0,
+      "timezone": "Asia/Kolkata",
+      "utc_offset_hours": 5.5,
+      "coordinate_precision_arcmin": 1.0,
+      "source": "IMD Rashtriya Panchang 1948 SE en/correction (28°39'N, 77°13'E)"
+    },
+    {
+      "location_id": "Kolkata",
+      "name": "Kolkata (IMD PAC Headquarters)",
+      "latitude_deg": 22.583333333333332,
+      "longitude_deg": 88.38333333333334,
+      "elevation_m": 9.0,
+      "timezone": "Asia/Kolkata",
+      "utc_offset_hours": 5.5,
+      "coordinate_precision_arcmin": 1.0,
+      "source": "IMD Rashtriya Panchang 1948 SE en/correction (22°35'N, 88°23'E)"
+    },
+    {
+      "location_id": "Mumbai",
+      "name": "Mumbai (IMD PAC Table Station)",
+      "latitude_deg": 18.966666666666665,
+      "longitude_deg": 72.83333333333333,
+      "elevation_m": 14.0,
+      "timezone": "Asia/Kolkata",
+      "utc_offset_hours": 5.5,
+      "coordinate_precision_arcmin": 1.0,
+      "source": "IMD Rashtriya Panchang 1948 SE en/correction (18°58'N, 72°50'E)"
+    },
+    {
+      "location_id": "Ujjain_Meridian",
+      "name": "Ujjain / Classical Laṅkā Prime Meridian",
+      "latitude_deg": 23.183333333333334,
+      "longitude_deg": 75.76833333333333,
+      "elevation_m": 491.0,
+      "timezone": "Asia/Kolkata",
+      "utc_offset_hours": 5.5,
+      "coordinate_precision_arcmin": 1.0,
+      "source": "Traditional Siddhāntic meridian (75°46'06'' E)"
+    }
+  ],
+  "partitions": {
+    "A_source_grounded": "data/golden_vectors/imd_1948se_daily.json + imd_1948se_transits.json + primary Siddhāntic anchor checks",
+    "B_cross_engine": "Matched DE440s (Skyfield) vs Astronomy Engine (VSOP87) evaluations + capability alignment",
+    "C_controlled_synthetic": "13 fault-injection mutators + admissible compatibility-graph counterfactual scenarios"
+  }
+}

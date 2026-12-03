@@ -1,0 +1,11 @@
+{
+  "artifact_id": "JPL-DE440S-SPK",
+  "filename": "de440s.bsp",
+  "path": "data/ephemerides/de440s.bsp",
+  "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+  "coverage_note": "JPL DE440 short-span planetary & lunar SPK kernel (~1849-2150)",
+  "citation": "R. S. Park et al., The Astronomical Journal, 161:105, 2021, DOI 10.3847/1538-3881/abd414",
+  "size_bytes": 32726016,
+  "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
+}

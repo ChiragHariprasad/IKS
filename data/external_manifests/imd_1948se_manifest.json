@@ -1,0 +1,117 @@
+{
+  "edition": "Rashtriya Panchang Saka Era 1948 (Kali Era 5126-27, 2026-2027 A.D.)",
+  "publisher": "Positional Astronomy Centre, India Meteorological Department (IMD), Kolkata",
+  "retrieved_at_utc": "2026-12-03T19:16:49.911687+00:00",
+  "central_station": {
+    "lat_deg": 23.183333333333334,
+    "lon_deg": 82.5,
+    "label": "82\u00b030'E, 23\u00b011'N"
+  },
+  "sunrise_convention": "upper limb; horizontal refraction 31' + solar semidiameter 16' = 47' (-0.783333 deg)",
+  "time_basis": "IST (UT + 05:30)",
+  "ayanamsa_1_chaitra_1948se": "24\u00b0 13' 30\"",
+  "pages": {
+    "explanation": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/explanation",
+      "file": "data/external_manifests/imd_1948se_raw/explanation.html",
+      "bytes": 35685,
+      "sha256": "14eaabbb6d2e6b36915ef41f7b987e11bf66c72b653fbd55538bae9423d65d0e"
+    },
+    "correction": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/correction",
+      "file": "data/external_manifests/imd_1948se_raw/correction.html",
+      "bytes": 28638,
+      "sha256": "b79aebd0b0c206cddf2ee052e862e60beb5dda4af33f40e0ad0e237d337f5a1e"
+    },
+    "tables": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/tables",
+      "file": "data/external_manifests/imd_1948se_raw/tables.html",
+      "bytes": 740044,
+      "sha256": "53da8ae54ad85b79a034f77b6676a725869d0b6beb827141593e3e5aa95a85e1"
+    },
+    "transist_rasis": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/transist_rasis",
+      "file": "data/external_manifests/imd_1948se_raw/transist_rasis.html",
+      "bytes": 27461,
+      "sha256": "33cf1a022bb2d3c75324361ed02e268a874129e254b466c6872a3fb801466952"
+    },
+    "longitude_sun": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/longitude_sun",
+      "file": "data/external_manifests/imd_1948se_raw/longitude_sun.html",
+      "bytes": 93593,
+      "sha256": "310b5f7e101392c05074c7127f46e43fcf424b69f672be53c8a18bc866c1b6c6"
+    },
+    "chaitra": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/chaitra",
+      "file": "data/external_manifests/imd_1948se_raw/chaitra.html",
+      "bytes": 215733,
+      "sha256": "0f7e63966dbe2bdac1b57d3ac31dd64ccd2d0f62721b3ab0b24d2334b443ad44"
+    },
+    "vaishaka": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/vaishaka",
+      "file": "data/external_manifests/imd_1948se_raw/vaishaka.html",
+      "bytes": 220835,
+      "sha256": "658d6691cc83d7133c1400982040e1f2ed01895a8fbfbe4a99a5773d6bc5dcb7"
+    },
+    "jyaishtha": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/jyaishtha",
+      "file": "data/external_manifests/imd_1948se_raw/jyaishtha.html",
+      "bytes": 221224,
+      "sha256": "711e47ba7b7a3e8f3a410ea645eb6fc3656de0e4d711057d2e3abb463f98f55b"
+    },
+    "ashadha": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/ashadha",
+      "file": "data/external_manifests/imd_1948se_raw/ashadha.html",
+      "bytes": 221026,
+      "sha256": "ca3133356fa22e6b46854d400138f415c106c4f553ff07210d13c04dfd29dfd0"
+    },
+    "sravana": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/sravana",
+      "file": "data/external_manifests/imd_1948se_raw/sravana.html",
+      "bytes": 220912,
+      "sha256": "cc631c98a7417bd0885249717fef126a235d38e24253e7dd823e12bba2d681ad"
+    },
+    "bhadra": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/bhadra",
+      "file": "data/external_manifests/imd_1948se_raw/bhadra.html",
+      "bytes": 221969,
+      "sha256": "3c68f10b42d376d884f4426fc7c7d6462e1616f15ac1bc9f89466e91ee990105"
+    },
+    "asvina": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/asvina",
+      "file": "data/external_manifests/imd_1948se_raw/asvina.html",
+      "bytes": 214566,
+      "sha256": "c52b8e51520a91e532fa0756cdb180253d16333b19656f8b8069bd9b98faa6ad"
+    },
+    "kartika": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/kartika",
+      "file": "data/external_manifests/imd_1948se_raw/kartika.html",
+      "bytes": 215505,
+      "sha256": "ac139170c6c46273c7405456e7a6fa5c58319478f32d909c21c21e4694b6479a"
+    },
+    "agrahayana": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/agrahayana",
+      "file": "data/external_manifests/imd_1948se_raw/agrahayana.html",
+      "bytes": 214746,
+      "sha256": "6d52865f9a3c91f41bb2c5e0aab09b0afbdaae15a67cb9da37cc16f06317dbcf"
+    },
+    "pausha": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/pausha",
+      "file": "data/external_manifests/imd_1948se_raw/pausha.html",
+      "bytes": 214718,
+      "sha256": "b3521a1e35804c338675069e2dff68890bf5f109d731117b586c94b8c6569544"
+    },
+    "magha": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/magha",
+      "file": "data/external_manifests/imd_1948se_raw/magha.html",
+      "bytes": 214489,
+      "sha256": "e9c52c6aee0c283b4149bf72a38d24c16a3345b2db63dd27ab298d48719d2328"
+    },
+    "phalguna": {
+      "url": "https://packolkata.imd.gov.in/panchang/en/phalguna",
+      "file": "data/external_manifests/imd_1948se_raw/phalguna.html",
+      "bytes": 214304,
+      "sha256": "9dfbef3392be6f3a92c8cbb0715b7e2db51b5e0a679d1e3712716cf6137fd651"
+    }
+  }
+}

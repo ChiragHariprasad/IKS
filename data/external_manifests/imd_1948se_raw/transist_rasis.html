@@ -1,0 +1,386 @@
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://packolkata.imd.gov.in/panchang/assets/css/bootstrap.min.css">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://packolkata.imd.gov.in/panchang/assets/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<!-- FontAwesome Icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rashtriya Panchanga</title>
+    <style>
+        body {
+            background: url(https://packolkata.imd.gov.in/panchang/images/panchang-blog-banner.jpg) no-repeat center center fixed;
+            background-size: cover;
+        }
+        .bg-overlay {
+            background-color: rgba(119, 113, 113, 0.6);
+        }
+        .nav-link {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-link:hover {
+            background-color: rgba(230, 181, 181, 0.2);
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-overlay">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container-fluid">
+            <!-- Logo + Title -->
+            <a class="navbar-brand d-flex align-items-center gap-3" href="https://packolkata.imd.gov.in/panchang/en">
+                <!-- Rounded Logo -->
+                <img src="https://packolkata.imd.gov.in/panchang/images/goi.png"
+                    alt="GOI Logo"
+                    height="75"
+                    class="bg-light rounded-circle shadow-sm">
+                <!-- Text -->
+                <div class="lh-sm">
+                    <div class="fw-bold text-uppercase fs-5">
+                        Rashtriya Panchang
+                    </div>
+
+                    <div class="small text-warning fw-semibold">
+                        Saka Era 1948 · Kali Era 5126–27
+                    </div>
+
+                    <div class="small text-light opacity-75">
+                        (2026 – 2027 A.D.)
+                    </div>
+                </div>
+            </a>
+            <!-- Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse justify-content-end" id="mainMenu">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://packolkata.imd.gov.in/panchang/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://packolkata.imd.gov.in/panchang/en/preface">Preface</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://packolkata.imd.gov.in/panchang/en/contact">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                        href="#"
+                        id="languageDropdown"
+                        role="button"
+                        data-bs-toggle="dropdown">
+                            Language
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/en">English</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/as">Assamese</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/bn">Bengali</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/gu">Gujarati</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/hi">Hindi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/kn">Kannada</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/mr">Marathi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ml">Malayalam</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/or">Odia</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/pa">Punjabi</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/sa">Sanskrit</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ta">Tamil</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/te">Telugu</a></li>
+                            <li><a class="dropdown-item" href="https://packolkata.imd.gov.in/panchang/set-language/ur">Urdu</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+   <!-- Layout -->
+    <div class="container-fluid">
+        <div class="row vh-100">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block text-white shadow
+                        position-sticky top-0
+                        overflow-auto"
+                style="height: calc(100vh - 90px);">
+
+                <div class="p-3">
+                    <ul class="nav flex-column small">
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en" class="nav-link text-white">
+                                Welcome
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/festivals" class="nav-link text-white">
+                                Principal Festivals & Anniversaries
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/explanation" class="nav-link text-white">
+                                Explanation
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/zodiac-movements" class="nav-link text-white">
+                                Movements of Sun & Planets
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/eras" class="nav-link text-white">
+                                Chronological Eras
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/regional-calendars" class="nav-link text-white">
+                                Regional Calendars
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/tithi-nakshatra" class="nav-link text-white">
+                                Tithi, Nakshatra, Yoga, Karana & Rasi
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/astronomical-info" class="nav-link text-white">
+                                Astronomical Information
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/panchang" class="nav-link text-white">
+                                Star Chart & Day-to-Day Panchang
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/tables" class="nav-link text-white">
+                                Sunrise, Sunset, Moonrise & Moonset
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/lagna" class="nav-link text-white">
+                               Begining of Lagnas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/correction" class="nav-link text-white">
+                                Correction table for begining of Lagnas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_sun" class="nav-link text-white">
+                               Nirayana longitudes of Sun & Moon
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_planets" class="nav-link text-white">
+                               Nirayana longitudes of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/longitude_pluto" class="nav-link text-white">
+                               Nirayana longitudes of Uranus, Neptune , Pluto and Rahu (Mean)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/nakshatra_division" class="nav-link text-white">
+                               Nirayana positions of Principal Stars of the 27 Nakshatra Division
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/helical" class="nav-link text-white">
+                               Heliacal Rising and Setting of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/visibility" class="nav-link text-white">
+                               Visibility of planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/transist_rasis" class="nav-link text-white">
+                               Transits of Sun and Planets into Nirayana Rasis
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/transist_nakshatra" class="nav-link text-white">
+                               Transits of Sun and Planets into Nakshatras
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/retrogression" class="nav-link text-white">
+                               Retrogression of Planets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/list_of_eclipses" class="nav-link text-white">
+                               List of Eclipses
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/bija_corrections" class="nav-link text-white">
+                               Nirayana mean longitudes of planets by Bija corrections
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://packolkata.imd.gov.in/panchang/en/gregorian_calendar" class="nav-link text-white">
+                               National Calendar and corresponding dates of Nirayana and Gregorian calendars
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+</body>
+</html>
+<!-- Main Content -->
+<main class="container p-5 col-md-9 col-lg-10 text-white overflow-auto" style="height: calc(100vh - 90px);">
+    <h3 class="text-center mb-4">Transits of Planets into Nirayana Rasis</h3>
+    <h6>(Based on the increasing ayanamsa or fixed initial point)</h6>
+    <table class="table table-bordered table-striped table-hover text-white">
+        <tbody>
+            <tr><td colspan="11"><h5 class = "text-center">Sun</h5></td></tr>
+            <tr><td>Enters</td><td>Mesha</td><td>24</td><td>Chaitra</td><td>1948 S.E.</td><td>(ni)</td><td>01</td><td>Vaisakha</td><td>5127 K.E</td><td>14 Apr 2026</td><td>09:33</td></tr>
+            <tr><td></td><td>Vrisha</td><td>25</td><td>Vaisakha</td><td>,,</td><td>(ni)</td><td>01</td><td>Jyaishtha</td><td>,,</td><td>15 May 2026</td><td>06:22</td></tr>
+            <tr><td></td><td>Mithuna</td><td>25</td><td>Jyaishtha</td><td>,,</td><td>(ni)</td><td>01</td><td>Ashadha</td><td>,,</td><td>15 Jun 2026</td><td>12:53</td></tr>
+            <tr><td></td><td>Karkata</td><td>25</td><td>Ashadha</td><td>,,</td><td>(ni)</td><td>01</td><td>Sravana</td><td>,,</td><td>16 Jul 2026</td><td>23:39</td></tr>
+            <tr><td></td><td>Simha</td><td>26</td><td>Sravana</td><td>,,</td><td>(ni)</td><td>02</td><td>Bhadra</td><td>,,</td><td>17 Aug 2026</td><td>07:59</td></tr>
+            <tr><td></td><td>Kanya</td><td>26</td><td>Bhadra</td><td>,,</td><td>(ni)</td><td>02</td><td>Asvina</td><td>,,</td><td>17 Sep 2026</td><td>07:53</td></tr>
+            <tr><td></td><td>Tula</td><td>25</td><td>Asvina</td><td>,,</td><td>(ni)</td><td>02</td><td>Kartika</td><td>,,</td><td>17 Oct 2026</td><td>19:52</td></tr>
+            <tr><td></td><td>Vrishchika</td><td>25</td><td>Kartika</td><td>,,</td><td>(ni)</td><td>02</td><td>Agrahayana</td><td>,,</td><td>16 Nov 2026</td><td>19:43</td></tr>
+            <tr><td></td><td>Dhanus</td><td>25</td><td>Agrahayana</td><td>,,</td><td>(ni)</td><td>02</td><td>Pausha</td><td>,,</td><td>16 Dec 2026</td><td>10:25</td></tr>
+            <tr><td></td><td>Makara</td><td>24</td><td>Pausha</td><td>,,</td><td>(ni)</td><td>01</td><td>Magha</td><td>,,</td><td>14 Jan 2027</td><td>21:10</td></tr>
+            <tr><td></td><td>Kumbha</td><td>24</td><td>Magha</td><td>,,</td><td>(ni)</td><td>01</td><td>Phalguna</td><td>,,</td><td>13 Feb 2027</td><td>10:09</td></tr>
+            <tr><td></td><td>Mina</td><td>24</td><td>Phalguna</td><td>,,</td><td>(ni)</td><td>01</td><td>Chaitra</td><td>,,</td><td>15 Mar 2027</td><td>07:00</td></tr>
+            <tr><td></td><td>Mesha</td><td>24</td><td>Chaitra</td><td>1949 S.E.</td><td>(ni)</td><td>01</td><td>Vaisakha</td><td>5128 K.E</td><td>14 Apr 2027</td><td>15:28</td></tr>
+         
+            <tr><td colspan="11"><h5 class = "text-center">Mercury</h5></td></tr>
+            <tr><td>Enters</td><td>Mina</td><td>20</td><td>Chaitra</td><td>1948 S.E.</td><td>(ni)</td><td>27</td><td>Chaitra</td><td>5126 K.E.</td><td>10 Apr 2026</td><td>25:16</td></tr>
+            <tr><td></td><td>Mesha</td><td>10</td><td>Vaisakha</td><td>,,</td><td>(ni)</td><td>17</td><td>Vaisakha</td><td>5127 K.E.</td><td>30 Apr 2026</td><td>06:53</td></tr>
+            <tr><td></td><td>Vrisha</td><td>24</td><td>Vaisakha</td><td>,,</td><td>(ni)</td><td>31</td><td>Vaisakha</td><td>,,</td><td>14 May 2026</td><td>24:32</td></tr>
+            <tr><td></td><td>Mithuna</td><td>08</td><td>Jyaishtha</td><td>,,</td><td>(ni)</td><td>15</td><td>Jyaishtha</td><td>,,</td><td>29 May 2026</td><td>11:12</td></tr>
+            <tr><td></td><td>Karkata</td><td>01</td><td>Ashadha</td><td>,,</td><td>(ni)</td><td>08</td><td>Ashadha</td><td>,,</td><td>22 Jun 2026</td><td>15:30</td></tr>
+            <tr><td></td><td>Mithuna (R)</td><td>16</td><td>Ashadha</td><td>,,</td><td>(ni)</td><td>23</td><td>Ashadha</td><td>,,</td><td>07 Jul 2026</td><td>10:46</td></tr>
+            <tr><td></td><td>Karkata</td><td>14</td><td>Sravana</td><td>,,</td><td>(ni)</td><td>21</td><td>Sravana</td><td>,,</td><td>05 Aug 2026</td><td>19:54</td></tr>
+            <tr><td></td><td>Simha</td><td>31</td><td>Sravana</td><td>,,</td><td>(ni)</td><td>07</td><td>Bhadra</td><td>,,</td><td>22 Aug 2026</td><td>19:32</td></tr>
+            <tr><td></td><td>Kanya</td><td>16</td><td>Bhadra</td><td>,,</td><td>(ni)</td><td>23</td><td>Bhadra</td><td>,,</td><td>07 Sep 2026</td><td>13:33</td></tr>
+            <tr><td></td><td>Tula</td><td>04</td><td>Asvina</td><td>,,</td><td>(ni)</td><td>11</td><td>Asvina</td><td>,,</td><td>26 Sep 2026</td><td>12:39</td></tr>
+            <tr><td></td><td>Vrishchika</td><td>11</td><td>Agrahayana</td><td>,,</td><td>(ni)</td><td>18</td><td>Agrahayana</td><td>,,</td><td>02 Dec 2026</td><td>17:28</td></tr>
+            <tr><td></td><td>Dhanus</td><td>01</td><td>Pausha</td><td>,,</td><td>(ni)</td><td>08</td><td>Pausha</td><td>,,</td><td>22 Dec 2026</td><td>07:40</td></tr>
+            <tr><td></td><td>Makara</td><td>19</td><td>Pausha</td><td>,,</td><td>(ni)</td><td>26</td><td>Pausha</td><td>,,</td><td>09 Jan 2027</td><td>24:37</td></tr>
+            <tr><td></td><td>Kumbha</td><td>07</td><td>Magha</td><td>,,</td><td>(ni)</td><td>14</td><td>Magha</td><td>,,</td><td>27 Jan 2027</td><td>27:34</td></tr>
+            <tr><td></td><td>Makara (R)</td><td>04</td><td>Phalguna</td><td>,,</td><td>(ni)</td><td>11</td><td>Phalguna</td><td>,,</td><td>23 Feb 2027</td><td>28:41</td></tr>
+            <tr><td></td><td>Kumbha</td><td>20</td><td>Phalguna</td><td>,,</td><td>(ni)</td><td>27</td><td>Phalguna</td><td>,,</td><td>11 Mar 2027</td><td>29:07</td></tr>
+            <tr><td></td><td>Mina</td><td>15</td><td>Chaitra</td><td>1949 S.E.</td><td>(ni)</td><td>22</td><td>Chaitra</td><td>,,</td><td>05 Apr 2027</td><td>16:16</td></tr>
+            
+            <tr><td colspan="11"><h5 class = "text-center">Venus</h5></td></tr>
+            <tr><td>Enters</td><td>Mesha</td><td>04</td><td>Chaitra</td><td>1948 S.E</td><td>(ni)</td><td>11</td><td>Chaitra</td><td>5126 K.E</td><td>25 Mar 2026</td><td>29:09</td></tr>
+            <tr><td></td><td>Vrisha</td><td>29</td><td>Chaitra</td><td>,,</td><td>(ni)</td><td>06</td><td>Vaisakha</td><td>5127 K.E</td><td>19 Apr</td><td>15:47</td></tr>
+            <tr><td></td><td>Mithuna</td><td>24</td><td>Vaisakha</td><td>,,</td><td>(ni)</td><td>31</td><td>Vaisakha</td><td>,,</td><td>14 May</td><td>10:54</td></tr>
+            <tr><td></td><td>Karkata</td><td>18</td><td>Jyaishtha</td><td>,,</td><td>(ni)</td><td>25</td><td>Jyaishtha</td><td>,,</td><td>08 Jun</td><td>17:43</td></tr>
+            <tr><td></td><td>Simha</td><td>13</td><td>Ashadha</td><td>,,</td><td>(ni)</td><td>20</td><td>Ashadha</td><td>,,</td><td>04 Jul</td><td>19:14</td></tr>
+            <tr><td></td><td>Kanya</td><td>10</td><td>Sravana</td><td>,,</td><td>(ni)</td><td>17</td><td>Sravana</td><td>,,</td><td>01 Aug</td><td>09:28</td></tr>
+            <tr><td></td><td>Tula</td><td>11</td><td>Bhadra</td><td>,,</td><td>(ni)</td><td>18</td><td>Bhadra</td><td>,,</td><td>02 Sep</td><td>13:45</td></tr>
+            <tr><td></td><td>Kanya (R)</td><td>14</td><td>Kartika</td><td>,,</td><td>(ni)</td><td>21</td><td>Kartika</td><td>,,</td><td>05 Nov</td><td>25:05</td></tr>
+            <tr><td></td><td>Tula</td><td>01</td><td>Agrahayana</td><td>,,</td><td>(ni)</td><td>08</td><td>Agrahayana</td><td>,,</td><td>22 Nov</td><td>17:21</td></tr>
+            <tr><td></td><td>Vrishchika</td><td>11</td><td>Pausha</td><td>,,</td><td>(ni)</td><td>18</td><td>Pausha</td><td>,,</td><td>01 Jan 2027</td><td>23:23</td></tr>
+            <tr><td></td><td>Dhanus</td><td>09</td><td>Magha</td><td>,,</td><td>(ni)</td><td>16</td><td>Magha</td><td>,,</td><td>29 Jan</td><td>18:42</td></tr>
+            <tr><td></td><td>Makara</td><td>05</td><td>Phalguna</td><td>,,</td><td>(ni)</td><td>12</td><td>Phalguna</td><td>,,</td><td>24 Feb</td><td>15:16</td></tr>
+            <tr><td></td><td>Kumbha</td><td>30</td><td>Phalguna</td><td>,,</td><td>(ni)</td><td>07</td><td>Chaitra</td><td>,,</td><td>21 Mar</td><td>18:52</td></tr>
+            <tr><td></td><td>Mina</td><td>25</td><td>Chaitra</td><td>1949 S.E</td><td>(ni)</td><td>02</td><td>Vaisakha</td><td>5128 K.E</td><td>15 Apr</td><td>15:21</td></tr>
+
+            <tr><td colspan="11"><h5 class = "text-center">Mars</h5></td></tr>
+            <tr><td>Enters</td><td>Mina</td><td>12</td><td>Chaitra</td><td>1948 S.E</td><td>(ni)</td><td>19</td><td>Chaitra</td><td>5126 K.E</td><td>02 Apr 2026</td><td>15:30</td></tr>
+            <tr><td></td><td>Mesha</td><td>21</td><td>Vaisakha</td><td>,,</td><td>(ni)</td><td>28</td><td>Vaisakha</td><td>5127 K.E</td><td>11 May</td><td>12:39</td></tr>
+            <tr><td></td><td>Vrisha</td><td>30</td><td>Jyaishtha</td><td>,,</td><td>(ni)</td><td>06</td><td>Ashadha</td><td>,,</td><td>20 Jun</td><td>24:00</td></tr>
+            <tr><td></td><td>Mithuna</td><td>11</td><td>Sravana</td><td>,,</td><td>(ni)</td><td>18</td><td>Sravana</td><td>,,</td><td>02 Aug</td><td>22:52</td></tr>
+            <tr><td></td><td>Karkata</td><td>27</td><td>Bhadra</td><td>,,</td><td>(ni)</td><td>03</td><td>Asvina</td><td>,,</td><td>18 Sep</td><td>16:36</td></tr>
+            <tr><td></td><td>Simha</td><td>21</td><td>Kartika</td><td>,,</td><td>(ni)</td><td>28</td><td>Kartika</td><td>,,</td><td>12 Nov</td><td>20:19</td></tr>
+            <tr><td></td><td>Karkata (R)</td><td>18</td><td>Phalguna</td><td>,,</td><td>(ni)</td><td>25</td><td>Phalguna</td><td>,,</td><td>09 Mar 2027</td><td>24:14</td></tr>
+
+            <tr><td colspan="11"><h5 class = "text-center">Jupiter</h5></td></tr>
+            <tr><td>Enters</td><td>Karkata</td><td>11</td><td>Jyaishtha</td><td>1948 S.E</td><td>(ni)</td><td>18</td><td>Jyaishtha</td><td>5127 K.E</td><td>25 Jun 2026</td><td>25:50</td></tr>
+            <tr><td></td><td>Simha</td><td>09</td><td>Kartika</td><td>,,</td><td>(ni)</td><td>16</td><td>Kartika</td><td>5127 K.E</td><td>31 Oct</td><td>12:02</td></tr>
+            <tr><td></td><td>Karkata (R)</td><td>04</td><td>Magha</td><td>,,</td><td>(ni)</td><td>11</td><td>Magha</td><td>,,</td><td>24 Jan 2027</td><td>25:32</td></tr>
+
+            <tr><td colspan="11"><h5 class = "text-center">Saturn</h5></td></tr>
+            <tr><td colspan="11" class = "text-center">Remains in Mina in 1948 S.E.</td></tr>
+
+            <tr><td colspan="11"><h5 class = "text-center">Uranus</h5></td></tr>
+            <tr><td colspan="11" class = "text-center">Remains in Vrisha in 1948 S.E.</td></tr>
+
+            <tr><td colspan="11"><h5 class = "text-center">Neptune</h5></td></tr>
+            <tr><td colspan="11" class = "text-center">Remains in Mina in 1948 S.E.</td></tr>
+
+            <tr><td colspan="11"><h5 class = "text-center">Pluto</h5></td></tr>
+            <tr><td colspan="11" class = "text-center">Remains in Makara in 1948 S.E.</td></tr>
+        </tbody>
+    </table>
+    <h3 class="text-center mb-4">Transits of nodes of Moon into Nirayana Rasis</h3>
+    <h6 class="text-center">(Based on the increasing ayanamsa or fixed initial point)</h6>
+    <table class="table table-bordered table-striped table-hover text-white">
+        <tr><td colspan="11"><h5 class="text-center">Rahu (True)</h5></td></tr>
+        <tr><td>Makara (R)</td><td>04</td><td>Agrahayana</td><td>1948 S.E</td><td>(ni)</td><td>11</td><td>Agrahayana</td><td>5127 K.E</td><td>25</td><td>Nov. 2026</td><td>17 40</td></tr>
+        <tr><td colspan="11"><h5 class="text-center">Ketu (True)</h5></td></tr>
+        <tr><td>Karkata (R)</td><td>04</td><td>Agrahayana</td><td>1948 S.E</td><td>(ni)</td><td>11</td><td>Agrahayana</td><td>5127 K.E</td><td>25</td><td>Nov. 2026</td><td>17 40</td></tr>
+        <tr><td colspan="11"><h5 class="text-center">Rahu (Mean)</h5></td></tr>
+        <tr><td>Makara (R)</td><td>14</td><td>Agrahayana</td><td>1948 S.E</td><td>(ni)</td><td>21</td><td>Agrahayana</td><td>5127 K.E</td><td>05</td><td>Dec. 2026</td><td>22 32</td></tr>
+        <tr><td colspan="11"><h5 class="text-center">Ketu (Mean)</h5></td></tr>
+        <tr><td>Karkata (R)</td><td>14</td><td>Agrahayana</td><td>1948 S.E</td><td>(ni)</td><td>21</td><td>Agrahayana</td><td>5127 K.E</td><td>05</td><td>Dec. 2026</td><td>22 32</td></tr>
+    </table>
+</main>
+</div>
+<footer class="text-light pt-4 pb-3 shadow bg-opacity-75">
+    <div class="container">
+        <div class="row">
+            <!-- Left -->
+            <div class="col-md-6 mb-3">
+                <h6 class="fw-bold text-uppercase">
+                    Rashtriya Panchang
+                </h6>
+                <p class="small opacity-75 mb-0">
+                    <i>PUBLISHED BY</i> <br>
+                    THE DIRECTOR GENERAL OF METEOROLOGY POSITIONAL ASTRONOMYCENTRE <br>
+                    India Meteorological Department ( Ministry of Earth Sciences )
+                </p>
+            </div>
+            <!-- Right -->
+            <div class="col-md-6 text-md-end">
+                <ul class="list-inline mb-2">
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/" class="text-light text-decoration-none small">Home</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/preface" class="text-light text-decoration-none small">Preface</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/contact" class="text-light text-decoration-none small">Contact</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://packolkata.imd.gov.in/panchang/en/credits" class="text-light text-decoration-none small">Credits</a>
+                    </li>
+                </ul>
+                <p class="small opacity-50 mb-0">
+                    © Government of India | All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>

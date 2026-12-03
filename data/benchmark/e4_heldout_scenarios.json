@@ -1,6 +1,6 @@
 {
   "benchmark_id": "E4_HELDOUT_EXTERNAL_V2",
-  "description": "Independent held-out 20-cluster x 4-date (n=80) multi-factor, non-additive interaction, cross-bundle, and source-incomplete attribution scenarios strictly external to compatibility_graph.yaml.",
+  "description": "Out-of-graph held-out 20-cluster x 4-date (n=80) author-constructed multi-factor, non-additive interaction, cross-bundle, and source-incomplete attribution scenarios excluded from compatibility_graph.yaml (Level-1 exclusion).",
   "anchor_dates_iso": [
     "2026-04-28",
     "2026-07-19",

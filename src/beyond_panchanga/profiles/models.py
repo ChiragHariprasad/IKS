@@ -53,6 +53,7 @@ class ProfileField(BaseModel, Generic[T]):
     factor_group: FactorGroup
     notes: str = ""
     interval_bounds: tuple[float, float] | None = None
+    discrete_variants: list[float | str] | None = None
 
     def as_fraction(self) -> Fraction | None:
         if self.value is None:

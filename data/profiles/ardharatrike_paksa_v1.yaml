@@ -1,15 +1,16 @@
 profile_id: ardharatrike_paksa_v1
 version: "1.0.0"
-tradition_label: "Ārdharātrika-pakṣa (Midnight Ārya Tradition / Khaṇḍakhādyaka)"
+tradition_label: "Ārdharātrika-pakṣa (Midnight Tradition / Khaṇḍakhādyaka & Mahābhāskarīya Ch. 7)"
 profile_type: historical_extensibility
 status: complete_with_commentary
 source_bundle:
-  - SRC-ARY-CLARK1930
+  - SRC-KKH-CHATTERJEE1970
+  - SRC-MBH-SHUKLA1960
   - SRC-CMP-2024
 valid_year_range: [-3101, 2500]
 default_engine: siddhanta_exact
 coupled_parameter_bundle_id: bundle_ardharatrike_1577917800
-notes: "Third historical profile added in Experiment E6 to measure extensibility. Shares Moon apogee/node revs with Ārya-pakṣa, adds +300 civil days and midnight epoch."
+notes: "Third historical profile grounded in Khaṇḍakhādyaka Ch. 1 (Brahmagupta, Chatterjee 1970) and Mahābhāskarīya Ch. 7 (Bhāskara I, Shukla 1960). Shares Moon apogee/node with Ārya-pakṣa, adds +300 civil days and midnight epoch."
 
 epoch:
   epoch_name: "Kaliyuga Start (Midnight at Laṅkā, 17/18 Feb 3102 BCE Julian)"
@@ -19,25 +20,25 @@ epoch:
   time_scale: { value: "LMT_Lanka", unit: "time_scale", source_representation: "LMT at Laṅkā", evidence_ids: [EV-ARD-01], status: documented, factor_group: T_time_scale_and_frame }
   initial_sun_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
   initial_moon_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
-  initial_moon_apogee_deg: { value: 90.0, unit: "deg", source_representation: "90°", evidence_ids: [EV-ARY-06], status: documented, factor_group: EK_epoch_and_parameters }
-  initial_moon_node_deg: { value: 180.0, unit: "deg", source_representation: "180°", evidence_ids: [EV-ARY-06], status: documented, factor_group: EK_epoch_and_parameters }
+  initial_moon_apogee_deg: { value: 90.0, unit: "deg", source_representation: "90°", evidence_ids: [EV-ARD-02], status: documented, factor_group: EK_epoch_and_parameters }
+  initial_moon_node_deg: { value: 180.0, unit: "deg", source_representation: "180°", evidence_ids: [EV-ARD-02], status: documented, factor_group: EK_epoch_and_parameters }
 
 constants:
   canonical_period_years: { value: 4320000, unit: "years", source_representation: "4,320,000 years", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
-  civil_days_in_period: { value: 1577917800, unit: "days", source_representation: "1,577,917,800 (+300 sāvana days vs Ārya, Brahmagupta XI.5)", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
-  sun_revolutions: { value: 4320000, unit: "rev/mahayuga", source_representation: "4,320,000", evidence_ids: [EV-ARY-01], status: documented, factor_group: EK_epoch_and_parameters }
-  moon_revolutions: { value: 57753336, unit: "rev/mahayuga", source_representation: "57,753,336", evidence_ids: [EV-ARY-02], status: documented, factor_group: EK_epoch_and_parameters }
-  moon_apogee_revolutions: { value: 488219, unit: "rev/mahayuga", source_representation: "488,219", evidence_ids: [EV-ARY-04], status: documented, factor_group: EK_epoch_and_parameters }
-  moon_node_revolutions: { value: -232226, unit: "rev/mahayuga", source_representation: "-232,226", evidence_ids: [EV-ARY-05], status: documented, factor_group: EK_epoch_and_parameters }
+  civil_days_in_period: { value: 1577917800, unit: "days", source_representation: "1,577,917,800 (+300 sāvana days vs Ārya, KKh Ch. 1 & MBh Ch. 7)", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
+  sun_revolutions: { value: 4320000, unit: "rev/mahayuga", source_representation: "4,320,000", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
+  moon_revolutions: { value: 57753336, unit: "rev/mahayuga", source_representation: "57,753,336", evidence_ids: [EV-ARD-01], status: documented, factor_group: EK_epoch_and_parameters }
+  moon_apogee_revolutions: { value: 488219, unit: "rev/mahayuga", source_representation: "488,219", evidence_ids: [EV-ARD-02], status: documented, factor_group: EK_epoch_and_parameters }
+  moon_node_revolutions: { value: -232226, unit: "rev/mahayuga", source_representation: "-232,226", evidence_ids: [EV-ARD-02], status: documented, factor_group: EK_epoch_and_parameters }
 
 manda:
-  correction_formula_type: { value: "aryabhata_constant_epicycle", unit: "algorithm", source_representation: "Constant manda epicycle", evidence_ids: [EV-ARY-08], status: documented, factor_group: C_correction_formulae }
-  sun_apogee_deg: { value: 80.0, unit: "deg", source_representation: "80° (Khaṇḍakhādyaka / Ārdharātrika value)", evidence_ids: [EV-ARD-01], status: documented, factor_group: C_correction_formulae }
-  sun_apogee_rev_per_kalpa: { value: 0, unit: "rev/kalpa", source_representation: "0", evidence_ids: [EV-ARY-07], status: documented, factor_group: C_correction_formulae }
-  sun_epicycle_even_deg: { value: 14.0, unit: "deg", source_representation: "14° (Ārdharātrika solar epicycle)", evidence_ids: [EV-ARD-01], status: documented, factor_group: C_correction_formulae }
-  sun_epicycle_odd_deg: { value: 14.0, unit: "deg", source_representation: "14°", evidence_ids: [EV-ARD-01], status: documented, factor_group: C_correction_formulae }
-  moon_epicycle_even_deg: { value: 31.0, unit: "deg", source_representation: "31° (Ārdharātrika lunar epicycle)", evidence_ids: [EV-ARD-01], status: documented, factor_group: C_correction_formulae }
-  moon_epicycle_odd_deg: { value: 31.0, unit: "deg", source_representation: "31°", evidence_ids: [EV-ARD-01], status: documented, factor_group: C_correction_formulae }
+  correction_formula_type: { value: "aryabhata_constant_epicycle", unit: "algorithm", source_representation: "Constant manda epicycle (KKh Ch. 1 / MBh Ch. 7)", evidence_ids: [EV-ARD-04], status: documented, factor_group: C_correction_formulae }
+  sun_apogee_deg: { value: 80.0, unit: "deg", source_representation: "80° (KKh I.13; cf. Uttara-KKh IV.4 = 77°)", evidence_ids: [EV-ARD-03], status: disputed, factor_group: C_correction_formulae, discrete_variants: [80.0, 77.0], notes: "Two discrete textual readings: KKh I.13 (80°) vs Uttara-KKh IV.4 (77°)." }
+  sun_apogee_rev_per_kalpa: { value: 0, unit: "rev/kalpa", source_representation: "0", evidence_ids: [EV-ARD-03], status: documented, factor_group: C_correction_formulae }
+  sun_epicycle_even_deg: { value: 14.0, unit: "deg", source_representation: "14° (KKh Ch. 1 / MBh Ch. 7 solar epicycle)", evidence_ids: [EV-ARD-04], status: documented, factor_group: C_correction_formulae }
+  sun_epicycle_odd_deg: { value: 14.0, unit: "deg", source_representation: "14° (constant)", evidence_ids: [EV-ARD-04], status: documented, factor_group: C_correction_formulae }
+  moon_epicycle_even_deg: { value: 31.0, unit: "deg", source_representation: "31° (KKh Ch. 1 / MBh Ch. 7 lunar epicycle)", evidence_ids: [EV-ARD-04], status: documented, factor_group: C_correction_formulae }
+  moon_epicycle_odd_deg: { value: 31.0, unit: "deg", source_representation: "31° (constant)", evidence_ids: [EV-ARD-04], status: documented, factor_group: C_correction_formulae }
   sine_method: { value: "continuous_trig", unit: "method", source_representation: "Continuous trig", evidence_ids: [EV-ARY-08], status: inferred, factor_group: C_correction_formulae }
 
 sidereal:

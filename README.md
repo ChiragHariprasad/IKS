@@ -1,0 +1,42 @@
+# Beyond Panchanga Calculation
+
+**A Variant-Aware, Source-Grounded Framework for Reproducible Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars**
+
+> *Core Principle:* A difference between two Indian calendrical outputs is a question to investigate, not a defect to assume.
+
+## Overview
+
+This repository houses the computational framework, source-grounded profile registry, W3C PROV evidence ledger, verification suite, compatibility-constrained discrepancy attribution engine, uncertainty/sensitivity analyzer, reproducible benchmark scripts (`E1`–`E7`), FastAPI research API, React/TypeScript Research Workbench UI, and *IEEE Access* manuscript sources.
+
+## Architectural Separation
+
+1. **Source & Evidence Layer (`research/source_register/`):** Primary text passages, critical editions, translations, IMD PAC data, and W3C PROV-DM evidence assertions.
+2. **Profile Registry (`src/beyond_panchanga/profiles/`, `data/profiles/`):** Immutable versioned JSON/YAML profile specifications with typed units, sexagesimal/rational source representations, explicit `documented | inferred | experimental_assumption | unresolved | disputed` status, and compatibility graphs.
+3. **Engine Layer (`src/beyond_panchanga/astronomy/`, `time/`, `coordinates/`):** Independent execution backends (`siddhanta_exact`, `skyfield_de440s`, `astronomy_engine_vsop`) exposing capability matrices (`supported`, `unsupported`, `unknown`).
+4. **Event & Calendar Layers (`src/beyond_panchanga/events/`, `calendar/`):** Strictly separated astronomical event solving (unwrapped phase root-finding with Brent diagnostics) and profile-specific critical-instant civil day / lunar month assignments.
+5. **Verification, Attribution & Uncertainty (`verification/`, `attribution/`, `uncertainty/`):** Hybrid golden/property/metamorphic/differential/fault-injection testing, compatibility-constrained graph/path discrepancy attribution, and non-conflated GUM/interval/scenario sensitivity analysis.
+6. **Research Workbench UI (`frontend/`):** 12-route analytical workbench tracing every table, chart, and claim back to immutable run manifests and source evidence.
+
+## Quickstart
+
+```bash
+# 1. Sync pinned Python 3.12 environment
+uv sync --python 3.12
+
+# 2. Acquire and SHA-256 verify JPL de440s.bsp and IMD Rashtriya Panchang 1948 SE pages
+uv run python scripts/acquire_references.py
+
+# 3. Run unit, property, metamorphic, golden, differential, and mutation test suites
+uv run pytest
+
+# 4. Run reproducible experiment suite E1-E7 (generates results/raw, results/processed, tables, figures)
+uv run python scripts/run_all_experiments.py
+
+# 5. Start API backend + Research Workbench UI
+uv run uvicorn beyond_panchanga.api.app:app --reload --port 8000
+cd frontend && npm install && npm run dev
+```
+
+## License & Baseline Isolation Notice
+
+This codebase is MIT-licensed. External GPL/AGPL repositories (`VedicDateTime`, `webresh/drik-panchanga`, `surendrajat/panchang`, `jyotisham/jyotisha` via `pyswisseph`) were audited strictly for documentation, capability matrices, dependencies, and published validation scope; no GPL/AGPL or Swiss Ephemeris source code is copied or linked into `src/beyond_panchanga/`.

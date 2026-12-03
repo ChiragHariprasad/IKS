@@ -1,0 +1,22 @@
+# Ephemeris binaries (acquired reproducibly via scripts/acquire_references.py + verified by SHA-256 manifest)
+data/ephemerides/*.bsp
+data/ephemerides/*.tls
+data/ephemerides/*.tpc
+
+# Runtime databases, large generated caches, build outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ruff_cache/
+node_modules/
+frontend/dist/
+results/raw/*.parquet
+results/raw/runs.sqlite*
+results/raw/jobs.sqlite*
+frontend/tsconfig.tsbuildinfo
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out

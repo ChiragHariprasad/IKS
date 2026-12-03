@@ -18,6 +18,7 @@ UncertaintyClass = Literal[
     "numerical_tolerance",
     "input_uncertainty_gum",
     "parameter_interval",
+    "discrete_textual_variant",
     "boundary_instability_scenario",
     "discrete_convention_scenario",
 ]
@@ -26,12 +27,24 @@ UncertaintyClass = Literal[
 class UncertaintyEstimate(BaseModel):
     case_id: str
     uncertainty_class: UncertaintyClass
-    epistemic_type: Literal["numerical_bound", "probabilistic_gum", "deterministic_interval", "scenario_only"]
+    epistemic_type: Literal[
+        "numerical_bound",
+        "probabilistic_gum",
+        "deterministic_interval",
+        "discrete_textual_variant",
+        "scenario_only",
+    ]
     quantity: str
     nominal_value: float
     lower_bound: float
     upper_bound: float
     half_width_seconds: float
+    jacobian_lat_sec_per_arcmin: float | None = None
+    jacobian_lon_sec_per_arcmin: float | None = None
+    mc_sigma_seconds: float | None = None
+    mc_q025_seconds: float | None = None
+    mc_q975_seconds: float | None = None
+    date_iso: str | None = None
     notes: str
     evidence_or_assumption: str
 
@@ -95,31 +108,101 @@ def sunrise_coordinate_gum_sensitivity(
     day: int,
     location: Location,
     coord_sigma_arcmin: float | None = None,
+    distribution: Literal["rectangular_halfwidth", "gaussian_sigma"] = "rectangular_halfwidth",
+    mc_samples: int = 0,
+    seed: int = 20261204,
 ) -> UncertaintyEstimate:
-    """Class 2: Input uncertainty via implicit differentiation & GUM propagation for location precision."""
-    sigma_arcmin = coord_sigma_arcmin if coord_sigma_arcmin is not None else location.coordinate_precision_arcmin
-    sigma_deg = sigma_arcmin / 60.0
+    """Class 2: Parametric coordinate-sensitivity propagation via GUM (JCGM 100:2008) & JCGM 101 MC.
+
+    Station coordinates carry no official error bar; +/-1' represents an explicit parametric half-width
+    scenario. Under a rectangular half-width +/-a, standard uncertainty is u = a / sqrt(3). Under a
+    Gaussian sigma assumption, u = a. Central finite differences compute J = [dt/dphi, dt/dlambda].
+    """
+    half_width_arcmin = coord_sigma_arcmin if coord_sigma_arcmin is not None else location.coordinate_precision_arcmin
+    h_arcmin = 0.25
+    h_deg = h_arcmin / 60.0
     r0, _ = find_local_sunrise_sunset(engine, profile, year, month, day, location)
 
-    loc_lat = location.model_copy(update={"latitude_deg": location.latitude_deg + sigma_deg})
-    loc_lon = location.model_copy(update={"longitude_deg": location.longitude_deg + sigma_deg})
-    r_lat, _ = find_local_sunrise_sunset(engine, profile, year, month, day, loc_lat)
-    r_lon, _ = find_local_sunrise_sunset(engine, profile, year, month, day, loc_lon)
+    r_lat_p, _ = find_local_sunrise_sunset(
+        engine, profile, year, month, day, location.model_copy(update={"latitude_deg": location.latitude_deg + h_deg})
+    )
+    r_lat_m, _ = find_local_sunrise_sunset(
+        engine, profile, year, month, day, location.model_copy(update={"latitude_deg": location.latitude_deg - h_deg})
+    )
+    r_lon_p, _ = find_local_sunrise_sunset(
+        engine, profile, year, month, day, location.model_copy(update={"longitude_deg": location.longitude_deg + h_deg})
+    )
+    r_lon_m, _ = find_local_sunrise_sunset(
+        engine, profile, year, month, day, location.model_copy(update={"longitude_deg": location.longitude_deg - h_deg})
+    )
 
-    dt_dlat = (r_lat.jd_ut - r0.jd_ut) * 86400.0  # already multiplied by sigma_deg
-    dt_dlon = (r_lon.jd_ut - r0.jd_ut) * 86400.0
-    combined_sigma_s = math.sqrt(dt_dlat**2 + dt_dlon**2)
+    j_lat = ((r_lat_p.jd_ut - r_lat_m.jd_ut) * 86400.0) / (2.0 * h_arcmin)
+    j_lon = ((r_lon_p.jd_ut - r_lon_m.jd_ut) * 86400.0) / (2.0 * h_arcmin)
+
+    if distribution == "rectangular_halfwidth":
+        u_coord = half_width_arcmin / math.sqrt(3.0)
+        dist_desc = f"Type-B rectangular U(-{half_width_arcmin:.2f}', +{half_width_arcmin:.2f}'), u=a/sqrt(3)={u_coord:.4f}'"
+    else:
+        u_coord = half_width_arcmin
+        dist_desc = f"Parametric Gaussian N(0, ({half_width_arcmin:.2f}')^2)"
+
+    # J Sigma J^T under independent coordinate errors: Sigma = diag(u_coord^2, u_coord^2)
+    combined_sigma_s = math.sqrt((j_lat * u_coord) ** 2 + (j_lon * u_coord) ** 2)
+    if distribution == "rectangular_halfwidth":
+        # Convolution of nearly-rectangular longitudinal dominance gives 95% ~ +/- (0.95 * |j_lon|*a + |j_lat|*a_eff)
+        # Keep exact 1.96 * u_c normal approximation AND override with MC quantiles when mc_samples > 0
+        lo_b, hi_b = -1.96 * combined_sigma_s, 1.96 * combined_sigma_s
+    else:
+        lo_b, hi_b = -1.96 * combined_sigma_s, 1.96 * combined_sigma_s
+
+    mc_sigma: float | None = None
+    mc_q025: float | None = None
+    mc_q975: float | None = None
+    if mc_samples > 0:
+        rng = np.random.default_rng(seed)
+        if distribution == "rectangular_halfwidth":
+            d_phi = rng.uniform(-half_width_arcmin, half_width_arcmin, size=mc_samples) / 60.0
+            d_lam = rng.uniform(-half_width_arcmin, half_width_arcmin, size=mc_samples) / 60.0
+        else:
+            d_phi = rng.normal(0.0, half_width_arcmin, size=mc_samples) / 60.0
+            d_lam = rng.normal(0.0, half_width_arcmin, size=mc_samples) / 60.0
+        mc_deltas = np.empty(mc_samples, dtype=float)
+        for idx in range(mc_samples):
+            loc_i = location.model_copy(
+                update={
+                    "latitude_deg": location.latitude_deg + float(d_phi[idx]),
+                    "longitude_deg": location.longitude_deg + float(d_lam[idx]),
+                }
+            )
+            ri, _ = find_local_sunrise_sunset(engine, profile, year, month, day, loc_i)
+            mc_deltas[idx] = (ri.jd_ut - r0.jd_ut) * 86400.0
+        mc_sigma = float(np.std(mc_deltas, ddof=1))
+        mc_q025 = float(np.percentile(mc_deltas, 2.5))
+        mc_q975 = float(np.percentile(mc_deltas, 97.5))
+        lo_b, hi_b = mc_q025, mc_q975
+
+    d_str = f"{year:04d}-{month:02d}-{day:02d}"
     return UncertaintyEstimate(
-        case_id=f"GUM-LOC-{location.location_id}",
+        case_id=f"GUM-LOC-{location.location_id}-{d_str}",
         uncertainty_class="input_uncertainty_gum",
         epistemic_type="probabilistic_gum",
         quantity="sunrise_time_sigma_seconds",
         nominal_value=0.0,
-        lower_bound=-1.96 * combined_sigma_s,
-        upper_bound=1.96 * combined_sigma_s,
+        lower_bound=lo_b,
+        upper_bound=hi_b,
         half_width_seconds=combined_sigma_s,
-        notes=f"sigma_coord={sigma_arcmin:.2f}' (d_lat={dt_dlat:.2f}s, d_lon={dt_dlon:.2f}s)",
-        evidence_or_assumption=f"JCGM 100:2008 GUM independence assumption over +/-{sigma_arcmin}' coordinate precision",
+        jacobian_lat_sec_per_arcmin=j_lat,
+        jacobian_lon_sec_per_arcmin=j_lon,
+        mc_sigma_seconds=mc_sigma,
+        mc_q025_seconds=mc_q025,
+        mc_q975_seconds=mc_q975,
+        date_iso=d_str,
+        notes=f"{dist_desc}; J=[{j_lat:+.3f}, {j_lon:+.3f}] s/arcmin"
+        + (f"; MC(N={mc_samples}) std={mc_sigma:.3f}s" if mc_sigma is not None else ""),
+        evidence_or_assumption=(
+            f"Parametric +/-{half_width_arcmin}' coordinate sensitivity scenario (station metadata omits formal error bars; "
+            f"JCGM 100:2008 / 101:2008)"
+        ),
     )
 
 
@@ -129,12 +212,19 @@ def historical_parameter_interval_sweep(
     jd_anchor: float,
     location_id: str,
 ) -> list[UncertaintyEstimate]:
-    """Class 3: Deterministic epistemic interval for documented/disputed historical parameter ranges."""
-    if profile.manda is None or profile.manda.sun_apogee_deg.interval_bounds is None:
+    """Class 3: Explicit discrete textual/commentary parameter variant branches (never continuous random bounds)."""
+    if profile.manda is None:
         return []
-    lo, hi = profile.manda.sun_apogee_deg.interval_bounds
+    discrete = profile.manda.sun_apogee_deg.discrete_variants
+    bounds = profile.manda.sun_apogee_deg.interval_bounds
     nominal = float(profile.manda.sun_apogee_deg.value)
-    results: list[UncertaintyEstimate] = []
+    candidates: list[float] = []
+    if discrete:
+        candidates = list(discrete)
+    elif bounds:
+        candidates = [bounds[0], bounds[1]]
+    else:
+        return []
 
     def _solve_at_apogee(val: float) -> float:
         p_mod = profile.model_copy(
@@ -153,23 +243,27 @@ def historical_parameter_interval_sweep(
         return min(evs, key=lambda e: abs(e.jd_ut - jd_anchor)).jd_ut
 
     t_nom = _solve_at_apogee(nominal)
-    t_lo = _solve_at_apogee(lo)
-    t_hi = _solve_at_apogee(hi)
-    deltas = [(t_lo - t_nom) * 86400.0, (t_hi - t_nom) * 86400.0]
-    results.append(
-        UncertaintyEstimate(
-            case_id=f"PARAM-INT-{profile.profile_id}",
-            uncertainty_class="parameter_interval",
-            epistemic_type="deterministic_interval",
-            quantity="tithi_boundary_shift_seconds",
-            nominal_value=0.0,
-            lower_bound=min(deltas),
-            upper_bound=max(deltas),
-            half_width_seconds=0.5 * (max(deltas) - min(deltas)),
-            notes=f"Sun mandocca interval [{lo:.4f}, {hi:.4f}] deg (no probability distribution assumed)",
-            evidence_or_assumption="; ".join(profile.manda.sun_apogee_deg.evidence_ids),
+    results: list[UncertaintyEstimate] = []
+    for alt_val in candidates:
+        t_alt = _solve_at_apogee(float(alt_val))
+        delta_s = (t_alt - t_nom) * 86400.0
+        results.append(
+            UncertaintyEstimate(
+                case_id=f"TEXT-VAR-{profile.profile_id}-{alt_val:.4f}",
+                uncertainty_class="discrete_textual_variant",
+                epistemic_type="discrete_textual_variant",
+                quantity="tithi_boundary_shift_seconds",
+                nominal_value=delta_s,
+                lower_bound=delta_s,
+                upper_bound=delta_s,
+                half_width_seconds=abs(delta_s),
+                notes=(
+                    f"Discrete documented reading Sun mandocca={alt_val:.4f} deg vs primary {nominal:.4f} deg "
+                    "(distinct textual witnesses, not a continuous distribution)"
+                ),
+                evidence_or_assumption="; ".join(profile.manda.sun_apogee_deg.evidence_ids),
+            )
         )
-    )
     return results
 
 

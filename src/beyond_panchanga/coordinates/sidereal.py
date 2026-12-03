@@ -1,18 +1,55 @@
 """Sidereal reference (ayanāṃśa) and coordinate transformations."""
 from __future__ import annotations
 
+import math
+
 from beyond_panchanga.profiles.models import CalendarProfile
 from beyond_panchanga.time.scales import wrap_360
 
 # J2000.0 JD = 2451545.0 TT (~2000-01-01 12:00 TT)
 J2000_JD = 2451545.0
-# IMD 1 Chaitra 1948 SE (2026-03-22 00:00 UT = JD 2461121.5): 24° 13' 30'' = 24.225 deg
+# IMD 1 Chaitra 1948 SE (2026-03-22 00:00 TT = JD 2461121.5): true variable ayanamsa = 24° 13' 30'' = 24.225 deg
 IMD_REF_JD = 2461121.5
 IMD_REF_AYANAMSA_DEG = 24.0 + 13.0 / 60.0 + 30.0 / 3600.0  # 24.225 deg
+TRUE_CHITRAPAKSA_J2000_DEG = 23.0 + 51.0 / 60.0 + 25.53 / 3600.0  # 23.8570916667 deg
+
+
+def iau_nutation_dpsi_deg(jd_tt: float) -> float:
+    """Leading IAU 1980/2000A nutation in longitude (delta psi) in degrees (~0.02 arcsec error in 2026-27)."""
+    T = (jd_tt - J2000_JD) / 36525.0
+    D = math.radians((297.85036 + 445267.111480 * T - 0.0019142 * T * T) % 360.0)
+    M = math.radians((357.52772 + 35999.050340 * T - 0.0001603 * T * T) % 360.0)
+    Mp = math.radians((134.96298 + 477198.867398 * T + 0.0086972 * T * T) % 360.0)
+    F = math.radians((93.27191 + 483202.017538 * T - 0.0036825 * T * T) % 360.0)
+    Om = math.radians((125.04452 - 1934.136261 * T + 0.0020708 * T * T) % 360.0)
+    terms = (
+        (0, 0, 0, 0, 1, -171996.0, -174.2),
+        (-2, 0, 0, 2, 2, -13187.0, -1.6),
+        (0, 0, 0, 2, 2, -2274.0, -0.2),
+        (0, 0, 0, 0, 2, 2062.0, 0.2),
+        (0, 1, 0, 0, 0, 1426.0, -3.4),
+        (0, 0, 1, 0, 0, 712.0, 0.1),
+        (-2, 1, 0, 2, 2, -517.0, 1.2),
+        (0, 0, 0, 2, 1, -386.0, -0.4),
+        (0, 0, 1, 2, 2, -301.0, 0.0),
+        (-2, -1, 0, 2, 2, 217.0, -0.5),
+        (-2, 0, 1, 0, 0, -158.0, 0.0),
+        (-2, 0, 0, 2, 1, 129.0, 0.1),
+        (0, 0, -1, 2, 2, 123.0, 0.0),
+        (2, 0, 0, 0, 0, 63.0, 0.0),
+    )
+    dpsi_0001_as = 0.0
+    for cD, cM, cMp, cF, cOm, a, b in terms:
+        arg = cD * D + cM * M + cMp * Mp + cF * F + cOm * Om
+        dpsi_0001_as += (a + b * T) * math.sin(arg)
+    return (dpsi_0001_as * 1e-4) / 3600.0
+
+
+_DPSI_IMD_REF_DEG = iau_nutation_dpsi_deg(IMD_REF_JD)
 
 
 def ayanamsa_deg(profile: CalendarProfile, jd_ut: float) -> float:
-    """Return profile-defined sidereal offset A_p(t) in degrees."""
+    """Return profile-defined sidereal offset A_p(t) relative to the true equinox of date."""
     model = profile.sidereal.ayanamsa_model.value
     if model in ("siddhantic_zero", "tropical_zero"):
         return 0.0
@@ -20,6 +57,11 @@ def ayanamsa_deg(profile: CalendarProfile, jd_ut: float) -> float:
     if model == "lahiri_imd_1948":
         years_since_imd = (jd_ut - IMD_REF_JD) / 365.25
         return IMD_REF_AYANAMSA_DEG + (rate * years_since_imd) / 3600.0
+    if model == "true_chitrapaksa_j2000":
+        # Mean Lahiri anchored to 24°13'30'' true ayanamsa at JD 2461121.5 + instantaneous IAU nutation dpsi(t)
+        years_since_imd = (jd_ut - IMD_REF_JD) / 365.25
+        mean_ay = (IMD_REF_AYANAMSA_DEG - _DPSI_IMD_REF_DEG) + (rate * years_since_imd) / 3600.0
+        return mean_ay + iau_nutation_dpsi_deg(jd_ut)
     if model == "lahiri_j2000_linear":
         base = float(profile.sidereal.ayanamsa_j2000_deg.value or 23.85709)
         years_since_j2000 = (jd_ut - J2000_JD) / 365.25

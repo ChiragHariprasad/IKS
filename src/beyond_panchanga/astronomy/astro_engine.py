@@ -1,6 +1,8 @@
 """Independent modern analytical ephemeris engine via astronomy-engine (MIT, VSOP87/NOVAS)."""
 from __future__ import annotations
 
+from importlib import metadata
+
 import astronomy
 
 from beyond_panchanga.astronomy.base import (
@@ -14,10 +16,17 @@ from beyond_panchanga.profiles.models import CalendarProfile
 from beyond_panchanga.time.scales import Location, jd_to_datetime_utc, wrap_360
 
 
+def _ae_version() -> str:
+    try:
+        return metadata.version("astronomy-engine")
+    except Exception:
+        return "2.1.19"
+
+
 class AstronomyEngineAdapter(BaseAstronomyEngine):
     engine_id = "astronomy_engine_vsop"
-    implementation_name = "Astronomy Engine (VSOP87/IAU2000B Analytical)"
-    version = "0.1.0 (astronomy-engine 2.1.19)"
+    implementation_name = "Astronomy Engine (VSOP87/ELP2000 Analytical)"
+    version = f"0.1.0 (astronomy-engine {_ae_version()})"
     license = "MIT"
     independent_of_swisseph = True
 
@@ -72,19 +81,21 @@ class AstronomyEngineAdapter(BaseAstronomyEngine):
         )
 
     def __init__(self) -> None:
-        self._lon_cache: dict[float, tuple[float, float]] = {}
+        self._lon_cache: dict[tuple[float, str], tuple[float, float]] = {}
 
     @staticmethod
-    def _astro_time(jd_ut: float) -> astronomy.Time:
-        dt = jd_to_datetime_utc(jd_ut)
+    def _astro_time(jd_val: float, scale: str = "UT") -> astronomy.Time:
+        if scale == "TT":
+            return astronomy.Time.FromTerrestrialTime(jd_val - 2451545.0)
+        dt = jd_to_datetime_utc(jd_val)
         sec = dt.second + dt.microsecond / 1_000_000.0
         return astronomy.Time.Make(dt.year, dt.month, dt.day, dt.hour, dt.minute, sec)
 
-    def compute_state(self, profile: CalendarProfile, jd_ut: float) -> SolarLunarState:
-        key = round(jd_ut, 11)
+    def compute_state(self, profile: CalendarProfile, jd_ut: float, scale: str = "UT") -> SolarLunarState:
+        key = (round(jd_ut, 11), scale)
         cached = self._lon_cache.get(key)
         if cached is None:
-            t = self._astro_time(jd_ut)
+            t = self._astro_time(jd_ut, scale=scale)
             sun_trop = float(wrap_360(astronomy.SunPosition(t).elon))
             moon_trop = float(wrap_360(astronomy.EclipticGeoMoon(t).lon))
             if len(self._lon_cache) > 16384:
@@ -92,6 +103,7 @@ class AstronomyEngineAdapter(BaseAstronomyEngine):
             self._lon_cache[key] = (sun_trop, moon_trop)
         else:
             sun_trop, moon_trop = cached
+
         aya = ayanamsa_deg(profile, jd_ut)
         sun_sid = float(wrap_360(sun_trop - aya))
         moon_sid = float(wrap_360(moon_trop - aya))

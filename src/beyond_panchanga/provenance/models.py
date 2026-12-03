@@ -97,30 +97,78 @@ class RunManifest(BaseModel):
         return hashlib.sha256(raw).hexdigest()
 
 
-def collect_environment_metadata() -> dict[str, Any]:
+def _collect_skyfield_eop_metadata() -> dict[str, Any]:
+    """Pin bundled Skyfield IERS/Delta-T/Nutation tables with SHA-256 and date bounds."""
+    out: dict[str, Any] = {}
+    try:
+        import numpy as np
+        import skyfield
+
+        sf_data = Path(skyfield.__file__).resolve().parent / "data"
+        files_info: dict[str, Any] = {}
+        for fname in ("iers.npz", "delta_t.npz", "nutation.npz"):
+            fp = sf_data / fname
+            if fp.exists():
+                files_info[fname] = {
+                    "size_bytes": fp.stat().st_size,
+                    "sha256": sha256_file(fp),
+                }
+        out["skyfield_builtin_files"] = files_info
+
+        iers_fp = sf_data / "iers.npz"
+        if iers_fp.exists():
+            from skyfield.api import load
+
+            ts = load.timescale(builtin=True)
+            d = np.load(iers_fp)
+            tt_jd = d["tt_jd_minus_arange"] + np.arange(len(d["tt_jd_minus_arange"]))
+            out["iers_start_utc"] = ts.tt_jd(float(tt_jd[0])).utc_iso()
+            out["iers_end_utc"] = ts.tt_jd(float(tt_jd[-1])).utc_iso()
+            out["last_leap_utc"] = ts.tt_jd(float(d["leap_dates"][-1])).utc_iso()
+            out["last_leap_tai_minus_utc_sec"] = float(d["leap_offsets"][-1])
+            out["tt_minus_utc_sec_2026"] = float(d["leap_offsets"][-1]) + 32.184
+    except Exception as exc:
+        out["error"] = str(exc)
+    return out
+
+
+def collect_environment_metadata(root: Path | None = None) -> dict[str, Any]:
     pkgs = {}
     for name in ("skyfield", "astronomy-engine", "astropy", "scipy", "numpy", "pydantic", "tzdata"):
         try:
             pkgs[name] = metadata.version(name)
         except Exception:
             pkgs[name] = "unavailable"
-    return {
+    env: dict[str, Any] = {
         "os_system": platform.system(),
         "os_release": platform.release(),
         "os_version": platform.version(),
         "machine_arch": platform.machine(),
         "python_version": platform.python_version(),
         "packages": pkgs,
+        "iers_eop": _collect_skyfield_eop_metadata(),
     }
+    if root is not None:
+        hor_path = root / "data" / "golden_vectors" / "jpl_horizons_2026_sample.json"
+        if hor_path.exists():
+            try:
+                hor = json.loads(hor_path.read_text(encoding="utf-8"))
+                if "eop_version" in hor:
+                    env["iers_eop"]["jpl_horizons_eop"] = hor["eop_version"]
+            except Exception:
+                pass
+    return env
 
 
 def collect_dataset_checksums(root: Path) -> dict[str, str]:
     targets = [
         root / "data" / "ephemerides" / "de440s.bsp",
         root / "data" / "benchmark" / "manifest.json",
+        root / "data" / "benchmark" / "e4_heldout_scenarios.json",
         root / "data" / "golden_vectors" / "imd_1948se_daily.json",
         root / "data" / "golden_vectors" / "imd_1948se_transits.json",
         root / "data" / "golden_vectors" / "imd_1948se_longitudes.json",
+        root / "data" / "golden_vectors" / "jpl_horizons_2026_sample.json",
     ]
     out: dict[str, str] = {}
     for p in targets:

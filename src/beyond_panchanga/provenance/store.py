@@ -97,7 +97,7 @@ class RunArchiveStore:
             )
 
         if not manifest.environment_metadata:
-            manifest.environment_metadata = collect_environment_metadata()
+            manifest.environment_metadata = collect_environment_metadata(self.root)
         if not manifest.dataset_checksums:
             manifest.dataset_checksums = collect_dataset_checksums(self.root)
             manifest.dataset_version_hash = sha256_json(manifest.dataset_checksums)

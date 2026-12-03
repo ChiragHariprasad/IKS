@@ -9,10 +9,10 @@
       "days_evaluated": 120,
       "exact_hash_reproduced": 1,
       "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
-      "median_day_ms": 33.265449999817065,
-      "p95_day_ms": 43.21626000028118,
-      "events_per_sec": 29.56569982637589,
-      "peak_memory_mb": 0.5487880706787109
+      "median_day_ms": 31.721150002340437,
+      "p95_day_ms": 39.32995999984996,
+      "events_per_sec": 31.56400928562152,
+      "peak_memory_mb": 0.5565767288208008
     },
     {
       "engine_id": "skyfield_de440s",
@@ -20,10 +20,10 @@
       "days_evaluated": 120,
       "exact_hash_reproduced": 1,
       "canonical_output_sha256": "704b726adde246c6afe83c85a6c5dc5ae94a1f4256b6fee624f627b56634ce8d",
-      "median_day_ms": 1446.0893499999656,
-      "p95_day_ms": 1651.5639999989617,
-      "events_per_sec": 0.6868135551420966,
-      "peak_memory_mb": 1.4904460906982422
+      "median_day_ms": 1412.4288999992132,
+      "p95_day_ms": 1593.3039699979417,
+      "events_per_sec": 0.7065720004639947,
+      "peak_memory_mb": 1.4874982833862305
     },
     {
       "engine_id": "astronomy_engine_vsop",
@@ -31,10 +31,10 @@
       "days_evaluated": 120,
       "exact_hash_reproduced": 1,
       "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
-      "median_day_ms": 289.37299999961397,
-      "p95_day_ms": 361.2344199994368,
-      "events_per_sec": 3.429038826157707,
-      "peak_memory_mb": 1.0864191055297852
+      "median_day_ms": 287.35034999954223,
+      "p95_day_ms": 341.6065699979299,
+      "events_per_sec": 3.4802987610262774,
+      "peak_memory_mb": 1.085902214050293
     }
   ]
 }

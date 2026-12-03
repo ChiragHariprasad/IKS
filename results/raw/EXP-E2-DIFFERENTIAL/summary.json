@@ -1,6 +1,7 @@
 {
   "experiment_id": "E2_differential",
   "n_days": 120,
+  "civil_sample_selection": "systematic_3day_stride (2026-03-22 + 3k, k=0..119)",
   "capability_refusal_verified": true,
   "vsop_imd_unsupported_fields": [
     "de440_numerical_ephemeris"
@@ -53,15 +54,21 @@
     "elongation_ut_max_arcsec": 5.892069185244964,
     "sun_imd_var_ayanamsa_mae_arcsec": 0.6783041973964629
   },
-  "jpl_horizons_13epoch_validation": {
-    "n_epochs": 13,
-    "de440s_vs_horizons_sun_mae_arcsec": 0.04672568962248009,
-    "de440s_vs_horizons_sun_max_arcsec": 0.04754000283355708,
-    "de440s_vs_horizons_moon_mae_arcsec": 0.04368066268468213,
-    "de440s_vs_horizons_moon_max_arcsec": 0.04591848028212553,
-    "ae_vs_horizons_sun_mae_arcsec": 0.8830307180355353,
-    "ae_vs_horizons_sun_max_arcsec": 1.555190521617078,
-    "ae_vs_horizons_moon_mae_arcsec": 0.8247745600923596,
-    "ae_vs_horizons_moon_max_arcsec": 1.769610644464592
+  "jpl_horizons_daily_validation": {
+    "n_epochs": 365,
+    "horizons_eop_version": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)",
+    "ephemeris_relationship_note": "DE440 and DE441 share the same observational dataset (differing in lunar core-mantle damping; DE440 preferred for the modern century); comparison verifies cross-software implementation, time-scale alignment, and alternate-JPL-solution consistency over 2026-2027 rather than independent observational ground truth.",
+    "de440s_vs_horizons_sun_mae_arcsec": 0.046706596806198174,
+    "de440s_vs_horizons_sun_p95_arcsec": 0.04732967372774511,
+    "de440s_vs_horizons_sun_max_arcsec": 0.04890885459190031,
+    "de440s_vs_horizons_moon_mae_arcsec": 0.04385238451137311,
+    "de440s_vs_horizons_moon_p95_arcsec": 0.0457489923473986,
+    "de440s_vs_horizons_moon_max_arcsec": 0.047066473086943006,
+    "ae_vs_horizons_sun_mae_arcsec": 0.8560066819927358,
+    "ae_vs_horizons_sun_p95_arcsec": 1.6203389150746264,
+    "ae_vs_horizons_sun_max_arcsec": 1.9334427297962975,
+    "ae_vs_horizons_moon_mae_arcsec": 0.6526718362617231,
+    "ae_vs_horizons_moon_p95_arcsec": 1.648868181719081,
+    "ae_vs_horizons_moon_max_arcsec": 2.982173753457573
   }
 }

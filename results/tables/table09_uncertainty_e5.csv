@@ -4,9 +4,9 @@ Uncertainty Class,Epistemic Type,Estimate / Sigma,95% Interval / Detail,Unit
 GUM Rect ±1' (IMD_Central_Station-2026-03-22),probabilistic_gum,u_c=2.308 s,"J=[-0.07, -4.00] s/'",seconds
 GUM Rect ±1' (Chennai-2026-03-22),probabilistic_gum,u_c=2.309 s,"J=[-0.05, -4.00] s/'",seconds
 GUM Rect ±1' (Delhi-2026-03-22),probabilistic_gum,u_c=2.308 s,"J=[-0.08, -4.00] s/'",seconds
-GUM Rect ±1' (IMD_Central_Station-2026-06-21),probabilistic_gum,u_c=2.615 s,"J=[-2.12, -4.00] s/'; MC=2.648s",seconds
-GUM Rect ±1' (Chennai-2026-06-21),probabilistic_gum,u_c=2.546 s,"J=[-1.85, -4.00] s/'; MC=2.572s",seconds
-GUM Rect ±1' (Delhi-2026-06-21),probabilistic_gum,u_c=2.684 s,"J=[-2.37, -4.00] s/'; MC=2.724s",seconds
+GUM Rect ±1' (IMD_Central_Station-2026-06-21),probabilistic_gum,u_c=2.615 s,"J=[-2.12, -4.00] s/'; MC(20k)=2.621s",seconds
+GUM Rect ±1' (Chennai-2026-06-21),probabilistic_gum,u_c=2.546 s,"J=[-1.85, -4.00] s/'; MC(20k)=2.552s",seconds
+GUM Rect ±1' (Delhi-2026-06-21),probabilistic_gum,u_c=2.684 s,"J=[-2.37, -4.00] s/'; MC(20k)=2.689s",seconds
 Discrete Textual Reading (saura_paksa_burgess_v1-77.2833),discrete_textual_variant,-7.52 s,Deterministic branch delta,seconds
 Discrete Textual Reading (ardharatrike_paksa_v1-77.0000),discrete_textual_variant,169.43 s,Deterministic branch delta,seconds
 Discrete Sunrise (SCEN-modern_de440_generic_0833_v1),scenario_only,-13.05 s,47' vs 50' branch,seconds

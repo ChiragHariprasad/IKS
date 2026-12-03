@@ -3,28 +3,40 @@
   "imd_daily_count": 365,
   "uniform_minute_quantization_floor_sec": 15.0,
   "event_matching_tolerance_days": 0.2,
+  "event_matching_rule": "chronological_1to1_bijection_within_0.2d",
+  "time_scale_note": "TT - UTC = 69.184 s (TAI-UTC=37s + 32.184s); DUT1 = UT1 - UTC; TT - UT1 = TT - UTC - DUT1 (~69.09..69.15 s in 2026-27); IST = UTC + 05:30",
   "event_accounting": {
     "tithi": {
       "total_days": 365,
       "ahoratra_days": 11,
       "double_ending_days": 17,
       "matched": 354,
-      "unmatched_with_time": 0
+      "unmatched_with_time": 0,
+      "duplicate_conflict": 0
     },
     "nakshatra": {
       "total_days": 365,
       "ahoratra_days": 15,
       "double_ending_days": 11,
       "matched": 350,
-      "unmatched_with_time": 0
+      "unmatched_with_time": 0,
+      "duplicate_conflict": 0
     },
     "yoga": {
       "total_days": 365,
       "ahoratra_days": 3,
       "double_ending_days": 26,
       "matched": 362,
-      "unmatched_with_time": 0
+      "unmatched_with_time": 0,
+      "duplicate_conflict": 0
     }
+  },
+  "iau1980_14term_vs_iau2000b_365d_arcsec": {
+    "n_epochs": 365,
+    "min": 2.93789329521843e-05,
+    "mae": 0.010839146102882738,
+    "p95": 0.024096218399433947,
+    "max": 0.029892788325874164
   },
   "tithi_matched_count": 354,
   "tithi_mae_sec": 15.049376073530166,

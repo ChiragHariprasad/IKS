@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E5-UNCERTAINTY",
-  "created_at_utc": "2026-12-03T21:45:47.740330+00:00",
+  "created_at_utc": "2026-12-03T22:18:54.300248+00:00",
   "experiment_id": "E5_boundary_sensitivity",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "cbb7e1c07478a8868aa5fb3db1aa069324a4865a",
+  "code_git_commit": "71456c08d43f81d38f7a2429011e09423467c7c6",
   "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -26,13 +26,15 @@
     "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
   },
-  "dataset_version_hash": "aa6df5c01a51cc052799381aa04bdb7419a4000d2fc957dd6b71df8332ab5ebc",
+  "dataset_version_hash": "b6529dde9742113e33806888790d8136ab040fe009bd31c08b909fd600224c29",
   "dataset_checksums": {
     "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
+    "data/benchmark/e4_heldout_scenarios.json": "31b22e13ec1d43aa3e05639b8edada380d5b6a211a6f02b1affdb00189bda5ab",
     "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
     "data/golden_vectors/imd_1948se_transits.json": "26a660fc26d2888d8658fc1f5792952fa0f77f5848f37ce50c3221e5d65cf488",
-    "data/golden_vectors/imd_1948se_longitudes.json": "59a99e8ed2aee01755ff15570ffcef5cc0b5cda9e9cbcf6d64158ebe315cfe92"
+    "data/golden_vectors/imd_1948se_longitudes.json": "59a99e8ed2aee01755ff15570ffcef5cc0b5cda9e9cbcf6d64158ebe315cfe92",
+    "data/golden_vectors/jpl_horizons_2026_sample.json": "0f81b35c643dc5fd7dd68dea76d2019b6cdaf0379b2c7366bd634f70937e60cf"
   },
   "environment_metadata": {
     "os_system": "Windows",
@@ -48,6 +50,28 @@
       "numpy": "2.5.5",
       "pydantic": "2.14.4",
       "tzdata": "2026.6"
+    },
+    "iers_eop": {
+      "skyfield_builtin_files": {
+        "iers.npz": {
+          "size_bytes": 62966,
+          "sha256": "c7d7536d898dfa9f8cd43e8044ff51e108cc8289675a13fee9822010a1c4935c"
+        },
+        "delta_t.npz": {
+          "size_bytes": 1547,
+          "sha256": "2d12bd3e789543b78a1f53c8b76ed7fecffdf7e5149cfb6a0aed21a8b3db5ff6"
+        },
+        "nutation.npz": {
+          "size_bytes": 15728,
+          "sha256": "db231254da3bcbef24faa994eadb80f378d39460aa407026c156e6627c30f11a"
+        }
+      },
+      "iers_start_utc": "1973-01-02T00:00:00Z",
+      "iers_end_utc": "2027-01-23T00:00:00Z",
+      "last_leap_utc": "2016-12-31T23:58:52Z",
+      "last_leap_tai_minus_utc_sec": 37.0,
+      "tt_minus_utc_sec_2026": 69.184,
+      "jpl_horizons_eop": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)"
     }
   },
   "solver_config": {
@@ -63,9 +87,9 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "a5e3b9c1046ef705d7a460c2908f85aabd84cc86c0414bca78f60b34e349c183",
-  "content_addressed_id": "76724e7eb93a340af3637653",
-  "ledger_chain_hash": "675c5536d8aad1a8649a26572b839d6354b7100307f5974d61432f4ba37caf6d",
+  "canonical_output_sha256": "71f3be97e80f933a221cd278a64f3fcfead7ea6205b58450f9129c0e6f60676e",
+  "content_addressed_id": "69a6a731bbfd7cb7e3173859",
+  "ledger_chain_hash": "56d003eef7c7914c14aed510d448bfb98da940e37eb1985b8629de466461568b",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E5-UNCERTAINTY/events.parquet",
@@ -77,10 +101,10 @@
     {
       "path": "results/raw/EXP-E5-UNCERTAINTY/summary.json",
       "format": "json",
-      "sha256": "43face060e5685377be400e4712494cad353fa0ad540255b423fdc0f1c4d5749",
-      "size_bytes": 21364,
+      "sha256": "304e80de9ba647e6254be1e7a762f631343d375a4891425617406f513c0f835f",
+      "size_bytes": 24020,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "c13cdf60f62111354720dde28c45e1d912051d2e70b88b967f0cd2ea807ff013"
+  "manifest_sha256": "b2bd88053cea7a134e3015d4d16859da2ee1f8d8784e01e1fd7e68f08c16f789"
 }

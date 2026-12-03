@@ -22,6 +22,7 @@
   "non_identifiable_fraction": 0.16666666666666666,
   "heldout_n_scenarios": 80,
   "heldout_n_clusters": 20,
+  "heldout_benchmark_scope": "out_of_graph_author_constructed_level1_exclusion",
   "heldout_b0_accuracy": 0.0,
   "heldout_b1_accuracy": 0.6,
   "heldout_b2_accuracy": 0.0,

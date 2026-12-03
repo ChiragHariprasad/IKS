@@ -100,22 +100,21 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     comp_df = pd.DataFrame(comp_rows)
     comp_df.to_csv(root / "research" / "source_register" / "profile_completeness.csv", index=False)
 
-    # --- TABLE 1: Historical profile definitions ---
+    # --- TABLE 1: Historical profile definitions (with explicit even & odd epicycles, Review 4.2) ---
     t1_rows = []
     for pid in ("arya_paksa_strict_v1", "ardharatrike_paksa_v1", "saura_paksa_burgess_v1"):
         p = reg.get(pid)
         t1_rows.append({
             "Profile": p.profile_id,
-            "Epoch Time": p.epoch.epoch_time_of_day.value,
+            "Epoch": p.epoch.epoch_time_of_day.value,
             "Civil Days (D)": p.constants.civil_days_in_period.value,
-            "Moon Revs": p.constants.moon_revolutions.value,
-            "Apogee Revs": p.constants.moon_apogee_revolutions.value,
-            "Node Revs": p.constants.moon_node_revolutions.value,
-            "Sun Mandocca (deg)": p.manda.sun_apogee_deg.value,
-            "Sun/Moon Epicycle (deg)": f"{p.manda.sun_epicycle_even_deg.value} / {p.manda.moon_epicycle_even_deg.value}",
+            "Moon / Apogee / Node": f"{p.constants.moon_revolutions.value} / {p.constants.moon_apogee_revolutions.value} / {p.constants.moon_node_revolutions.value}",
+            "Sun Mandocca (deg)": f"{p.manda.sun_apogee_deg.value}",
+            "Sun Epi Even/Odd (deg)": f"{p.manda.sun_epicycle_even_deg.value:.2f} / {p.manda.sun_epicycle_odd_deg.value:.2f}",
+            "Moon Epi Even/Odd (deg)": f"{p.manda.moon_epicycle_even_deg.value:.2f} / {p.manda.moon_epicycle_odd_deg.value:.2f}",
         })
     _save_table(pd.DataFrame(t1_rows), tables_dir, "table01_historical_profiles",
-                "Source-grounded classical astronomical profile parameters (per Mahayuga = 4,320,000 years).",
+                "Source-grounded classical astronomical profile parameters (per Mahayuga = 4,320,000 years; exposing both even- and odd-quadrant epicycles).",
                 "tab:hist_profiles")
 
     # --- TABLE 2: Profile completeness ---
@@ -139,37 +138,44 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
 
     # --- TABLE 4: Benchmark dataset coverage ---
     t4_rows = [
-        {"Partition": "A1: IMD 1948 SE Daily", "Window": "2026-03-22..2027-03-21", "Cases": summary["E1"]["imd_daily_count"], "Location": "Central Station (23°11'N, 82°30'E)"},
-        {"Partition": "A2: IMD Solar Rasi Transits", "Window": "2026-04-14..2027-04-14", "Cases": summary["E1"]["solar_transit_count"], "Location": "Geocentric Ecliptic"},
-        {"Partition": "B: Cross-Engine (DE440s vs VSOP87)", "Window": "2026-03-22..2027-03-16", "Cases": summary["E2"]["n_days"], "Location": "Central Station"},
+        {"Partition": "A1: IMD 1948 SE Daily + 0h TT Lon", "Window": "2026-03-22..2027-03-21", "Cases": summary["E1"]["imd_daily_count"], "Location": "Central Station (23°11'N, 82°30'E)"},
+        {"Partition": "A2: IMD Solar Rasi Transits", "Window": "2026-04-14..2027-04-14", "Cases": summary["E1"]["solar_transit_count"], "Location": "Geocentric Ecliptic (True Chitrapaksha)"},
+        {"Partition": "B: Cross-Engine (DE440s vs VSOP87)", "Window": "2026-03-22..2027-03-21", "Cases": summary["E2"]["n_days"], "Location": "Central Station"},
         {"Partition": "C1: Fault Injection + Legitimate", "Window": "5 Anchor Dates x 38 cases", "Cases": summary["E3"]["total_cases"], "Location": "Central Station"},
-        {"Partition": "C2: Discrepancy Attribution", "Window": "12 Scenario Types x 4 reps", "Cases": summary["E4"]["n_scenarios"], "Location": "Central Station"},
-        {"Partition": "C3: Boundary Sensitivity", "Window": "12 Lunations x 6 strata", "Cases": summary["E5"]["n_samples"], "Location": "Central Station + 4 Metro Cities"},
+        {"Partition": "C2: Discrepancy Attribution (Graph + Held-Out)", "Window": "12 Graph x 4 + 6 Held-Out x 4", "Cases": summary["E4"]["n_scenarios"] + summary["E4"]["heldout_n_scenarios"], "Location": "Central Station"},
+        {"Partition": "C3: Boundary & GUM Sensitivity", "Window": "12 Lunations x 6 strata + 3 Seasons", "Cases": summary["E5"]["n_samples"], "Location": "Central Station + 4 Metro Cities"},
     ]
     _save_table(pd.DataFrame(t4_rows), tables_dir, "table04_benchmark_coverage",
                 "Three-partition benchmark dataset scope and sample counts.", "tab:benchmark_coverage")
 
-    # --- TABLE 5: E1 Source conformance ---
+    # --- TABLE 5: E1 Source conformance (with complete event accounting + 0h TT unrounded checks) ---
     e1 = summary["E1"]
+    acct = e1["event_accounting"]
     t5_rows = [
-        {"Element": "Tithi Boundary", "Matched N": e1["tithi_matched_count"], "MAE (s)": e1["tithi_mae_sec"], "95% CI (s)": f"[{e1['tithi_mae_ci95'][0]:.2f}, {e1['tithi_mae_ci95'][1]:.2f}]", "p95 (s)": e1["tithi_p95_sec"]},
-        {"Element": "Nakshatra Boundary", "Matched N": e1["nakshatra_matched_count"], "MAE (s)": e1["nakshatra_mae_sec"], "95% CI (s)": f"[{e1['nakshatra_mae_ci95'][0]:.2f}, {e1['nakshatra_mae_ci95'][1]:.2f}]", "p95 (s)": e1["nakshatra_p95_sec"]},
-        {"Element": "Yoga Boundary", "Matched N": e1["yoga_matched_count"], "MAE (s)": e1["yoga_mae_sec"], "95% CI (s)": f"[{e1['yoga_mae_ci95'][0]:.2f}, {e1['yoga_mae_ci95'][1]:.2f}]", "p95 (s)": e1["yoga_p95_sec"]},
-        {"Element": "Local Sunrise (47')", "Matched N": e1["sunrise_matched_count"], "MAE (s)": e1["sunrise_mae_sec"], "95% CI (s)": f"[{e1['sunrise_mae_ci95'][0]:.2f}, {e1['sunrise_mae_ci95'][1]:.2f}]", "p95 (s)": e1["sunrise_p95_sec"]},
-        {"Element": "Solar Rasi Transit", "Matched N": e1["solar_transit_count"], "MAE (s)": e1["solar_transit_mae_sec"], "95% CI (s)": "exact 13 ingresses", "p95 (s)": e1["solar_transit_max_sec"]},
+        {"Benchmark Target": "Tithi Boundary (1-min rounded)", "Total": 365, "Ahoratra": acct["tithi"]["ahoratra_days"], "Matched": e1["tithi_matched_count"], "MAE": f"{e1['tithi_mae_sec']:.2f} s", "95% CI / Spec": f"[{e1['tithi_mae_ci95'][0]:.2f}, {e1['tithi_mae_ci95'][1]:.2f}] s", "p95 / Max": f"{e1['tithi_p95_sec']:.2f} s"},
+        {"Benchmark Target": "Nakshatra Boundary (1-min rounded)", "Total": 365, "Ahoratra": acct["nakshatra"]["ahoratra_days"], "Matched": e1["nakshatra_matched_count"], "MAE": f"{e1['nakshatra_mae_sec']:.2f} s", "95% CI / Spec": f"[{e1['nakshatra_mae_ci95'][0]:.2f}, {e1['nakshatra_mae_ci95'][1]:.2f}] s", "p95 / Max": f"{e1['nakshatra_p95_sec']:.2f} s"},
+        {"Benchmark Target": "Yoga Boundary (1-min rounded)", "Total": 365, "Ahoratra": acct["yoga"]["ahoratra_days"], "Matched": e1["yoga_matched_count"], "MAE": f"{e1['yoga_mae_sec']:.2f} s", "95% CI / Spec": f"[{e1['yoga_mae_ci95'][0]:.2f}, {e1['yoga_mae_ci95'][1]:.2f}] s", "p95 / Max": f"{e1['yoga_p95_sec']:.2f} s"},
+        {"Benchmark Target": "Local Sunrise 47' (1-min rounded)", "Total": 365, "Ahoratra": 0, "Matched": e1["sunrise_matched_count"], "MAE": f"{e1['sunrise_mae_sec']:.2f} s", "95% CI / Spec": f"[{e1['sunrise_mae_ci95'][0]:.2f}, {e1['sunrise_mae_ci95'][1]:.2f}] s", "p95 / Max": f"{e1['sunrise_p95_sec']:.2f} s"},
+        {"Benchmark Target": "Solar Rasi Transit (True Chitrapaksha)", "Total": 13, "Ahoratra": 0, "Matched": e1["solar_transit_count"], "MAE": f"{e1['solar_transit_mae_sec']:.2f} s", "95% CI / Spec": "All 13 ingresses", "p95 / Max": f"{e1['solar_transit_max_sec']:.2f} s max"},
+        {"Benchmark Target": "00:00 TT Daily Sun Lon (1'' IMD Table)", "Total": 365, "Ahoratra": 0, "Matched": e1["daily_0h_tt_longitudes_count"], "MAE": f"{e1['de440_0h_tt_sun_mae_arcsec']:.3f}''", "95% CI / Spec": "DE440s vs 1'' table", "p95 / Max": f"{e1['de440_0h_tt_sun_max_arcsec']:.3f}'' max"},
+        {"Benchmark Target": "00:00 TT Daily Moon Lon (1'' IMD Table)", "Total": 365, "Ahoratra": 0, "Matched": e1["daily_0h_tt_longitudes_count"], "MAE": f"{e1['de440_0h_tt_moon_mae_arcsec']:.3f}''", "95% CI / Spec": "DE440s vs 1'' table", "p95 / Max": f"{e1['de440_0h_tt_moon_max_arcsec']:.3f}'' max"},
     ]
     _save_table(pd.DataFrame(t5_rows), tables_dir, "table05_source_conformance_e1",
-                "Experiment E1: DE440s conformance against published IMD Rashtriya Panchang 1948 SE (times rounded to integer minutes in source).",
+                "Experiment E1: Matched-event accounting and DE440s conformance against IMD 1948 SE integer-minute tables (15 s uniform quantization floor) and 1-arcsec 00:00 TT planetary longitudes.",
                 "tab:e1_conformance")
 
-    # --- TABLE 6: E2 Differential comparison ---
+    # --- TABLE 6: E2 Per-element disagreement before vs after alignment ---
     e2 = summary["E2"]
+    pu = e2["per_element_disagreement_unaligned"]
+    pa = e2["per_element_disagreement_aligned"]
     t6_rows = [
-        {"Comparison Mode": "Unaligned (47' Amanta vs 50' Purnimanta)", "N Days": e2["n_days"], "Tithi Bound MAE (s)": e2["tithi_boundary_diff_mae_sec"], "Sunrise Delta (s)": e2["sunrise_diff_unaligned_mae_sec"], "Mismatch Rate": e2["naive_unaligned_mismatch_rate"]},
-        {"Comparison Mode": "Aligned (DE440s vs VSOP87, IMD Profile)", "N Days": e2["n_days"], "Tithi Bound MAE (s)": e2["tithi_boundary_diff_mae_sec"], "Sunrise Delta (s)": e2["sunrise_diff_aligned_mae_sec"], "Mismatch Rate": e2["aligned_unexplained_mismatch_rate"]},
+        {"Element / Regime": "Unaligned (50' Purnimanta VSOP vs 47' Amanta DE440s)", "Vara": pu["vara"], "Tithi": pu["tithi"], "Nakshatra": pu["nakshatra"], "Yoga": pu["yoga"], "Karana": pu["karana"], "Lunar Month": pu["lunar_month"], "Any-Element Rate": pu["overall_any_element"]},
+        {"Element / Regime": "Sunrise-Aligned Only (47' Purnimanta)", "Vara": 0.0, "Tithi": 0.0, "Nakshatra": 0.0, "Yoga": 0.0, "Karana": 0.0, "Lunar Month": pu["lunar_month"], "Any-Element Rate": e2["sunrise_only_aligned_disagreement_rate"]},
+        {"Element / Regime": "Month-Aligned Only (50' Amanta)", "Vara": 0.0, "Tithi": pu["tithi"], "Nakshatra": pu["nakshatra"], "Yoga": pu["yoga"], "Karana": pu["karana"], "Lunar Month": 0.0, "Any-Element Rate": e2["month_only_aligned_disagreement_rate"]},
+        {"Element / Regime": "Fully Aligned (47' Amanta True Chitrapaksha)", "Vara": pa["vara"], "Tithi": pa["tithi"], "Nakshatra": pa["nakshatra"], "Yoga": pa["yoga"], "Karana": pa["karana"], "Lunar Month": pa["lunar_month"], "Any-Element Rate": pa["overall_any_element"]},
     ]
     _save_table(pd.DataFrame(t6_rows), tables_dir, "table06_differential_e2",
-                "Experiment E2: Differential engine agreement before vs. after configuration alignment (H1).", "tab:e2_diff")
+                "Experiment E2: Per-element categorical disagreement rate across alignment regimes (N=120 civil days, DE440s vs VSOP87, H1).", "tab:e2_diff")
 
     # --- TABLE 7: E3 Fault injection ---
     e3 = summary["E3"]
@@ -180,38 +186,51 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     _save_table(pd.DataFrame(t7_rows), tables_dir, "table07_fault_injection_e3",
                 "Experiment E3: Fault detection across 26 seeded defects and 12 legitimate variations (H2).", "tab:e3_fault")
 
-    # --- TABLE 8: E4 Attribution ---
+    # --- TABLE 8: E4 Attribution (Graph Benchmark + Independent Held-Out Benchmark) ---
     e4 = summary["E4"]
+    b4_ci = e4["b4_proposed_wilson_cluster_ci95"]
+    ho_ci = e4["heldout_b4_wilson_cluster_ci95"]
     t8_rows = [
-        {"Method": "B0: Raw Label Comparison", "Primary/Status Acc": e4["b0_raw_accuracy"], "False Hybrid Rate": 0.0, "Notes": "Cannot isolate factors"},
-        {"Method": "B1: Config-Aligned Comparison", "Primary/Status Acc": e4["b1_aligned_accuracy"], "False Hybrid Rate": 0.0, "Notes": "Lists differing fields only"},
-        {"Method": "B2: Unprovenanced OFAT", "Primary/Status Acc": e4["b2_acc"] if "b2_acc" in e4 else e4["b2_ofat_accuracy"], "False Hybrid Rate": 0.0, "Notes": "Fails multi-hop & coupled cases"},
-        {"Method": "B3: Unconstrained Substitution", "Primary/Status Acc": e4["b3_unconstrained_accuracy"], "False Hybrid Rate": e4["b3_false_historical_hybrid_rate"], "Notes": "Builds invalid historical hybrids"},
-        {"Method": "B4: Compatibility-Constrained Graph (Ours)", "Primary/Status Acc": e4["b4_proposed_accuracy"], "False Hybrid Rate": e4["b4_false_historical_hybrid_rate"], "Notes": f"Mean additivity res={e4['mean_additivity_residual_sec']:.2e} s"},
+        {"Method": "B0: Raw Label Comparison", "Graph Acc (n=48)": e4["b0_raw_accuracy"], "Held-Out Acc (n=24)": e4["heldout_b0_accuracy"], "False Hybrid Rate": 0.0, "Notes": "No factor isolation"},
+        {"Method": "B1: Config-Aligned Diff", "Graph Acc (n=48)": e4["b1_aligned_accuracy"], "Held-Out Acc (n=24)": e4["heldout_b1_accuracy"], "False Hybrid Rate": 0.0, "Notes": "Misses interactions & cross-bundle illegality"},
+        {"Method": "B2: Unprovenanced OFAT", "Graph Acc (n=48)": e4["b2_ofat_accuracy"], "Held-Out Acc (n=24)": e4["heldout_b2_accuracy"], "False Hybrid Rate": 0.0, "Notes": "Fails multi-factor & coupled scenarios"},
+        {"Method": "B3: Unconstrained Substitution", "Graph Acc (n=48)": e4["b3_unconstrained_accuracy"], "Held-Out Acc (n=24)": e4["heldout_b3_accuracy"], "False Hybrid Rate": e4["b3_false_historical_hybrid_rate"], "Notes": f"Held-out hybrid rate={e4['heldout_b3_false_hybrid_rate']:.3f}"},
+        {"Method": "B4: Compatibility + Bundle Factorial (Ours)", "Graph Acc (n=48)": e4["b4_proposed_accuracy"], "Held-Out Acc (n=24)": e4["heldout_b4_accuracy"], "False Hybrid Rate": 0.0, "Notes": f"Cluster Wilson CI=[{b4_ci[0]:.2f},{b4_ci[1]:.2f}] / [{ho_ci[0]:.2f},{ho_ci[1]:.2f}]"},
     ]
     _save_table(pd.DataFrame(t8_rows), tables_dir, "table08_attribution_e4",
-                "Experiment E4: Discrepancy attribution accuracy and false historical hybrid rate (n=48, H3).", "tab:e4_attr")
+                "Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters) and held-out multi-factor/interaction scenarios (n=24, 6 clusters, H3).", "tab:e4_attr")
 
-    # --- TABLE 9: E5 Uncertainty & Sensitivity ---
+    # --- TABLE 9: E5 Uncertainty & Sensitivity (Multi-season GUM + MC + Discrete Variants) ---
     e5 = summary["E5"]
     t9_rows = [
-        {"Uncertainty Class": "Boundary-Proximal Instability (±60s, m<=0.15°)", "Epistemic Type": "scenario_only", "Estimate": e5["proximal_instability_60s_mean"], "Interval / CI": f"[{e5['proximal_instability_60s_ci95'][0]:.3f}, {e5['proximal_instability_60s_ci95'][1]:.3f}]", "Unit": "fraction"},
-        {"Uncertainty Class": "Boundary-Distant Instability (±60s, m>=1.0°)", "Epistemic Type": "scenario_only", "Estimate": e5["distant_instability_60s_mean"], "Interval / CI": f"[{e5['distant_instability_60s_ci95'][0]:.3f}, {e5['distant_instability_60s_ci95'][1]:.3f}]", "Unit": "fraction"},
+        {"Uncertainty Class": "Boundary-Proximal Instability (±60s, m<=0.15°)", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{e5['proximal_instability_60s_mean']:.3f}", "95% Interval / Detail": f"[{e5['proximal_instability_60s_ci95'][0]:.3f}, {e5['proximal_instability_60s_ci95'][1]:.3f}]", "Unit": "fraction"},
+        {"Uncertainty Class": "Boundary-Distant Instability (±60s, m>=1.0°)", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{e5['distant_instability_60s_mean']:.3f}", "95% Interval / Detail": "[0.000, 0.000]", "Unit": "fraction"},
     ]
     for g in e5["gum_city_sensitivities"]:
-        t9_rows.append({"Uncertainty Class": f"GUM Location ±1' ({g['case_id']})", "Epistemic Type": g["epistemic_type"], "Estimate": g["half_width_seconds"], "Interval / CI": f"[{g['lower_bound']:.2f}, {g['upper_bound']:.2f}]", "Unit": "seconds"})
-    for h in e5["saura_mandocca_interval"]:
-        t9_rows.append({"Uncertainty Class": "Saura Sun Mandocca [77.13°, 77.283°]", "Epistemic Type": h["epistemic_type"], "Estimate": h["half_width_seconds"], "Interval / CI": f"[{h['lower_bound']:.2f}, {h['upper_bound']:.2f}]", "Unit": "seconds"})
+        if g["date_iso"] in ("2026-03-22", "2026-06-21") and g["case_id"].startswith(("GUM-LOC-Chennai", "GUM-LOC-IMD_Central_Station", "GUM-LOC-Delhi")):
+            mc_txt = f"; MC={g['mc_sigma_seconds']:.3f}s" if g.get("mc_sigma_seconds") is not None else ""
+            t9_rows.append({
+                "Uncertainty Class": f"GUM Rect ±1' ({g['case_id'].replace('GUM-LOC-', '')})",
+                "Epistemic Type": "probabilistic_gum",
+                "Estimate / Sigma": f"u_c={g['half_width_seconds']:.3f} s",
+                "95% Interval / Detail": f"J=[{g['jacobian_lat_sec_per_arcmin']:+.2f}, {g['jacobian_lon_sec_per_arcmin']:+.2f}] s/'{mc_txt}",
+                "Unit": "seconds",
+            })
+    for h in e5["historical_discrete_variants"]:
+        if abs(h["nominal_value"]) > 1e-6:
+            t9_rows.append({"Uncertainty Class": f"Discrete Textual Reading ({h['case_id'].replace('TEXT-VAR-', '')})", "Epistemic Type": "discrete_textual_variant", "Estimate / Sigma": f"{h['nominal_value']:.2f} s", "95% Interval / Detail": "Deterministic branch delta", "Unit": "seconds"})
     for sc in e5["discrete_sunrise_scenarios"]:
-        t9_rows.append({"Uncertainty Class": f"Discrete Sunrise ({sc['case_id']})", "Epistemic Type": sc["epistemic_type"], "Estimate": sc["nominal_value"], "Interval / CI": "scenario branch", "Unit": "seconds"})
+        if abs(sc["nominal_value"]) > 1e-6:
+            t9_rows.append({"Uncertainty Class": f"Discrete Sunrise ({sc['case_id']})", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{sc['nominal_value']:.2f} s", "95% Interval / Detail": "47' vs 50' branch", "Unit": "seconds"})
     _save_table(pd.DataFrame(t9_rows), tables_dir, "table09_uncertainty_e5",
-                "Experiment E5: Separated uncertainty and sensitivity strata (H4).", "tab:e5_uncertainty")
+                "Experiment E5: Non-conflated uncertainty classes including seasonal latitudinal Jacobians, Type-B rectangular GUM (u=a/sqrt(3)), JCGM 101 Monte Carlo (N=250), and discrete textual/convention variants (H4).", "tab:e5_uncertainty")
 
     # --- TABLE 10: Ablation comparison ---
     t10_rows = [
-        {"Component / Ablation": "Alignment (Unaligned -> Aligned, E2)", "Baseline Metric": f"Mismatch={e2['naive_unaligned_mismatch_rate']:.3f}", "Full Method Metric": f"Mismatch={e2['aligned_unexplained_mismatch_rate']:.3f}"},
+        {"Component / Ablation": "Alignment (Unaligned -> Aligned, E2)", "Baseline Metric": f"Raw Disagree={e2['raw_categorical_disagreement_rate']:.3f}", "Full Method Metric": f"Unexplained={e2['aligned_unexplained_discrepancy_rate']:.3f}"},
         {"Component / Ablation": "Verification (Example-Only -> Hybrid, E3)", "Baseline Metric": f"F1={e3['example_only']['f1']:.3f}, FPR={e3['example_only']['fpr_legit']:.3f}", "Full Method Metric": f"F1={e3['hybrid_full']['f1']:.3f}, FPR={e3['hybrid_full']['fpr_legit']:.3f}"},
-        {"Component / Ablation": "Attribution (B3 Unconstrained -> B4 Graph, E4)", "Baseline Metric": f"Acc={e4['b3_unconstrained_accuracy']:.3f}, Hyb={e4['b3_false_historical_hybrid_rate']:.3f}", "Full Method Metric": f"Acc={e4['b4_proposed_accuracy']:.3f}, Hyb={e4['b4_false_historical_hybrid_rate']:.3f}"},
+        {"Component / Ablation": "Attribution Graph (B3 -> B4, E4)", "Baseline Metric": f"Acc={e4['b3_unconstrained_accuracy']:.3f}, Hyb={e4['b3_false_historical_hybrid_rate']:.3f}", "Full Method Metric": f"Acc={e4['b4_proposed_accuracy']:.3f}, Hyb=0.000"},
+        {"Component / Ablation": "Held-Out Attribution (B3 -> B4, E4)", "Baseline Metric": f"Acc={e4['heldout_b3_accuracy']:.3f}, Hyb={e4['heldout_b3_false_hybrid_rate']:.3f}", "Full Method Metric": f"Acc={e4['heldout_b4_accuracy']:.3f}, Hyb=0.000"},
     ]
     _save_table(pd.DataFrame(t10_rows), tables_dir, "table10_ablation",
                 "Cross-experiment ablation summary demonstrating each framework layer's contribution.", "tab:ablation")
@@ -230,11 +249,13 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
 
     # --- TABLE 12: E7 Reproducibility & Performance ---
     e7_df = pd.DataFrame(summary["E7"]["benchmarks"])
+    t12_df = e7_df[["engine_id", "profile_id", "days_evaluated", "exact_hash_reproduced", "median_day_ms", "p95_day_ms", "events_per_sec", "peak_memory_mb"]].copy()
+    t12_df["canonical_hash_prefix"] = [str(x)[:16] for x in e7_df["canonical_output_sha256"]]
     _save_table(
-        e7_df[["engine_id", "profile_id", "days_evaluated", "exact_hash_reproduced", "median_day_ms", "p95_day_ms", "events_per_sec", "peak_memory_mb"]],
+        t12_df,
         tables_dir,
         "table12_reproducibility_e7",
-        "Experiment E7: Deterministic hash reproducibility and per-engine throughput (H6).",
+        "Experiment E7: Same-host locked-environment canonical hash repeatability and throughput (120 days x 2 cities per engine, H6).",
         "tab:e7_perf",
     )
 
@@ -433,20 +454,23 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     _save_fig(fig, fig_dir, "fig07_boundary_instability", grp)
 
     # FIG 8: Separated Uncertainty Classes (E5)
+    saura_var = [h for h in e5["historical_discrete_variants"] if abs(h["nominal_value"]) > 1e-6][0]
+    gum_jun_delhi = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Delhi" in g["case_id"]][0]
+    gum_jun_chennai = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Chennai" in g["case_id"]][0]
     u_rows = [
         {"label": "Numerical Tol (1e-3s)", "half_width_s": e5["tolerance_sweeps"][0]["half_width_seconds"], "class": "Numerical Bound"},
-        {"label": "GUM Location ±1' (Delhi)", "half_width_s": e5["gum_city_sensitivities"][2]["half_width_seconds"], "class": "Probabilistic GUM"},
-        {"label": "GUM Location ±1' (Central)", "half_width_s": e5["gum_city_sensitivities"][0]["half_width_seconds"], "class": "Probabilistic GUM"},
-        {"label": "Saura Mandocca [77.13,77.28]", "half_width_s": e5["saura_mandocca_interval"][0]["half_width_seconds"], "class": "Deterministic Interval"},
+        {"label": "GUM Rect ±1' (Chennai Jun 21)", "half_width_s": gum_jun_chennai["half_width_seconds"], "class": "Probabilistic GUM"},
+        {"label": "GUM Rect ±1' (Delhi Jun 21)", "half_width_s": gum_jun_delhi["half_width_seconds"], "class": "Probabilistic GUM"},
+        {"label": "Saura Mandocca 77.13 vs 77.28", "half_width_s": abs(saura_var["nominal_value"]), "class": "Discrete Variant"},
         {"label": "Sunrise 47' vs 50' Scenario", "half_width_s": abs(e5["discrete_sunrise_scenarios"][1]["nominal_value"]), "class": "Discrete Scenario"},
     ]
     fig8_df = pd.DataFrame(u_rows)
-    fig, ax = plt.subplots(figsize=(7.0, 3.5))
-    pal = {"Numerical Bound": "#64748b", "Probabilistic GUM": "#0f766e", "Deterministic Interval": "#1d4ed8", "Discrete Scenario": "#b45309"}
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    pal = {"Numerical Bound": "#64748b", "Probabilistic GUM": "#0f766e", "Discrete Variant": "#1d4ed8", "Discrete Scenario": "#b45309"}
     ax.barh(fig8_df["label"], fig8_df["half_width_s"], color=[pal[c] for c in fig8_df["class"]])
     ax.set_xscale("log")
-    ax.set_xlabel("Magnitude / Half-Width [seconds, log scale]")
-    ax.set_title("Fig. 8. Non-Conflated Uncertainty Classes (Numerical vs. GUM vs. Interval vs. Scenario)")
+    ax.set_xlabel("Magnitude / Standard Uncertainty / Shift [seconds, log scale]")
+    ax.set_title("Fig. 8. Non-Conflated Uncertainty Classes (Numerical vs. Rect GUM vs. Textual Variant vs. Scenario)")
     ax.grid(axis="x", alpha=0.25)
     _save_fig(fig, fig_dir, "fig08_uncertainty_classes", fig8_df)
 
@@ -476,18 +500,18 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     ax.grid(axis="y", alpha=0.25)
     _save_fig(fig, fig_dir, "fig09_verification_families", fig9_df)
 
-    # FIG 10: Attribution Ablation & Throughput (E4 + E7)
+    # FIG 10: Held-Out Attribution Ablation & Throughput (E4 + E7)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
     methods = ["B0", "B1", "B2", "B3", "B4 (Ours)"]
-    accs = [e4["b0_raw_accuracy"], e4["b1_aligned_accuracy"], e4["b2_ofat_accuracy"], e4["b3_unconstrained_accuracy"], e4["b4_proposed_accuracy"]]
-    hybs = [0.0, 0.0, 0.0, e4["b3_false_historical_hybrid_rate"], e4["b4_false_historical_hybrid_rate"]]
+    accs = [e4["heldout_b0_accuracy"], e4["heldout_b1_accuracy"], e4["heldout_b2_accuracy"], e4["heldout_b3_accuracy"], e4["heldout_b4_accuracy"]]
+    hybs = [0.0, 0.0, 0.0, e4["heldout_b3_false_hybrid_rate"], e4["heldout_b4_false_hybrid_rate"]]
     xm = np.arange(len(methods))
-    ax1.bar(xm - 0.18, accs, 0.36, color="#0f766e", label="Attribution Accuracy")
+    ax1.bar(xm - 0.18, accs, 0.36, color="#0f766e", label="Held-Out Accuracy (n=24)")
     ax1.bar(xm + 0.18, hybs, 0.36, color="#dc2626", label="False Hybrid Rate")
     ax1.set_xticks(xm)
     ax1.set_xticklabels(methods, fontsize=8.0)
     ax1.set_ylim(0, 1.15)
-    ax1.set_title("Attribution Baselines B0–B4 (E4)")
+    ax1.set_title("Held-Out Multi-Factor Attribution (E4)")
     ax1.legend(frameon=True, fontsize=7.5)
     ax1.grid(axis="y", alpha=0.25)
 

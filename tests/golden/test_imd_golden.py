@@ -48,3 +48,11 @@ def test_imd_1948se_anchor_days_and_adhika_month():
     jd_apr14_0h_ist = gregorian_to_jd(2026, 4, 14.0) - 5.5 / 24.0
     mesha_ist_h = (ings[0].jd_ut - jd_apr14_0h_ist) * 24.0
     assert abs(mesha_ist_h - (9.0 + 33.0 / 60.0)) * 60.0 < 1.0
+
+    # Verify 1-arcsec 00:00 TT Nirayana longitudes match under True Chitrapaksha J2000
+    lons = json.loads((ROOT / "data/golden_vectors/imd_1948se_longitudes.json").read_text(encoding="utf-8"))
+    assert len(lons) == 365
+    from beyond_panchanga.time import wrap_180
+    st0 = de440.compute_state(imd_prof, gregorian_to_jd(2026, 3, 22.0), scale="TT")
+    assert abs(float(wrap_180(st0.sun_sidereal_lon_deg - lons[0]["sun_nirayana_deg"]))) * 3600.0 < 1.0
+    assert abs(float(wrap_180(st0.moon_sidereal_lon_deg - lons[0]["moon_nirayana_deg"]))) * 3600.0 < 1.0

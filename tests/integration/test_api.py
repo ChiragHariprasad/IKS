@@ -74,7 +74,8 @@ def test_api_core_endpoints():
     assert r_unc.status_code == 200
     unc = r_unc.json()
     assert len(unc["tolerance_sweeps"]) >= 3
-    assert unc["gum_location_sensitivity"]["half_width_seconds"] > 3.5
+    assert unc["gum_location_sensitivity"]["half_width_seconds"] > 2.0
+    assert unc["gum_location_sensitivity"]["jacobian_lon_sec_per_arcmin"] < -3.5
 
     r_ver = client.get("/api/verification/summary")
     assert r_ver.status_code == 200

@@ -25,6 +25,7 @@ uv sync --python 3.12
 
 # 2. Acquire and SHA-256 verify JPL de440s.bsp and IMD Rashtriya Panchang 1948 SE pages
 uv run python scripts/acquire_references.py
+uv run python scripts/parse_imd_golden.py
 
 # 3. Run unit, property, metamorphic, golden, differential, and mutation test suites
 uv run pytest
@@ -37,6 +38,9 @@ uv run uvicorn beyond_panchanga.api.app:app --reload --port 8000
 cd frontend && npm install && npm run dev
 ```
 
-## License & Baseline Isolation Notice
+## Licensing, Third-Party Ephemerides & Archival Availability
 
-This codebase is MIT-licensed. External GPL/AGPL repositories (`VedicDateTime`, `webresh/drik-panchanga`, `surendrajat/panchang`, `jyotisham/jyotisha` via `pyswisseph`) were audited strictly for documentation, capability matrices, dependencies, and published validation scope; no GPL/AGPL or Swiss Ephemeris source code is copied or linked into `src/beyond_panchanga/`.
+- **Framework Source Code & Profiles (`src/`, `frontend/`, `data/profiles/`, `tests/`):** MIT License. External GPL/AGPL repositories (`VedicDateTime`, `webresh/drik-panchanga`, `surendrajat/panchang`, `jyotisham/jyotisha` via `pyswisseph`) were audited strictly for documentation and capability matrices; zero GPL/AGPL or Swiss Ephemeris source code is copied or linked into `src/beyond_panchanga/`.
+- **Third-Party Reference Artifacts (Excluded from MIT Grant):**
+  - NASA/NAIF JPL DE440s SPK ephemeris kernel (`data/ephemerides/de440s.bsp`, acquired separately via `scripts/acquire_references.py` with SHA-256 verification) remains governed by NASA/JPL open ephemeris redistribution terms.
+  - India Meteorological Department (IMD) *Rashtriya Panchang 1948 SE* web tables (`© Government of India`) are archived solely for reproducible non-commercial scholarly verification with provenance URLs and manifest hashes.

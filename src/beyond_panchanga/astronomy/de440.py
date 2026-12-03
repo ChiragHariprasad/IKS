@@ -82,6 +82,7 @@ class SkyfieldDE440Engine(BaseAstronomyEngine):
             supported_features=[
                 "de440_numerical_ephemeris",
                 "geocentric_apparent_ecliptic_of_date",
+                "imd_pac_variable_ayanamsa",
                 "lahiri_ayanamsa",
                 "tropical_sayana",
                 "topocentric_solar_altitude",
@@ -122,7 +123,7 @@ class SkyfieldDE440Engine(BaseAstronomyEngine):
 
     def compute_state(self, profile: CalendarProfile, jd_ut: float, scale: str = "UT") -> SolarLunarState:
         sun_trop, moon_trop = self._raw_ecliptic_lons(jd_ut, scale=scale)
-        aya = ayanamsa_deg(profile, jd_ut)
+        aya = ayanamsa_deg(profile, jd_ut, scale=scale)
         sun_sid = float(wrap_360(sun_trop - aya))
         moon_sid = float(wrap_360(moon_trop - aya))
         elong = float(wrap_360(moon_sid - sun_sid))

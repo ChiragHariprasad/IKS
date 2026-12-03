@@ -6,7 +6,7 @@ import { StatusBadge } from "../../components/StatusBadge";
 export const UncertaintyLabPage: React.FC = () => {
   const { data: profiles = [] } = useQuery({ queryKey: ["profiles"], queryFn: api.listProfiles });
   const { data: locations = [] } = useQuery({ queryKey: ["locations"], queryFn: api.getLocations });
-  const [profileId, setProfileId] = useState("imd_modern_de440_lahiri_v1");
+  const [profileId, setProfileId] = useState("imd_pac_variable_ayanamsa_de440_v1");
   const [dateIso, setDateIso] = useState("2026-03-22");
   const [locationId, setLocationId] = useState("IMD_Central_Station");
   const [coordSigma, setCoordSigma] = useState(1.0);

@@ -90,13 +90,13 @@ export const OverviewPage: React.FC = () => {
       {/* Profile Completeness Table + Open Issues */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 overflow-x-auto">
-          <h3 className="text-sm font-semibold mb-3">Profile Registry &amp; Evidence Completeness</h3>
+          <h3 className="text-sm font-semibold mb-3">Profile Registry &amp; Evidence Coverage</h3>
           <table className="w-full text-xs text-left">
             <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
               <tr>
                 <th className="py-2 pr-3">Profile ID</th>
                 <th className="py-2 pr-3">Type</th>
-                <th className="py-2 pr-3">Completeness</th>
+                <th className="py-2 pr-3">Evidence Coverage</th>
                 <th className="py-2 pr-3">Status</th>
               </tr>
             </thead>
@@ -106,7 +106,7 @@ export const OverviewPage: React.FC = () => {
                   <td className="py-2 pr-3 font-medium mono">{p.profile_id}</td>
                   <td className="py-2 pr-3 text-slate-600 dark:text-slate-400">{p.profile_type}</td>
                   <td className="py-2 pr-3 mono">
-                    {p.completeness.resolved_fields}/{p.completeness.total_fields} ({(p.completeness.completeness_ratio * 100).toFixed(1)}%)
+                    {p.completeness.resolved_fields}/{p.completeness.total_fields} ({(p.completeness.evidence_coverage_ratio * 100).toFixed(1)}%)
                   </td>
                   <td className="py-2 pr-3"><StatusBadge status={p.status} /></td>
                 </tr>

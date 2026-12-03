@@ -63,7 +63,7 @@ class BaseAstronomyEngine(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def compute_state(self, profile: CalendarProfile, jd_ut: float) -> SolarLunarState:
+    def compute_state(self, profile: CalendarProfile, jd_ut: float, scale: str = "UT") -> SolarLunarState:
         raise NotImplementedError
 
     @abstractmethod

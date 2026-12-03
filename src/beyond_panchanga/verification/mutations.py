@@ -54,7 +54,7 @@ class FaultyEngineProxy(BaseAstronomyEngine):
     def check_profile_alignment(self, profile: CalendarProfile):
         return self.inner.check_profile_alignment(profile)
 
-    def compute_state(self, profile: CalendarProfile, jd_ut: float) -> SolarLunarState:
+    def compute_state(self, profile: CalendarProfile, jd_ut: float, scale: str = "UT") -> SolarLunarState:
         t_eval = jd_ut
         if self.fault_id == "F05_wrong_epoch_offset":
             t_eval = jd_ut + 1.0
@@ -67,7 +67,7 @@ class FaultyEngineProxy(BaseAstronomyEngine):
         elif self.fault_id == "F13_wrong_critical_instant":
             t_eval = jd_ut - 6.0 / 24.0
 
-        st = self.inner.compute_state(profile, t_eval)
+        st = self.inner.compute_state(profile, t_eval, scale=scale)
         sun_t, moon_t, aya = st.sun_tropical_lon_deg, st.moon_tropical_lon_deg, st.ayanamsa_deg
 
         if self.fault_id == "F01_deg_rad_error":

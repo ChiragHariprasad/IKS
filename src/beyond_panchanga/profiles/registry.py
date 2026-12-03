@@ -13,6 +13,11 @@ from beyond_panchanga.profiles.models import (
 )
 
 
+LEGACY_PROFILE_ALIASES = {
+    "imd_modern_de440_lahiri_v1": "imd_pac_variable_ayanamsa_de440_v1",
+}
+
+
 class ProfileRegistry:
     def __init__(self, profiles_dir: Path) -> None:
         self.profiles_dir = profiles_dir
@@ -34,12 +39,13 @@ class ProfileRegistry:
         return list(self._profiles.values())
 
     def get(self, profile_id: str, version: str | None = None) -> CalendarProfile:
+        resolved_id = LEGACY_PROFILE_ALIASES.get(profile_id, profile_id)
         if version is not None:
-            key = (profile_id, version)
+            key = (resolved_id, version)
             if key not in self._profiles:
                 raise KeyError(f"Profile {profile_id}@{version} not found")
             return self._profiles[key]
-        matches = [p for (pid, _), p in self._profiles.items() if pid == profile_id]
+        matches = [p for (pid, _), p in self._profiles.items() if pid == resolved_id]
         if not matches:
             raise KeyError(f"Profile {profile_id} not found")
         return sorted(matches, key=lambda x: x.version)[-1]

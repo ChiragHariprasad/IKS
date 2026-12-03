@@ -159,7 +159,9 @@ class SiddhantaExactEngine(BaseAstronomyEngine):
             return -inv_rsine_deg(arg * SURYA_RSINE_R)
         return -math.degrees(math.asin(max(-1.0, min(1.0, arg))))
 
-    def compute_state(self, profile: CalendarProfile, jd_ut: float) -> SolarLunarState:
+    def compute_state(self, profile: CalendarProfile, jd_ut: float, scale: str = "UT") -> SolarLunarState:
+        if scale != "UT":
+            raise ValueError(f"SiddhantaExactEngine only supports classical UT scale, got {scale!r}.")
         if profile.epoch is None or profile.constants is None or profile.manda is None:
             raise ValueError(f"Profile {profile.profile_id} lacks classical Siddhānta sections.")
 

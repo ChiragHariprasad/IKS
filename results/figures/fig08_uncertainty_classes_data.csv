@@ -1,0 +1,6 @@
+label,half_width_s,class
+Numerical Tol (1e-3s),2.3419901396965347e-05,Numerical Bound
+GUM Location ±1' (Delhi),3.9977004813406434,Probabilistic GUM
+GUM Location ±1' (Central),3.9979191213987537,Probabilistic GUM
+"Saura Mandocca [77.13,77.28]",3.7576138973236084,Deterministic Interval
+Sunrise 47' vs 50' Scenario,13.046875,Discrete Scenario

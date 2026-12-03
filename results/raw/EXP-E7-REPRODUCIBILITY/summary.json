@@ -1,0 +1,39 @@
+{
+  "experiment_id": "E7_reproducibility_performance",
+  "reproduction_exact_ratio": 1.0,
+  "benchmarks": [
+    {
+      "engine_id": "siddhanta_exact",
+      "profile_id": "saura_paksa_burgess_v1",
+      "days_evaluated": 30,
+      "exact_hash_reproduced": 1,
+      "output_sha256": "d2668e1958581dadd1c2533894303345c283390fe241708cb564adb63394fa5e",
+      "median_day_ms": 29.114700000718585,
+      "p95_day_ms": 32.40628499961531,
+      "events_per_sec": 34.0550004147731,
+      "peak_memory_mb": 0.20160579681396484
+    },
+    {
+      "engine_id": "skyfield_de440s",
+      "profile_id": "imd_modern_de440_lahiri_v1",
+      "days_evaluated": 30,
+      "exact_hash_reproduced": 1,
+      "output_sha256": "29fbf844179149e9c21a75b0d1e591ba015408d16f534161945458c6eee9caef",
+      "median_day_ms": 1194.5855499998288,
+      "p95_day_ms": 2108.839370000169,
+      "events_per_sec": 0.7334169369967753,
+      "peak_memory_mb": 1.062901496887207
+    },
+    {
+      "engine_id": "astronomy_engine_vsop",
+      "profile_id": "imd_modern_de440_lahiri_v1",
+      "days_evaluated": 30,
+      "exact_hash_reproduced": 1,
+      "output_sha256": "af74d87a3b99ec142d7bcd9765cbee7022339aedab904e362f54d054af10c622",
+      "median_day_ms": 324.1762999996354,
+      "p95_day_ms": 827.0313450001574,
+      "events_per_sec": 2.592277832457311,
+      "peak_memory_mb": 0.6803293228149414
+    }
+  ]
+}

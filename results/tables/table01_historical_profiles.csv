@@ -1,0 +1,4 @@
+Profile,Epoch Time,Civil Days (D),Moon Revs,Apogee Revs,Node Revs,Sun Mandocca (deg),Sun/Moon Epicycle (deg)
+arya_paksa_strict_v1,sunrise,1577917500,57753336,488219,-232226,78.0,13.5 / 31.5
+ardharatrike_paksa_v1,midnight,1577917800,57753336,488219,-232226,80.0,14.0 / 31.0
+saura_paksa_burgess_v1,midnight,1577917828,57753336,488203,-232238,77.13,14.0 / 32.0

@@ -1,0 +1,7 @@
+Partition,Window,Cases,Location
+A1: IMD 1948 SE Daily,2026-03-22..2027-03-21,365,"Central Station (23°11'N, 82°30'E)"
+A2: IMD Solar Rasi Transits,2026-04-14..2027-04-14,13,Geocentric Ecliptic
+B: Cross-Engine (DE440s vs VSOP87),2026-03-22..2027-03-16,120,Central Station
+C1: Fault Injection + Legitimate,5 Anchor Dates x 38 cases,38,Central Station
+C2: Discrepancy Attribution,12 Scenario Types x 4 reps,48,Central Station
+C3: Boundary Sensitivity,12 Lunations x 6 strata,72,Central Station + 4 Metro Cities

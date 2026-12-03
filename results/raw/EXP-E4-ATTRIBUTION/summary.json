@@ -1,0 +1,21 @@
+{
+  "experiment_id": "E4_attribution",
+  "n_scenarios": 48,
+  "b0_raw_accuracy": 0.0,
+  "b1_aligned_accuracy": 0.5833333333333334,
+  "b2_ofat_accuracy": 0.5833333333333334,
+  "b3_unconstrained_accuracy": 0.5833333333333334,
+  "b3_unconstrained_ci95": [
+    0.4375,
+    0.7291666666666666
+  ],
+  "b3_false_historical_hybrid_rate": 0.4166666666666667,
+  "b4_proposed_accuracy": 1.0,
+  "b4_proposed_ci95": [
+    1.0,
+    1.0
+  ],
+  "b4_false_historical_hybrid_rate": 0.0,
+  "mean_additivity_residual_sec": 0.0,
+  "non_identifiable_fraction": 0.16666666666666666
+}

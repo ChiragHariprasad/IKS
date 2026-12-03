@@ -1,0 +1,41 @@
+{
+  "experiment_id": "E1_source_conformance",
+  "imd_daily_count": 365,
+  "tithi_matched_count": 354,
+  "tithi_mae_sec": 15.049376073530166,
+  "tithi_mae_ci95": [
+    14.130459723646863,
+    15.933600572900751
+  ],
+  "tithi_median_sec": 14.158442616462708,
+  "tithi_p95_sec": 29.035247862339016,
+  "nakshatra_matched_count": 350,
+  "nakshatra_mae_sec": 15.36995129074369,
+  "nakshatra_mae_ci95": [
+    14.331099386087486,
+    16.38670084955437
+  ],
+  "nakshatra_p95_sec": 34.64770182967186,
+  "yoga_matched_count": 362,
+  "yoga_mae_sec": 18.761079610217344,
+  "yoga_mae_ci95": [
+    17.374350598689105,
+    20.068411988653857
+  ],
+  "yoga_p95_sec": 42.011482045054436,
+  "sunrise_matched_count": 365,
+  "sunrise_mae_sec": 16.274133946797598,
+  "sunrise_mae_ci95": [
+    15.2509614757683,
+    17.379314257653522
+  ],
+  "sunrise_p95_sec": 35.82196694612435,
+  "solar_transit_count": 13,
+  "solar_transit_mae_sec": 74.80610895615358,
+  "solar_transit_max_sec": 134.57323908805847,
+  "tithi_label_agreement_rate": 0.9945205479452055,
+  "max_root_residual_deg": 8.065592282946454e-07,
+  "siddhanta_epoch_and_yuga_conservation_err_deg": 1.502743884884694e-08,
+  "siddhanta_mean_epoch_err_deg": 2.9176887194483836,
+  "siddhanta_saura_true_manda_epoch_elong_deg": 2.924169940987486
+}

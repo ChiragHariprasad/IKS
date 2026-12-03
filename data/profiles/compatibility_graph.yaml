@@ -88,7 +88,7 @@ edges:
     evidence_ids: [EV-SS-06]
 
   - edge_id: E-MOD-SUNRISE
-    from_profile_id: imd_modern_de440_lahiri_v1
+    from_profile_id: imd_pac_variable_ayanamsa_de440_v1
     to_profile_id: modern_de440_generic_0833_v1
     factor_group: L_observer_and_sunrise
     changed_fields:
@@ -99,7 +99,7 @@ edges:
     evidence_ids: [EV-IMD-02]
 
   - edge_id: E-MOD-MONTH
-    from_profile_id: imd_modern_de440_lahiri_v1
+    from_profile_id: imd_pac_variable_ayanamsa_de440_v1
     to_profile_id: modern_de440_purnimanta_v1
     factor_group: N_month_and_intercalation
     changed_fields:
@@ -109,7 +109,7 @@ edges:
     evidence_ids: [EV-IMD-01]
 
   - edge_id: E-MOD-SAYANA
-    from_profile_id: imd_modern_de440_lahiri_v1
+    from_profile_id: imd_pac_variable_ayanamsa_de440_v1
     to_profile_id: modern_de440_sayana_v1
     factor_group: A_sidereal_reference
     changed_fields:

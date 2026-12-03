@@ -16,9 +16,9 @@ constants: null
 manda: null
 
 sidereal:
-  ayanamsa_model: { value: "true_chitrapaksa_j2000", unit: "reference", source_representation: "True Chitrapaksha (J2000 23°51'25.53'')", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_model: { value: "imd_pac_variable_ayanamsa", unit: "reference", source_representation: "IMD PAC variable ayanāṃśa (anchored 24°13'30'' true on 1 Chaitra 1948 SE)", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
   ayanamsa_j2000_deg: { value: 23.8570917, unit: "deg", source_representation: "23°51'25.53''", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
-  ayanamsa_rate_arcsec_per_year: { value: 50.290966, unit: "arcsec/year", source_representation: "50.290966''/yr", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_rate_arcsec_per_year: { value: 50.290966, unit: "arcsec/year", source_representation: "50.290966''/yr (Lieske et al. 1977 IAU 1976)", evidence_ids: [EV-IMD-03], status: documented, factor_group: A_sidereal_reference }
 
 observer:
   sunrise_definition: { value: "upper_limb_50arcmin", unit: "convention", source_representation: "Standard astronomical almanac -0.833333° (34' refraction + 16' semidiameter)", evidence_ids: [EV-IMD-02], status: experimental_assumption, factor_group: L_observer_and_sunrise }

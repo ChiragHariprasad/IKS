@@ -1,0 +1,286 @@
+{
+  "benchmark_id": "E4_HELDOUT_EXTERNAL_V2",
+  "description": "Independent held-out 20-cluster x 4-date (n=80) multi-factor, non-additive interaction, cross-bundle, and source-incomplete attribution scenarios strictly external to compatibility_graph.yaml.",
+  "anchor_dates_iso": [
+    "2026-04-28",
+    "2026-07-19",
+    "2026-10-12",
+    "2027-01-08"
+  ],
+  "scenarios": [
+    {
+      "ho_id": "HO01",
+      "description": "Modern DE440: 50' sunrise + midnight critical instant (coupled sunrise-midnight interaction)",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "R_critical_instant"],
+      "expected_interaction": true
+    },
+    {
+      "ho_id": "HO02",
+      "description": "Modern DE440: 50' sunrise + Sayana + midnight critical instant (3-way interaction)",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "sidereal": "modern_de440_sayana_v1",
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "A_sidereal_reference", "R_critical_instant"],
+      "expected_interaction": true
+    },
+    {
+      "ho_id": "HO03",
+      "description": "Modern DE440: 50' sunrise + Purnimanta + midnight critical instant (3-way interaction)",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1",
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "N_month_and_intercalation", "R_critical_instant"],
+      "expected_interaction": true
+    },
+    {
+      "ho_id": "HO04",
+      "description": "Modern DE440: 50' sunrise + Sayana + Purnimanta + midnight (4-way interaction)",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "sidereal": "modern_de440_sayana_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1",
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "A_sidereal_reference", "N_month_and_intercalation", "R_critical_instant"],
+      "expected_interaction": true
+    },
+    {
+      "ho_id": "HO05",
+      "description": "Modern DE440: 50' sunrise + Sayana + Purnimanta under sunrise assignment",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "sidereal": "modern_de440_sayana_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "A_sidereal_reference", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO06",
+      "description": "Modern DE440: 50' sunrise + Sayana under sunrise assignment",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "sidereal": "modern_de440_sayana_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "A_sidereal_reference"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO07",
+      "description": "Modern DE440: 50' sunrise + Purnimanta month naming",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO08",
+      "description": "Modern DE440: Sayana + Purnimanta month naming",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "sidereal": "modern_de440_sayana_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["A_sidereal_reference", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO09",
+      "description": "Modern DE440: linear mean Lahiri model + Purnimanta month naming",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "sidereal.ayanamsa_model_val": "lahiri_j2000_linear",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["A_sidereal_reference", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO10",
+      "description": "Modern DE440: 50' sunrise + Sayana + Purnimanta on Tithi boundary (physical invariance)",
+      "base_profile_a_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "observer": "modern_de440_generic_0833_v1",
+        "sidereal": "modern_de440_sayana_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "tithi_boundary",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["L_observer_and_sunrise", "A_sidereal_reference", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO11",
+      "description": "Saura-paksa: Rsine 24-table + Purnimanta month naming",
+      "base_profile_a_id": "saura_paksa_burgess_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "manda.sine_method": "saura_paksa_rsine_v1",
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["C_correction_formulae", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO12",
+      "description": "Saura-paksa: commentary mandocca (77.2833°) + midnight assignment",
+      "base_profile_a_id": "saura_paksa_burgess_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "manda.sun_apogee_val": 77.28333333333333,
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["C_correction_formulae", "R_critical_instant"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO13",
+      "description": "Saura-paksa: commentary mandocca (77.2833°) + Purnimanta on Tithi boundary",
+      "base_profile_a_id": "saura_paksa_burgess_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "manda.sun_apogee_val": 77.28333333333333,
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "tithi_boundary",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["C_correction_formulae", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO14",
+      "description": "Saura-paksa Rsine: commentary mandocca (77.2833°) + midnight assignment",
+      "base_profile_a_id": "saura_paksa_rsine_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "manda.sun_apogee_val": 77.28333333333333,
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["C_correction_formulae", "R_critical_instant"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO15",
+      "description": "Ardharatrika-paksa: Uttara-KKh mandocca (77.0°) + midnight assignment",
+      "base_profile_a_id": "ardharatrike_paksa_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "manda.sun_apogee_val": 77.0,
+        "calendar_rules.civil_day_critical_instant": "saura_paksa_midnight_assign_v1"
+      },
+      "event_type": "daily_critical_instant",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["C_correction_formulae", "R_critical_instant"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO16",
+      "description": "Ardharatrika-paksa: Uttara-KKh mandocca (77.0°) + Purnimanta on Tithi boundary",
+      "base_profile_a_id": "ardharatrike_paksa_v1",
+      "base_profile_b_id": null,
+      "overrides_b": {
+        "manda.sun_apogee_val": 77.0,
+        "calendar_rules.month_reckoning": "modern_de440_purnimanta_v1"
+      },
+      "event_type": "tithi_boundary",
+      "expected_status": "bundle_validated_factorial",
+      "expected_factor_groups": ["C_correction_formulae", "N_month_and_intercalation"],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO17",
+      "description": "Cross-bundle invalid comparison: Ardharatrika vs DE440 Purnimanta",
+      "base_profile_a_id": "ardharatrike_paksa_v1",
+      "base_profile_b_id": "modern_de440_purnimanta_v1",
+      "overrides_b": {},
+      "event_type": "tithi_boundary",
+      "expected_status": "joint_compound_not_identifiable",
+      "expected_factor_groups": [],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO18",
+      "description": "Cross-bundle invalid comparison: Saura Rsine vs DE440 50' Generic",
+      "base_profile_a_id": "saura_paksa_rsine_v1",
+      "base_profile_b_id": "modern_de440_generic_0833_v1",
+      "overrides_b": {},
+      "event_type": "daily_critical_instant",
+      "expected_status": "joint_compound_not_identifiable",
+      "expected_factor_groups": [],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO19",
+      "description": "Source-incomplete comparison: Strict Aryabhatiya vs DE440 Sayana",
+      "base_profile_a_id": "arya_paksa_strict_v1",
+      "base_profile_b_id": "modern_de440_sayana_v1",
+      "overrides_b": {},
+      "event_type": "daily_critical_instant",
+      "expected_status": "unresolved_source_incomplete",
+      "expected_factor_groups": [],
+      "expected_interaction": false
+    },
+    {
+      "ho_id": "HO20",
+      "description": "Source-incomplete comparison: Strict Aryabhatiya vs Ardharatrika",
+      "base_profile_a_id": "arya_paksa_strict_v1",
+      "base_profile_b_id": "ardharatrike_paksa_v1",
+      "overrides_b": {},
+      "event_type": "tithi_boundary",
+      "expected_status": "unresolved_source_incomplete",
+      "expected_factor_groups": [],
+      "expected_interaction": false
+    }
+  ]
+}

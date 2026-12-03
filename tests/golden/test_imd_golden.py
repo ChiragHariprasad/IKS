@@ -16,7 +16,7 @@ def test_imd_1948se_anchor_days_and_adhika_month():
     locs = load_benchmark_locations(ROOT)
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", ROOT)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
 
     daily_golden = {
         r["gregorian_date"]: r

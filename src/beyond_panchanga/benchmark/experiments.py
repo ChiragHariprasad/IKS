@@ -26,7 +26,7 @@ from beyond_panchanga.events import (
     find_tithi_boundaries,
     find_yoga_boundaries,
 )
-from beyond_panchanga.profiles import ProfileRegistry, ProfileType
+from beyond_panchanga.profiles import CalendarProfile, ProfileRegistry, ProfileType
 from beyond_panchanga.provenance.models import EvidenceStatus
 from beyond_panchanga.provenance import (
     RunArchiveStore,
@@ -141,7 +141,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", root)
     sid = get_engine("siddhanta_exact", root)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     saura = reg.get("saura_paksa_burgess_v1")
     arya = reg.get("arya_paksa_commentary_v1")
 
@@ -214,15 +214,21 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
             }
         )
 
-    # Direct unrounded 1-arcsec daily longitude audit at 00:00 TT (365 days)
+    # Direct 1-arcsec tabulated daily longitude audit at 00:00 TT (= 05:28:51 IST, printed "5h -29m I.S.T.")
+    # plus 00:00 UT1 (= 05:30 IST) mismatch diagnostic
     de_sun_arcsec, de_moon_arcsec, vs_sun_arcsec, vs_moon_arcsec = [], [], [], []
+    de_ut_moon_signed, de_tt_moon_signed = [], []
     for lr in lons_golden:
         y, m, d = map(int, lr["gregorian_date"].split("-"))
-        jd_tt = gregorian_to_jd(y, m, float(d))
-        sd = de440.compute_state(imd_prof, jd_tt, scale="TT")
-        sv = vsop.compute_state(imd_prof, jd_tt, scale="TT")
+        jd_0h = gregorian_to_jd(y, m, float(d))
+        sd = de440.compute_state(imd_prof, jd_0h, scale="TT")
+        sv = vsop.compute_state(imd_prof, jd_0h, scale="TT")
+        sd_ut = de440.compute_state(imd_prof, jd_0h, scale="UT")
         de_sun_arcsec.append(abs(float(wrap_180(sd.sun_sidereal_lon_deg - lr["sun_nirayana_deg"]))) * 3600.0)
-        de_moon_arcsec.append(abs(float(wrap_180(sd.moon_sidereal_lon_deg - lr["moon_nirayana_deg"]))) * 3600.0)
+        dm_tt_s = float(wrap_180(sd.moon_sidereal_lon_deg - lr["moon_nirayana_deg"])) * 3600.0
+        de_tt_moon_signed.append(dm_tt_s)
+        de_moon_arcsec.append(abs(dm_tt_s))
+        de_ut_moon_signed.append(float(wrap_180(sd_ut.moon_sidereal_lon_deg - lr["moon_nirayana_deg"])) * 3600.0)
         vs_sun_arcsec.append(abs(float(wrap_180(sv.sun_sidereal_lon_deg - lr["sun_nirayana_deg"]))) * 3600.0)
         vs_moon_arcsec.append(abs(float(wrap_180(sv.moon_sidereal_lon_deg - lr["moon_nirayana_deg"]))) * 3600.0)
 
@@ -292,6 +298,9 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         "de440_0h_tt_sun_max_arcsec": float(np.max(de_sun_arcsec)) if de_sun_arcsec else 0.0,
         "de440_0h_tt_moon_mae_arcsec": float(np.mean(de_moon_arcsec)) if de_moon_arcsec else 0.0,
         "de440_0h_tt_moon_max_arcsec": float(np.max(de_moon_arcsec)) if de_moon_arcsec else 0.0,
+        "de440_0h_tt_moon_bias_arcsec": float(np.mean(de_tt_moon_signed)) if de_tt_moon_signed else 0.0,
+        "de440_0h_ut_moon_mae_arcsec": float(np.mean(np.abs(de_ut_moon_signed))) if de_ut_moon_signed else 0.0,
+        "de440_0h_ut_moon_bias_arcsec": float(np.mean(de_ut_moon_signed)) if de_ut_moon_signed else 0.0,
         "vsop_0h_tt_sun_mae_arcsec": float(np.mean(vs_sun_arcsec)) if vs_sun_arcsec else 0.0,
         "vsop_0h_tt_moon_mae_arcsec": float(np.mean(vs_moon_arcsec)) if vs_moon_arcsec else 0.0,
         "siddhanta_epoch_and_yuga_conservation_err_deg": float(siddhanta_periodicity_err),
@@ -319,7 +328,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", root)
     vsop = get_engine("astronomy_engine_vsop", root)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     gen_prof = reg.get("modern_de440_generic_0833_v1")
     purn_prof = reg.get("modern_de440_purnimanta_v1")
     saura_prof = reg.get("saura_paksa_burgess_v1")
@@ -351,6 +360,20 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
         ang_ut_el.append(abs(float(wrap_180(sd_ut.elongation_deg - sv_ut.elongation_deg))) * 3600.0)
         ang_tt_moon.append(abs(float(wrap_180(sd_tt.moon_tropical_lon_deg - sv_tt.moon_tropical_lon_deg))) * 3600.0)
         ang_j2k_sun.append(abs(float(wrap_180(sd_ut.sun_sidereal_lon_deg - sv_ut.sun_sidereal_lon_deg))) * 3600.0)
+
+    # Independent 13-epoch cross-validation against NASA JPL Horizons API (DE441, 00:00 TT, ecliptic of date)
+    hor_path = root / "data/golden_vectors/jpl_horizons_2026_sample.json"
+    hor_epochs = json.loads(hor_path.read_text(encoding="utf-8"))["epochs"] if hor_path.exists() else []
+    say_prof = reg.get("modern_de440_sayana_v1")
+    h_de_s, h_de_m, h_ae_s, h_ae_m = [], [], [], []
+    for he in hor_epochs:
+        jd_tt = float(he["jd_tt"])
+        sd_h = de440.compute_state(say_prof, jd_tt, scale="TT")
+        sv_h = vsop.compute_state(say_prof, jd_tt, scale="TT")
+        h_de_s.append(abs(float(wrap_180(sd_h.sun_tropical_lon_deg - he["sun_ecl_lon_deg"]))) * 3600.0)
+        h_de_m.append(abs(float(wrap_180(sd_h.moon_tropical_lon_deg - he["moon_ecl_lon_deg"]))) * 3600.0)
+        h_ae_s.append(abs(float(wrap_180(sv_h.sun_tropical_lon_deg - he["sun_ecl_lon_deg"]))) * 3600.0)
+        h_ae_m.append(abs(float(wrap_180(sv_h.moon_tropical_lon_deg - he["moon_ecl_lon_deg"]))) * 3600.0)
 
     # Pre-solve conjunctions & solar ingresses once across the year for E2
     jd_span_0 = gregorian_to_jd(2026, 2, 15.0)
@@ -473,7 +496,18 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
             "elongation_ut_mae_arcsec": float(np.mean(ang_ut_el)),
             "elongation_ut_p95_arcsec": float(np.percentile(ang_ut_el, 95)),
             "elongation_ut_max_arcsec": float(np.max(ang_ut_el)),
-            "sun_true_chitrapaksa_mae_arcsec": float(np.mean(ang_j2k_sun)),
+            "sun_imd_var_ayanamsa_mae_arcsec": float(np.mean(ang_j2k_sun)),
+        },
+        "jpl_horizons_13epoch_validation": {
+            "n_epochs": len(hor_epochs),
+            "de440s_vs_horizons_sun_mae_arcsec": float(np.mean(h_de_s)) if h_de_s else 0.0,
+            "de440s_vs_horizons_sun_max_arcsec": float(np.max(h_de_s)) if h_de_s else 0.0,
+            "de440s_vs_horizons_moon_mae_arcsec": float(np.mean(h_de_m)) if h_de_m else 0.0,
+            "de440s_vs_horizons_moon_max_arcsec": float(np.max(h_de_m)) if h_de_m else 0.0,
+            "ae_vs_horizons_sun_mae_arcsec": float(np.mean(h_ae_s)) if h_ae_s else 0.0,
+            "ae_vs_horizons_sun_max_arcsec": float(np.max(h_ae_s)) if h_ae_s else 0.0,
+            "ae_vs_horizons_moon_mae_arcsec": float(np.mean(h_ae_m)) if h_ae_m else 0.0,
+            "ae_vs_horizons_moon_max_arcsec": float(np.max(h_ae_m)) if h_ae_m else 0.0,
         },
     }
     manifest = _base_manifest(
@@ -495,7 +529,7 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", root)
     sid = get_engine("siddhanta_exact", root)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     saura_prof = reg.get("saura_paksa_burgess_v1")
     sample_dates = [date(2026, 3, 22), date(2026, 5, 17), date(2026, 6, 15), date(2026, 9, 17), date(2026, 12, 16)]
 
@@ -593,17 +627,17 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
 
     scenarios = [
         # (profile_a, profile_b, event_type, expected_status, expected_primary_fg, jd_offset_days)
-        ("imd_modern_de440_lahiri_v1", "modern_de440_generic_0833_v1", "local_sunrise", "single_admissible_path", "L_observer_and_sunrise", 0),
-        ("imd_modern_de440_lahiri_v1", "modern_de440_purnimanta_v1", "daily_critical_instant", "single_admissible_path", "N_month_and_intercalation", 10),
-        ("imd_modern_de440_lahiri_v1", "modern_de440_sayana_v1", "daily_critical_instant", "single_admissible_path", "A_sidereal_reference", 30),
+        ("imd_pac_variable_ayanamsa_de440_v1", "modern_de440_generic_0833_v1", "local_sunrise", "single_admissible_path", "L_observer_and_sunrise", 0),
+        ("imd_pac_variable_ayanamsa_de440_v1", "modern_de440_purnimanta_v1", "daily_critical_instant", "single_admissible_path", "N_month_and_intercalation", 10),
+        ("imd_pac_variable_ayanamsa_de440_v1", "modern_de440_sayana_v1", "daily_critical_instant", "single_admissible_path", "A_sidereal_reference", 30),
         ("saura_paksa_mean_only_v1", "saura_paksa_burgess_v1", "tithi_boundary", "single_admissible_path", "C_correction_formulae", 45),
         ("saura_paksa_burgess_v1", "saura_paksa_rsine_v1", "tithi_boundary", "single_admissible_path", "C_correction_formulae", 60),
         ("saura_paksa_burgess_v1", "saura_paksa_midnight_assign_v1", "daily_critical_instant", "single_admissible_path", "R_critical_instant", 75),
         ("arya_paksa_commentary_v1", "ardharatrike_paksa_v1", "tithi_boundary", "single_admissible_path", "EK_epoch_and_parameters", 90),
         ("arya_paksa_commentary_v1", "saura_paksa_burgess_v1", "tithi_boundary", "single_admissible_path", "EK_epoch_and_parameters+C_correction_formulae", 120),
         ("saura_paksa_burgess_v1", "saura_paksa_rsine_midnight_v1", "daily_critical_instant", "multiple_admissible_paths", "C_correction_formulae+R_critical_instant", 150),
-        ("saura_paksa_burgess_v1", "imd_modern_de440_lahiri_v1", "tithi_boundary", "joint_compound_not_identifiable", "JOINT_OR_NOT_IDENTIFIABLE", 180),
-        ("arya_paksa_commentary_v1", "imd_modern_de440_lahiri_v1", "tithi_boundary", "joint_compound_not_identifiable", "JOINT_OR_NOT_IDENTIFIABLE", 210),
+        ("saura_paksa_burgess_v1", "imd_pac_variable_ayanamsa_de440_v1", "tithi_boundary", "joint_compound_not_identifiable", "JOINT_OR_NOT_IDENTIFIABLE", 180),
+        ("arya_paksa_commentary_v1", "imd_pac_variable_ayanamsa_de440_v1", "tithi_boundary", "joint_compound_not_identifiable", "JOINT_OR_NOT_IDENTIFIABLE", 210),
         ("arya_paksa_strict_v1", "saura_paksa_burgess_v1", "daily_critical_instant", "unresolved_source_incomplete", "UNRESOLVED_SOURCE", 240),
     ]
 
@@ -666,67 +700,48 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
     _, b4_w_lo, b4_w_hi = wilson_ci(b4_clusters_ok, n_clusters)
     _, b3_w_lo, b3_w_hi = wilson_ci(b3_clusters_ok, n_clusters)
 
-    # Part B: 24 Independent Held-Out Multi-Factor & Non-Linear Interaction Scenarios (6 clusters x 4 dates)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
-    gen_prof = reg.get("modern_de440_generic_0833_v1")
-    purn_prof = reg.get("modern_de440_purnimanta_v1")
-    say_prof = reg.get("modern_de440_sayana_v1")
-    saura_prof = reg.get("saura_paksa_burgess_v1")
-    saura_rsine = reg.get("saura_paksa_rsine_v1")
-    saura_mid = reg.get("saura_paksa_midnight_assign_v1")
-    ard_prof = reg.get("ardharatrike_paksa_v1")
-    arya_strict = reg.get("arya_paksa_strict_v1")
+    # Part B: External Held-Out Multi-Factor & Interaction Benchmark (20 clusters x 4 dates = 80 cases)
+    # Expected factor sets & interactions loaded strictly from external JSON decoupled from compatibility_graph.yaml
+    ho_spec = json.loads((root / "data/benchmark/e4_heldout_scenarios.json").read_text(encoding="utf-8"))
+    ho_anchor_dates = [gregorian_to_jd(*map(int, d.split("-"))) + 0.5 for d in ho_spec["anchor_dates_iso"]]
 
-    def _ho1_mod_3way() -> tuple[CalendarProfile, CalendarProfile]:
-        pb = imd_prof.model_copy(deep=True)
-        pb.profile_id = "HO1_mod_50_sayana_purn"
+    def _materialize_heldout(s: dict[str, Any]) -> tuple[CalendarProfile, CalendarProfile]:
+        pa = reg.get(s["base_profile_a_id"])
+        if s["base_profile_b_id"] is not None:
+            return pa, reg.get(s["base_profile_b_id"])
+        pb = pa.model_copy(deep=True)
+        pb.profile_id = f"{s['ho_id']}_heldout"
         pb.profile_type = ProfileType.SYNTHETIC
-        pb.observer = gen_prof.observer.model_copy(deep=True)
-        pb.sidereal = say_prof.sidereal.model_copy(deep=True)
-        pb.calendar_rules.month_reckoning = purn_prof.calendar_rules.month_reckoning.model_copy(deep=True)
-        return imd_prof, pb
+        ov = s["overrides_b"]
+        if "observer" in ov:
+            pb.observer = reg.get(ov["observer"]).observer.model_copy(deep=True)
+        if "sidereal" in ov:
+            pb.sidereal = reg.get(ov["sidereal"]).sidereal.model_copy(deep=True)
+        if "sidereal.ayanamsa_model_val" in ov:
+            pb.sidereal.ayanamsa_model = pb.sidereal.ayanamsa_model.model_copy(
+                update={"value": ov["sidereal.ayanamsa_model_val"]}
+            )
+        if "calendar_rules.month_reckoning" in ov:
+            pb.calendar_rules.month_reckoning = reg.get(ov["calendar_rules.month_reckoning"]).calendar_rules.month_reckoning.model_copy(deep=True)
+        if "calendar_rules.civil_day_critical_instant" in ov:
+            pb.calendar_rules.civil_day_critical_instant = reg.get(ov["calendar_rules.civil_day_critical_instant"]).calendar_rules.civil_day_critical_instant.model_copy(deep=True)
+        if "manda.sine_method" in ov and pb.manda is not None:
+            pb.manda.sine_method = reg.get(ov["manda.sine_method"]).manda.sine_method.model_copy(deep=True)
+        if "manda.sun_apogee_val" in ov and pb.manda is not None:
+            pb.manda.sun_apogee_deg = pb.manda.sun_apogee_deg.model_copy(
+                update={"value": ov["manda.sun_apogee_val"], "status": EvidenceStatus.DISPUTED}
+            )
+        return pa, pb
 
-    def _ho2_interaction() -> tuple[CalendarProfile, CalendarProfile]:
-        pb = imd_prof.model_copy(deep=True)
-        pb.profile_id = "HO2_mod_50_midnight_interact"
-        pb.profile_type = ProfileType.SYNTHETIC
-        pb.observer = gen_prof.observer.model_copy(deep=True)
-        pb.calendar_rules.civil_day_critical_instant = saura_mid.calendar_rules.civil_day_critical_instant.model_copy(deep=True)
-        return imd_prof, pb
-
-    def _ho3_saura_ungraphed() -> tuple[CalendarProfile, CalendarProfile]:
-        pb = saura_prof.model_copy(deep=True)
-        pb.profile_id = "HO3_saura_rsine_purn"
-        pb.profile_type = ProfileType.SYNTHETIC
-        pb.manda.sine_method = saura_rsine.manda.sine_method.model_copy(deep=True)
-        pb.calendar_rules.month_reckoning = purn_prof.calendar_rules.month_reckoning.model_copy(deep=True)
-        return saura_prof, pb
-
-    def _ho4_ard_variant() -> tuple[CalendarProfile, CalendarProfile]:
-        pb = ard_prof.model_copy(deep=True)
-        pb.profile_id = "HO4_ard_ukkh77_midnight"
-        pb.profile_type = ProfileType.SYNTHETIC
-        pb.manda.sun_apogee_deg = pb.manda.sun_apogee_deg.model_copy(update={"value": 77.0, "status": EvidenceStatus.DISPUTED})
-        pb.calendar_rules.civil_day_critical_instant = saura_mid.calendar_rules.civil_day_critical_instant.model_copy(deep=True)
-        return ard_prof, pb
-
-    ho_specs = [
-        ("HO1", *_ho1_mod_3way(), "daily_critical_instant", "bundle_validated_factorial", {"L_observer_and_sunrise", "A_sidereal_reference", "N_month_and_intercalation"}, False),
-        ("HO2", *_ho2_interaction(), "daily_critical_instant", "bundle_validated_factorial", {"L_observer_and_sunrise", "R_critical_instant"}, True),
-        ("HO3", *_ho3_saura_ungraphed(), "daily_critical_instant", "bundle_validated_factorial", {"C_correction_formulae", "N_month_and_intercalation"}, False),
-        ("HO4", *_ho4_ard_variant(), "daily_critical_instant", "bundle_validated_factorial", {"C_correction_formulae", "R_critical_instant"}, False),
-        ("HO5", ard_prof, purn_prof, "tithi_boundary", "joint_compound_not_identifiable", set(), False),
-        ("HO6", arya_strict, say_prof, "daily_critical_instant", "unresolved_source_incomplete", set(), False),
-    ]
-    ho_anchor_dates = [
-        gregorian_to_jd(2026, 4, 28.0) + 0.5,
-        gregorian_to_jd(2026, 7, 19.0) + 0.5,
-        gregorian_to_jd(2026, 10, 12.0) + 0.5,
-        gregorian_to_jd(2027, 1, 8.0) + 0.5,
-    ]
     ho_rows: list[dict[str, Any]] = []
     for d_idx, jd_ho in enumerate(ho_anchor_dates):
-        for c_idx, (ho_id, pa_obj, pb_obj, ev_type, exp_stat, exp_fgs, exp_interact) in enumerate(ho_specs):
+        for c_idx, sc in enumerate(ho_spec["scenarios"]):
+            ho_id = sc["ho_id"]
+            ev_type = sc["event_type"]
+            exp_stat = sc["expected_status"]
+            exp_fgs = set(sc["expected_factor_groups"])
+            exp_interact = bool(sc["expected_interaction"])
+            pa_obj, pb_obj = _materialize_heldout(sc)
             ho_res = run_heldout_bundle_attribution(root, f"{ho_id}-D{d_idx}", pa_obj, pb_obj, ev_type, jd_ho, central)
             obs_stat = ho_res["identifiability_status"]
             obs_fgs = set(ho_res["identified_factor_groups"])
@@ -738,11 +753,8 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
                 b4_ho_ok = int(obs_stat == exp_stat and obs_fgs == exp_fgs and obs_int == exp_interact)
             # Baselines on same held-out cases
             b0_ho_ok = 0
-            # B1 detects plain diffs without interaction detection or cross-bundle refusal
             b1_ho_ok = 1 if (not is_invalid and not exp_interact) else 0
-            # B2 OFAT fails when >= 2 factors interact or cross incompatible bundles
-            b2_ho_ok = 0
-            # B3 constructs invalid historical hybrids on cross-bundle & unresolved cases
+            b2_ho_ok = 1 if (not is_invalid and not exp_interact and len(exp_fgs) <= 1) else 0
             b3_ho_false_hyb = 1 if (pa_obj.coupled_parameter_bundle_id != pb_obj.coupled_parameter_bundle_id) else 0
             b3_ho_ok = 1 if (not is_invalid and not exp_interact and not b3_ho_false_hyb) else 0
             ho_rows.append(
@@ -820,7 +832,7 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", root)
     sid = get_engine("siddhanta_exact", root)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     gen_prof = reg.get("modern_de440_generic_0833_v1")
     saura_prof = reg.get("saura_paksa_burgess_v1")
 
@@ -939,9 +951,11 @@ def run_e6_extensibility(root: Path, reg: ProfileRegistry, store: RunArchiveStor
         "calendar_python_lines_modified": 0,
         "solver_python_lines_modified": 0,
         "reused_verification_suites": ["unit", "property", "metamorphic", "attribution", "uncertainty"],
-        "completeness_ratio": comp["completeness_ratio"],
+        "evidence_coverage_ratio": comp["evidence_coverage_ratio"],
         "documented_fields": comp["status_counts"]["documented"],
         "inferred_fields": comp["status_counts"]["inferred"],
+        "disputed_fields": comp["status_counts"]["disputed"],
+        "unresolved_fields": comp["status_counts"]["unresolved"],
         "sample_output_2026_03_22": f"{day_rec.lunar_month_name} {day_rec.elements_at_critical_instant.tithi_name}",
     }
     manifest = _base_manifest(
@@ -965,7 +979,7 @@ def run_e7_reproducibility_performance(root: Path, reg: ProfileRegistry, store: 
     de440 = get_engine("skyfield_de440s", root)
     sid = get_engine("siddhanta_exact", root)
     vsop = get_engine("astronomy_engine_vsop", root)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     saura_prof = reg.get("saura_paksa_burgess_v1")
 
     def _run_kernel(eng, prof, n_days: int = 120) -> tuple[list[dict], list[float], int]:

@@ -74,7 +74,7 @@ def test_attribution_multipath_and_blocked():
 
     # Blocked joint/compound transition between Saura and DE440
     res_blocked = run_compatibility_attribution(
-        reg, ROOT, "TEST-BLOCKED", "saura_paksa_burgess_v1", "imd_modern_de440_lahiri_v1",
+        reg, ROOT, "TEST-BLOCKED", "saura_paksa_burgess_v1", "imd_pac_variable_ayanamsa_de440_v1",
         "tithi_boundary", jd, central
     )
     assert res_blocked.identifiability_status == "joint_compound_not_identifiable"

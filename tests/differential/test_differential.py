@@ -12,7 +12,7 @@ def test_differential_capability_refusal_and_aligned_agreement():
     reg = ProfileRegistry(ROOT / "data" / "profiles")
     de440 = get_engine("skyfield_de440s", ROOT)
     vsop = get_engine("astronomy_engine_vsop", ROOT)
-    imd_prof = reg.get("imd_modern_de440_lahiri_v1")
+    imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     saura_prof = reg.get("saura_paksa_burgess_v1")
 
     # Misaligned execution rejected explicitly

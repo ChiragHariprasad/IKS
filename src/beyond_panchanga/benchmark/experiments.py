@@ -159,9 +159,18 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     yoga_evs = find_yoga_boundaries(de440, imd_prof, jd0, jd1, central.location_id)
     ing_evs = find_solar_ingresses(de440, imd_prof, jd0, gregorian_to_jd(2027, 4, 16.0), central.location_id)
 
+    # Track chronological 1-to-1 unique event matches within +-0.2 d
+    used_indices: dict[str, set[int]] = {"tithi": set(), "nakshatra": set(), "yoga": set()}
     rows: list[dict[str, Any]] = []
     elem_accounting = {
-        k: {"total_days": len(daily_golden), "ahoratra_days": 0, "double_ending_days": 0, "matched": 0, "unmatched_with_time": 0}
+        k: {
+            "total_days": len(daily_golden),
+            "ahoratra_days": 0,
+            "double_ending_days": 0,
+            "matched": 0,
+            "unmatched_with_time": 0,
+            "duplicate_conflict": 0,
+        }
         for k in ("tithi", "nakshatra", "yoga")
     }
     for rec in daily_golden:
@@ -175,7 +184,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
             else None
         )
 
-        # Match closest boundary within +-0.2d of published IST minute-rounded ending time
+        # Chronological 1-to-1 matching within +-0.2d of published IST minute-rounded ending time
         def _match_sec(evs, elem_key: str, target_ist_h: float | None, raw_str: str) -> tuple[float | None, float | None]:
             if "ahoratra" in raw_str.lower():
                 elem_accounting[elem_key]["ahoratra_days"] += 1
@@ -184,12 +193,20 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
             if target_ist_h is None:
                 return None, None
             tgt_jd = jd_0h_ist + target_ist_h / 24.0
-            cand = [e for e in evs if abs(e.jd_ut - tgt_jd) < 0.2]
+            cand = [
+                (idx, e)
+                for idx, e in enumerate(evs)
+                if idx not in used_indices[elem_key] and abs(e.jd_ut - tgt_jd) < 0.2
+            ]
             if not cand:
-                elem_accounting[elem_key]["unmatched_with_time"] += 1
+                if any(abs(e.jd_ut - tgt_jd) < 0.2 for e in evs):
+                    elem_accounting[elem_key]["duplicate_conflict"] += 1
+                else:
+                    elem_accounting[elem_key]["unmatched_with_time"] += 1
                 return None, None
+            best_idx, best = min(cand, key=lambda pair: abs(pair[1].jd_ut - tgt_jd))
+            used_indices[elem_key].add(best_idx)
             elem_accounting[elem_key]["matched"] += 1
-            best = min(cand, key=lambda e: abs(e.jd_ut - tgt_jd))
             return (best.jd_ut - tgt_jd) * 86400.0, best.residual_deg
 
         t_err_s, t_res = _match_sec(tithi_evs, "tithi", rec["tithi_end_ist_hours"], rec["tithi_raw"])
@@ -215,7 +232,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         )
 
     # Direct 1-arcsec tabulated daily longitude audit at 00:00 TT (= 05:28:51 IST, printed "5h -29m I.S.T.")
-    # plus 00:00 UT1 (= 05:30 IST) mismatch diagnostic
+    # plus 00:00 UTC (= 05:30 IST, TT - UTC = 69.184 s) mismatch diagnostic
     de_sun_arcsec, de_moon_arcsec, vs_sun_arcsec, vs_moon_arcsec = [], [], [], []
     de_ut_moon_signed, de_tt_moon_signed = [], []
     for lr in lons_golden:
@@ -232,15 +249,27 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         vs_sun_arcsec.append(abs(float(wrap_180(sv.sun_sidereal_lon_deg - lr["sun_nirayana_deg"]))) * 3600.0)
         vs_moon_arcsec.append(abs(float(wrap_180(sv.moon_sidereal_lon_deg - lr["moon_nirayana_deg"]))) * 3600.0)
 
-    # Match 13 solar transits
+    # Match 13 solar transits chronologically (1-to-1)
     transit_errs: list[float] = []
+    used_ing: set[int] = set()
     for tr in transits_golden:
         y, m, d = map(int, tr["gregorian_date"].split("-"))
         tgt_jd = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0 + tr["ist_hours"] / 24.0
-        cand = [e for e in ing_evs if abs(e.jd_ut - tgt_jd) < 0.5]
+        cand = [(idx, e) for idx, e in enumerate(ing_evs) if idx not in used_ing and abs(e.jd_ut - tgt_jd) < 0.5]
         if cand:
-            best = min(cand, key=lambda e: abs(e.jd_ut - tgt_jd))
+            best_idx, best = min(cand, key=lambda pair: abs(pair[1].jd_ut - tgt_jd))
+            used_ing.add(best_idx)
             transit_errs.append(abs(best.jd_ut - tgt_jd) * 86400.0)
+
+    # 365-day IAU 1980 14-term vs Skyfield IAU 2000B nutation residual diagnostic
+    from skyfield.nutationlib import iau2000b_radians
+    from beyond_panchanga.coordinates.sidereal import iau_nutation_dpsi_deg
+
+    nut_jds = np.arange(gregorian_to_jd(2026, 3, 22.0), gregorian_to_jd(2026, 3, 22.0) + 365.0)
+    t_nut = de440.ts.tt_jd(nut_jds)
+    dpsi_iau2000b_as = np.rad2deg(iau2000b_radians(t_nut)[0]) * 3600.0
+    dpsi_iau80_14_as = np.array([iau_nutation_dpsi_deg(float(j)) * 3600.0 for j in nut_jds])
+    nut_diffs_as = np.abs(dpsi_iau80_14_as - dpsi_iau2000b_as)
 
     # Primary Siddhantic anchor verification (exact epoch conservation & 1-mahayuga periodicity)
     kali_arya_jd = float(arya.epoch.julian_date_epoch.value)
@@ -270,7 +299,16 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         "imd_daily_count": len(df),
         "uniform_minute_quantization_floor_sec": 15.0,
         "event_matching_tolerance_days": 0.2,
+        "event_matching_rule": "chronological_1to1_bijection_within_0.2d",
+        "time_scale_note": "TT - UTC = 69.184 s (TAI-UTC=37s + 32.184s); DUT1 = UT1 - UTC; TT - UT1 = TT - UTC - DUT1 (~69.09..69.15 s in 2026-27); IST = UTC + 05:30",
         "event_accounting": elem_accounting,
+        "iau1980_14term_vs_iau2000b_365d_arcsec": {
+            "n_epochs": int(len(nut_diffs_as)),
+            "min": float(np.min(nut_diffs_as)),
+            "mae": float(np.mean(nut_diffs_as)),
+            "p95": float(np.percentile(nut_diffs_as, 95)),
+            "max": float(np.max(nut_diffs_as)),
+        },
         "tithi_matched_count": int(len(t_abs)),
         "tithi_mae_sec": t_mae,
         "tithi_mae_ci95": [t_ci_lo, t_ci_hi],
@@ -361,9 +399,11 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
         ang_tt_moon.append(abs(float(wrap_180(sd_tt.moon_tropical_lon_deg - sv_tt.moon_tropical_lon_deg))) * 3600.0)
         ang_j2k_sun.append(abs(float(wrap_180(sd_ut.sun_sidereal_lon_deg - sv_ut.sun_sidereal_lon_deg))) * 3600.0)
 
-    # Independent 13-epoch cross-validation against NASA JPL Horizons API (DE441, 00:00 TT, ecliptic of date)
+    # 365 daily epoch cross-verification against NASA JPL Horizons API (DE441, 00:00 TT, ecliptic of date)
     hor_path = root / "data/golden_vectors/jpl_horizons_2026_sample.json"
-    hor_epochs = json.loads(hor_path.read_text(encoding="utf-8"))["epochs"] if hor_path.exists() else []
+    hor_raw = json.loads(hor_path.read_text(encoding="utf-8")) if hor_path.exists() else {}
+    hor_epochs = hor_raw.get("epochs", [])
+    hor_eop = hor_raw.get("eop_version", "unspecified")
     say_prof = reg.get("modern_de440_sayana_v1")
     h_de_s, h_de_m, h_ae_s, h_ae_m = [], [], [], []
     for he in hor_epochs:
@@ -467,6 +507,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
     summary = {
         "experiment_id": "E2_differential",
         "n_days": len(df),
+        "civil_sample_selection": "systematic_3day_stride (2026-03-22 + 3k, k=0..119)",
         "capability_refusal_verified": not cap_de_saura.is_compatible,
         "vsop_imd_unsupported_fields": cap_vs_imd.unsupported_fields,
         "tithi_boundary_diff_mae_sec": tb_mae,
@@ -498,15 +539,26 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
             "elongation_ut_max_arcsec": float(np.max(ang_ut_el)),
             "sun_imd_var_ayanamsa_mae_arcsec": float(np.mean(ang_j2k_sun)),
         },
-        "jpl_horizons_13epoch_validation": {
+        "jpl_horizons_daily_validation": {
             "n_epochs": len(hor_epochs),
+            "horizons_eop_version": hor_eop,
+            "ephemeris_relationship_note": (
+                "DE440 and DE441 share the same observational dataset (differing in lunar core-mantle damping; "
+                "DE440 preferred for the modern century); comparison verifies cross-software implementation, "
+                "time-scale alignment, and alternate-JPL-solution consistency over 2026-2027 rather than "
+                "independent observational ground truth."
+            ),
             "de440s_vs_horizons_sun_mae_arcsec": float(np.mean(h_de_s)) if h_de_s else 0.0,
+            "de440s_vs_horizons_sun_p95_arcsec": float(np.percentile(h_de_s, 95)) if h_de_s else 0.0,
             "de440s_vs_horizons_sun_max_arcsec": float(np.max(h_de_s)) if h_de_s else 0.0,
             "de440s_vs_horizons_moon_mae_arcsec": float(np.mean(h_de_m)) if h_de_m else 0.0,
+            "de440s_vs_horizons_moon_p95_arcsec": float(np.percentile(h_de_m, 95)) if h_de_m else 0.0,
             "de440s_vs_horizons_moon_max_arcsec": float(np.max(h_de_m)) if h_de_m else 0.0,
             "ae_vs_horizons_sun_mae_arcsec": float(np.mean(h_ae_s)) if h_ae_s else 0.0,
+            "ae_vs_horizons_sun_p95_arcsec": float(np.percentile(h_ae_s, 95)) if h_ae_s else 0.0,
             "ae_vs_horizons_sun_max_arcsec": float(np.max(h_ae_s)) if h_ae_s else 0.0,
             "ae_vs_horizons_moon_mae_arcsec": float(np.mean(h_ae_m)) if h_ae_m else 0.0,
+            "ae_vs_horizons_moon_p95_arcsec": float(np.percentile(h_ae_m, 95)) if h_ae_m else 0.0,
             "ae_vs_horizons_moon_max_arcsec": float(np.max(h_ae_m)) if h_ae_m else 0.0,
         },
     }
@@ -700,8 +752,8 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
     _, b4_w_lo, b4_w_hi = wilson_ci(b4_clusters_ok, n_clusters)
     _, b3_w_lo, b3_w_hi = wilson_ci(b3_clusters_ok, n_clusters)
 
-    # Part B: External Held-Out Multi-Factor & Interaction Benchmark (20 clusters x 4 dates = 80 cases)
-    # Expected factor sets & interactions loaded strictly from external JSON decoupled from compatibility_graph.yaml
+    # Part B: Out-of-Graph Held-Out Multi-Factor & Interaction Scenario Benchmark (20 clusters x 4 dates = 80 cases)
+    # Author-constructed scenarios excluded from compatibility_graph.yaml (Level-1 out-of-graph evaluation)
     ho_spec = json.loads((root / "data/benchmark/e4_heldout_scenarios.json").read_text(encoding="utf-8"))
     ho_anchor_dates = [gregorian_to_jd(*map(int, d.split("-"))) + 0.5 for d in ho_spec["anchor_dates_iso"]]
 
@@ -799,6 +851,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         "non_identifiable_fraction": float((df["observed_status"] == "joint_compound_not_identifiable").mean()),
         "heldout_n_scenarios": len(ho_df),
         "heldout_n_clusters": len(ho_clusters),
+        "heldout_benchmark_scope": "out_of_graph_author_constructed_level1_exclusion",
         "heldout_b0_accuracy": float(ho_df["b0_ok"].mean()),
         "heldout_b1_accuracy": float(ho_df["b1_ok"].mean()),
         "heldout_b2_accuracy": float(ho_df["b2_ok"].mean()),
@@ -874,11 +927,12 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
     tol_sweeps = [t.model_dump() for t in solver_tolerance_sweep(de440, imd_prof, boundaries[0], central.location_id)]
     cities = [locs["IMD_Central_Station"], locs["Chennai"], locs["Delhi"], locs["Kolkata"], locs["Mumbai"]]
     seasons = [(2026, 3, 22), (2026, 6, 21), (2026, 12, 21)]
+    mc_seeds = (20261204, 20261205, 20261206)
     gum_cities = []
     for y_s, m_s, d_s in seasons:
         for loc in cities:
-            # Run JCGM 101 Monte Carlo (N=250) on Summer Solstice (max latitude sensitivity) + linear GUM everywhere
-            mc_n = 250 if (m_s == 6 and d_s == 21) else 0
+            # Run JCGM 101 Monte Carlo (N=20,000 across 3 seeds) on Summer Solstice (max latitude sensitivity) + linear GUM everywhere
+            mc_n = 20000 if (m_s == 6 and d_s == 21) else 0
             gum_cities.append(
                 sunrise_coordinate_gum_sensitivity(
                     de440,
@@ -890,6 +944,7 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
                     coord_sigma_arcmin=1.0,
                     distribution="rectangular_halfwidth",
                     mc_samples=mc_n,
+                    mc_seeds=mc_seeds if mc_n > 0 else None,
                 ).model_dump()
             )
     ard_prof = reg.get("ardharatrike_paksa_v1")
@@ -906,6 +961,8 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
         "experiment_id": "E5_boundary_sensitivity",
         "n_boundaries": len(boundaries),
         "n_samples": len(df),
+        "mc_samples_solstice": 20000,
+        "mc_seeds_solstice": list(mc_seeds),
         "proximal_instability_60s_mean": prox_mean,
         "proximal_instability_60s_ci95": [prox_lo, prox_hi],
         "distant_instability_60s_mean": dist_mean,

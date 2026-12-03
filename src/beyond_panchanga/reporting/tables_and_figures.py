@@ -140,9 +140,9 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     t4_rows = [
         {"Partition": "A1: IMD 1948 SE Daily + 0h TT (5h29m IST) Lon", "Window": "2026-03-22..2027-03-21", "Cases": summary["E1"]["imd_daily_count"], "Location": "Central Station (23°11'N, 82°30'E)"},
         {"Partition": "A2: IMD Solar Rasi Transits", "Window": "2026-04-14..2027-04-14", "Cases": summary["E1"]["solar_transit_count"], "Location": "Geocentric Ecliptic (IMD Variable Aya.)"},
-        {"Partition": "B: Cross-Engine (DE440s vs AE + 13 Horizons DE441)", "Window": "2026-03-22..2027-03-21", "Cases": summary["E2"]["n_days"], "Location": "Central Station + Geocentric 00:00 TT"},
+        {"Partition": "B: Cross-Engine (DE440s vs AE + 365 Horizons DE441)", "Window": "2026-03-22..2027-03-21", "Cases": summary["E2"]["n_days"], "Location": "Central Station + Geocentric 00:00 TT"},
         {"Partition": "C1: Fault Injection + Legitimate", "Window": "5 Anchor Dates x 38 cases", "Cases": summary["E3"]["total_cases"], "Location": "Central Station"},
-        {"Partition": "C2: Discrepancy Attribution (Graph + Ext. Held-Out)", "Window": "12 Graph x 4 + 20 Ext. Held-Out x 4", "Cases": summary["E4"]["n_scenarios"] + summary["E4"]["heldout_n_scenarios"], "Location": "Central Station"},
+        {"Partition": "C2: Discrepancy Attribution (Graph + Out-of-Graph Held-Out)", "Window": "12 Graph x 4 + 20 Held-Out x 4", "Cases": summary["E4"]["n_scenarios"] + summary["E4"]["heldout_n_scenarios"], "Location": "Central Station"},
         {"Partition": "C3: Boundary & GUM Sensitivity", "Window": "12 Lunations x 6 strata + 3 Seasons", "Cases": summary["E5"]["n_samples"], "Location": "Central Station + 4 Metro Cities"},
     ]
     _save_table(pd.DataFrame(t4_rows), tables_dir, "table04_benchmark_coverage",
@@ -201,7 +201,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         {"Method": "B4: Compatibility + Bundle Factorial (Ours)", "Graph Acc (n=48)": e4["b4_proposed_accuracy"], ho_col: e4["heldout_b4_accuracy"], "False Hybrid Rate": 0.0, "Notes": f"Cluster Wilson CI=[{b4_ci[0]:.2f},{b4_ci[1]:.2f}] / [{ho_ci[0]:.2f},{ho_ci[1]:.2f}]"},
     ]
     _save_table(pd.DataFrame(t8_rows), tables_dir, "table08_attribution_e4",
-                f"Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters) and external held-out scenarios (n={ho_n}, {ho_c} clusters, H3).", "tab:e4_attr")
+                f"Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters) and out-of-graph held-out scenarios (n={ho_n}, {ho_c} clusters, H3).", "tab:e4_attr")
 
     # --- TABLE 9: E5 Uncertainty & Sensitivity (Multi-season GUM + MC + Discrete Variants) ---
     e5 = summary["E5"]
@@ -211,7 +211,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     ]
     for g in e5["gum_city_sensitivities"]:
         if g["date_iso"] in ("2026-03-22", "2026-06-21") and g["case_id"].startswith(("GUM-LOC-Chennai", "GUM-LOC-IMD_Central_Station", "GUM-LOC-Delhi")):
-            mc_txt = f"; MC={g['mc_sigma_seconds']:.3f}s" if g.get("mc_sigma_seconds") is not None else ""
+            mc_txt = f"; MC(20k)={g['mc_sigma_seconds']:.3f}s" if g.get("mc_sigma_seconds") is not None else ""
             t9_rows.append({
                 "Uncertainty Class": f"GUM Rect ±1' ({g['case_id'].replace('GUM-LOC-', '')})",
                 "Epistemic Type": "probabilistic_gum",
@@ -226,7 +226,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         if abs(sc["nominal_value"]) > 1e-6:
             t9_rows.append({"Uncertainty Class": f"Discrete Sunrise ({sc['case_id']})", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{sc['nominal_value']:.2f} s", "95% Interval / Detail": "47' vs 50' branch", "Unit": "seconds"})
     _save_table(pd.DataFrame(t9_rows), tables_dir, "table09_uncertainty_e5",
-                "Experiment E5: Non-conflated uncertainty classes including seasonal latitudinal Jacobians, Type-B rectangular GUM (u=a/sqrt(3)), JCGM 101 Monte Carlo (N=250), and discrete textual/convention variants (H4).", "tab:e5_uncertainty")
+                "Experiment E5: Non-conflated uncertainty classes including seasonal latitudinal Jacobians, Type-B rectangular GUM (u=a/sqrt(3)), JCGM 101 Monte Carlo (N=20,000 x 3 seeds), and discrete textual/convention variants (H4).", "tab:e5_uncertainty")
 
     # --- TABLE 10: Ablation comparison ---
     t10_rows = [
@@ -515,7 +515,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     ax1.set_xticks(xm)
     ax1.set_xticklabels(methods, fontsize=8.0)
     ax1.set_ylim(0, 1.15)
-    ax1.set_title("Held-Out Multi-Factor Attribution (E4)")
+    ax1.set_title("Out-of-Graph Held-Out Attribution (E4)")
     ax1.legend(frameon=True, fontsize=7.5)
     ax1.grid(axis="y", alpha=0.25)
 

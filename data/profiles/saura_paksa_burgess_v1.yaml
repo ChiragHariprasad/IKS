@@ -1,0 +1,280 @@
+profile_id: saura_paksa_burgess_v1
+version: "1.0.0"
+tradition_label: "Saura-pakṣa (Sūrya-siddhānta, Burgess 1860 Recension)"
+profile_type: historical_candidate
+status: complete_with_disputed_variant
+source_bundle:
+  - SRC-SS-BURGESS1860
+  - SRC-CMP-2024
+  - SRC-DR-2007-CH18
+valid_year_range: [-3101, 2500]
+default_engine: siddhanta_exact
+coupled_parameter_bundle_id: bundle_saura_paksa_1577917828
+notes: "Sūrya-siddhānta Burgess 1860 recension. Separates midnight calculation epoch (SS 1.50) from sunrise civil day (SS 1.36). Sun mandocca preserves primary-vs-commentary interval as disputed."
+
+epoch:
+  epoch_name: "Kaliyuga Start (Midnight at Laṅkā, 17/18 Feb 3102 BCE Julian)"
+  julian_date_epoch:
+    value: 588465.289412037
+    unit: "JD_UT_equivalent"
+    source_representation: "Midnight (00:00 LMT) at Laṅkā (75°46'06'' E) on 17/18 Feb -3101 Julian (6h before Ārya sunrise)"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  epoch_time_of_day:
+    value: "midnight"
+    unit: "convention"
+    source_representation: "laṅkāyāṃ ārdharātrikaḥ (SS 1.50)"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  reference_meridian_lon_deg:
+    value: 75.7683333333
+    unit: "deg_east"
+    source_representation: "75° 46' 06'' E (Ujjain/Laṅkā meridian)"
+    evidence_ids: [EV-SS-04]
+    status: inferred
+    factor_group: L_observer_and_sunrise
+  time_scale:
+    value: "LMT_Lanka"
+    unit: "time_scale"
+    source_representation: "Local Mean Time at Laṅkā"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: T_time_scale_and_frame
+  initial_sun_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0° (SS 1.57 + 0.5 mahāyuga)"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0° (SS 1.57 + 0.5 mahāyuga)"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_apogee_deg:
+    value: 90.0
+    unit: "deg"
+    source_representation: "270° at Kṛta end + 0.5*488203*360 ≡ 90° (SS 1.58)"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_node_deg:
+    value: 180.0
+    unit: "deg"
+    source_representation: "180° at Kṛta end + 0.5*(-232238)*360 ≡ 180° (SS 1.58)"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+
+constants:
+  canonical_period_years:
+    value: 4320000
+    unit: "years"
+    source_representation: "4,320,000 years (1 Mahāyuga)"
+    evidence_ids: [EV-SS-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  civil_days_in_period:
+    value: 1577917828
+    unit: "days"
+    source_representation: "1,582,237,828 - 4,320,000 = 1,577,917,828 (SS 1.34)"
+    evidence_ids: [EV-SS-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  sun_revolutions:
+    value: 4320000
+    unit: "rev/mahayuga"
+    source_representation: "4,320,000"
+    evidence_ids: [EV-SS-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_revolutions:
+    value: 57753336
+    unit: "rev/mahayuga"
+    source_representation: "57,753,336"
+    evidence_ids: [EV-SS-02]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_apogee_revolutions:
+    value: 488203
+    unit: "rev/mahayuga"
+    source_representation: "488,203"
+    evidence_ids: [EV-SS-03]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_node_revolutions:
+    value: -232238
+    unit: "rev/mahayuga"
+    source_representation: "-232,238 (retrograde)"
+    evidence_ids: [EV-SS-03]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+
+manda:
+  correction_formula_type:
+    value: "surya_pulsating_epicycle"
+    unit: "algorithm"
+    source_representation: "SS 2.34, 2.38-39 pulsating manda epicycle"
+    evidence_ids: [EV-SS-06]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_apogee_deg:
+    value: 77.13
+    unit: "deg"
+    source_representation: "77° 07' 48'' at Kaliyuga start via 387 rev/kalpa * 1,955,880,000 yr (variant 77°15'-77°17')"
+    evidence_ids: [EV-SS-05]
+    status: disputed
+    factor_group: C_correction_formulae
+    interval_bounds: [77.13, 77.283333]
+    notes: "Primary SS 1.41 + 1.45-47 yields 77.13 deg; Burgess/D&R commentary readings span up to 77°17' (77.2833 deg)"
+  sun_apogee_rev_per_kalpa:
+    value: 387
+    unit: "rev/kalpa"
+    source_representation: "387 revolutions in 4,320,000,000 years (SS 1.41)"
+    evidence_ids: [EV-SS-05]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_epicycle_even_deg:
+    value: 14.0
+    unit: "deg"
+    source_representation: "14° at even quadrants (SS 2.34)"
+    evidence_ids: [EV-SS-06]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_epicycle_odd_deg:
+    value: 13.666666666666666
+    unit: "deg"
+    source_representation: "13° 40' (14° - 20') at odd quadrants (SS 2.34)"
+    evidence_ids: [EV-SS-06]
+    status: documented
+    factor_group: C_correction_formulae
+  moon_epicycle_even_deg:
+    value: 32.0
+    unit: "deg"
+    source_representation: "32° at even quadrants (SS 2.34)"
+    evidence_ids: [EV-SS-06]
+    status: documented
+    factor_group: C_correction_formulae
+  moon_epicycle_odd_deg:
+    value: 31.666666666666668
+    unit: "deg"
+    source_representation: "31° 40' (32° - 20') at odd quadrants (SS 2.34)"
+    evidence_ids: [EV-SS-06]
+    status: documented
+    factor_group: C_correction_formulae
+  sine_method:
+    value: "continuous_trig"
+    unit: "method"
+    source_representation: "Continuous trig representation of SS 2.38-39"
+    evidence_ids: [EV-SS-06]
+    status: documented
+    factor_group: C_correction_formulae
+
+sidereal:
+  ayanamsa_model:
+    value: "siddhantic_zero"
+    unit: "reference"
+    source_representation: "Direct Nirayana zodiac from fixed 0° Meṣa"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_j2000_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0°"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_rate_arcsec_per_year:
+    value: 0.0
+    unit: "arcsec/year"
+    source_representation: "0''/yr"
+    evidence_ids: [EV-SS-04]
+    status: documented
+    factor_group: A_sidereal_reference
+
+observer:
+  sunrise_definition:
+    value: "siddhanta_6am_lmt"
+    unit: "convention"
+    source_representation: "Mean sunrise / udayād udayaṃ bhānor (SS 1.36)"
+    evidence_ids: [EV-SS-09]
+    status: documented
+    factor_group: L_observer_and_sunrise
+  solar_depression_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0° geometric centre"
+    evidence_ids: [EV-SS-09]
+    status: inferred
+    factor_group: L_observer_and_sunrise
+  centre_frame:
+    value: "geocentric_siddhanta"
+    unit: "frame"
+    source_representation: "Geocentric Sūrya-siddhānta ecliptic"
+    evidence_ids: [EV-SS-01]
+    status: documented
+    factor_group: T_time_scale_and_frame
+
+calendar_rules:
+  civil_day_critical_instant:
+    value: "sunrise"
+    unit: "rule"
+    source_representation: "Civil day sunrise-to-sunrise (SS 1.36)"
+    evidence_ids: [EV-SS-09]
+    status: documented
+    factor_group: R_critical_instant
+  tithi_span_deg:
+    value: 12.0
+    unit: "deg"
+    source_representation: "720' = 12° (SS 2.64, 2.66, 14.12)"
+    evidence_ids: [EV-SS-07]
+    status: documented
+    factor_group: D_calendar_assignment
+  nakshatra_span_deg:
+    value: 13.333333333333334
+    unit: "deg"
+    source_representation: "800' = 13°20' (SS 2.64)"
+    evidence_ids: [EV-SS-07]
+    status: documented
+    factor_group: D_calendar_assignment
+  yoga_span_deg:
+    value: 13.333333333333334
+    unit: "deg"
+    source_representation: "800' = 13°20' on Sun+Moon (SS 2.65)"
+    evidence_ids: [EV-SS-07]
+    status: documented
+    factor_group: D_calendar_assignment
+  karana_span_deg:
+    value: 6.0
+    unit: "deg"
+    source_representation: "360' = 6° half-Tithi (SS 2.67-69)"
+    evidence_ids: [EV-SS-08]
+    status: documented
+    factor_group: D_calendar_assignment
+  karana_sequence_rule:
+    value: "surya_siddhanta_2_67_69"
+    unit: "rule"
+    source_representation: "4 fixed + 7 movable x 8 (SS 2.67-69)"
+    evidence_ids: [EV-SS-08]
+    status: documented
+    factor_group: D_calendar_assignment
+  month_reckoning:
+    value: "amanta"
+    unit: "rule"
+    source_representation: "New-moon bounded month named by full-moon nakshatra (SS 14.15-17)"
+    evidence_ids: [EV-SS-09]
+    status: documented
+    factor_group: N_month_and_intercalation
+  adhika_kshaya_rule:
+    value: "solar_ingress_count"
+    unit: "rule"
+    source_representation: "Solar-ingress count per synodic interval (SS 1.35 + D&R Ch. 18)"
+    evidence_ids: [EV-SS-09]
+    status: documented
+    factor_group: N_month_and_intercalation

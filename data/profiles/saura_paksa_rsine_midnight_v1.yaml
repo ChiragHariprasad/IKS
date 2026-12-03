@@ -1,0 +1,60 @@
+profile_id: saura_paksa_rsine_midnight_v1
+version: "1.0.0"
+tradition_label: "Saura-pakṣa (24-Entry Rsine Table + Midnight Civil Assignment)"
+profile_type: historical_candidate
+status: complete_with_disputed_variant
+source_bundle:
+  - SRC-SS-BURGESS1860
+valid_year_range: [-3101, 2500]
+default_engine: siddhanta_exact
+coupled_parameter_bundle_id: bundle_saura_paksa_1577917828
+notes: "Completes multi-path attribution diamond over SS 2.15-22 Rsine table and midnight assignment."
+
+epoch:
+  epoch_name: "Kaliyuga Start (Midnight at Laṅkā)"
+  julian_date_epoch: { value: 588465.289412037, unit: "JD_UT_equivalent", source_representation: "Midnight at Laṅkā", evidence_ids: [EV-SS-04], status: documented, factor_group: EK_epoch_and_parameters }
+  epoch_time_of_day: { value: "midnight", unit: "convention", source_representation: "ārdharātrikaḥ", evidence_ids: [EV-SS-04], status: documented, factor_group: EK_epoch_and_parameters }
+  reference_meridian_lon_deg: { value: 75.7683333333, unit: "deg_east", source_representation: "75° 46' 06'' E", evidence_ids: [EV-SS-04], status: inferred, factor_group: L_observer_and_sunrise }
+  time_scale: { value: "LMT_Lanka", unit: "time_scale", source_representation: "LMT at Laṅkā", evidence_ids: [EV-SS-04], status: documented, factor_group: T_time_scale_and_frame }
+  initial_sun_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-SS-04], status: documented, factor_group: EK_epoch_and_parameters }
+  initial_moon_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-SS-04], status: documented, factor_group: EK_epoch_and_parameters }
+  initial_moon_apogee_deg: { value: 90.0, unit: "deg", source_representation: "90°", evidence_ids: [EV-SS-04], status: documented, factor_group: EK_epoch_and_parameters }
+  initial_moon_node_deg: { value: 180.0, unit: "deg", source_representation: "180°", evidence_ids: [EV-SS-04], status: documented, factor_group: EK_epoch_and_parameters }
+
+constants:
+  canonical_period_years: { value: 4320000, unit: "years", source_representation: "4,320,000", evidence_ids: [EV-SS-01], status: documented, factor_group: EK_epoch_and_parameters }
+  civil_days_in_period: { value: 1577917828, unit: "days", source_representation: "1,577,917,828", evidence_ids: [EV-SS-01], status: documented, factor_group: EK_epoch_and_parameters }
+  sun_revolutions: { value: 4320000, unit: "rev/mahayuga", source_representation: "4,320,000", evidence_ids: [EV-SS-01], status: documented, factor_group: EK_epoch_and_parameters }
+  moon_revolutions: { value: 57753336, unit: "rev/mahayuga", source_representation: "57,753,336", evidence_ids: [EV-SS-02], status: documented, factor_group: EK_epoch_and_parameters }
+  moon_apogee_revolutions: { value: 488203, unit: "rev/mahayuga", source_representation: "488,203", evidence_ids: [EV-SS-03], status: documented, factor_group: EK_epoch_and_parameters }
+  moon_node_revolutions: { value: -232238, unit: "rev/mahayuga", source_representation: "-232,238", evidence_ids: [EV-SS-03], status: documented, factor_group: EK_epoch_and_parameters }
+
+manda:
+  correction_formula_type: { value: "surya_pulsating_epicycle", unit: "algorithm", source_representation: "SS 2.34, 2.38-39", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48''", evidence_ids: [EV-SS-05], status: disputed, factor_group: C_correction_formulae, interval_bounds: [77.13, 77.283333] }
+  sun_apogee_rev_per_kalpa: { value: 387, unit: "rev/kalpa", source_representation: "387", evidence_ids: [EV-SS-05], status: documented, factor_group: C_correction_formulae }
+  sun_epicycle_even_deg: { value: 14.0, unit: "deg", source_representation: "14°", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+  sun_epicycle_odd_deg: { value: 13.666666666666666, unit: "deg", source_representation: "13°40'", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+  moon_epicycle_even_deg: { value: 32.0, unit: "deg", source_representation: "32°", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+  moon_epicycle_odd_deg: { value: 31.666666666666668, unit: "deg", source_representation: "31°40'", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+  sine_method: { value: "rsine_24_table_3438", unit: "method", source_representation: "24-entry Rsine table", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+
+sidereal:
+  ayanamsa_model: { value: "siddhantic_zero", unit: "reference", source_representation: "0°", evidence_ids: [EV-SS-04], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_j2000_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-SS-04], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_rate_arcsec_per_year: { value: 0.0, unit: "arcsec/year", source_representation: "0''/yr", evidence_ids: [EV-SS-04], status: documented, factor_group: A_sidereal_reference }
+
+observer:
+  sunrise_definition: { value: "siddhanta_6am_lmt", unit: "convention", source_representation: "Mean sunrise", evidence_ids: [EV-SS-09], status: documented, factor_group: L_observer_and_sunrise }
+  solar_depression_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-SS-09], status: inferred, factor_group: L_observer_and_sunrise }
+  centre_frame: { value: "geocentric_siddhanta", unit: "frame", source_representation: "Geocentric", evidence_ids: [EV-SS-01], status: documented, factor_group: T_time_scale_and_frame }
+
+calendar_rules:
+  civil_day_critical_instant: { value: "midnight", unit: "rule", source_representation: "Midnight assignment", evidence_ids: [EV-SS-04], status: inferred, factor_group: R_critical_instant }
+  tithi_span_deg: { value: 12.0, unit: "deg", source_representation: "12°", evidence_ids: [EV-SS-07], status: documented, factor_group: D_calendar_assignment }
+  nakshatra_span_deg: { value: 13.333333333333334, unit: "deg", source_representation: "13°20'", evidence_ids: [EV-SS-07], status: documented, factor_group: D_calendar_assignment }
+  yoga_span_deg: { value: 13.333333333333334, unit: "deg", source_representation: "13°20'", evidence_ids: [EV-SS-07], status: documented, factor_group: D_calendar_assignment }
+  karana_span_deg: { value: 6.0, unit: "deg", source_representation: "6°", evidence_ids: [EV-SS-08], status: documented, factor_group: D_calendar_assignment }
+  karana_sequence_rule: { value: "surya_siddhanta_2_67_69", unit: "rule", source_representation: "SS 2.67-69", evidence_ids: [EV-SS-08], status: documented, factor_group: D_calendar_assignment }
+  month_reckoning: { value: "amanta", unit: "rule", source_representation: "Amānta", evidence_ids: [EV-SS-09], status: documented, factor_group: N_month_and_intercalation }
+  adhika_kshaya_rule: { value: "solar_ingress_count", unit: "rule", source_representation: "Ingress count", evidence_ids: [EV-SS-09], status: documented, factor_group: N_month_and_intercalation }

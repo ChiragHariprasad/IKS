@@ -1,0 +1,135 @@
+graph_version: "1.0.0"
+edges:
+  - edge_id: E-ARY-ARD
+    from_profile_id: arya_paksa_commentary_v1
+    to_profile_id: ardharatrike_paksa_v1
+    factor_group: EK_epoch_and_parameters
+    changed_fields:
+      - epoch.julian_date_epoch
+      - epoch.epoch_time_of_day
+      - constants.civil_days_in_period
+      - manda.sun_apogee_deg
+      - manda.sun_epicycle_even_deg
+      - manda.moon_epicycle_even_deg
+    is_admissible: true
+    reason: "Documented transition within Āryabhaṭa tradition: sunrise (1,577,917,500) to midnight Ārdharātrika (1,577,917,800) preserving Moon apogee/node revolutions."
+    evidence_ids: [EV-ARD-01]
+
+  - edge_id: E-ARD-SAURA
+    from_profile_id: ardharatrike_paksa_v1
+    to_profile_id: saura_paksa_burgess_v1
+    factor_group: C_correction_formulae
+    changed_fields:
+      - constants.civil_days_in_period
+      - constants.moon_apogee_revolutions
+      - constants.moon_node_revolutions
+      - manda.correction_formula_type
+      - manda.sun_apogee_deg
+      - manda.sun_apogee_rev_per_kalpa
+      - manda.sun_epicycle_odd_deg
+      - manda.moon_epicycle_even_deg
+      - manda.moon_epicycle_odd_deg
+    is_admissible: true
+    reason: "Admissible historical midnight-school parameter & pulsating-epicycle transition from Ārdharātrika-pakṣa to Saura-pakṣa."
+    evidence_ids: [EV-SS-01, EV-SS-03, EV-SS-06]
+
+  - edge_id: E-SAURA-MEAN
+    from_profile_id: saura_paksa_mean_only_v1
+    to_profile_id: saura_paksa_burgess_v1
+    factor_group: C_correction_formulae
+    changed_fields:
+      - manda.correction_formula_type
+      - manda.sun_epicycle_even_deg
+      - manda.sun_epicycle_odd_deg
+      - manda.moon_epicycle_even_deg
+      - manda.moon_epicycle_odd_deg
+    is_admissible: true
+    reason: "SS Ch. 1 Madhyādhikāra (mean) to SS Ch. 2 Spaṣṭādhikāra (pulsating manda epicycles)."
+    evidence_ids: [EV-SS-01, EV-SS-06]
+
+  - edge_id: E-SAURA-RSINE
+    from_profile_id: saura_paksa_burgess_v1
+    to_profile_id: saura_paksa_rsine_v1
+    factor_group: C_correction_formulae
+    changed_fields:
+      - manda.sine_method
+    is_admissible: true
+    reason: "Continuous trig vs classical 24-entry Rsine table (SS 2.15-22, R=3438')."
+    evidence_ids: [EV-SS-06]
+
+  - edge_id: E-SAURA-CRITICAL
+    from_profile_id: saura_paksa_burgess_v1
+    to_profile_id: saura_paksa_midnight_assign_v1
+    factor_group: R_critical_instant
+    changed_fields:
+      - calendar_rules.civil_day_critical_instant
+    is_admissible: true
+    reason: "Sunrise civil day assignment (SS 1.36) vs midnight assignment."
+    evidence_ids: [EV-SS-04, EV-SS-09]
+
+  - edge_id: E-SAURA-RSINE-TO-MID
+    from_profile_id: saura_paksa_rsine_v1
+    to_profile_id: saura_paksa_rsine_midnight_v1
+    factor_group: R_critical_instant
+    changed_fields:
+      - calendar_rules.civil_day_critical_instant
+    is_admissible: true
+    reason: "Sunrise vs midnight civil assignment under 24-entry Rsine table."
+    evidence_ids: [EV-SS-04, EV-SS-09]
+
+  - edge_id: E-SAURA-MID-TO-RSINE
+    from_profile_id: saura_paksa_midnight_assign_v1
+    to_profile_id: saura_paksa_rsine_midnight_v1
+    factor_group: C_correction_formulae
+    changed_fields:
+      - manda.sine_method
+    is_admissible: true
+    reason: "Continuous trig vs 24-entry Rsine table under midnight assignment."
+    evidence_ids: [EV-SS-06]
+
+  - edge_id: E-MOD-SUNRISE
+    from_profile_id: imd_modern_de440_lahiri_v1
+    to_profile_id: modern_de440_generic_0833_v1
+    factor_group: L_observer_and_sunrise
+    changed_fields:
+      - observer.sunrise_definition
+      - observer.solar_depression_deg
+    is_admissible: true
+    reason: "IMD 47' upper-limb sunrise vs standard -0.833° (50') sunrise convention."
+    evidence_ids: [EV-IMD-02]
+
+  - edge_id: E-MOD-MONTH
+    from_profile_id: imd_modern_de440_lahiri_v1
+    to_profile_id: modern_de440_purnimanta_v1
+    factor_group: N_month_and_intercalation
+    changed_fields:
+      - calendar_rules.month_reckoning
+    is_admissible: true
+    reason: "Amānta vs Pūrṇimānta month reckoning convention under identical DE440s astrometry."
+    evidence_ids: [EV-IMD-01]
+
+  - edge_id: E-MOD-SAYANA
+    from_profile_id: imd_modern_de440_lahiri_v1
+    to_profile_id: modern_de440_sayana_v1
+    factor_group: A_sidereal_reference
+    changed_fields:
+      - sidereal.ayanamsa_model
+      - sidereal.ayanamsa_j2000_deg
+      - sidereal.ayanamsa_rate_arcsec_per_year
+    is_admissible: true
+    reason: "Lahiri sidereal reference vs Sāyana tropical reference (tests exact Tithi cancellation)."
+    evidence_ids: [EV-IMD-03]
+
+blocked_hybrid_examples:
+  - hybrid_id: HYB-01
+    description: "Ārya civil days (1,577,917,500) combined with Saura Moon apogee revolutions (488,203)"
+    violated_constraint: "Coupled yuga parameter bundle mismatch (bundle_arya_paksa_1577917500 vs bundle_saura_paksa_1577917828)"
+    reason: "No primary Sanskrit astronomical text combines Āryabhaṭa's civil-day count with Saura apogee revolution counts."
+  - hybrid_id: HYB-02
+    description: "Saura midnight epoch combined with Ārya constant 13.5°/31.5° epicycles and 1,577,917,500 days"
+    violated_constraint: "Epoch/epicycle cross-pakṣa contamination"
+    reason: "Midnight epoch in Ārya tradition is Ārdharātrika (1,577,917,800 days, 14°/31°), not 1,577,917,500."
+  - hybrid_id: HYB-03
+    description: "JPL DE440 solar longitude combined with Siddhāntic Kaliyuga ahargaṇa lunar longitude"
+    violated_constraint: "Disjoint astronomical model families (numerical ephemeris vs Siddhāntic epicycle)"
+    reason: "Combining modern DE440 Sun with historical epicycle Moon yields non-physical phase drift unsupported by any tradition."

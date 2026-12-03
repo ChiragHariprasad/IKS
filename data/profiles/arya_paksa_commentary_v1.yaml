@@ -1,0 +1,279 @@
+profile_id: arya_paksa_commentary_v1
+version: "1.0.0"
+tradition_label: "Ārya-pakṣa (Commentary-Augmented Complete)"
+profile_type: historical_augmented
+status: complete_with_commentary
+source_bundle:
+  - SRC-ARY-CLARK1930
+  - SRC-ARY-SHUKLA1976
+  - SRC-SS-BURGESS1860
+  - SRC-CMP-2024
+valid_year_range: [-3101, 2500]
+default_engine: siddhanta_exact
+coupled_parameter_bundle_id: bundle_arya_paksa_1577917500
+notes: "Ārya-pakṣa astronomical parameters augmented with standard Siddhāntic Yoga/Karaṇa/Amānta assignment rules (tagged inferred)."
+
+epoch:
+  epoch_name: "Kaliyuga Start (Sunrise at Laṅkā, Friday 18 Feb 3102 BCE Julian)"
+  julian_date_epoch:
+    value: 588465.539412037
+    unit: "JD_UT_equivalent"
+    source_representation: "Friday sunrise (06:00 LMT) at Laṅkā (75°46'06'' E) on -3101-02-18 Julian"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  epoch_time_of_day:
+    value: "sunrise"
+    unit: "convention"
+    source_representation: "Laṅkā sunrise (audayika)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  reference_meridian_lon_deg:
+    value: 75.7683333333
+    unit: "deg_east"
+    source_representation: "75° 46' 06'' E"
+    evidence_ids: [EV-ARY-06]
+    status: inferred
+    factor_group: L_observer_and_sunrise
+  time_scale:
+    value: "LMT_Lanka"
+    unit: "time_scale"
+    source_representation: "Local Mean Time at Laṅkā meridian"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: T_time_scale_and_frame
+  initial_sun_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0°"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0°"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_apogee_deg:
+    value: 90.0
+    unit: "deg"
+    source_representation: "90°"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_node_deg:
+    value: 180.0
+    unit: "deg"
+    source_representation: "180°"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+
+constants:
+  canonical_period_years:
+    value: 4320000
+    unit: "years"
+    source_representation: "4,320,000 years"
+    evidence_ids: [EV-ARY-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  civil_days_in_period:
+    value: 1577917500
+    unit: "days"
+    source_representation: "1,577,917,500"
+    evidence_ids: [EV-ARY-03]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  sun_revolutions:
+    value: 4320000
+    unit: "rev/mahayuga"
+    source_representation: "4,320,000"
+    evidence_ids: [EV-ARY-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_revolutions:
+    value: 57753336
+    unit: "rev/mahayuga"
+    source_representation: "57,753,336"
+    evidence_ids: [EV-ARY-02]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_apogee_revolutions:
+    value: 488219
+    unit: "rev/mahayuga"
+    source_representation: "488,219"
+    evidence_ids: [EV-ARY-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_node_revolutions:
+    value: -232226
+    unit: "rev/mahayuga"
+    source_representation: "-232,226"
+    evidence_ids: [EV-ARY-05]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+
+manda:
+  correction_formula_type:
+    value: "aryabhata_constant_epicycle"
+    unit: "algorithm"
+    source_representation: "Constant manda epicycle equation of center"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_apogee_deg:
+    value: 78.0
+    unit: "deg"
+    source_representation: "78°"
+    evidence_ids: [EV-ARY-07]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_apogee_rev_per_kalpa:
+    value: 0
+    unit: "rev/kalpa"
+    source_representation: "0"
+    evidence_ids: [EV-ARY-07]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_epicycle_even_deg:
+    value: 13.5
+    unit: "deg"
+    source_representation: "13.5°"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_epicycle_odd_deg:
+    value: 13.5
+    unit: "deg"
+    source_representation: "13.5°"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  moon_epicycle_even_deg:
+    value: 31.5
+    unit: "deg"
+    source_representation: "31.5°"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  moon_epicycle_odd_deg:
+    value: 31.5
+    unit: "deg"
+    source_representation: "31.5°"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  sine_method:
+    value: "continuous_trig"
+    unit: "method"
+    source_representation: "Continuous trig evaluation"
+    evidence_ids: [EV-ARY-08]
+    status: inferred
+    factor_group: C_correction_formulae
+
+sidereal:
+  ayanamsa_model:
+    value: "siddhantic_zero"
+    unit: "reference"
+    source_representation: "Native sidereal longitudes"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_j2000_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0°"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_rate_arcsec_per_year:
+    value: 0.0
+    unit: "arcsec/year"
+    source_representation: "0''/yr"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: A_sidereal_reference
+
+observer:
+  sunrise_definition:
+    value: "siddhanta_6am_lmt"
+    unit: "convention"
+    source_representation: "Mean equatorial sunrise 06:00 LMT"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: L_observer_and_sunrise
+  solar_depression_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0°"
+    evidence_ids: [EV-ARY-06]
+    status: inferred
+    factor_group: L_observer_and_sunrise
+  centre_frame:
+    value: "geocentric_siddhanta"
+    unit: "frame"
+    source_representation: "Geocentric Ārya-pakṣa ecliptic"
+    evidence_ids: [EV-ARY-01]
+    status: documented
+    factor_group: T_time_scale_and_frame
+
+calendar_rules:
+  civil_day_critical_instant:
+    value: "sunrise"
+    unit: "rule"
+    source_representation: "Sunrise civil day"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: R_critical_instant
+  tithi_span_deg:
+    value: 12.0
+    unit: "deg"
+    source_representation: "12°"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: D_calendar_assignment
+  nakshatra_span_deg:
+    value: 13.333333333333334
+    unit: "deg"
+    source_representation: "13°20'"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: D_calendar_assignment
+  yoga_span_deg:
+    value: 13.333333333333334
+    unit: "deg"
+    source_representation: "Adopted 800' Siddhāntic Yoga convention (SS 2.65)"
+    evidence_ids: [EV-SS-07]
+    status: inferred
+    factor_group: D_calendar_assignment
+  karana_span_deg:
+    value: 6.0
+    unit: "deg"
+    source_representation: "Adopted 6° half-Tithi convention (SS 2.67-69)"
+    evidence_ids: [EV-SS-08]
+    status: inferred
+    factor_group: D_calendar_assignment
+  karana_sequence_rule:
+    value: "surya_siddhanta_2_67_69"
+    unit: "rule"
+    source_representation: "Adopted SS 2.67-69 60-slot sequence"
+    evidence_ids: [EV-SS-08]
+    status: inferred
+    factor_group: D_calendar_assignment
+  month_reckoning:
+    value: "amanta"
+    unit: "rule"
+    source_representation: "Adopted South/Deccan Ārya-school Amānta month reckoning"
+    evidence_ids: [EV-ARY-09]
+    status: inferred
+    factor_group: N_month_and_intercalation
+  adhika_kshaya_rule:
+    value: "solar_ingress_count"
+    unit: "rule"
+    source_representation: "Adopted solar-ingress count rule between consecutive new moons"
+    evidence_ids: [EV-ARY-09]
+    status: inferred
+    factor_group: N_month_and_intercalation

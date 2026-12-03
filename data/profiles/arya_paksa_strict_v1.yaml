@@ -1,0 +1,279 @@
+profile_id: arya_paksa_strict_v1
+version: "1.0.0"
+tradition_label: "Ārya-pakṣa (Strict Primary Āryabhaṭīya)"
+profile_type: historical_candidate
+status: partial_unresolved
+source_bundle:
+  - SRC-ARY-CLARK1930
+  - SRC-ARY-SHUKLA1976
+  - SRC-CMP-2024
+valid_year_range: [-3101, 2500]
+default_engine: siddhanta_exact
+coupled_parameter_bundle_id: bundle_arya_paksa_1577917500
+notes: "Strict primary-text representation of Āryabhaṭīya. Omitted regional/Dharmaśāstra conventions remain explicitly unresolved."
+
+epoch:
+  epoch_name: "Kaliyuga Start (Sunrise at Laṅkā, Friday 18 Feb 3102 BCE Julian)"
+  julian_date_epoch:
+    value: 588465.539412037
+    unit: "JD_UT_equivalent"
+    source_representation: "Friday sunrise (06:00 LMT) at Laṅkā (Ujjain meridian 75°46'06'' E) on -3101-02-18 Julian"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+    notes: "588465.75 UT at 0° minus 75.768333/360 = 588465.539412037 JD"
+  epoch_time_of_day:
+    value: "sunrise"
+    unit: "convention"
+    source_representation: "Laṅkā sunrise (audayika)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  reference_meridian_lon_deg:
+    value: 75.7683333333
+    unit: "deg_east"
+    source_representation: "75° 46' 06'' E (Ujjain/Laṅkā prime meridian)"
+    evidence_ids: [EV-ARY-06]
+    status: inferred
+    factor_group: L_observer_and_sunrise
+  time_scale:
+    value: "LMT_Lanka"
+    unit: "time_scale"
+    source_representation: "Local Mean Time at Laṅkā meridian"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: T_time_scale_and_frame
+  initial_sun_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0s 0° (beginning of Meṣa)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0s 0° (beginning of Meṣa)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_apogee_deg:
+    value: 90.0
+    unit: "deg"
+    source_representation: "3s 0° (90° via 0.75 * 488219 mod 1)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  initial_moon_node_deg:
+    value: 180.0
+    unit: "deg"
+    source_representation: "6s 0° (180° via 0.75 * -232226 mod 1)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+
+constants:
+  canonical_period_years:
+    value: 4320000
+    unit: "years"
+    source_representation: "4,320,000 years (1 Mahāyuga)"
+    evidence_ids: [EV-ARY-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  civil_days_in_period:
+    value: 1577917500
+    unit: "days"
+    source_representation: "1,582,237,500 - 4,320,000 = 1,577,917,500 sāvana days"
+    evidence_ids: [EV-ARY-03]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  sun_revolutions:
+    value: 4320000
+    unit: "rev/mahayuga"
+    source_representation: "4,320,000"
+    evidence_ids: [EV-ARY-01]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_revolutions:
+    value: 57753336
+    unit: "rev/mahayuga"
+    source_representation: "57,753,336 (cayagiyiṅuśuchlṛ)"
+    evidence_ids: [EV-ARY-02]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_apogee_revolutions:
+    value: 488219
+    unit: "rev/mahayuga"
+    source_representation: "488,219"
+    evidence_ids: [EV-ARY-04]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+  moon_node_revolutions:
+    value: -232226
+    unit: "rev/mahayuga"
+    source_representation: "-232,226 (westward)"
+    evidence_ids: [EV-ARY-05]
+    status: documented
+    factor_group: EK_epoch_and_parameters
+
+manda:
+  correction_formula_type:
+    value: "aryabhata_constant_epicycle"
+    unit: "algorithm"
+    source_representation: "Constant manda epicycle equation of center"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_apogee_deg:
+    value: 78.0
+    unit: "deg"
+    source_representation: "2s 18° (78° fixed in Daśagītikā)"
+    evidence_ids: [EV-ARY-07]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_apogee_rev_per_kalpa:
+    value: 0
+    unit: "rev/kalpa"
+    source_representation: "0 (stationary in Daśagītikā)"
+    evidence_ids: [EV-ARY-07]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_epicycle_even_deg:
+    value: 13.5
+    unit: "deg"
+    source_representation: "3 * 4.5° = 13°30'"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  sun_epicycle_odd_deg:
+    value: 13.5
+    unit: "deg"
+    source_representation: "3 * 4.5° = 13°30' (constant)"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  moon_epicycle_even_deg:
+    value: 31.5
+    unit: "deg"
+    source_representation: "7 * 4.5° = 31°30'"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  moon_epicycle_odd_deg:
+    value: 31.5
+    unit: "deg"
+    source_representation: "7 * 4.5° = 31°30' (constant)"
+    evidence_ids: [EV-ARY-08]
+    status: documented
+    factor_group: C_correction_formulae
+  sine_method:
+    value: "continuous_trig"
+    unit: "method"
+    source_representation: "Continuous trig evaluation of manda arc"
+    evidence_ids: [EV-ARY-08]
+    status: inferred
+    factor_group: C_correction_formulae
+
+sidereal:
+  ayanamsa_model:
+    value: "siddhantic_zero"
+    unit: "reference"
+    source_representation: "Direct Nirayana zodiac from fixed 0° Meṣa"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_j2000_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0° (native sidereal longitudes)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_rate_arcsec_per_year:
+    value: 0.0
+    unit: "arcsec/year"
+    source_representation: "0''/yr"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: A_sidereal_reference
+
+observer:
+  sunrise_definition:
+    value: "siddhanta_6am_lmt"
+    unit: "convention"
+    source_representation: "Mean equatorial sunrise 06:00 LMT (audayika baseline)"
+    evidence_ids: [EV-ARY-06]
+    status: documented
+    factor_group: L_observer_and_sunrise
+  solar_depression_deg:
+    value: 0.0
+    unit: "deg"
+    source_representation: "0° geometric centre"
+    evidence_ids: [EV-ARY-06]
+    status: inferred
+    factor_group: L_observer_and_sunrise
+  centre_frame:
+    value: "geocentric_siddhanta"
+    unit: "frame"
+    source_representation: "Geocentric Ārya-pakṣa ecliptic"
+    evidence_ids: [EV-ARY-01]
+    status: documented
+    factor_group: T_time_scale_and_frame
+
+calendar_rules:
+  civil_day_critical_instant:
+    value: "sunrise"
+    unit: "rule"
+    source_representation: "Sāvana day begins at sunrise (Kālakriyāpāda 5)"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: R_critical_instant
+  tithi_span_deg:
+    value: 12.0
+    unit: "deg"
+    source_representation: "12° (30 tithis per synodic month)"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: D_calendar_assignment
+  nakshatra_span_deg:
+    value: 13.333333333333334
+    unit: "deg"
+    source_representation: "360° / 27 = 13°20'"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: D_calendar_assignment
+  yoga_span_deg:
+    value: null
+    unit: "deg"
+    source_representation: "UNRESOLVED: Āryabhaṭīya defines vyatīpāta (180°) only, omits 27-yoga table"
+    evidence_ids: [EV-ARY-10]
+    status: unresolved
+    factor_group: D_calendar_assignment
+  karana_span_deg:
+    value: null
+    unit: "deg"
+    source_representation: "UNRESOLVED in primary Āryabhaṭīya"
+    evidence_ids: [EV-ARY-10]
+    status: unresolved
+    factor_group: D_calendar_assignment
+  karana_sequence_rule:
+    value: null
+    unit: "rule"
+    source_representation: "UNRESOLVED in primary Āryabhaṭīya"
+    evidence_ids: [EV-ARY-10]
+    status: unresolved
+    factor_group: D_calendar_assignment
+  month_reckoning:
+    value: null
+    unit: "rule"
+    source_representation: "UNRESOLVED: primary text does not prescribe Amānta vs Pūrṇimānta"
+    evidence_ids: [EV-ARY-10]
+    status: unresolved
+    factor_group: N_month_and_intercalation
+  adhika_kshaya_rule:
+    value: "mean_lunar_excess"
+    unit: "rule"
+    source_representation: "Kālakriyāpāda 6: lunar months minus solar months"
+    evidence_ids: [EV-ARY-09]
+    status: documented
+    factor_group: N_month_and_intercalation

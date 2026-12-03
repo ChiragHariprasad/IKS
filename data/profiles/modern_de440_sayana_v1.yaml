@@ -1,0 +1,36 @@
+profile_id: modern_de440_sayana_v1
+version: "1.0.0"
+tradition_label: "Modern DE440s Sāyana (Tropical 0° Ayanāṃśa)"
+profile_type: modern_reference
+status: complete
+source_bundle:
+  - SRC-JPL-DE440
+  - SRC-IMD-1948SE
+valid_year_range: [1900, 2100]
+default_engine: skyfield_de440s
+coupled_parameter_bundle_id: bundle_modern_de440_reference
+notes: "Tropical (zero ayanāṃśa) DE440s profile used to verify exact ayanāṃśa cancellation in Tithi vs shift in Nakṣatra, Yoga (-2A), and Solar Ingress."
+
+epoch: null
+constants: null
+manda: null
+
+sidereal:
+  ayanamsa_model: { value: "tropical_zero", unit: "reference", source_representation: "0° Sāyana (vernal equinox reference)", evidence_ids: [EV-IMD-01], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_j2000_deg: { value: 0.0, unit: "deg", source_representation: "0°", evidence_ids: [EV-IMD-01], status: documented, factor_group: A_sidereal_reference }
+  ayanamsa_rate_arcsec_per_year: { value: 0.0, unit: "arcsec/year", source_representation: "0''/yr", evidence_ids: [EV-IMD-01], status: documented, factor_group: A_sidereal_reference }
+
+observer:
+  sunrise_definition: { value: "upper_limb_47arcmin", unit: "convention", source_representation: "47' upper limb", evidence_ids: [EV-IMD-02], status: documented, factor_group: L_observer_and_sunrise }
+  solar_depression_deg: { value: -0.7833333333333333, unit: "deg", source_representation: "-47'", evidence_ids: [EV-IMD-02], status: documented, factor_group: L_observer_and_sunrise }
+  centre_frame: { value: "geocentric_apparent", unit: "frame", source_representation: "Geocentric apparent", evidence_ids: [EV-IMD-01], status: documented, factor_group: T_time_scale_and_frame }
+
+calendar_rules:
+  civil_day_critical_instant: { value: "sunrise", unit: "rule", source_representation: "Sunrise", evidence_ids: [EV-IMD-01], status: documented, factor_group: R_critical_instant }
+  tithi_span_deg: { value: 12.0, unit: "deg", source_representation: "12°", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  nakshatra_span_deg: { value: 13.333333333333334, unit: "deg", source_representation: "13°20'", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  yoga_span_deg: { value: 13.333333333333334, unit: "deg", source_representation: "13°20'", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  karana_span_deg: { value: 6.0, unit: "deg", source_representation: "6°", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  karana_sequence_rule: { value: "surya_siddhanta_2_67_69", unit: "rule", source_representation: "SS 2.67-69", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  month_reckoning: { value: "amanta", unit: "rule", source_representation: "Amānta", evidence_ids: [EV-IMD-01], status: documented, factor_group: N_month_and_intercalation }
+  adhika_kshaya_rule: { value: "solar_ingress_count", unit: "rule", source_representation: "Ingress count", evidence_ids: [EV-IMD-01], status: documented, factor_group: N_month_and_intercalation }

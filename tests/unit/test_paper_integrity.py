@@ -57,9 +57,12 @@ def test_manuscript_latex_integrity_and_abstract_limits():
     assert not raw_bench_nums, f"Abstract must use \\Num... macros rather than raw decimals: {raw_bench_nums}"
     assert not re.search(r"\.(?:json|py|yaml|csv|parquet)\b", abs_body), "Abstract must not leak internal repo filenames"
 
-    # 2. Zero forbidden bare Fig. / Table hardcoded numbers (must use \ref{...} or Fig.~\ref{...})
+    # 2. Zero forbidden bare Fig. / Table hardcoded numbers AND zero leaked internal fix-plan IDs (N10, N11)
     bare_refs = re.findall(r"\b(?:Fig\.|Figure|Table)(?:~|\s)+(?:\d+|[IVX]+\b)", tex)
     assert not bare_refs, f"Bare hardcoded figure/table numbers found in main.tex: {bare_refs}"
+    leaked_fix_ids = re.findall(r"\bF(?:0[1-9]|1\d|20)\b", "\n".join(re.findall(r"\\caption\{([^}]*)\}", tex)))
+    assert not leaked_fix_ids, f"Leaked Fix Plan IDs inside captions: {leaked_fix_ids}"
+    assert "\\section*{Code and Data Availability}" in tex, "Missing Code and Data Availability section (F19)"
 
     # 3. Every \ref{...} has a corresponding \label{...} across main.tex + tables + generated tables
     label_sources = [tex]

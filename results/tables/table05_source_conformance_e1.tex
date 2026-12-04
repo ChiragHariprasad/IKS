@@ -1,20 +1,20 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E1: DE440s residual distributions against IMD 1948 SE minute-rounded tables (Uniform[-30,+30]s baseline MAE=15.00 s, SD=17.32 s) and 1-arcsec 00:00 TT (5h-29m IST) tabulated longitudes.}
+\caption{Experiment E1: DE440s residual distributions against IMD 1948 SE nearest-minute rounded tables (Uniform[-30,+30]s baseline MAE=15.00 s, SD=17.32 s) and 1-arcsec 00:00 TT (5h-29m IST) longitudes (Uniform[-0.5,+0.5]'' baseline MAE=0.25'', SD=0.29'').}
 \label{tab:e1_conformance}
 \scriptsize
 \resizebox{\textwidth}{!}{
-\begin{tabular}{lrlllll}
+\begin{tabular}{lrllllll}
 \toprule
-Benchmark Target & Matched & Mean $\pm$ SD & MAE [95\% CI] & p95 & Max & >30s \\
+Benchmark Target & Matched Days & Events & Mean $\pm$ SD & MAE [95\% CI] & p95 & Max & Exceed Bound \\
 \midrule
-Tithi Boundary & 354 & -1.14 $\pm$ 17.34 s & 15.05 [14.13, 15.93] s & 29.04 s & 35.77 s & 12 (3.4\%) \\
-Nakshatra Boundary & 350 & -0.30 $\pm$ 17.48 s & 14.84 [13.86, 15.81] s & 29.70 s & 35.71 s & 14 (4.0\%) \\
-Yoga Boundary & 362 & -4.03 $\pm$ 17.36 s & 15.19 [14.26, 16.10] s & 30.75 s & 34.08 s & 25 (6.9\%) \\
-Local Sunrise (47') & 365 & -2.90 $\pm$ 19.01 s & 16.26 [15.23, 17.36] s & 35.90 s & 41.05 s & 45 (12.3\%) \\
-Rasi Transit (Eq. 5) & 13 & -2.49 $\pm$ 15.08 s & 11.75 s (all 13) & — & 27.05 s & 0 (0.0\%) \\
-Sun Lon (00:00 TT 1'') & 365 & 1'' rounded & 0.299'' & — & 0.769'' & — \\
-Moon Lon (00:00 TT 1'') & 365 & bias -0.022'' & 0.247'' & — & 0.517'' & — \\
+Tithi Boundary & 354 & 371/371 & -1.14 $\pm$ 17.34 s & 15.05 [14.13, 15.93] s & 29.04 s & 35.77 s & 12 (3.4\% >30s) \\
+Nakshatra Boundary & 350 & 361/361 & -0.30 $\pm$ 17.48 s & 14.84 [13.86, 15.81] s & 29.70 s & 35.71 s & 14 (4.0\% >30s) \\
+Yoga Boundary & 362 & 388/388 & -4.03 $\pm$ 17.36 s & 15.19 [14.26, 16.10] s & 30.75 s & 34.08 s & 25 (6.9\% >30s) \\
+Local Sunrise (47') & 365 & 365/365 & -2.90 $\pm$ 19.01 s & 16.26 [15.23, 17.36] s & 35.90 s & 41.05 s & 45 (12.3\% >30s) \\
+Rasi Transit (Eq. 5) & 13 & 13/13 & -2.49 $\pm$ 15.08 s & 11.75 s (all 13) & — & 27.05 s & 0 (0.0\%) \\
+Sun Lon (00:00 TT 1'') & 365 & 365/365 & +0.23 $\pm$ 0.28'' & 0.299'' & — & 0.769'' & 80 (21.9\% >0.5'') \\
+Moon Lon (00:00 TT 1'') & 365 & 365/365 & -0.02 $\pm$ 0.29'' & 0.247'' & — & 0.517'' & 6 (1.6\% >0.5'') \\
 \bottomrule
 \end{tabular}
 }

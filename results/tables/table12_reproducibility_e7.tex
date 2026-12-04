@@ -1,16 +1,16 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E7: N=10 isolated OS subprocess strict/quantized SHA-256 repeatability, median/p95 latency, throughput, and peak process RSS (H6).}
+\caption{Experiment E7: N=10 isolated OS subprocess strict/quantized SHA-256 repeatability, median/p95 latency, throughput (days/s), and peak process RSS (H5).}
 \label{tab:e7_perf}
 \scriptsize
 \resizebox{\textwidth}{!}{
 \begin{tabular}{lrrrrrrrrl}
 \toprule
-engine\_id & days\_evaluated & n\_subprocesses & distinct\_strict\_hashes & distinct\_quantized\_hashes & median\_day\_ms & p95\_day\_ms & events\_per\_sec & peak\_memory\_mb & strict\_hash\_prefix \\
+engine\_id & days\_evaluated & n\_subprocesses & distinct\_strict\_hashes & distinct\_quantized\_hashes & median\_day\_ms & p95\_day\_ms & days\_per\_sec & peak\_memory\_mb & strict\_hash\_prefix \\
 \midrule
-siddhanta\_exact & 120 & 10 & 1 & 1 & 8.811 & 10.612 & 111.875 & 162.344 & ede234c39161 \\
-skyfield\_de440s & 120 & 10 & 1 & 1 & 366.742 & 432.129 & 2.535 & 170.656 & b1a305a18db6 \\
-astronomy\_engine\_vsop & 120 & 10 & 1 & 1 & 68.089 & 82.926 & 13.155 & 164.691 & 2d869ab12d54 \\
+siddhanta\_exact & 120 & 10 & 1 & 1 & 9.213 & 12.398 & 104.104 & 162.117 & ede234c39161 \\
+skyfield\_de440s & 120 & 10 & 1 & 1 & 1359.010 & 1685.725 & 0.889 & 170.605 & b1a305a18db6 \\
+astronomy\_engine\_vsop & 120 & 10 & 1 & 1 & 281.784 & 364.217 & 3.817 & 164.648 & 2d869ab12d54 \\
 \bottomrule
 \end{tabular}
 }

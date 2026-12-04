@@ -1,6 +1,6 @@
 {
   "experiment_id": "E7_reproducibility_performance",
-  "scope_note": "Within-environment N=10 fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock; cross-OS CI matrix defined in .github/workflows/repro.yml",
+  "scope_note": "Within-host N=10 fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock, plus cross-OS Windows win32 vs WSL Fedora Linux x86_64 validation; macOS runner encoded in .github/workflows/repro.yml",
   "n_subprocesses": 10,
   "reproduction_exact_ratio": 1.0,
   "quantized_reproduction_ratio": 1.0,
@@ -16,11 +16,11 @@
       "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
       "quantized_output_sha256": "7046367b974c64865c91ace09fa547fd6defa76bfa7129dacc4e616ee7399c1f",
-      "median_day_ms": 8.811100000457373,
-      "p95_day_ms": 10.611810001864797,
-      "events_per_sec": 111.87494767716433,
-      "peak_memory_mb": 162.34375,
-      "traced_py_heap_mb": 0.5624866485595703
+      "median_day_ms": 9.212700002535712,
+      "p95_day_ms": 12.398479997500544,
+      "events_per_sec": 104.10377966692262,
+      "peak_memory_mb": 162.1171875,
+      "traced_py_heap_mb": 0.5584793090820312
     },
     {
       "engine_id": "skyfield_de440s",
@@ -33,11 +33,11 @@
       "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "b1a305a18db65be8d8948c071b6507aa165ae717f151b58e381e16010fc18699",
       "quantized_output_sha256": "b7e697b1d4911c9c203fb3c5c9702d3cb22f39d1c0f7e3f73f3aa351da02272a",
-      "median_day_ms": 366.7416000025696,
-      "p95_day_ms": 432.1292499975243,
-      "events_per_sec": 2.53461363426907,
-      "peak_memory_mb": 170.65625,
-      "traced_py_heap_mb": 1.4965085983276367
+      "median_day_ms": 1359.010149993992,
+      "p95_day_ms": 1685.725250010728,
+      "events_per_sec": 0.8894833708177802,
+      "peak_memory_mb": 170.60546875,
+      "traced_py_heap_mb": 1.4965991973876953
     },
     {
       "engine_id": "astronomy_engine_vsop",
@@ -50,11 +50,53 @@
       "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
       "quantized_output_sha256": "0f5492c3c5a73e0b7c1abb059da7985baaa91b76cafaa795fac1a6bea51665af",
-      "median_day_ms": 68.08945000375388,
-      "p95_day_ms": 82.92594499762345,
-      "events_per_sec": 13.154610555614783,
-      "peak_memory_mb": 164.69140625,
-      "traced_py_heap_mb": 1.1476716995239258
+      "median_day_ms": 281.78390000539366,
+      "p95_day_ms": 364.2174300031911,
+      "events_per_sec": 3.817496110849015,
+      "peak_memory_mb": 164.6484375,
+      "traced_py_heap_mb": 1.1476221084594727
     }
-  ]
+  ],
+  "cross_os_wsl_linux_comparison": {
+    "windows_platform": "Windows-11-10.0.26300-SP0",
+    "windows_python_version": "3.12.11",
+    "linux_platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "linux_python_version": "3.13.12",
+    "all_quantized_hashes_matched_across_win_linux": true,
+    "per_engine": {
+      "siddhanta_exact": {
+        "win_strict_sha256_prefix": "ede234c39161",
+        "linux_strict_sha256_prefix": "8e0eaf0ad178",
+        "strict_match_across_os": false,
+        "win_quantized_sha256_prefix": "7046367b974c",
+        "linux_quantized_sha256_prefix": "7046367b974c",
+        "quantized_match_across_os": true,
+        "linux_median_day_ms": 14.416726000000324,
+        "linux_days_per_sec": 68.23401161792333,
+        "linux_peak_rss_mb": 197.546875
+      },
+      "skyfield_de440s": {
+        "win_strict_sha256_prefix": "b1a305a18db6",
+        "linux_strict_sha256_prefix": "a16e87fb9b55",
+        "strict_match_across_os": false,
+        "win_quantized_sha256_prefix": "b7e697b1d491",
+        "linux_quantized_sha256_prefix": "b7e697b1d491",
+        "quantized_match_across_os": true,
+        "linux_median_day_ms": 628.1453979999937,
+        "linux_days_per_sec": 1.5790734443874561,
+        "linux_peak_rss_mb": 192.55859375
+      },
+      "astronomy_engine_vsop": {
+        "win_strict_sha256_prefix": "2d869ab12d54",
+        "linux_strict_sha256_prefix": "99609b4b481a",
+        "strict_match_across_os": false,
+        "win_quantized_sha256_prefix": "0f5492c3c5a7",
+        "linux_quantized_sha256_prefix": "0f5492c3c5a7",
+        "quantized_match_across_os": true,
+        "linux_median_day_ms": 111.22250800000444,
+        "linux_days_per_sec": 8.902319114123486,
+        "linux_peak_rss_mb": 186.34765625
+      }
+    }
+  }
 }

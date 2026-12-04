@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E2-DIFFERENTIAL",
-  "created_at_utc": "2026-12-04T02:48:19.592482+00:00",
+  "created_at_utc": "2026-12-04T05:38:35.339418+00:00",
   "experiment_id": "E2_differential",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "b1564d71bf7d9b6e3275b4919f41a1ed6785cbaa",
+  "code_git_commit": "696953688b3ea1f14653980c62d6eb863b19b394",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -26,11 +26,11 @@
     "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
   },
-  "dataset_version_hash": "aad2f64db5f2bd1d5e614f56b563e9dc7a92597a2b12cf7103643295a057ae92",
+  "dataset_version_hash": "e5658e262b8f85eedd9f6247874c218d5ec53ee83474373e474d0dd8fcea3190",
   "dataset_checksums": {
     "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "data/eop/finals2000A.all": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
-    "data/eop/dut1_window.json": "58279a21bc88152b57587331b622da5736bf28d2c86c5d45c5928df0252bbd30",
+    "data/eop/dut1_window.json": "3b2359f3967424a62e2a1580af4660ec8544f865c03fc2e4420bdf2d1dfb58d2",
     "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
     "data/benchmark/e4_heldout_scenarios.json": "31b22e13ec1d43aa3e05639b8edada380d5b6a211a6f02b1affdb00189bda5ab",
     "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
@@ -134,13 +134,15 @@
         "last_leap_utc": "2016-12-31T23:58:52Z",
         "tai_minus_utc_sec": 37.0,
         "tt_minus_utc_sec": 69.184,
-        "note": "Valid while TAI-UTC=37 s remains unchanged; subject to 27th CGPM Resolution 4 (2022) UTC continuity roadmap."
+        "note": "Valid while TAI-UTC=37 s remains unchanged; 27th CGPM Res. 4 (2022) and 28th CGPM Res. 5 (Oct 2026) expand |UT1-UTC| tolerance to 3,600 s effective 20 May 2027."
       },
       "usno_finals2000A": {
         "source_file": "data/eop/finals2000A.all",
         "source_url": "https://maia.usno.navy.mil/ser7/finals2000A.all",
         "sha256": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
         "size_bytes": 3781808,
+        "snapshot_date_iso": "2026-12-03",
+        "iers_algorithm_note": "Bulletin A snapshot incorporates IERS Message No. 566 (2026-10-15) Kalman smoother & weighted cubic spline update",
         "tt_minus_utc_sec": 69.184,
         "mjd_start": 61121.0,
         "mjd_end": 61485.0,
@@ -157,16 +159,20 @@
           "I": 257,
           "P": 108
         },
+        "bulletin_b_final_days": 225,
+        "bulletin_a_rapid_only_days": 32,
+        "last_bulletin_b_mjd": 61345.0,
+        "last_bulletin_b_date": "2026-11-01",
         "last_measured_mjd": 61377.0,
         "first_predicted_mjd": 61378.0
       },
-      "active_timescale_eop_source": "data/eop/finals2000A.all (Bulletin A / IERS Rapid Service)",
+      "active_timescale_eop_source": "data/eop/finals2000A.all (2026-12-03 snapshot; Bulletin B final + Bulletin A rapid/predicted)",
       "eop_product_usage": {
         "tai_minus_utc_leap_seconds": "Active in both Skyfield Timescale and TT-UTC offset",
         "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
         "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
         "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
-        "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz uses 678 lunisolar + 687 planetary IAU 2000A terms; AE uses 5-term _iau2000b"
+        "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz / Time._nutation_angles_radians invokes iau2000a_radians (678+687 terms; Table VI benchmarks iau2000b_radians); AE v2.1.19 uses 5-term _iau2000b"
       },
       "jpl_horizons_eop": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)"
     }
@@ -181,9 +187,9 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "855b509a2136ce04dba6fd14b4d52f5d6c2a23a0e89efeacd17fde41351f4438",
-  "content_addressed_id": "f5c493118d41af9b10710237",
-  "ledger_chain_hash": "bcbf158858a76c4970039bd222d115cefb451b3fdd8a95c0073dd5fd47bd94bd",
+  "canonical_output_sha256": "98a2f05ba56149772b6c91a330a051e661dca7d1771cb372dfb1a2247800c914",
+  "content_addressed_id": "bdace8d17e842f27504d710e",
+  "ledger_chain_hash": "cf8a2f23878977f2e5296d271c48a410de02617befc48c2c08b95b068087ff34",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/events.parquet",
@@ -195,10 +201,10 @@
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/summary.json",
       "format": "json",
-      "sha256": "500bc52156f05f1f58afb2a8af880722126f8e11ba2102e38143dc8b37658e09",
-      "size_bytes": 5987,
+      "sha256": "361902cefc754bab638fb78fef14caa7b19e2b78d1d7675faa5e88113f78f0b6",
+      "size_bytes": 6868,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "e63d884cc6581fbe5d0e7180cf4cd8c13adb03e768e2c048cc09711baeb5b9be"
+  "manifest_sha256": "80cb74b6f1b422b00ceb23c8543e89569edf0002db63d779873cf5a663fd890c"
 }

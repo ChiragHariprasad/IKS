@@ -43,6 +43,11 @@
   "krishna_paksha_days_in_sample": 59,
   "krishna_paksha_fraction": 0.49166666666666664,
   "ae_internals_audit": {
+    "astronomy_engine_version": "2.1.19",
+    "astronomy_py_sha256": "5f3a17c0b14290d084eeb0d29b00b3139cd1703a8d30fa5eb141398a24719261",
+    "skyfield_version": "1.55",
+    "skyfield_active_nutation_fn": "iau2000a_radians",
+    "skyfield_table6_benchmark_fn": "iau2000b_radians",
     "delta_t_model": "Espenak-Meeus polynomial (2005<=y<2050 in astronomy.py:L248-250)",
     "ae_delta_t_min_s": 75.18584302997098,
     "ae_delta_t_max_s": 75.80412721100512,
@@ -56,17 +61,34 @@
   },
   "angular_residuals_365d_de440_vs_vsop": {
     "sun_trop_mae_arcsec": 0.6783041973953415,
+    "sun_trop_tt_rms_arcsec": 1.0181253124792675,
     "sun_trop_p95_arcsec": 1.4102374440312815,
     "sun_trop_max_arcsec": 1.7191458238926316,
     "moon_trop_ut_mae_arcsec": 2.9808194601793283,
     "moon_trop_ut_p95_arcsec": 4.362780238129744,
     "moon_trop_ut_max_arcsec": 5.23832573708205,
     "moon_trop_tt_mae_arcsec": 0.6741815789828003,
+    "moon_trop_tt_rms_arcsec": 0.8633294758869797,
     "moon_trop_tt_max_arcsec": 3.0252210369553723,
     "elongation_ut_mae_arcsec": 3.6079749999549824,
     "elongation_ut_p95_arcsec": 5.180391266958395,
     "elongation_ut_max_arcsec": 5.892069185244964,
     "sun_imd_var_ayanamsa_mae_arcsec": 0.6783041973964629
+  },
+  "ae_sun_horizon_seasonal_regression": {
+    "signed_mean_arcsec": -0.8397278159249291,
+    "sd_arcsec": 0.5016130980673755,
+    "harmonic_coeffs_const_sin1y_cos1y": [
+      -0.8394251697250819,
+      -0.23462754543328146,
+      0.43936118486787257
+    ],
+    "r_squared": 0.4941502339122621,
+    "subset_signed_means_arcsec": {
+      "measured_0_256": -1.0077692406453842,
+      "predicted_256_343": -0.5098221200482996,
+      "beyond_343_365": -0.1889637619626683
+    }
   },
   "jpl_horizons_daily_validation": {
     "n_epochs": 365,

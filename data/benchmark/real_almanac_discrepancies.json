@@ -1,8 +1,8 @@
 {
   "benchmark_id": "BP-REAL-ALMANAC-1948SE-V1",
-  "title": "Real Almanac Discrepancy Attribution Corpus (IMD Rashtriya Panchang 1948 SE vs DrikPanchang/Regional Conventions, 2026-2027)",
+  "title": "Empirical Regional & Tradition Convention Discrepancy Corpus (IMD Central Station vs. Regional Purnimanta/City Meridians & Classical Saura-paksa, Saka 1948)",
   "source_grounded_date": "2026-12-04",
-  "methodology_note": "Every case reflects a verified Saka Era 1948 civil-date difference computed directly from IMD Central Station (82.50E, 23.1833N; upper-limb -47', Amanta, IMD variable ayanamsa) vs regional Indian Panchanga practices (Delhi 77.2167E / Mumbai 72.8333E, Purnimanta month naming, and classical Saura-paksa Burgess calendar). Each expected cause is derived independently from primary texts and local astronomical instants, never from B4/B5 outputs.",
+  "methodology_note": "Author-constructed 12-case empirical corpus over verified Saka Era 1948 civil-date differences contrasting IMD Central Station (82.50E, 23.1833N; -47', Amanta, variable ayanamsa) against regional city meridians (Delhi 77.2167E / Mumbai 72.8333E), Purnimanta month naming, and classical Saura-paksa Burgess. Independent third-party printed almanac coding remains pending human annotator execution per annotator_protocol_v1.md.",
   "cases": [
     {
       "case_id": "RA-01-2026-04-17",

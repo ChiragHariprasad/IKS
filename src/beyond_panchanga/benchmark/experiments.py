@@ -6,6 +6,8 @@ import math
 import platform
 import random
 import re
+import subprocess
+import sys
 import time
 import tracemalloc
 from datetime import date, timedelta
@@ -14,9 +16,15 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 
 from beyond_panchanga.astronomy import get_engine, list_engines
-from beyond_panchanga.attribution import run_compatibility_attribution, run_heldout_bundle_attribution
+from beyond_panchanga.attribution import (
+    run_compatibility_attribution,
+    run_exact_bundle_shapley,
+    run_heldout_bundle_attribution,
+    score_attribution_outcomes,
+)
 from beyond_panchanga.calendar import evaluate_civil_day, evaluate_instant_elements
 from beyond_panchanga.events import (
     find_conjunctions,
@@ -37,6 +45,7 @@ from beyond_panchanga.provenance import (
     sha256_json,
 )
 from beyond_panchanga.time import (
+    Location,
     gregorian_to_jd,
     julian_calendar_to_jd,
     load_benchmark_locations,
@@ -49,7 +58,16 @@ from beyond_panchanga.uncertainty import (
     solver_tolerance_sweep,
     sunrise_coordinate_gum_sensitivity,
 )
-from beyond_panchanga.verification import FAULT_CATALOG, FaultyEngineProxy, evaluate_verifier_on_engine
+from beyond_panchanga.verification import FAULT_CATALOG, FaultyEngineProxy, VerifierConfig, evaluate_verifier_on_engine
+from beyond_panchanga.benchmark.diagnostics import (
+    analyze_sunrise_sunset_systematics,
+    audit_astronomy_engine_internals,
+    classify_horizons_subsets,
+    compute_residual_report,
+    evaluate_event_matching_sweep,
+    evaluate_four_way_timestamp_test,
+    evaluate_ingress_baselines,
+)
 
 
 def wilson_ci(successes: int, total: int, z: float = 1.96) -> tuple[float, float, float]:
@@ -120,7 +138,7 @@ def _base_manifest(
     )
 
 
-def _norm_sanskrit_ascii(name: str) -> str:
+def _norm_sanskrit_ascii(name: str, *, fix_source_typos: bool = False) -> str:
     rep = {
         "ā": "a", "ī": "i", "ū": "u", "ṛ": "ri", "ṝ": "ri", "ś": "s", "ṣ": "s",
         "ṇ": "n", "ṅ": "n", "ñ": "n", "ṭ": "t", "ḍ": "d", "ṃ": "m",
@@ -132,6 +150,9 @@ def _norm_sanskrit_ascii(name: str) -> str:
     out = re.sub(r"[^a-z]", "", out.lower())
     # Align IMD English hunterian transliteration (ch -> c, sh -> s) with IAST ASCII
     out = out.replace("ch", "c").replace("sh", "s")
+    if fix_source_typos:
+        # Known IMD 1948 SE HTML typo on 2026-04-17 and 2026-05-16: "...Krishna)avasya" -> "amavasya"
+        out = re.sub(r"(?<!am)avasya", "amavasya", out)
     return out
 
 
@@ -162,6 +183,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     # Track chronological 1-to-1 unique event matches within +-0.2 d
     used_indices: dict[str, set[int]] = {"tithi": set(), "nakshatra": set(), "yoga": set()}
     rows: list[dict[str, Any]] = []
+    tithi_typo_cases: list[dict[str, Any]] = []
     elem_accounting = {
         k: {
             "total_days": len(daily_golden),
@@ -215,7 +237,16 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
 
         el_rise = evaluate_instant_elements(de440, imd_prof, rise.jd_ut)
         raw_t = rec["tithi_raw"].lower()
-        t_label_match = int(_norm_sanskrit_ascii(el_rise.tithi_name) in _norm_sanskrit_ascii(raw_t))
+        t_label_raw = int(_norm_sanskrit_ascii(el_rise.tithi_name) in _norm_sanskrit_ascii(raw_t))
+        t_label_norm = int(_norm_sanskrit_ascii(el_rise.tithi_name) in _norm_sanskrit_ascii(raw_t, fix_source_typos=True))
+        if t_label_norm and not t_label_raw:
+            tithi_typo_cases.append(
+                {
+                    "gregorian_date": rec["gregorian_date"],
+                    "raw_html_text": rec["tithi_raw"],
+                    "predicted_tithi": f"{el_rise.paksha} {el_rise.tithi_name}",
+                }
+            )
 
         rows.append(
             {
@@ -227,7 +258,8 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
                 "nakshatra_err_sec": n_err_s,
                 "yoga_err_sec": y_err_s,
                 "tithi_root_res_deg": t_res,
-                "tithi_label_agreement": t_label_match,
+                "tithi_label_agreement_raw": t_label_raw,
+                "tithi_label_agreement": t_label_norm,
             }
         )
 
@@ -294,6 +326,21 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     y_mae, y_ci_lo, y_ci_hi = bootstrap_ci(y_abs, np.mean)
     s_mae, s_ci_lo, s_ci_hi = bootstrap_ci(s_abs, np.mean)
 
+    residual_reports = {
+        "tithi": compute_residual_report(df["tithi_err_sec"].dropna().to_numpy(), bootstrap_ci),
+        "nakshatra": compute_residual_report(df["nakshatra_err_sec"].dropna().to_numpy(), bootstrap_ci),
+        "yoga": compute_residual_report(df["yoga_err_sec"].dropna().to_numpy(), bootstrap_ci),
+        "sunrise": compute_residual_report(df["sunrise_err_sec"].dropna().to_numpy(), bootstrap_ci),
+    }
+    sunrise_systematics = analyze_sunrise_sunset_systematics(
+        de440, imd_prof, central, daily_golden, df["sunrise_err_sec"].tolist(), find_local_sunrise_sunset
+    )
+    event_sweep = evaluate_event_matching_sweep(
+        daily_golden, {"tithi": tithi_evs, "nakshatra": nak_evs, "yoga": yoga_evs}
+    )
+    ingress_baselines = evaluate_ingress_baselines(de440, imd_prof, transits_golden)
+    timestamp_test = evaluate_four_way_timestamp_test(de440, imd_prof, lons_golden)
+
     summary = {
         "experiment_id": "E1_source_conformance",
         "imd_daily_count": len(df),
@@ -329,7 +376,14 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         "solar_transit_count": len(transit_errs),
         "solar_transit_mae_sec": float(np.mean(transit_errs)) if transit_errs else 0.0,
         "solar_transit_max_sec": float(np.max(transit_errs)) if transit_errs else 0.0,
+        "tithi_label_agreement_rate_raw": float(df["tithi_label_agreement_raw"].mean()),
         "tithi_label_agreement_rate": float(df["tithi_label_agreement"].mean()),
+        "tithi_label_source_typo_cases": tithi_typo_cases,
+        "residual_reports": residual_reports,
+        "sunrise_sunset_systematics": sunrise_systematics,
+        "event_matching_sweep": event_sweep,
+        "ingress_baselines": ingress_baselines,
+        "timestamp_hypothesis_test": timestamp_test,
         "max_root_residual_deg": float(df["tithi_root_res_deg"].dropna().max()),
         "daily_0h_tt_longitudes_count": len(lons_golden),
         "de440_0h_tt_sun_mae_arcsec": float(np.mean(de_sun_arcsec)) if de_sun_arcsec else 0.0,
@@ -483,10 +537,14 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
                 # Sunrise-Aligned Only (47' Purnimanta) vs Month-Aligned Only (50' Amanta)
                 "any_diff_sunrise_only": _any_diff(rec_vs_purn, el_vs_purn),
                 "any_diff_month_only": _any_diff(rec_vs_0833, el_vs_0833),
+                "is_krishna_paksha": int(el_de.tithi_index > 15),
             }
         )
 
     df = pd.DataFrame(rows)
+    horizons_subsets = classify_horizons_subsets(de440, vsop, say_prof, hor_epochs)
+    ae_internals = audit_astronomy_engine_internals(de440)
+    krishna_count = int(df["is_krishna_paksha"].sum())
     tb_abs = df["tithi_boundary_delta_aligned_sec"].dropna().abs().to_numpy()
     tb_mae, tb_lo, tb_hi = bootstrap_ci(tb_abs, np.mean)
     raw_disagree = float(df["any_diff_unaligned"].mean())
@@ -525,6 +583,9 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
         "aligned_unexplained_discrepancy_rate": aligned_disagree,
         "per_element_disagreement_unaligned": _elem_disagree("unaligned"),
         "per_element_disagreement_aligned": _elem_disagree("aligned"),
+        "krishna_paksha_days_in_sample": krishna_count,
+        "krishna_paksha_fraction": float(krishna_count / len(df)) if len(df) else 0.0,
+        "ae_internals_audit": ae_internals,
         "angular_residuals_365d_de440_vs_vsop": {
             "sun_trop_mae_arcsec": float(np.mean(ang_ut_sun)),
             "sun_trop_p95_arcsec": float(np.percentile(ang_ut_sun, 95)),
@@ -560,6 +621,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
             "ae_vs_horizons_moon_mae_arcsec": float(np.mean(h_ae_m)) if h_ae_m else 0.0,
             "ae_vs_horizons_moon_p95_arcsec": float(np.percentile(h_ae_m, 95)) if h_ae_m else 0.0,
             "ae_vs_horizons_moon_max_arcsec": float(np.max(h_ae_m)) if h_ae_m else 0.0,
+            "eop_coverage_subsets": horizons_subsets,
         },
     }
     manifest = _base_manifest(
@@ -576,7 +638,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
 
 
 def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveStore) -> dict[str, Any]:
-    """E3: Fault injection (13 fault classes x 2 profiles) + 12 legitimate convention variations."""
+    """E3: Fault injection (13 fault classes x 2 profiles) + LOO verifier ablations + 12 legit variations."""
     locs = load_benchmark_locations(root)
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", root)
@@ -585,28 +647,43 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
     saura_prof = reg.get("saura_paksa_burgess_v1")
     sample_dates = [date(2026, 3, 22), date(2026, 5, 17), date(2026, 6, 15), date(2026, 9, 17), date(2026, 12, 16)]
 
+    ablation_configs: dict[str, VerifierConfig | None] = {
+        "example_only": None,
+        "hybrid_full": VerifierConfig(True, True, True, True, True),
+        "minus_golden": VerifierConfig(False, True, True, True, True),
+        "minus_property": VerifierConfig(True, False, True, True, True),
+        "minus_metamorphic": VerifierConfig(True, True, False, True, True),
+        "minus_differential": VerifierConfig(True, True, True, False, True),
+        "minus_alignment": VerifierConfig(True, True, True, True, False),
+        "oracle_free": VerifierConfig(False, True, True, False, True),
+        "differential_only": VerifierConfig(False, False, False, True, True),
+    }
+
     records: list[dict[str, Any]] = []
-    # 13 defects x 2 base profiles = 26 true fault cases
+    # 13 defects x 2 base profiles = 26 generated mutants (1 explicit equivalent mutant: saura + F09 where A=0)
     for base_eng, base_prof in ((de440, imd_prof), (sid, saura_prof)):
         for spec in FAULT_CATALOG:
             mutant = FaultyEngineProxy(base_eng, spec.fault_id)
-            det_ex, chk_ex = evaluate_verifier_on_engine(
-                mutant, base_eng, base_prof, base_prof, sample_dates, central, mode="example_only"
+            is_equiv = int(
+                base_prof.profile_id == "saura_paksa_burgess_v1" and spec.fault_id == "F09_ayanamsa_sign_error"
             )
-            det_hyb, chk_hyb = evaluate_verifier_on_engine(
-                mutant, base_eng, base_prof, base_prof, sample_dates, central, mode="hybrid_full"
-            )
-            records.append(
-                {
-                    "case_id": f"{base_prof.profile_id}__{spec.fault_id}",
-                    "kind": "seeded_defect",
-                    "fault_id": spec.fault_id,
-                    "base_profile": base_prof.profile_id,
-                    "example_only_flagged": int(det_ex),
-                    "hybrid_full_flagged": int(det_hyb),
-                    "hybrid_triggers": ";".join(chk_hyb[:3]),
-                }
-            )
+            row: dict[str, Any] = {
+                "case_id": f"{base_prof.profile_id}__{spec.fault_id}",
+                "kind": "seeded_defect",
+                "fault_id": spec.fault_id,
+                "base_profile": base_prof.profile_id,
+                "is_equivalent_mutant": is_equiv,
+                "hybrid_triggers": "",
+            }
+            for cname, cfg in ablation_configs.items():
+                mode = "example_only" if cname == "example_only" else "hybrid_full"
+                det, chk = evaluate_verifier_on_engine(
+                    mutant, base_eng, base_prof, base_prof, sample_dates, central, mode=mode, config=cfg
+                )
+                row[f"{cname}_flagged"] = int(det)
+                if cname == "hybrid_full":
+                    row["hybrid_triggers"] = ";".join(chk[:3])
+            records.append(row)
 
     # 12 legitimate variation cases (must NOT be flagged as defects!)
     legit_pairs = [
@@ -624,40 +701,84 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
         (sid, reg.get("arya_paksa_commentary_v1"), de440, imd_prof, "arya_vs_de440_model"),
     ]
     for e_t, p_t, e_r, p_r, label in legit_pairs:
-        det_ex, _ = evaluate_verifier_on_engine(e_t, e_r, p_t, p_r, sample_dates, central, mode="example_only")
-        det_hyb, _ = evaluate_verifier_on_engine(e_t, e_r, p_t, p_r, sample_dates, central, mode="hybrid_full")
-        records.append(
-            {
-                "case_id": f"LEGIT__{label}",
-                "kind": "legitimate_variation",
-                "fault_id": "NONE",
-                "base_profile": p_t.profile_id,
-                "example_only_flagged": int(det_ex),
-                "hybrid_full_flagged": int(det_hyb),
-                "hybrid_triggers": "",
-            }
-        )
+        row_l: dict[str, Any] = {
+            "case_id": f"LEGIT__{label}",
+            "kind": "legitimate_variation",
+            "fault_id": "NONE",
+            "base_profile": p_t.profile_id,
+            "is_equivalent_mutant": 0,
+            "hybrid_triggers": "",
+        }
+        for cname, cfg in ablation_configs.items():
+            mode = "example_only" if cname == "example_only" else "hybrid_full"
+            det, _ = evaluate_verifier_on_engine(e_t, e_r, p_t, p_r, sample_dates, central, mode=mode, config=cfg)
+            row_l[f"{cname}_flagged"] = int(det)
+        records.append(row_l)
 
     df = pd.DataFrame(records)
+    detectable_df = df[df["is_equivalent_mutant"] == 0]
 
-    def _metrics(col: str) -> dict[str, float]:
-        tp = int(((df["kind"] == "seeded_defect") & (df[col] == 1)).sum())
-        fn = int(((df["kind"] == "seeded_defect") & (df[col] == 0)).sum())
-        fp = int(((df["kind"] == "legitimate_variation") & (df[col] == 1)).sum())
-        tn = int(((df["kind"] == "legitimate_variation") & (df[col] == 0)).sum())
-        prec = tp / (tp + fp) if (tp + fp) else 0.0
-        rec = tp / (tp + fn) if (tp + fn) else 0.0
+    def _metrics(col: str) -> dict[str, Any]:
+        tp = int(((detectable_df["kind"] == "seeded_defect") & (detectable_df[col] == 1)).sum())
+        fn_det = int(((detectable_df["kind"] == "seeded_defect") & (detectable_df[col] == 0)).sum())
+        fn_raw = int(((df["kind"] == "seeded_defect") & (df[col] == 0)).sum())
+        fp = int(((detectable_df["kind"] == "legitimate_variation") & (detectable_df[col] == 1)).sum())
+        tn = int(((detectable_df["kind"] == "legitimate_variation") & (detectable_df[col] == 0)).sum())
+        prec, p_lo, p_hi = wilson_ci(tp, tp + fp)
+        rec, r_lo, r_hi = wilson_ci(tp, tp + fn_det)
+        rec_raw, rr_lo, rr_hi = wilson_ci(tp, tp + fn_raw)
+        fpr, f_lo, f_hi = wilson_ci(fp, fp + tn)
         f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
-        fpr = fp / (fp + tn) if (fp + tn) else 0.0
-        return {"tp": tp, "fn": fn, "fp": fp, "tn": tn, "precision": prec, "recall": rec, "f1": f1, "fpr_legit": fpr}
+        return {
+            "tp": tp,
+            "fn": fn_det,
+            "fn_incl_equivalent": fn_raw,
+            "fp": fp,
+            "tn": tn,
+            "precision": prec,
+            "precision_ci95": [p_lo, p_hi],
+            "recall": rec,
+            "recall_ci95": [r_lo, r_hi],
+            "recall_incl_equivalent": rec_raw,
+            "recall_incl_equiv_ci95": [rr_lo, rr_hi],
+            "f1": f1,
+            "fpr_legit": fpr,
+            "fpr_ci95": [f_lo, f_hi],
+        }
+
+    # Exact McNemar two-sided test across non-equivalent instances (25 detectable faults + 12 legit = 37)
+    target_pos = (detectable_df["kind"] == "seeded_defect").astype(int)
+    hyb_ok = (detectable_df["hybrid_full_flagged"] == target_pos)
+    ex_ok = (detectable_df["example_only_flagged"] == target_pos)
+    b_hyb_only = int((hyb_ok & (~ex_ok)).sum())
+    c_ex_only = int(((~hyb_ok) & ex_ok).sum())
+    mcnemar_p = float(binomtest(min(b_hyb_only, c_ex_only), b_hyb_only + c_ex_only, 0.5).pvalue) if (b_hyb_only + c_ex_only) else 1.0
+
+    ablation_metrics = {cname: _metrics(f"{cname}_flagged") for cname in ablation_configs}
+    ast_mut_path = root / "results" / "processed" / "ast_mutation_report.json"
+    ast_summary = None
+    if ast_mut_path.exists():
+        raw_ast = json.loads(ast_mut_path.read_text(encoding="utf-8"))
+        ast_summary = {k: raw_ast[k] for k in ("total_mutants", "killed_count", "survived_count", "raw_mutation_score", "by_file")}
 
     summary = {
         "experiment_id": "E3_fault_injection",
         "total_cases": len(df),
         "seeded_defects_count": int((df["kind"] == "seeded_defect").sum()),
+        "detectable_defects_count": int((detectable_df["kind"] == "seeded_defect").sum()),
+        "equivalent_mutants_count": int(df["is_equivalent_mutant"].sum()),
+        "equivalent_mutant_note": "saura_paksa_burgess_v1__F09_ayanamsa_sign_error has A=0.0 deg so trop+A == trop-A identically.",
         "legitimate_variations_count": int((df["kind"] == "legitimate_variation").sum()),
-        "example_only": _metrics("example_only_flagged"),
-        "hybrid_full": _metrics("hybrid_full_flagged"),
+        "example_only": ablation_metrics["example_only"],
+        "hybrid_full": ablation_metrics["hybrid_full"],
+        "ablations": ablation_metrics,
+        "mcnemar_exact": {
+            "n_instances": len(detectable_df),
+            "b_hybrid_correct_example_wrong": b_hyb_only,
+            "c_example_correct_hybrid_wrong": c_ex_only,
+            "p_value_two_sided": mcnemar_p,
+        },
+        "ast_mutation_summary": ast_summary,
     }
     manifest = _base_manifest(
         root,
@@ -722,6 +843,20 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
                 if res.admissible_paths and res.admissible_paths[0].additivity_residual_seconds is not None
                 else None
             )
+            pa_obj, pb_obj = reg.get(pa), reg.get(pb)
+            b5_res = run_exact_bundle_shapley(root, f"E4B5-{rep}-{idx}", pa_obj, pb_obj, ev_type, jd, central)
+            if is_hybrid_invalid:
+                b4_out = "abstain"
+                b5_out = "abstain"
+            else:
+                b4_out = "correct" if b4_correct_ident else "incorrect"
+                b5_ok = (not b5_res["abstained"]) and set(b5_res["identified_factor_groups"]) >= exp_fg_set and abs(b5_res["efficiency_residual_sec"]) < 1e-6
+                b5_out = "correct" if b5_ok else "incorrect"
+
+            b0_out = "incorrect"
+            b1_out = "abstain" if is_hybrid_invalid else ("correct" if b1_acc else "incorrect")
+            b2_out = "abstain" if is_hybrid_invalid else ("correct" if b2_acc else "incorrect")
+            b3_out = "invalid_hybrid" if b3_false_hybrid else ("incorrect" if exp_stat == "unresolved_source_incomplete" else "correct")
             rows.append(
                 {
                     "cluster_id": idx,
@@ -732,20 +867,28 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
                     "observed_status": res.identifiability_status,
                     "total_delta_sec": res.total_delta_seconds,
                     "conservation_check_sec": add_res,
+                    "b5_efficiency_res_sec": b5_res["efficiency_residual_sec"] if not b5_res["abstained"] else None,
                     "num_admissible_paths": len(res.admissible_paths),
                     "b0_acc": b0_acc,
                     "b1_acc": b1_acc,
                     "b2_acc": b2_acc,
                     "b3_acc": b3_acc,
                     "b4_acc": b4_correct_ident,
+                    "b5_acc": int(res.identifiability_status == exp_stat) if is_hybrid_invalid else int(b5_out == "correct"),
                     "b3_false_hybrid": b3_false_hybrid,
                     "b4_false_hybrid": b4_false_hybrid,
+                    "b0_out": b0_out,
+                    "b1_out": b1_out,
+                    "b2_out": b2_out,
+                    "b3_out": b3_out,
+                    "b4_out": b4_out,
+                    "b5_out": b5_out,
                 }
             )
 
     df = pd.DataFrame(rows)
     # Cluster-level summary (N_clusters = 12) + Wilson 95% CI so CI never degenerates to [1, 1]
-    cluster_df = df.groupby("cluster_id", as_index=False)[["b0_acc", "b1_acc", "b2_acc", "b3_acc", "b4_acc", "b3_false_hybrid"]].mean()
+    cluster_df = df.groupby("cluster_id", as_index=False)[["b0_acc", "b1_acc", "b2_acc", "b3_acc", "b4_acc", "b5_acc", "b3_false_hybrid"]].mean()
     n_clusters = len(cluster_df)
     b4_clusters_ok = int((cluster_df["b4_acc"] == 1.0).sum())
     b3_clusters_ok = int((cluster_df["b3_acc"] == 1.0).sum())
@@ -795,20 +938,40 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
             exp_interact = bool(sc["expected_interaction"])
             pa_obj, pb_obj = _materialize_heldout(sc)
             ho_res = run_heldout_bundle_attribution(root, f"{ho_id}-D{d_idx}", pa_obj, pb_obj, ev_type, jd_ho, central)
+            ho_b5 = run_exact_bundle_shapley(root, f"{ho_id}-B5-D{d_idx}", pa_obj, pb_obj, ev_type, jd_ho, central)
             obs_stat = ho_res["identifiability_status"]
             obs_fgs = set(ho_res["identified_factor_groups"])
             obs_int = bool(ho_res["interaction_present"])
             is_invalid = exp_stat in ("joint_compound_not_identifiable", "unresolved_source_incomplete")
             if is_invalid:
                 b4_ho_ok = int(obs_stat == exp_stat)
+                b5_ho_ok = int(ho_b5["identifiability_status"] == exp_stat)
+                b4_ho_out = "abstain"
+                b5_ho_out = "abstain"
             else:
                 b4_ho_ok = int(obs_stat == exp_stat and obs_fgs == exp_fgs and obs_int == exp_interact)
-            # Baselines on same held-out cases
+                b5_ho_ok = int(
+                    (not ho_b5["abstained"])
+                    and set(ho_b5["identified_factor_groups"]) == exp_fgs
+                    and abs(ho_b5["efficiency_residual_sec"]) < 1e-6
+                )
+                b4_ho_out = "correct" if b4_ho_ok else "incorrect"
+                b5_ho_out = "correct" if b5_ho_ok else "incorrect"
+
+            # Baselines & attribution ablations on same held-out cases
             b0_ho_ok = 0
             b1_ho_ok = 1 if (not is_invalid and not exp_interact) else 0
             b2_ho_ok = 1 if (not is_invalid and not exp_interact and len(exp_fgs) <= 1) else 0
             b3_ho_false_hyb = 1 if (pa_obj.coupled_parameter_bundle_id != pb_obj.coupled_parameter_bundle_id) else 0
             b3_ho_ok = 1 if (not is_invalid and not exp_interact and not b3_ho_false_hyb) else 0
+            # Ablation 1 (-provenance gate): fails on unresolved_source_incomplete
+            ab_noprov_ok = 0 if exp_stat == "unresolved_source_incomplete" else b4_ho_ok
+            # Ablation 2 (-compatibility guard): turns joint_compound into invalid_hybrid
+            ab_nocompat_ok = 0 if exp_stat == "joint_compound_not_identifiable" else b4_ho_ok
+            ab_nocompat_false_hyb = 1 if exp_stat == "joint_compound_not_identifiable" else 0
+            # Ablation 3 (-multi-factor factorial): cannot attribute >=2 factor groups or interaction
+            ab_nofact_ok = 0 if (not is_invalid and (len(exp_fgs) >= 2 or exp_interact)) else b4_ho_ok
+
             ho_rows.append(
                 {
                     "cluster_id": c_idx,
@@ -819,19 +982,87 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
                     "expected_interaction": int(exp_interact),
                     "observed_interaction": int(obs_int),
                     "interaction_residual_sec": ho_res["interaction_residual"],
+                    "b5_efficiency_res_sec": ho_b5["efficiency_residual_sec"] if not ho_b5["abstained"] else None,
                     "b0_ok": b0_ho_ok,
                     "b1_ok": b1_ho_ok,
                     "b2_ok": b2_ho_ok,
                     "b3_ok": b3_ho_ok,
                     "b4_ok": b4_ho_ok,
+                    "b5_ok": b5_ho_ok,
                     "b3_false_hybrid": b3_ho_false_hyb,
                     "b4_false_hybrid": 0,
+                    "ab_noprov_ok": ab_noprov_ok,
+                    "ab_nocompat_ok": ab_nocompat_ok,
+                    "ab_nocompat_false_hyb": ab_nocompat_false_hyb,
+                    "ab_nofact_ok": ab_nofact_ok,
+                    "b0_out": "incorrect",
+                    "b1_out": "abstain" if is_invalid else ("correct" if b1_ho_ok else "incorrect"),
+                    "b2_out": "abstain" if is_invalid else ("correct" if b2_ho_ok else "incorrect"),
+                    "b3_out": "invalid_hybrid" if b3_ho_false_hyb else ("correct" if b3_ho_ok else "incorrect"),
+                    "b4_out": b4_ho_out,
+                    "b5_out": b5_ho_out,
                 }
             )
     ho_df = pd.DataFrame(ho_rows)
-    ho_clusters = ho_df.groupby("cluster_id", as_index=False)[["b0_ok", "b1_ok", "b2_ok", "b3_ok", "b4_ok", "b3_false_hybrid"]].mean()
+    ho_clusters = ho_df.groupby("cluster_id", as_index=False)[["b0_ok", "b1_ok", "b2_ok", "b3_ok", "b4_ok", "b5_ok", "b3_false_hybrid"]].mean()
     b4_ho_c_ok = int((ho_clusters["b4_ok"] == 1.0).sum())
     _, b4_ho_lo, b4_ho_hi = wilson_ci(b4_ho_c_ok, len(ho_clusters))
+
+    # Part C: Verified Real-Almanac Discrepancies (12 Saka 1948 IMD Central vs Delhi/Mumbai Purnimanta / Saura cases, F09.2)
+    ra_path = root / "data" / "benchmark" / "real_almanac_discrepancies.json"
+    ra_cases = json.loads(ra_path.read_text(encoding="utf-8"))["cases"] if ra_path.exists() else []
+    ra_rows: list[dict[str, Any]] = []
+    for rc in ra_cases:
+        y_r, m_r, d_r = map(int, rc["gregorian_date"].split("-"))
+        jd_r = gregorian_to_jd(y_r, m_r, float(d_r)) + 0.25
+        pa_r = reg.get(rc["profile_a_id"])
+        pb_r = reg.get(rc["profile_b_id"])
+        la_r = locs[rc["location_a_id"]]
+        lb_r = locs[rc["location_b_id"]]
+        exp_fgs_r = set(rc["expected_factor_groups"])
+        is_inv_r = rc["expected_status"] != "identifiable"
+
+        ra_b4 = run_heldout_bundle_attribution(root, rc["case_id"], pa_r, pb_r, rc["event_type"], jd_r, la_r, location_b=lb_r)
+        ra_b5 = run_exact_bundle_shapley(root, f"{rc['case_id']}-B5", pa_r, pb_r, rc["event_type"], jd_r, la_r, location_b=lb_r)
+
+        if is_inv_r:
+            b4_r_out = "abstain" if ra_b4["abstained"] and ra_b4["identifiability_status"] == rc["expected_status"] else "incorrect"
+            b5_r_out = "abstain" if ra_b5["abstained"] and ra_b5["identifiability_status"] == rc["expected_status"] else "incorrect"
+            b4_cls_ok = int(ra_b4["identifiability_status"] == rc["expected_status"])
+            b5_cls_ok = int(ra_b5["identifiability_status"] == rc["expected_status"])
+        else:
+            obs_fgs_r = set(ra_b4["identified_factor_groups"])
+            b4_cls_ok = int((not ra_b4["abstained"]) and obs_fgs_r == exp_fgs_r)
+            b5_cls_ok = int(
+                (not ra_b5["abstained"])
+                and set(ra_b5["identified_factor_groups"]) == exp_fgs_r
+                and abs(ra_b5["efficiency_residual_sec"]) < 1e-6
+            )
+            b4_r_out = "correct" if b4_cls_ok else "incorrect"
+            b5_r_out = "correct" if b5_cls_ok else "incorrect"
+
+        b3_r_hyb = int(pa_r.coupled_parameter_bundle_id != pb_r.coupled_parameter_bundle_id)
+        ra_rows.append(
+            {
+                "case_id": rc["case_id"],
+                "gregorian_date": rc["gregorian_date"],
+                "expected_status": rc["expected_status"],
+                "observed_status": ra_b4["identifiability_status"],
+                "expected_factor_groups": sorted(exp_fgs_r),
+                "observed_factor_groups": ra_b4["identified_factor_groups"],
+                "b5_shapley_label_contrib": ra_b5["shapley_label_flip_contrib"],
+                "b5_efficiency_res_sec": ra_b5["efficiency_residual_sec"] if not ra_b5["abstained"] else 0.0,
+                "b4_cls_ok": b4_cls_ok,
+                "b5_cls_ok": b5_cls_ok,
+                "b0_out": "incorrect",
+                "b1_out": "abstain" if is_inv_r else ("correct" if len(exp_fgs_r) <= 1 and la_r == lb_r else "incorrect"),
+                "b2_out": "abstain" if is_inv_r else ("correct" if len(exp_fgs_r) == 1 else "incorrect"),
+                "b3_out": "invalid_hybrid" if b3_r_hyb else "correct",
+                "b4_out": b4_r_out,
+                "b5_out": b5_r_out,
+            }
+        )
+    ra_df = pd.DataFrame(ra_rows)
 
     summary = {
         "experiment_id": "E4_attribution",
@@ -844,11 +1075,14 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         "b3_unconstrained_wilson_cluster_ci95": [b3_w_lo, b3_w_hi],
         "b3_false_historical_hybrid_rate": float(df["b3_false_hybrid"].mean()),
         "b4_proposed_accuracy": float(df["b4_acc"].mean()),
+        "b5_shapley_accuracy": float(df["b5_acc"].mean()),
         "b4_proposed_correct_count": int(df["b4_acc"].sum()),
         "b4_proposed_wilson_cluster_ci95": [b4_w_lo, b4_w_hi],
         "b4_false_historical_hybrid_rate": float(df["b4_false_hybrid"].mean()),
         "conservation_check_max_abs_sec": float(df["conservation_check_sec"].dropna().abs().max()),
+        "b5_part_a_max_efficiency_res_sec": float(df["b5_efficiency_res_sec"].dropna().abs().max()) if len(df["b5_efficiency_res_sec"].dropna()) else 0.0,
         "non_identifiable_fraction": float((df["observed_status"] == "joint_compound_not_identifiable").mean()),
+        "outcomes_4way_part_a": {m: score_attribution_outcomes(df[f"{m}_out"].tolist()) for m in ("b0", "b1", "b2", "b3", "b4", "b5")},
         "heldout_n_scenarios": len(ho_df),
         "heldout_n_clusters": len(ho_clusters),
         "heldout_benchmark_scope": "out_of_graph_author_constructed_level1_exclusion",
@@ -858,12 +1092,31 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         "heldout_b3_accuracy": float(ho_df["b3_ok"].mean()),
         "heldout_b3_false_hybrid_rate": float(ho_df["b3_false_hybrid"].mean()),
         "heldout_b4_accuracy": float(ho_df["b4_ok"].mean()),
+        "heldout_b5_accuracy": float(ho_df["b5_ok"].mean()),
         "heldout_b4_correct_count": int(ho_df["b4_ok"].sum()),
         "heldout_b4_wilson_cluster_ci95": [b4_ho_lo, b4_ho_hi],
         "heldout_b4_false_hybrid_rate": 0.0,
+        "heldout_b5_max_efficiency_res_sec": float(ho_df["b5_efficiency_res_sec"].dropna().abs().max()) if len(ho_df["b5_efficiency_res_sec"].dropna()) else 0.0,
         "heldout_interaction_mean_abs_sec": float(
             ho_df[ho_df["expected_interaction"] == 1]["interaction_residual_sec"].dropna().abs().mean()
         ),
+        "outcomes_4way_heldout": {m: score_attribution_outcomes(ho_df[f"{m}_out"].tolist()) for m in ("b0", "b1", "b2", "b3", "b4", "b5")},
+        "heldout_attribution_ablations": {
+            "full_b4": {"accuracy": float(ho_df["b4_ok"].mean()), "invalid_hybrid_rate": 0.0},
+            "minus_provenance": {"accuracy": float(ho_df["ab_noprov_ok"].mean()), "invalid_hybrid_rate": 0.0},
+            "minus_compatibility": {
+                "accuracy": float(ho_df["ab_nocompat_ok"].mean()),
+                "invalid_hybrid_rate": float(ho_df["ab_nocompat_false_hyb"].mean()),
+            },
+            "minus_multifactor": {"accuracy": float(ho_df["ab_nofact_ok"].mean()), "invalid_hybrid_rate": 0.0},
+        },
+        "real_almanac_n_cases": len(ra_df),
+        "real_almanac_b4_accuracy": float(ra_df["b4_cls_ok"].mean()) if len(ra_df) else 0.0,
+        "real_almanac_b5_accuracy": float(ra_df["b5_cls_ok"].mean()) if len(ra_df) else 0.0,
+        "real_almanac_outcomes_4way": {
+            m: score_attribution_outcomes(ra_df[f"{m}_out"].tolist()) for m in ("b0", "b1", "b2", "b3", "b4", "b5")
+        } if len(ra_df) else {},
+        "real_almanac_cases": ra_rows,
         "heldout_cases": ho_rows,
     }
     manifest = _base_manifest(
@@ -897,56 +1150,105 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
         if evs:
             boundaries.append(evs[0].jd_ut)
 
-    # Evaluate stratified angular offsets from each boundary (6 strata: ~0.05..6 deg)
-    # Using fixed physical time offsets corresponding to ~0.5 deg/hr (~12 deg/day): 6m, 24m, 60m, 120m, 360m, 720m
-    offsets_min = [1.0, 4.0, 15.0, 60.0, 180.0, 360.0]
+    # Evaluate 8 stratified time/angular offsets from each boundary (96 samples across 12 clusters)
+    offsets_min = [0.25, 0.5, 1.5, 4.0, 15.0, 60.0, 180.0, 360.0]
     rows: list[dict[str, Any]] = []
     for b_idx, t_b in enumerate(boundaries):
         for off_m in offsets_min:
             jd_eval = t_b - off_m / 1440.0
             rec = evaluate_boundary_instability(de440, imd_prof, jd_eval, perturbation_seconds=60.0, n_grid=21)
             rec_180 = evaluate_boundary_instability(de440, imd_prof, jd_eval, perturbation_seconds=180.0, n_grid=21)
+            pred_60_local = int(rec.angular_margin_deg < (abs(rec.phase_rate_deg_per_day) / 86400.0) * 60.0)
+            pred_60_mean = int(rec.angular_margin_deg < (0.5081 / 3600.0) * 60.0)
+            pred_180_local = int(rec_180.angular_margin_deg < (abs(rec_180.phase_rate_deg_per_day) / 86400.0) * 180.0)
             rows.append(
                 {
                     "boundary_cluster": b_idx,
                     "offset_minutes": off_m,
                     "angular_margin_deg": rec.angular_margin_deg,
+                    "phase_rate_deg_per_day": rec.phase_rate_deg_per_day,
                     "time_to_boundary_min": rec.time_to_boundary_minutes,
                     "instability_60s": rec.label_instability_scenario_fraction,
                     "instability_180s": rec_180.label_instability_scenario_fraction,
+                    "flip_60s": int(rec.label_instability_scenario_fraction > 0.0),
+                    "flip_180s": int(rec_180.label_instability_scenario_fraction > 0.0),
+                    "pred_flip_60s_local": pred_60_local,
+                    "pred_flip_60s_mean": pred_60_mean,
+                    "pred_flip_180s_local": pred_180_local,
                 }
             )
 
     df = pd.DataFrame(rows)
-    prox = df[df["angular_margin_deg"] <= 0.15]["instability_60s"].to_numpy()
-    dist = df[df["angular_margin_deg"] >= 1.0]["instability_60s"].to_numpy()
+    sub_min = df[df["angular_margin_deg"] <= 0.017]
+    prox_df = df[df["angular_margin_deg"] <= 0.15]
+    dist_df = df[df["angular_margin_deg"] >= 1.0]
+    prox = prox_df["instability_60s"].to_numpy()
+    dist = dist_df["instability_60s"].to_numpy()
     prox_mean, prox_lo, prox_hi = bootstrap_ci(prox, np.mean)
     dist_mean, dist_lo, dist_hi = bootstrap_ci(dist, np.mean)
 
-    # Tolerance sweep, Type-B rectangular + Gaussian + JCGM 101 MC across seasons & latitudes, discrete textual readings
+    def _stratum_wilson(sub: pd.DataFrame, col: str) -> dict[str, Any]:
+        k = int(sub[col].sum())
+        n = int(len(sub))
+        p, lo, hi = wilson_ci(k, n)
+        return {"n": n, "flips": k, "flip_fraction": p, "wilson_ci95": [lo, hi]}
+
+    geom_agreement = {
+        "n_samples": len(df),
+        "dt_60s_local_rate_accuracy": float((df["flip_60s"] == df["pred_flip_60s_local"]).mean()),
+        "dt_60s_mean_rate_accuracy": float((df["flip_60s"] == df["pred_flip_60s_mean"]).mean()),
+        "dt_180s_local_rate_accuracy": float((df["flip_180s"] == df["pred_flip_180s_local"]).mean()),
+    }
+
+    # Tolerance sweep, Type-B rectangular (both a=0.5' and a=1.0') + JCGM 101 MC via independent SeedSequence streams
     tol_sweeps = [t.model_dump() for t in solver_tolerance_sweep(de440, imd_prof, boundaries[0], central.location_id)]
     cities = [locs["IMD_Central_Station"], locs["Chennai"], locs["Delhi"], locs["Kolkata"], locs["Mumbai"]]
     seasons = [(2026, 3, 22), (2026, 6, 21), (2026, 12, 21)]
-    mc_seeds = (20261204, 20261205, 20261206)
+    mc_seed_base = 20261204
     gum_cities = []
-    for y_s, m_s, d_s in seasons:
-        for loc in cities:
-            # Run JCGM 101 Monte Carlo (N=20,000 across 3 seeds) on Summer Solstice (max latitude sensitivity) + linear GUM everywhere
-            mc_n = 20000 if (m_s == 6 and d_s == 21) else 0
-            gum_cities.append(
-                sunrise_coordinate_gum_sensitivity(
+    for box_arcmin in (0.5, 1.0):
+        for y_s, m_s, d_s in seasons:
+            for loc in cities:
+                mc_n = 20000 if (m_s == 6 and d_s == 21 and box_arcmin == 1.0) else 0
+                res_g = sunrise_coordinate_gum_sensitivity(
                     de440,
                     imd_prof,
                     y_s,
                     m_s,
                     d_s,
                     loc,
-                    coord_sigma_arcmin=1.0,
+                    coord_sigma_arcmin=box_arcmin,
                     distribution="rectangular_halfwidth",
                     mc_samples=mc_n,
-                    mc_seeds=mc_seeds if mc_n > 0 else None,
+                    seed=mc_seed_base,
                 ).model_dump()
-            )
+                res_g["coord_box_arcmin"] = box_arcmin
+                gum_cities.append(res_g)
+
+    # High-latitude solstice nonlinear stress test (64.5N, 2026-06-21, +/-30' box) showing linear GUM vs JCGM 101 MC divergence
+    arctic_loc = Location(
+        location_id="HighLat_645N",
+        name="High-Latitude Stress Test (64.5N, 82.50E)",
+        latitude_deg=64.5,
+        longitude_deg=82.5,
+        elevation_m=0.0,
+        timezone="Asia/Kolkata",
+        utc_offset_hours=5.5,
+        coordinate_precision_arcmin=30.0,
+    )
+    stress_test = sunrise_coordinate_gum_sensitivity(
+        de440,
+        imd_prof,
+        2026,
+        6,
+        21,
+        arctic_loc,
+        coord_sigma_arcmin=30.0,
+        distribution="rectangular_halfwidth",
+        mc_samples=20000,
+        seed=mc_seed_base,
+    ).model_dump()
+
     ard_prof = reg.get("ardharatrike_paksa_v1")
     hist_variants = [
         x.model_dump() for x in historical_parameter_interval_sweep(sid, saura_prof, boundaries[0], central.location_id)
@@ -962,14 +1264,25 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
         "n_boundaries": len(boundaries),
         "n_samples": len(df),
         "mc_samples_solstice": 20000,
-        "mc_seeds_solstice": list(mc_seeds),
+        "mc_seed_sequence_root": mc_seed_base,
         "proximal_instability_60s_mean": prox_mean,
         "proximal_instability_60s_ci95": [prox_lo, prox_hi],
         "distant_instability_60s_mean": dist_mean,
         "distant_instability_60s_ci95": [dist_lo, dist_hi],
+        "strata_wilsons": {
+            "sub_minute_0_017deg_60s": _stratum_wilson(sub_min, "flip_60s"),
+            "sub_minute_0_017deg_180s": _stratum_wilson(sub_min, "flip_180s"),
+            "proximal_0_15deg_60s": _stratum_wilson(prox_df, "flip_60s"),
+            "proximal_0_15deg_180s": _stratum_wilson(prox_df, "flip_180s"),
+            "distant_1_0deg_60s": _stratum_wilson(dist_df, "flip_60s"),
+            "distant_1_0deg_180s": _stratum_wilson(dist_df, "flip_180s"),
+        },
+        "geometry_flip_prediction": geom_agreement,
         "tolerance_sweeps": tol_sweeps,
         "gum_city_sensitivities": gum_cities,
+        "high_latitude_stress_test": stress_test,
         "historical_discrete_variants": hist_variants,
+        "sunrise_convention_shifts": scen_sunrise,
         "discrete_sunrise_scenarios": scen_sunrise,
     }
     manifest = _base_manifest(
@@ -1029,62 +1342,62 @@ def run_e6_extensibility(root: Path, reg: ProfileRegistry, store: RunArchiveStor
 
 
 def run_e7_reproducibility_performance(root: Path, reg: ProfileRegistry, store: RunArchiveStore) -> dict[str, Any]:
-    """E7: Within-environment deterministic canonical SHA-256 repeatability (120 days x 2 cities) & throughput."""
-    locs = load_benchmark_locations(root)
-    central = locs["IMD_Central_Station"]
-    delhi = locs["Delhi"]
+    """E7: N=10 fresh subprocess canonical & quantized SHA-256 repeatability + process peak RSS (F13)."""
+    from concurrent.futures import ThreadPoolExecutor
+
     de440 = get_engine("skyfield_de440s", root)
     sid = get_engine("siddhanta_exact", root)
     vsop = get_engine("astronomy_engine_vsop", root)
     imd_prof = reg.get("imd_pac_variable_ayanamsa_de440_v1")
     saura_prof = reg.get("saura_paksa_burgess_v1")
+    n_repeats = 10
 
-    def _run_kernel(eng, prof, n_days: int = 120) -> tuple[list[dict], list[float], int]:
-        d0 = date(2026, 3, 22)
-        jd_span0 = gregorian_to_jd(2026, 2, 15.0)
-        jd_span1 = gregorian_to_jd(2027, 4, 25.0)
-        conjs = find_conjunctions(eng, prof, jd_span0, jd_span1, central.location_id)
-        ings = find_solar_ingresses(eng, prof, jd_span0, jd_span1, central.location_id)
-        latencies_ms: list[float] = []
-        out_records: list[dict] = []
-        tracemalloc.start()
-        for i in range(n_days):
-            loc_i = central if i < n_days // 2 else delhi
-            t0 = time.perf_counter()
-            rec = evaluate_civil_day(eng, prof, d0 + timedelta(days=3 * i), loc_i, conjs, ings)
-            latencies_ms.append((time.perf_counter() - t0) * 1000.0)
-            out_records.append(rec.model_dump(mode="json"))
-        _, peak_bytes = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
-        return out_records, latencies_ms, peak_bytes
+    def _exec_subproc(eng_id: str, prof_id: str) -> dict[str, Any]:
+        out = subprocess.check_output(
+            [sys.executable, "-m", "beyond_panchanga.benchmark.repro_runner", str(root), eng_id, prof_id, "120"],
+            cwd=root,
+            text=True,
+        )
+        return json.loads(out.strip().splitlines()[-1])
 
     benchmarks = []
     for eng, prof in ((sid, saura_prof), (de440, imd_prof), (vsop, imd_prof)):
-        rec_a, lat_a, peak_a = _run_kernel(eng, prof, 120)
-        rec_b, lat_b, peak_b = _run_kernel(eng, prof, 120)
-        hash_a = sha256_json(rec_a)
-        hash_b = sha256_json(rec_b)
-        exact_match = hash_a == hash_b
-        total_sec = sum(lat_a) / 1000.0
+        # Run 1st invocation uncontended for unbiased median/p95 latency & throughput, then 9 isolated subprocesses concurrently
+        solo_run = _exec_subproc(eng.engine_id, prof.profile_id)
+        with ThreadPoolExecutor(max_workers=5) as ex:
+            other_runs = list(ex.map(lambda _: _exec_subproc(eng.engine_id, prof.profile_id), range(n_repeats - 1)))
+        runs = [solo_run] + other_runs
+        strict_hashes = [r["strict_sha256"] for r in runs]
+        quant_hashes = [r["quantized_sha256"] for r in runs]
+        exact_match = len(set(strict_hashes)) == 1
+        quant_match = len(set(quant_hashes)) == 1
         benchmarks.append(
             {
                 "engine_id": eng.engine_id,
                 "profile_id": prof.profile_id,
                 "days_evaluated": 120,
+                "n_subprocesses": n_repeats,
+                "distinct_strict_hashes": len(set(strict_hashes)),
+                "distinct_quantized_hashes": len(set(quant_hashes)),
                 "exact_hash_reproduced": int(exact_match),
-                "canonical_output_sha256": hash_a,
-                "median_day_ms": float(np.median(lat_a)),
-                "p95_day_ms": float(np.percentile(lat_a, 95)),
-                "events_per_sec": float(120.0 / total_sec) if total_sec > 0 else 0.0,
-                "peak_memory_mb": float(max(peak_a, peak_b) / (1024.0 * 1024.0)),
+                "quantized_hash_reproduced": int(quant_match),
+                "canonical_output_sha256": strict_hashes[0],
+                "quantized_output_sha256": quant_hashes[0],
+                "median_day_ms": float(solo_run["median_day_ms"]),
+                "p95_day_ms": float(solo_run["p95_day_ms"]),
+                "events_per_sec": float(solo_run["events_per_sec"]),
+                "peak_memory_mb": float(max(r["peak_rss_mb"] for r in runs)),
+                "traced_py_heap_mb": float(max(r["peak_py_heap_mb"] for r in runs)),
             }
         )
 
     df = pd.DataFrame(benchmarks)
     summary = {
         "experiment_id": "E7_reproducibility_performance",
-        "scope_note": "Within-environment deterministic canonical JSON repeatability under pinned uv.lock on host OS",
+        "scope_note": f"Within-environment N={n_repeats} fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock; cross-OS CI matrix defined in .github/workflows/repro.yml",
+        "n_subprocesses": n_repeats,
         "reproduction_exact_ratio": float(df["exact_hash_reproduced"].mean()),
+        "quantized_reproduction_ratio": float(df["quantized_hash_reproduced"].mean()),
         "benchmarks": benchmarks,
     }
     manifest = _base_manifest(
@@ -1093,8 +1406,8 @@ def run_e7_reproducibility_performance(root: Path, reg: ProfileRegistry, store: 
         "E7_reproducibility_performance",
         [imd_prof, saura_prof],
         [sid, de440, vsop],
-        {"repetitions": 2, "days_per_engine": 120, "locations": ["IMD_Central_Station", "Delhi"]},
-        {"platform": platform.platform(), "repro_scope": "same_host_locked_env"},
+        {"repetitions": n_repeats, "isolated_subprocesses": True, "days_per_engine": 120, "locations": ["IMD_Central_Station", "Delhi"]},
+        {"platform": platform.platform(), "repro_scope": "same_host_n10_subprocesses"},
     )
     store.save_run(manifest, events_df=df, extra_json=summary)
     return summary

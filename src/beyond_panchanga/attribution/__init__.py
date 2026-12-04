@@ -5,7 +5,9 @@ from beyond_panchanga.attribution.graph import (
     diff_profile_factors,
     enumerate_admissible_paths,
     run_compatibility_attribution,
+    run_exact_bundle_shapley,
     run_heldout_bundle_attribution,
+    score_attribution_outcomes,
 )
 
 __all__ = [
@@ -15,5 +17,7 @@ __all__ = [
     "diff_profile_factors",
     "enumerate_admissible_paths",
     "run_compatibility_attribution",
+    "run_exact_bundle_shapley",
     "run_heldout_bundle_attribution",
+    "score_attribution_outcomes",
 ]

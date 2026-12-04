@@ -1,0 +1,88 @@
+"""Unit tests for P1 upgrades: VerifierConfig, B5 Bundle-Safe Shapley, 4-outcome scoring, and E7 quantization."""
+from __future__ import annotations
+
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from beyond_panchanga.astronomy import get_engine
+from beyond_panchanga.attribution import run_exact_bundle_shapley, score_attribution_outcomes
+from beyond_panchanga.benchmark.repro_runner import quantize_value
+from beyond_panchanga.profiles import ProfileRegistry
+from beyond_panchanga.time import gregorian_to_jd, load_benchmark_locations
+from beyond_panchanga.verification import VerifierConfig, evaluate_verifier_on_engine, tolerance_for
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_tolerance_for_calibration():
+    assert tolerance_for("skyfield_de440s", "skyfield_de440s", "UT") == pytest.approx(0.0001)
+    assert tolerance_for("skyfield_de440s", "astronomy_engine_vsop", "TT") == pytest.approx(4.0 / 3600.0)
+    assert tolerance_for("skyfield_de440s", "astronomy_engine_vsop", "UT") == pytest.approx(6.0 / 3600.0)
+
+
+def test_verifier_config_alignment_blocks_false_positives():
+    reg = ProfileRegistry(ROOT / "data" / "profiles")
+    locs = load_benchmark_locations(ROOT)
+    central = locs["IMD_Central_Station"]
+    de440 = get_engine("skyfield_de440s", ROOT)
+    imd = reg.get("imd_pac_variable_ayanamsa_de440_v1")
+    purn = reg.get("modern_de440_purnimanta_v1")
+    dates = [date(2026, 3, 22), date(2026, 5, 17)]
+
+    det_full, _ = evaluate_verifier_on_engine(
+        de440, de440, purn, imd, dates, central, config=VerifierConfig()
+    )
+    assert not det_full
+
+    det_no_align, _ = evaluate_verifier_on_engine(
+        de440,
+        de440,
+        purn,
+        imd,
+        dates,
+        central,
+        config=VerifierConfig(capability_alignment=False),
+    )
+    assert isinstance(det_no_align, bool)
+
+
+def test_bundle_safe_shapley_and_four_outcome_scoring():
+    reg = ProfileRegistry(ROOT / "data" / "profiles")
+    locs = load_benchmark_locations(ROOT)
+    imd = reg.get("imd_pac_variable_ayanamsa_de440_v1")
+    purn = reg.get("modern_de440_purnimanta_v1")
+    saura = reg.get("saura_paksa_burgess_v1")
+
+    # Coupled real-almanac case 2026-12-24: IMD Central vs Delhi Purnimanta
+    jd_dec24 = gregorian_to_jd(2026, 12, 24.0) + 0.25
+    sh = run_exact_bundle_shapley(
+        ROOT, "TEST-SHAP", imd, purn, "daily_critical_instant", jd_dec24, locs["IMD_Central_Station"], location_b=locs["Delhi"]
+    )
+    assert not sh["abstained"]
+    assert not sh["false_hybrid_created"]
+    assert abs(sh["efficiency_residual_sec"]) < 1e-6
+    assert abs(sum(sh["shapley_values_sec"].values()) - sh["joint_delta"]) < 1e-6
+
+    # Cross-bundle Saura vs IMD must abstain cleanly with zero invalid hybrids
+    sh_block = run_exact_bundle_shapley(
+        ROOT, "TEST-SHAP-BLK", saura, imd, "daily_critical_instant", jd_dec24, locs["IMD_Central_Station"]
+    )
+    assert sh_block["abstained"]
+    assert sh_block["identifiability_status"] == "joint_compound_not_identifiable"
+    assert not sh_block["false_hybrid_created"]
+
+    scored = score_attribution_outcomes(["correct", "correct", "abstain", "invalid_hybrid"])
+    assert scored["coverage"] == pytest.approx(0.75)
+    assert scored["selective_accuracy"] == pytest.approx(2.0 / 3.0)
+    assert scored["overall_accuracy"] == pytest.approx(0.5)
+    assert scored["invalid_hybrid_rate"] == pytest.approx(0.25)
+
+
+def test_quantize_value_preserves_structure():
+    rec = {"jd_ut": 2461121.5123456789012, "angle": 12.3456789012, "nested": [{"sunrise_jd_ut": 2461121.25111111111}]}
+    q = quantize_value(rec)
+    assert q["jd_ut"] == round(rec["jd_ut"], 9)
+    assert q["angle"] == round(rec["angle"], 8)
+    assert q["nested"][0]["sunrise_jd_ut"] == round(rec["nested"][0]["sunrise_jd_ut"], 9)

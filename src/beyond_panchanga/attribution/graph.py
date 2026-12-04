@@ -1,7 +1,9 @@
 """Compatibility-constrained discrepancy attribution over admissible profile graphs (Section 6.12)."""
 from __future__ import annotations
 
+import math
 from collections import deque
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Callable, Literal
 
@@ -375,21 +377,38 @@ def _eval_profile_metric(
     return day_rec.critical_instant_jd_ut * 86400.0, lbl
 
 
-def run_heldout_bundle_attribution(
-    root: Path,
-    case_id: str,
+def _materialize_counterfactual_subset(
     prof_a: CalendarProfile,
     prof_b: CalendarProfile,
-    event_type: str,
-    jd_anchor: float,
-    location: Location,
-) -> dict[str, Any]:
-    """Bundle-validated factorial attribution for held-out profile pairs not pre-listed in G=(V,E).
+    active_groups: set[str],
+    location_a: Location,
+    location_b: Location | None = None,
+) -> tuple[CalendarProfile, Location]:
+    """Construct counterfactual (profile, location) flipping only admissible factor groups in active_groups."""
+    p_mid = prof_a.model_copy(deep=True)
+    for sec in ("manda", "sidereal", "observer", "calendar_rules"):
+        sa = getattr(p_mid, sec)
+        sb = getattr(prof_b, sec)
+        if sa is None or sb is None:
+            continue
+        for fn in type(sa).model_fields:
+            pf_b = getattr(sb, fn)
+            if pf_b.factor_group.value in active_groups:
+                setattr(sa, fn, pf_b.model_copy(deep=True))
+    loc_mid = (
+        location_b
+        if (location_b is not None and "L_observer_and_sunrise" in active_groups)
+        else location_a
+    )
+    return p_mid, loc_mid
 
-    Refuses attribution when either profile retains unresolved fields or crosses incompatible
-    coupled parameter bundles; otherwise performs orthogonal single-group counterfactuals and
-    measures empirical joint interaction residual epsilon_int = dY_joint - sum(dY_group).
-    """
+
+def _prepare_bundle_comparison(
+    prof_a: CalendarProfile,
+    prof_b: CalendarProfile,
+    location_a: Location,
+    location_b: Location | None = None,
+) -> tuple[str | None, list[str], list[dict[str, Any]]]:
     diffs = diff_profile_factors(prof_a, prof_b)
     if prof_a.default_engine != prof_b.default_engine:
         diffs.append(
@@ -403,46 +422,78 @@ def run_heldout_bundle_attribution(
                 "evidence_ids": [],
             }
         )
+    if location_b is not None and (
+        abs(location_a.latitude_deg - location_b.latitude_deg) > 1e-6
+        or abs(location_a.longitude_deg - location_b.longitude_deg) > 1e-6
+    ):
+        diffs.append(
+            {
+                "field_path": "observer.station_coordinates",
+                "factor_group": "L_observer_and_sunrise",
+                "value_a": f"{location_a.location_id} ({location_a.longitude_deg:.4f}E)",
+                "value_b": f"{location_b.location_id} ({location_b.longitude_deg:.4f}E)",
+                "status_a": "documented",
+                "status_b": "documented",
+                "evidence_ids": [],
+            }
+        )
     identified_groups = sorted({d["factor_group"] for d in diffs})
     if prof_a.completeness_summary()["unresolved_paths"] or prof_b.completeness_summary()["unresolved_paths"]:
-        return {
-            "case_id": case_id,
-            "identifiability_status": "unresolved_source_incomplete",
-            "identified_factor_groups": identified_groups,
-            "interaction_present": False,
-            "interaction_residual": 0.0,
-            "false_hybrid_created": False,
-        }
+        return "unresolved_source_incomplete", identified_groups, diffs
     if (
         prof_a.coupled_parameter_bundle_id != prof_b.coupled_parameter_bundle_id
         or prof_a.default_engine != prof_b.default_engine
     ):
+        return "joint_compound_not_identifiable", identified_groups, diffs
+    return None, identified_groups, diffs
+
+
+def run_heldout_bundle_attribution(
+    root: Path,
+    case_id: str,
+    prof_a: CalendarProfile,
+    prof_b: CalendarProfile,
+    event_type: str,
+    jd_anchor: float,
+    location: Location,
+    location_b: Location | None = None,
+) -> dict[str, Any]:
+    """Bundle-validated factorial attribution for held-out profile pairs not pre-listed in G=(V,E).
+
+    Refuses attribution when either profile retains unresolved fields or crosses incompatible
+    coupled parameter bundles; otherwise performs orthogonal single-group counterfactuals and
+    measures empirical joint interaction residual epsilon_int = dY_joint - sum(dY_group).
+    """
+    refusal, identified_groups, _ = _prepare_bundle_comparison(prof_a, prof_b, location, location_b)
+    if refusal == "unresolved_source_incomplete":
         return {
             "case_id": case_id,
-            "identifiability_status": "joint_compound_not_identifiable",
+            "identifiability_status": refusal,
+            "identified_factor_groups": identified_groups,
+            "interaction_present": False,
+            "interaction_residual": 0.0,
+            "abstained": True,
+            "false_hybrid_created": False,
+        }
+    if refusal == "joint_compound_not_identifiable":
+        return {
+            "case_id": case_id,
+            "identifiability_status": refusal,
             "identified_factor_groups": identified_groups,
             "interaction_present": False,
             "interaction_residual": None,
+            "abstained": True,
             "false_hybrid_created": False,
         }
 
     # Within a single verified coupled bundle, isolate each changed factor group orthogonally
     v_a, l_a = _eval_profile_metric(prof_a, root, event_type, jd_anchor, location)
-    v_b, l_b = _eval_profile_metric(prof_b, root, event_type, jd_anchor, location)
+    v_b, l_b = _eval_profile_metric(prof_b, root, event_type, jd_anchor, location_b or location)
     sum_single = 0.0
     label_flips_single = 0
     for fg in identified_groups:
-        p_mid = prof_a.model_copy(deep=True)
-        for sec in ("manda", "sidereal", "observer", "calendar_rules"):
-            sa = getattr(p_mid, sec)
-            sb = getattr(prof_b, sec)
-            if sa is None or sb is None:
-                continue
-            for fn in type(sa).model_fields:
-                pf_b = getattr(sb, fn)
-                if pf_b.factor_group.value == fg:
-                    setattr(sa, fn, pf_b.model_copy(deep=True))
-        v_m, l_m = _eval_profile_metric(p_mid, root, event_type, jd_anchor, location)
+        p_mid, loc_mid = _materialize_counterfactual_subset(prof_a, prof_b, {fg}, location, location_b)
+        v_m, l_m = _eval_profile_metric(p_mid, root, event_type, jd_anchor, loc_mid)
         if v_a is not None and v_m is not None:
             sum_single += (v_m - v_a)
         if l_m != l_a:
@@ -450,7 +501,6 @@ def run_heldout_bundle_attribution(
 
     joint_delta = (v_b - v_a) if (v_a is not None and v_b is not None) else None
     eps_int = (joint_delta - sum_single) if joint_delta is not None else 0.0
-    # Discrete/boundary interaction also detected if joint label differs without additive single flips
     discrete_interaction = (l_b != l_a and len(identified_groups) >= 2 and abs(eps_int) > 1e-3) or (
         l_b != l_a and label_flips_single == 0 and len(identified_groups) >= 2
     )
@@ -462,7 +512,110 @@ def run_heldout_bundle_attribution(
         "sum_single_deltas": sum_single,
         "interaction_residual": eps_int,
         "interaction_present": bool(abs(eps_int) > 1e-3 or discrete_interaction),
+        "abstained": False,
         "label_a": l_a,
         "label_b": l_b,
         "false_hybrid_created": False,
+    }
+
+
+def run_exact_bundle_shapley(
+    root: Path,
+    case_id: str,
+    prof_a: CalendarProfile,
+    prof_b: CalendarProfile,
+    event_type: str,
+    jd_anchor: float,
+    location: Location,
+    location_b: Location | None = None,
+) -> dict[str, Any]:
+    """B5 baseline: Exact Shapley (1953) value attribution restricted strictly to admissible bundles (F09.4).
+
+    Blocks incomplete or cross-bundle pairs with principled abstention; otherwise evaluates all 2^k
+    admissible factor-group coalitions so sum(phi_g) == joint_delta exactly with zero residual.
+    """
+    refusal, identified_groups, _ = _prepare_bundle_comparison(prof_a, prof_b, location, location_b)
+    if refusal is not None:
+        return {
+            "case_id": case_id,
+            "identifiability_status": refusal,
+            "identified_factor_groups": identified_groups,
+            "shapley_values_sec": {},
+            "shapley_label_flip_contrib": {},
+            "joint_delta": None,
+            "efficiency_residual_sec": 0.0,
+            "abstained": True,
+            "false_hybrid_created": False,
+        }
+
+    k = len(identified_groups)
+    subset_cache: dict[frozenset[str], tuple[float, str]] = {}
+    for r in range(k + 1):
+        for comb in combinations(identified_groups, r):
+            fs = frozenset(comb)
+            p_sub, loc_sub = _materialize_counterfactual_subset(prof_a, prof_b, set(fs), location, location_b)
+            val, lbl = _eval_profile_metric(p_sub, root, event_type, jd_anchor, loc_sub)
+            subset_cache[fs] = (float(val or 0.0), lbl)
+
+    v_empty, l_empty = subset_cache[frozenset()]
+    v_full, l_full = subset_cache[frozenset(identified_groups)]
+    shapley_sec: dict[str, float] = {}
+    shapley_lbl: dict[str, float] = {}
+    fact_k = math.factorial(k) if k > 0 else 1
+
+    for fg in identified_groups:
+        others = [g for g in identified_groups if g != fg]
+        phi_v = 0.0
+        phi_l = 0.0
+        for r in range(len(others) + 1):
+            w = (math.factorial(r) * math.factorial(k - r - 1)) / fact_k
+            for comb in combinations(others, r):
+                s_base = frozenset(comb)
+                s_with = s_base | {fg}
+                v0, l0 = subset_cache[s_base]
+                v1, l1 = subset_cache[s_with]
+                phi_v += w * (v1 - v0)
+                phi_l += w * (float(l1 != l_empty) - float(l0 != l_empty))
+        shapley_sec[fg] = phi_v
+        shapley_lbl[fg] = phi_l
+
+    joint_delta = v_full - v_empty
+    eff_res = joint_delta - sum(shapley_sec.values())
+    return {
+        "case_id": case_id,
+        "identifiability_status": "bundle_safe_shapley",
+        "identified_factor_groups": identified_groups,
+        "shapley_values_sec": shapley_sec,
+        "shapley_label_flip_contrib": shapley_lbl,
+        "joint_delta": joint_delta,
+        "efficiency_residual_sec": eff_res,
+        "abstained": False,
+        "label_a": l_empty,
+        "label_b": l_full,
+        "false_hybrid_created": False,
+    }
+
+
+def score_attribution_outcomes(outcomes: list[str]) -> dict[str, Any]:
+    """4-outcome selective attribution scorer (F09.3): 'correct', 'incorrect', 'abstain', 'invalid_hybrid'."""
+    n = len(outcomes)
+    if n == 0:
+        return {"n_cases": 0}
+    n_ok = sum(1 for o in outcomes if o == "correct")
+    n_wrong = sum(1 for o in outcomes if o == "incorrect")
+    n_abs = sum(1 for o in outcomes if o == "abstain")
+    n_inv = sum(1 for o in outcomes if o == "invalid_hybrid")
+    attempted = n - n_abs
+    return {
+        "n_cases": n,
+        "correct": n_ok,
+        "incorrect": n_wrong,
+        "abstain": n_abs,
+        "invalid_hybrid": n_inv,
+        "coverage": float(attempted / n),
+        "selective_accuracy": float(n_ok / attempted) if attempted > 0 else 0.0,
+        "overall_accuracy": float(n_ok / n),
+        "abstain_rate": float(n_abs / n),
+        "wrong_rate": float(n_wrong / n),
+        "invalid_hybrid_rate": float(n_inv / n),
     }

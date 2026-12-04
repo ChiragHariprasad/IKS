@@ -1,0 +1,189 @@
+{
+  "n_outliers": 26,
+  "mean_moon_dist_all_km": 384212.1090074991,
+  "mean_moon_dist_outliers_km": 383020.60219332506,
+  "outliers": [
+    {
+      "date": "2026-05-01",
+      "element": "Nakshatra",
+      "residual_s": -31.65096491575241,
+      "moon_dist_km": 402500.5969317753,
+      "sunrise_margin_min": 1389.0000000000002
+    },
+    {
+      "date": "2026-05-23",
+      "element": "Nakshatra",
+      "residual_s": -34.46342200040817,
+      "moon_dist_km": 383181.75286516227,
+      "sunrise_margin_min": 1254.0000000000002
+    },
+    {
+      "date": "2026-07-16",
+      "element": "Nakshatra",
+      "residual_s": -30.58357983827591,
+      "moon_dist_km": 368178.61261481966,
+      "sunrise_margin_min": 869.0
+    },
+    {
+      "date": "2026-09-12",
+      "element": "Nakshatra",
+      "residual_s": -31.634831428527832,
+      "moon_dist_km": 381617.9483764036,
+      "sunrise_margin_min": 430.0
+    },
+    {
+      "date": "2026-10-05",
+      "element": "Nakshatra",
+      "residual_s": -30.285170674324036,
+      "moon_dist_km": 373158.093852077,
+      "sunrise_margin_min": 1037.0
+    },
+    {
+      "date": "2026-11-10",
+      "element": "Nakshatra",
+      "residual_s": -31.078004837036133,
+      "moon_dist_km": 400201.8183261107,
+      "sunrise_margin_min": 189.00000000000003
+    },
+    {
+      "date": "2026-11-28",
+      "element": "Nakshatra",
+      "residual_s": -31.424331665039062,
+      "moon_dist_km": 364100.90257158724,
+      "sunrise_margin_min": 387.99999999999994
+    },
+    {
+      "date": "2026-12-08",
+      "element": "Nakshatra",
+      "residual_s": -31.80767297744751,
+      "moon_dist_km": 403874.0487041634,
+      "sunrise_margin_min": 708.0
+    },
+    {
+      "date": "2026-12-14",
+      "element": "Nakshatra",
+      "residual_s": -32.408635318279266,
+      "moon_dist_km": 402874.6456039578,
+      "sunrise_margin_min": 160.00000000000003
+    },
+    {
+      "date": "2027-01-19",
+      "element": "Nakshatra",
+      "residual_s": 30.53373098373413,
+      "moon_dist_km": 362379.82413161173,
+      "sunrise_margin_min": 729.9999999999999
+    },
+    {
+      "date": "2027-01-25",
+      "element": "Nakshatra",
+      "residual_s": -35.71125268936157,
+      "moon_dist_km": 370681.6351395887,
+      "sunrise_margin_min": 1101.0
+    },
+    {
+      "date": "2027-02-09",
+      "element": "Nakshatra",
+      "residual_s": -30.472536385059357,
+      "moon_dist_km": 393807.70972307597,
+      "sunrise_margin_min": 1264.0
+    },
+    {
+      "date": "2027-02-23",
+      "element": "Nakshatra",
+      "residual_s": -31.738552451133728,
+      "moon_dist_km": 372762.8920782128,
+      "sunrise_margin_min": 241.99999999999994
+    },
+    {
+      "date": "2027-03-15",
+      "element": "Nakshatra",
+      "residual_s": -30.68452477455139,
+      "moon_dist_km": 372921.4458496535,
+      "sunrise_margin_min": 197.99999999999994
+    },
+    {
+      "date": "2026-05-07",
+      "element": "Tithi",
+      "residual_s": -32.02469050884247,
+      "moon_dist_km": 403323.196813065,
+      "sunrise_margin_min": 292.0
+    },
+    {
+      "date": "2026-05-28",
+      "element": "Tithi",
+      "residual_s": -30.45668452978134,
+      "moon_dist_km": 400824.4053698438,
+      "sunrise_margin_min": 163.0
+    },
+    {
+      "date": "2026-07-04",
+      "element": "Tithi",
+      "residual_s": -30.629928410053253,
+      "moon_dist_km": 394684.9759338085,
+      "sunrise_margin_min": 442.0
+    },
+    {
+      "date": "2026-07-16",
+      "element": "Tithi",
+      "residual_s": -31.73428773880005,
+      "moon_dist_km": 365953.8733190363,
+      "sunrise_margin_min": 210.0
+    },
+    {
+      "date": "2026-08-15",
+      "element": "Tithi",
+      "residual_s": -35.766854882240295,
+      "moon_dist_km": 379751.25239219324,
+      "sunrise_margin_min": 714.0
+    },
+    {
+      "date": "2026-09-08",
+      "element": "Tithi",
+      "residual_s": -31.31875991821289,
+      "moon_dist_km": 369239.69496652693,
+      "sunrise_margin_min": 539.0
+    },
+    {
+      "date": "2026-10-08",
+      "element": "Tithi",
+      "residual_s": -30.80039620399475,
+      "moon_dist_km": 380685.483877961,
+      "sunrise_margin_min": 983.0
+    },
+    {
+      "date": "2026-10-30",
+      "element": "Tithi",
+      "residual_s": -34.080322086811066,
+      "moon_dist_km": 366323.0103624795,
+      "sunrise_margin_min": 802.0
+    },
+    {
+      "date": "2026-11-14",
+      "element": "Tithi",
+      "residual_s": -31.39282912015915,
+      "moon_dist_km": 405104.88652936666,
+      "sunrise_margin_min": 1032.0000000000002
+    },
+    {
+      "date": "2026-12-11",
+      "element": "Tithi",
+      "residual_s": -33.19990038871765,
+      "moon_dist_km": 406435.2842311278,
+      "sunrise_margin_min": 293.0
+    },
+    {
+      "date": "2026-12-25",
+      "element": "Tithi",
+      "residual_s": -30.48919290304184,
+      "moon_dist_km": 358559.0819318984,
+      "sunrise_margin_min": 1007.9999999999998
+    },
+    {
+      "date": "2027-02-23",
+      "element": "Tithi",
+      "residual_s": -32.875822484493256,
+      "moon_dist_km": 375408.58453094406,
+      "sunrise_margin_min": 923.0
+    }
+  ]
+}

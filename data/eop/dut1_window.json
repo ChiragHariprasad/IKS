@@ -3,6 +3,8 @@
   "source_url": "https://maia.usno.navy.mil/ser7/finals2000A.all",
   "sha256": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
   "size_bytes": 3781808,
+  "snapshot_date_iso": "2026-12-03",
+  "iers_algorithm_note": "Bulletin A snapshot incorporates IERS Message No. 566 (2026-10-15) Kalman smoother & weighted cubic spline update",
   "tt_minus_utc_sec": 69.184,
   "mjd_start": 61121.0,
   "mjd_end": 61485.0,
@@ -19,6 +21,10 @@
     "I": 257,
     "P": 108
   },
+  "bulletin_b_final_days": 225,
+  "bulletin_a_rapid_only_days": 32,
+  "last_bulletin_b_mjd": 61345.0,
+  "last_bulletin_b_date": "2026-11-01",
   "last_measured_mjd": 61377.0,
   "first_predicted_mjd": 61378.0
 }

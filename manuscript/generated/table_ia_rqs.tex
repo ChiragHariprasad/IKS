@@ -8,12 +8,12 @@
 \toprule
 RQ & Theme & Hypothesis & Benchmark Partition & Quantitative Criterion & Location \\
 \midrule
-RQ1 & Source-grounded specification & Strict separation & 12 YAML profiles & Partition sum $=N$; gate rejects gaps & Sec.~III-D, Tab.~\ref{tab:profile_completeness} \\
-RQ2 & Verification without false positives & H1, H2 & E1--E3 + AST & Aligned disagree $=0\%$; Hyb $F_1>\text{Ex}$, $\text{FPR}=0$ & Sec.~VI-A--C, Tab.~\ref{tab:e3_fault} \\
-RQ3 & Graph \& bundle attribution & H3 & E4 (Graph+HO+Real) & Zero invalid hybrids; Shapley eff.\ $=0$ & Sec.~III-E, Sec.~VI-D, Tab.~\ref{tab:e4_attr} \\
+RQ1 & Source-grounded specification & H1 & 12 YAML profiles & Partition sum $=N$; gate rejects gaps & Sec.~III-D, Tab.~\ref{tab:profile_completeness} \\
+RQ2 & Verification without false positives & H2 & E1--E3 + 294 AST & Aligned disagree $=0\%$; Hyb $F_1>\text{Ex}$, $\text{FPR}=0$ & Sec.~VI-A--C, Tab.~\ref{tab:e3_fault} \\
+RQ3 & Graph \& bundle attribution & H3 & E4 (Graph+HO+Reg.) & Zero invalid hybrids; Shapley eff.\ $=0$ & Sec.~III-E, Sec.~VI-D, Tab.~\ref{tab:e4_attr} \\
 RQ4 & Separated uncertainty & H4 & E5 (96 cusp + GUM/MC) & Geom.\ flip acc.\ $\ge 90\%$; 5 non-conflated classes & Sec.~III-F, Sec.~VI-E, Tab.~\ref{tab:e5_uncertainty} \\
-RQ5 & Deterministic repeatability & H6 & E7 ($N=10$ subproc.) & $1$ distinct strict \& quantized SHA-256 & Sec.~VI-F, Tab.~\ref{tab:e7_perf} \\
-RQ6 & Declarative extensibility & H5 & E6 (3rd school YAML) & $0$ core Python changes; 5 suites reused & Sec.~VI-F, Tab.~\ref{tab:e6_ext} \\
+RQ5 & Deterministic repeatability & H5 & E7 (Win + WSL2) & $1$ distinct strict/host; identical quantized SHA-256 & Sec.~VI-F, Tab.~\ref{tab:e7_perf} \\
+RQ6 & Declarative extensibility & H6 & E6 (3rd school YAML) & $0$ core Python changes; 5 suites reused & Sec.~VI-F, Tab.~\ref{tab:e6_ext} \\
 \bottomrule
 \end{tabular}
 }

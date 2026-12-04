@@ -6,7 +6,9 @@ from beyond_panchanga.verification.mutations import (
     FAULT_CATALOG,
     FaultSpec,
     FaultyEngineProxy,
+    VerifierConfig,
     evaluate_verifier_on_engine,
+    tolerance_for,
 )
 from beyond_panchanga.verification.taxonomy import (
     DiscrepancyCategory,
@@ -20,6 +22,8 @@ __all__ = [
     "FaultSpec",
     "FaultyEngineProxy",
     "MetamorphicResult",
+    "VerifierConfig",
     "evaluate_verifier_on_engine",
     "run_metamorphic_suite",
+    "tolerance_for",
 ]

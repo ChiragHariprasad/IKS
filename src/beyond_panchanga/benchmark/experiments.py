@@ -60,13 +60,18 @@ from beyond_panchanga.uncertainty import (
 )
 from beyond_panchanga.verification import FAULT_CATALOG, FaultyEngineProxy, VerifierConfig, evaluate_verifier_on_engine
 from beyond_panchanga.benchmark.diagnostics import (
+    ae_sun_horizon_regression,
+    analyze_sunrise_hypotheses_and_metros,
     analyze_sunrise_sunset_systematics,
     audit_astronomy_engine_internals,
     classify_horizons_subsets,
     compute_residual_report,
+    diagnose_daily_longitudes,
+    diagnose_yoga_residuals,
     evaluate_event_matching_sweep,
     evaluate_four_way_timestamp_test,
     evaluate_ingress_baselines,
+    extract_lunar_outliers,
 )
 
 
@@ -340,6 +345,15 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     )
     ingress_baselines = evaluate_ingress_baselines(de440, imd_prof, transits_golden)
     timestamp_test = evaluate_four_way_timestamp_test(de440, imd_prof, lons_golden)
+    hor_path_e1 = root / "data/golden_vectors/jpl_horizons_2026_sample.json"
+    hor_epochs_e1 = json.loads(hor_path_e1.read_text(encoding="utf-8")).get("epochs", []) if hor_path_e1.exists() else []
+    yoga_diag = diagnose_yoga_residuals(de440, imd_prof, daily_golden, lons_golden, yoga_evs) if lons_golden else {}
+    lon_diag = diagnose_daily_longitudes(de440, imd_prof, lons_golden, hor_epochs_e1) if (lons_golden and hor_epochs_e1) else {}
+    sunrise_hyps = analyze_sunrise_hypotheses_and_metros(root, de440, daily_golden, central)
+    lunar_outliers = extract_lunar_outliers(de440, daily_golden, tithi_evs, nak_evs)
+    proc_out = root / "results" / "processed" / "e1_lunar_outliers.json"
+    proc_out.parent.mkdir(parents=True, exist_ok=True)
+    proc_out.write_text(json.dumps(lunar_outliers, indent=2), encoding="utf-8")
 
     summary = {
         "experiment_id": "E1_source_conformance",
@@ -384,6 +398,10 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         "event_matching_sweep": event_sweep,
         "ingress_baselines": ingress_baselines,
         "timestamp_hypothesis_test": timestamp_test,
+        "yoga_diagnostics": yoga_diag,
+        "daily_longitude_diagnostics": lon_diag,
+        "sunrise_hypotheses_and_metros": sunrise_hyps,
+        "lunar_outliers_summary": {k: v for k, v in lunar_outliers.items() if k != "outliers"},
         "max_root_residual_deg": float(df["tithi_root_res_deg"].dropna().max()),
         "daily_0h_tt_longitudes_count": len(lons_golden),
         "de440_0h_tt_sun_mae_arcsec": float(np.mean(de_sun_arcsec)) if de_sun_arcsec else 0.0,
@@ -440,7 +458,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
 
     # Direct 365-day angular comparison DE440s vs VSOP87 (at 00:00 UT and 00:00 TT)
     jd_year0 = gregorian_to_jd(2026, 3, 22.0)
-    ang_ut_sun, ang_ut_moon, ang_ut_el, ang_tt_moon, ang_j2k_sun = [], [], [], [], []
+    ang_ut_sun, ang_ut_moon, ang_ut_el, ang_tt_sun, ang_tt_moon, ang_j2k_sun = [], [], [], [], [], []
     for day_i in range(365):
         jd_i = jd_year0 + day_i
         sd_ut = de440.compute_state(imd_prof, jd_i, scale="UT")
@@ -450,6 +468,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
         ang_ut_sun.append(abs(float(wrap_180(sd_ut.sun_tropical_lon_deg - sv_ut.sun_tropical_lon_deg))) * 3600.0)
         ang_ut_moon.append(abs(float(wrap_180(sd_ut.moon_tropical_lon_deg - sv_ut.moon_tropical_lon_deg))) * 3600.0)
         ang_ut_el.append(abs(float(wrap_180(sd_ut.elongation_deg - sv_ut.elongation_deg))) * 3600.0)
+        ang_tt_sun.append(abs(float(wrap_180(sd_tt.sun_tropical_lon_deg - sv_tt.sun_tropical_lon_deg))) * 3600.0)
         ang_tt_moon.append(abs(float(wrap_180(sd_tt.moon_tropical_lon_deg - sv_tt.moon_tropical_lon_deg))) * 3600.0)
         ang_j2k_sun.append(abs(float(wrap_180(sd_ut.sun_sidereal_lon_deg - sv_ut.sun_sidereal_lon_deg))) * 3600.0)
 
@@ -543,6 +562,7 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
 
     df = pd.DataFrame(rows)
     horizons_subsets = classify_horizons_subsets(de440, vsop, say_prof, hor_epochs)
+    ae_seasonal_reg = ae_sun_horizon_regression(vsop, say_prof, hor_epochs) if hor_epochs else {}
     ae_internals = audit_astronomy_engine_internals(de440)
     krishna_count = int(df["is_krishna_paksha"].sum())
     tb_abs = df["tithi_boundary_delta_aligned_sec"].dropna().abs().to_numpy()
@@ -588,18 +608,21 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
         "ae_internals_audit": ae_internals,
         "angular_residuals_365d_de440_vs_vsop": {
             "sun_trop_mae_arcsec": float(np.mean(ang_ut_sun)),
+            "sun_trop_tt_rms_arcsec": float(np.sqrt(np.mean(np.square(ang_tt_sun)))),
             "sun_trop_p95_arcsec": float(np.percentile(ang_ut_sun, 95)),
             "sun_trop_max_arcsec": float(np.max(ang_ut_sun)),
             "moon_trop_ut_mae_arcsec": float(np.mean(ang_ut_moon)),
             "moon_trop_ut_p95_arcsec": float(np.percentile(ang_ut_moon, 95)),
             "moon_trop_ut_max_arcsec": float(np.max(ang_ut_moon)),
             "moon_trop_tt_mae_arcsec": float(np.mean(ang_tt_moon)),
+            "moon_trop_tt_rms_arcsec": float(np.sqrt(np.mean(np.square(ang_tt_moon)))),
             "moon_trop_tt_max_arcsec": float(np.max(ang_tt_moon)),
             "elongation_ut_mae_arcsec": float(np.mean(ang_ut_el)),
             "elongation_ut_p95_arcsec": float(np.percentile(ang_ut_el, 95)),
             "elongation_ut_max_arcsec": float(np.max(ang_ut_el)),
             "sun_imd_var_ayanamsa_mae_arcsec": float(np.mean(ang_j2k_sun)),
         },
+        "ae_sun_horizon_seasonal_regression": ae_seasonal_reg,
         "jpl_horizons_daily_validation": {
             "n_epochs": len(hor_epochs),
             "horizons_eop_version": hor_eop,
@@ -755,11 +778,46 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
     mcnemar_p = float(binomtest(min(b_hyb_only, c_ex_only), b_hyb_only + c_ex_only, 0.5).pvalue) if (b_hyb_only + c_ex_only) else 1.0
 
     ablation_metrics = {cname: _metrics(f"{cname}_flagged") for cname in ablation_configs}
+    # N9: Per-fault & per-legit unique detections for each ablated component
+    det_only_rows = df[(df["kind"] == "seeded_defect") & (df["is_equivalent_mutant"] == 0)]
+    legit_only_rows = df[df["kind"] == "legitimate_variation"]
+    unique_faults_by_layer = {}
+    for layer_key in ("minus_golden", "minus_property", "minus_metamorphic", "minus_differential", "minus_alignment"):
+        uniq_tp = det_only_rows[(det_only_rows["hybrid_full_flagged"] == 1) & (det_only_rows[f"{layer_key}_flagged"] == 0)]["case_id"].tolist()
+        uniq_fp = legit_only_rows[(legit_only_rows["hybrid_full_flagged"] == 0) & (legit_only_rows[f"{layer_key}_flagged"] == 1)]["case_id"].tolist()
+        unique_faults_by_layer[layer_key] = {"unique_defects_missed": uniq_tp, "unique_legit_false_positives": uniq_fp}
+
+    # N18: Out-of-sample FPR on 12 unseen dates disjoint from E3 sample_dates AND E2's 3-day stride
+    e2_set = {date(2026, 3, 22) + timedelta(days=3 * i) for i in range(120)}
+    e3_set = set(sample_dates)
+    unseen_dates = [
+        date(2026, 3, 23) + timedelta(days=30 * m)
+        for m in range(12)
+    ]
+    unseen_dates = [d + timedelta(days=1) if (d in e2_set or d in e3_set) else d for d in unseen_dates]
+    unseen_dates = [d + timedelta(days=1) if (d in e2_set or d in e3_set) else d for d in unseen_dates]
+    unseen_fp = 0
+    for e_t, p_t, e_r, p_r, _lbl in legit_pairs:
+        det_u, _ = evaluate_verifier_on_engine(e_t, e_r, p_t, p_r, unseen_dates, central, config=VerifierConfig())
+        unseen_fp += int(det_u)
+
     ast_mut_path = root / "results" / "processed" / "ast_mutation_report.json"
     ast_summary = None
     if ast_mut_path.exists():
         raw_ast = json.loads(ast_mut_path.read_text(encoding="utf-8"))
-        ast_summary = {k: raw_ast[k] for k in ("total_mutants", "killed_count", "survived_count", "raw_mutation_score", "by_file")}
+        ast_summary = {
+            k: raw_ast[k]
+            for k in (
+                "total_mutants",
+                "killed_count",
+                "survived_count",
+                "equivalent_or_dead_count",
+                "raw_mutation_score",
+                "adjusted_non_equivalent_score",
+                "by_file",
+            )
+            if k in raw_ast
+        }
 
     summary = {
         "experiment_id": "E3_fault_injection",
@@ -772,6 +830,14 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
         "example_only": ablation_metrics["example_only"],
         "hybrid_full": ablation_metrics["hybrid_full"],
         "ablations": ablation_metrics,
+        "unique_detections_by_layer": unique_faults_by_layer,
+        "out_of_sample_unseen_dates_fpr": {
+            "n_dates": len(unseen_dates),
+            "dates_iso": [d.isoformat() for d in unseen_dates],
+            "n_legit_pairs": len(legit_pairs),
+            "fp_count": unseen_fp,
+            "fpr": float(unseen_fp / len(legit_pairs)) if legit_pairs else 0.0,
+        },
         "mcnemar_exact": {
             "n_instances": len(detectable_df),
             "b_hybrid_correct_example_wrong": b_hyb_only,
@@ -1357,6 +1423,7 @@ def run_e7_reproducibility_performance(root: Path, reg: ProfileRegistry, store: 
             [sys.executable, "-m", "beyond_panchanga.benchmark.repro_runner", str(root), eng_id, prof_id, "120"],
             cwd=root,
             text=True,
+            timeout=180,
         )
         return json.loads(out.strip().splitlines()[-1])
 
@@ -1391,14 +1458,45 @@ def run_e7_reproducibility_performance(root: Path, reg: ProfileRegistry, store: 
             }
         )
 
+    linux_path = root / "results" / "processed" / "e7_linux_wsl_summary.json"
+    cross_os_comp: dict[str, Any] = {}
+    if linux_path.exists():
+        lin = json.loads(linux_path.read_text(encoding="utf-8"))
+        lin_by_eng = {r["engine_id"]: r for r in lin.get("runs", [])}
+        per_eng = {}
+        for b in benchmarks:
+            eid = b["engine_id"]
+            lr = lin_by_eng.get(eid)
+            if lr:
+                per_eng[eid] = {
+                    "win_strict_sha256_prefix": b["canonical_output_sha256"][:12],
+                    "linux_strict_sha256_prefix": lr["strict_sha256"][:12],
+                    "strict_match_across_os": b["canonical_output_sha256"] == lr["strict_sha256"],
+                    "win_quantized_sha256_prefix": b["quantized_output_sha256"][:12],
+                    "linux_quantized_sha256_prefix": lr["quantized_sha256"][:12],
+                    "quantized_match_across_os": b["quantized_output_sha256"] == lr["quantized_sha256"],
+                    "linux_median_day_ms": lr["median_day_ms"],
+                    "linux_days_per_sec": lr["events_per_sec"],
+                    "linux_peak_rss_mb": lr["peak_rss_mb"],
+                }
+        cross_os_comp = {
+            "windows_platform": platform.platform(),
+            "windows_python_version": platform.python_version(),
+            "linux_platform": lin.get("platform"),
+            "linux_python_version": lin.get("python_version"),
+            "all_quantized_hashes_matched_across_win_linux": all(v["quantized_match_across_os"] for v in per_eng.values()),
+            "per_engine": per_eng,
+        }
+
     df = pd.DataFrame(benchmarks)
     summary = {
         "experiment_id": "E7_reproducibility_performance",
-        "scope_note": f"Within-environment N={n_repeats} fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock; cross-OS CI matrix defined in .github/workflows/repro.yml",
+        "scope_note": f"Within-host N={n_repeats} fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock, plus cross-OS Windows win32 vs WSL Fedora Linux x86_64 validation; macOS runner encoded in .github/workflows/repro.yml",
         "n_subprocesses": n_repeats,
         "reproduction_exact_ratio": float(df["exact_hash_reproduced"].mean()),
         "quantized_reproduction_ratio": float(df["quantized_hash_reproduced"].mean()),
         "benchmarks": benchmarks,
+        "cross_os_wsl_linux_comparison": cross_os_comp,
     }
     manifest = _base_manifest(
         root,

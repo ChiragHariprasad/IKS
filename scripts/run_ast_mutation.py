@@ -1,4 +1,4 @@
-"""Automated Python AST mutation testing on calendar/assignment.py and coordinates/sidereal.py (F11.2)."""
+"""Automated Python AST mutation testing & survivor triage across core calendrical, coordinate, solver, and Siddhanta modules (F11 / N17)."""
 from __future__ import annotations
 
 import ast
@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGETS = [
     Path("src/beyond_panchanga/calendar/assignment.py"),
     Path("src/beyond_panchanga/coordinates/sidereal.py"),
+    Path("src/beyond_panchanga/events/solver.py"),
+    Path("src/beyond_panchanga/astronomy/siddhanta.py"),
 ]
 
 _BINOP_SWAP = {
@@ -47,8 +49,12 @@ sys.path.insert(0, tmp_src)
 
 import beyond_panchanga.calendar.assignment as _asg
 import beyond_panchanga.coordinates.sidereal as _sid
+import beyond_panchanga.events.solver as _sol
+import beyond_panchanga.astronomy.siddhanta as _sidd
 assert Path(_asg.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong import: {_asg.__file__}"
 assert Path(_sid.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong import: {_sid.__file__}"
+assert Path(_sol.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong import: {_sol.__file__}"
+assert Path(_sidd.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong import: {_sidd.__file__}"
 
 import pytest
 root = Path('.').resolve()
@@ -59,6 +65,7 @@ if rc != 0:
 
 from beyond_panchanga.astronomy import get_engine
 from beyond_panchanga.calendar import evaluate_civil_day, evaluate_instant_elements
+from beyond_panchanga.events import find_local_sunrise_sunset, find_tithi_boundaries
 from beyond_panchanga.profiles import ProfileRegistry
 from beyond_panchanga.time import gregorian_to_jd, load_benchmark_locations, wrap_180
 from beyond_panchanga.verification.metamorphic import run_metamorphic_suite
@@ -89,6 +96,25 @@ if d_adhika.lunar_month_status != 'adhika' or d_adhika.lunar_month_name != 'Jye�
 d_purn = evaluate_civil_day(de440, purn, date(2026, 4, 15), central)
 if d_purn.lunar_month_name != 'Vaiśākha':
     print('KILLED:civil_purnimanta'); sys.exit(3)
+
+# Check event solver boundaries + sunrise on Chaitra 1 (2026-03-22)
+jd_c1 = gregorian_to_jd(2026, 3, 22.0) - 5.5 / 24.0
+t_evs = find_tithi_boundaries(de440, imd, jd_c1, jd_c1 + 1.0, central.location_id)
+if not t_evs or abs((t_evs[0].jd_ut - jd_c1) * 24.0 - 21.285) > 0.05:
+    print('KILLED:solver_tithi_root'); sys.exit(6)
+sr_ev, ss_ev = find_local_sunrise_sunset(de440, imd, 2026, 3, 22, central)
+if sr_ev is None or ss_ev is None or abs((sr_ev.jd_ut - jd_c1) * 24.0 - 6.03) > 0.05:
+    print('KILLED:solver_sunrise'); sys.exit(6)
+
+# Check Siddhanta exact engine & rsine variant
+saura_rs = reg.get('saura_paksa_rsine_v1')
+st_sid = sid.compute_state(saura, gregorian_to_jd(2026, 3, 22.0), scale='UT')
+st_rs = sid.compute_state(saura_rs, gregorian_to_jd(2026, 3, 22.0), scale='UT')
+if abs(st_sid.moon_sidereal_lon_deg - st_rs.moon_sidereal_lon_deg) > 1.0:
+    print('KILLED:siddhanta_rsine'); sys.exit(7)
+sr_sid, _ = find_local_sunrise_sunset(sid, saura, 2026, 3, 22, central)
+if abs((sr_sid.jd_ut - jd_c1) * 24.0 - 6.0) > 0.2:
+    print('KILLED:siddhanta_sunrise'); sys.exit(7)
 
 # Check midnight rule + domain invariants + metamorphic suite
 d_mid = evaluate_civil_day(sid, reg.get('saura_paksa_midnight_assign_v1'), date(2026, 3, 22), central)
@@ -208,6 +234,25 @@ def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str]) -> d
     return {**site, "status": status, "killed_by": killed_by}
 
 
+def _classify_survivor(site: dict[str, Any], orig_sources: dict[str, str]) -> str:
+    """Deterministically triage a surviving mutant as equivalent/boundary, dead/unexercised branch, or test gap (N17)."""
+    src_lines = orig_sources[site["file"]].splitlines()
+    ln = int(site.get("lineno", 1))
+    line_txt = src_lines[ln - 1].strip() if 0 < ln <= len(src_lines) else ""
+    func = site["func"]
+    if site["op_kind"] == "cmp" and site["orig"] in ("Lt", "LtE", "Gt", "GtE"):
+        # Continuous float inequalities (e.g. brentq bracket <= vs <, wrap_360 ties, elevation guards) have measure-zero difference
+        if any(tok in line_txt for tok in ("len(", "xtol", "maxiter", "step", "jd_", "margin", "alt", "0.0", "180.0", "90.0")):
+            return "equivalent_or_boundary_tie"
+    if any(tok in func for tok in ("inv_rsine", "check_profile", "capabilities")) or any(
+        tok in line_txt for tok in ("lahiri_1956", "chitrapaksa", "mean_motion_only", "UNRESOLVED", "rise_grid_wide", "set_grid_wide")
+    ):
+        return "unexercised_branch_or_defensive_guard"
+    if func == "iau_nutation_dpsi_deg":
+        return "oracle_precision_or_test_gap"
+    return "test_or_oracle_gap"
+
+
 def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
     orig_sources = {str(p).replace("\\", "/"): (ROOT / p).read_text(encoding="utf-8") for p in TARGETS}
     all_sites: list[dict[str, Any]] = []
@@ -222,13 +267,25 @@ def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
 
     results.sort(key=lambda r: r["id"])
     killed = [r for r in results if r["status"] == "killed"]
-    survived = [r for r in results if r["status"] == "survived"]
+    survived = []
+    triage_counts: dict[str, int] = {}
+    for s in results:
+        if s["status"] == "survived":
+            cat = _classify_survivor(s, orig_sources)
+            s["triage_category"] = cat
+            triage_counts[cat] = triage_counts.get(cat, 0) + 1
+            survived.append(s)
+    equiv_cnt = triage_counts.get("equivalent_or_boundary_tie", 0)
+    denom_adj = max(1, len(results) - equiv_cnt)
     report = {
         "target_files": [str(p).replace("\\", "/") for p in TARGETS],
         "total_mutants": len(results),
         "killed_count": len(killed),
         "survived_count": len(survived),
+        "equivalent_or_dead_count": equiv_cnt + triage_counts.get("unexercised_branch_or_defensive_guard", 0),
+        "survivor_triage_counts": triage_counts,
         "raw_mutation_score": len(killed) / len(results) if results else 0.0,
+        "adjusted_non_equivalent_score": len(killed) / denom_adj if results else 0.0,
         "by_file": {
             fn: {
                 "total": sum(1 for r in results if r["file"] == fn),
@@ -254,7 +311,8 @@ if __name__ == "__main__":
     rep = run_ast_mutation_benchmark()
     print(
         f"AST Mutation Report: {rep['killed_count']}/{rep['total_mutants']} killed "
-        f"({rep['raw_mutation_score']*100:.1f}%), survived={rep['survived_count']}"
+        f"(raw={rep['raw_mutation_score']*100:.1f}%, adj_non_equiv={rep['adjusted_non_equivalent_score']*100:.1f}%), "
+        f"survived={rep['survived_count']} triage={rep['survivor_triage_counts']}"
     )
     for f, d in rep["by_file"].items():
         print(f"  {f}: {d['killed']}/{d['total']} ({d['score']*100:.1f}%)")

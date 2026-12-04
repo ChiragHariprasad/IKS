@@ -30,7 +30,12 @@ def _skyfield_version() -> str:
 def _load_de440s_kernel(ephem_path_str: str):
     p = Path(ephem_path_str)
     loader = Loader(str(p.parent), verbose=False)
-    ts = loader.timescale(builtin=True)
+    eop_dir = p.parent.parent / "eop"
+    if (eop_dir / "finals2000A.all").exists():
+        eop_loader = Loader(str(eop_dir), verbose=False)
+        ts = eop_loader.timescale(builtin=False)
+    else:
+        ts = loader.timescale(builtin=True)
     eph = loader(p.name)
     return ts, eph
 

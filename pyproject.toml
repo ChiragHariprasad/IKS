@@ -29,6 +29,7 @@ dependencies = [
   "matplotlib>=3.9.0",
   "httpx>=0.27.2",
   "jinja2>=3.1.6",
+  "psutil>=7.2.2",
 ]
 
 [dependency-groups]
@@ -36,6 +37,7 @@ dev = [
   "pytest>=8.3.0",
   "hypothesis>=6.115.0",
   "ruff>=0.7.0",
+  "pip-licenses>=6.0.1",
 ]
 
 [tool.hatch.build.targets.wheel]

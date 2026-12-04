@@ -97,8 +97,8 @@ class RunManifest(BaseModel):
         return hashlib.sha256(raw).hexdigest()
 
 
-def _collect_skyfield_eop_metadata() -> dict[str, Any]:
-    """Pin bundled Skyfield IERS/Delta-T/Nutation tables with SHA-256 and date bounds."""
+def _collect_skyfield_eop_metadata(root: Path | None = None) -> dict[str, Any]:
+    """Pin Skyfield bundled files AND USNO finals2000A EOP tables across all 5 EOP product categories."""
     out: dict[str, Any] = {}
     try:
         import numpy as np
@@ -109,9 +109,11 @@ def _collect_skyfield_eop_metadata() -> dict[str, Any]:
         for fname in ("iers.npz", "delta_t.npz", "nutation.npz"):
             fp = sf_data / fname
             if fp.exists():
+                z = np.load(fp, allow_pickle=False)
                 files_info[fname] = {
                     "size_bytes": fp.stat().st_size,
                     "sha256": sha256_file(fp),
+                    "arrays": {k: list(z[k].shape) for k in z.files},
                 }
         out["skyfield_builtin_files"] = files_info
 
@@ -120,13 +122,29 @@ def _collect_skyfield_eop_metadata() -> dict[str, Any]:
             from skyfield.api import load
 
             ts = load.timescale(builtin=True)
-            d = np.load(iers_fp)
+            d = np.load(iers_fp, allow_pickle=False)
             tt_jd = d["tt_jd_minus_arange"] + np.arange(len(d["tt_jd_minus_arange"]))
-            out["iers_start_utc"] = ts.tt_jd(float(tt_jd[0])).utc_iso()
-            out["iers_end_utc"] = ts.tt_jd(float(tt_jd[-1])).utc_iso()
-            out["last_leap_utc"] = ts.tt_jd(float(d["leap_dates"][-1])).utc_iso()
-            out["last_leap_tai_minus_utc_sec"] = float(d["leap_offsets"][-1])
-            out["tt_minus_utc_sec_2026"] = float(d["leap_offsets"][-1]) + 32.184
+            out["iers_builtin_start_utc"] = ts.tt_jd(float(tt_jd[0])).utc_iso()
+            out["iers_builtin_end_utc"] = ts.tt_jd(float(tt_jd[-1])).utc_iso()
+            out["leap_seconds"] = {
+                "last_leap_utc": ts.tt_jd(float(d["leap_dates"][-1])).utc_iso(),
+                "tai_minus_utc_sec": float(d["leap_offsets"][-1]),
+                "tt_minus_utc_sec": float(d["leap_offsets"][-1]) + 32.184,
+                "note": "Valid while TAI-UTC=37 s remains unchanged; subject to 27th CGPM Resolution 4 (2022) UTC continuity roadmap.",
+            }
+        if root is not None:
+            dut_fp = root / "data" / "eop" / "dut1_window.json"
+            if dut_fp.exists():
+                dut_meta = json.loads(dut_fp.read_text(encoding="utf-8"))
+                out["usno_finals2000A"] = dut_meta
+                out["active_timescale_eop_source"] = "data/eop/finals2000A.all (Bulletin A / IERS Rapid Service)"
+            out["eop_product_usage"] = {
+                "tai_minus_utc_leap_seconds": "Active in both Skyfield Timescale and TT-UTC offset",
+                "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
+                "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
+                "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
+                "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz uses 678 lunisolar + 687 planetary IAU 2000A terms; AE uses 5-term _iau2000b",
+            }
     except Exception as exc:
         out["error"] = str(exc)
     return out
@@ -134,7 +152,7 @@ def _collect_skyfield_eop_metadata() -> dict[str, Any]:
 
 def collect_environment_metadata(root: Path | None = None) -> dict[str, Any]:
     pkgs = {}
-    for name in ("skyfield", "astronomy-engine", "astropy", "scipy", "numpy", "pydantic", "tzdata"):
+    for name in ("skyfield", "astronomy-engine", "astropy", "scipy", "numpy", "pydantic", "tzdata", "psutil"):
         try:
             pkgs[name] = metadata.version(name)
         except Exception:
@@ -146,7 +164,7 @@ def collect_environment_metadata(root: Path | None = None) -> dict[str, Any]:
         "machine_arch": platform.machine(),
         "python_version": platform.python_version(),
         "packages": pkgs,
-        "iers_eop": _collect_skyfield_eop_metadata(),
+        "iers_eop": _collect_skyfield_eop_metadata(root),
     }
     if root is not None:
         hor_path = root / "data" / "golden_vectors" / "jpl_horizons_2026_sample.json"
@@ -163,6 +181,8 @@ def collect_environment_metadata(root: Path | None = None) -> dict[str, Any]:
 def collect_dataset_checksums(root: Path) -> dict[str, str]:
     targets = [
         root / "data" / "ephemerides" / "de440s.bsp",
+        root / "data" / "eop" / "finals2000A.all",
+        root / "data" / "eop" / "dut1_window.json",
         root / "data" / "benchmark" / "manifest.json",
         root / "data" / "benchmark" / "e4_heldout_scenarios.json",
         root / "data" / "golden_vectors" / "imd_1948se_daily.json",

@@ -24,12 +24,18 @@ class VerifierConfig:
 
 
 def tolerance_for(engine_a_id: str, engine_b_id: str, scale: str = "UT") -> float:
-    """Calibrated angular equivalence tolerance in degrees (justified from Table IX / E2 bounds)."""
+    """First-principles cross-engine angular tolerance in degrees (N18).
+
+    - Same engine: 0.36 arcsec (1e-4 deg) deterministic roundoff guard.
+    - Cross-ephemeris TT: 4.0 arcsec (~4.5x RMS of modern VSOP87/ILE-1954 truncation scatter ~0.85").
+    - Cross-ephemeris UT: 6.0 arcsec = ceil(sqrt(4.0^2 + (6.4s * 0.61"/s)^2)), propagating the ~6.4 s
+      Espenak-Meeus vs IERS DeltaT spline offset across maximum lunar speed.
+    """
     if engine_a_id == engine_b_id:
         return 0.0001  # 0.36 arcsec same-engine deterministic roundoff guard
     if scale == "TT":
-        return 4.0 / 3600.0  # 4.0 arcsec cross-ephemeris TT bound (> 2.98" AE vs DE441 max)
-    return 6.0 / 3600.0  # 6.0 arcsec cross-ephemeris UT bound (accommodates ~6s ΔT model delta)
+        return 4.0 / 3600.0
+    return 6.0 / 3600.0
 
 
 @dataclass(frozen=True)

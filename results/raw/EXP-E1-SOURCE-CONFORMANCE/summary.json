@@ -61,16 +61,474 @@
   ],
   "yoga_p95_sec": 30.748451203107834,
   "sunrise_matched_count": 365,
-  "sunrise_mae_sec": 16.274133946797598,
+  "sunrise_mae_sec": 16.257393435256102,
   "sunrise_mae_ci95": [
-    15.2509614757683,
-    17.379314257653522
+    15.233042024667862,
+    17.35802601626882
   ],
-  "sunrise_p95_sec": 35.82196694612435,
+  "sunrise_p95_sec": 35.896870315074246,
   "solar_transit_count": 13,
   "solar_transit_mae_sec": 11.747824801848484,
   "solar_transit_max_sec": 27.050064504146576,
-  "tithi_label_agreement_rate": 0.9945205479452055,
+  "tithi_label_agreement_rate_raw": 0.9945205479452055,
+  "tithi_label_agreement_rate": 1.0,
+  "tithi_label_source_typo_cases": [
+    {
+      "gregorian_date": "2026-04-17",
+      "raw_html_text": "(Chaitra Krishna)avasya h. 17-22",
+      "predicted_tithi": "K\u1e5b\u1e63\u1e47a Am\u0101v\u0101sy\u0101"
+    },
+    {
+      "gregorian_date": "2026-05-16",
+      "raw_html_text": "(Vaisakha Krishna)avasya h. 25-31",
+      "predicted_tithi": "K\u1e5b\u1e63\u1e47a Am\u0101v\u0101sy\u0101"
+    }
+  ],
+  "residual_reports": {
+    "tithi": {
+      "n": 354,
+      "signed_mean_s": -1.1373479992656383,
+      "signed_mean_ci95": [
+        -2.827008230516971,
+        0.663881108354208
+      ],
+      "sd_s": 17.342352773500828,
+      "mae_s": 15.049376073530166,
+      "mae_ci95": [
+        14.130459723646863,
+        15.933600572900751
+      ],
+      "median_abs_s": 14.158442616462708,
+      "p95_abs_s": 29.035247862339016,
+      "max_abs_s": 35.766854882240295,
+      "implied_constant_bias_if_uniform_s": 1.721210159106068,
+      "n_exceed_30s": 12,
+      "frac_exceed_30s": 0.03389830508474576,
+      "ks_shape_p": 0.9404499107502977,
+      "ks_full_p": 0.5507357175277855
+    },
+    "nakshatra": {
+      "n": 350,
+      "signed_mean_s": -0.29630749991961886,
+      "signed_mean_ci95": [
+        -2.14872601511223,
+        1.5322545650814254
+      ],
+      "sd_s": 17.477371937185122,
+      "mae_s": 14.837302399533135,
+      "mae_ci95": [
+        13.8635109202138,
+        15.809836900872842
+      ],
+      "median_abs_s": 14.564897865056992,
+      "p95_abs_s": 29.70015674829483,
+      "max_abs_s": 35.71125268936157,
+      "implied_constant_bias_if_uniform_s": 0.0,
+      "n_exceed_30s": 14,
+      "frac_exceed_30s": 0.04,
+      "ks_shape_p": 0.6848321041368435,
+      "ks_full_p": 0.6285710335620915
+    },
+    "yoga": {
+      "n": 362,
+      "signed_mean_s": -4.026669321468522,
+      "signed_mean_ci95": [
+        -5.813883442781577,
+        -2.3165402784737763
+      ],
+      "sd_s": 17.35639493368556,
+      "mae_s": 15.186298972006002,
+      "mae_ci95": [
+        14.261767753909306,
+        16.103778405125297
+      ],
+      "median_abs_s": 15.309049934148788,
+      "p95_abs_s": 30.748451203107834,
+      "max_abs_s": 34.0795174241066,
+      "implied_constant_bias_if_uniform_s": 3.3433423875457486,
+      "n_exceed_30s": 25,
+      "frac_exceed_30s": 0.06906077348066299,
+      "ks_shape_p": 0.9889884408615651,
+      "ks_full_p": 0.008960294547362338
+    },
+    "sunrise": {
+      "n": 365,
+      "signed_mean_s": -2.9000318556616067,
+      "signed_mean_ci95": [
+        -4.833946404105998,
+        -0.9558589320884879
+      ],
+      "sd_s": 19.007019357987986,
+      "mae_s": 16.257393435256102,
+      "mae_ci95": [
+        15.233042024667862,
+        17.35802601626882
+      ],
+      "median_abs_s": 14.85070556402377,
+      "p95_abs_s": 35.896870315074246,
+      "max_abs_s": 41.04773551225662,
+      "implied_constant_bias_if_uniform_s": 8.685827888886937,
+      "n_exceed_30s": 45,
+      "frac_exceed_30s": 0.1232876712328767,
+      "ks_shape_p": 0.08142471649808669,
+      "ks_full_p": 0.01930406584298304
+    }
+  },
+  "sunrise_sunset_systematics": {
+    "harmonic_coefficients_s": [
+      -2.9127480914753954,
+      3.308571821142961,
+      8.244630900570565,
+      0.5809318722278257,
+      4.509140892607764
+    ],
+    "harmonic_labels": [
+      "const",
+      "sin_lam",
+      "cos_lam",
+      "sin_2lam",
+      "cos_2lam"
+    ],
+    "sunrise_raw_sd_s": 19.007019357987986,
+    "sunrise_raw_mae_s": 16.257393435256102,
+    "sunrise_raw_n_exceed_30s": 45,
+    "sunrise_harmonic_resid_sd_s": 17.655937656566785,
+    "sunrise_harmonic_resid_mae_s": 15.319673614760726,
+    "sunrise_harmonic_resid_n_exceed_30s": 8,
+    "sunset_signed_mean_s": -0.28970964314173886,
+    "sunset_sd_s": 20.50706112094278,
+    "sunset_mae_s": 17.554455546483695,
+    "sunset_n_exceed_30s": 55,
+    "corr_half_duration_residual_vs_12h_decl_change": -0.5213119243777083,
+    "corr_midpoint_residual_vs_12h_eot_change": 0.38169463072673265
+  },
+  "event_matching_sweep": {
+    "tithi": {
+      "table_events_total": 371,
+      "predicted_events_in_span": 371,
+      "sweep": [
+        {
+          "w_days": 0.005,
+          "w_minutes": 7.2,
+          "table_events": 371,
+          "predicted_events_in_span": 371,
+          "matched_events": 371,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.106526037271454,
+          "max_abs_s": 35.766854882240295
+        },
+        {
+          "w_days": 0.01,
+          "w_minutes": 14.4,
+          "table_events": 371,
+          "predicted_events_in_span": 371,
+          "matched_events": 371,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.106526037271454,
+          "max_abs_s": 35.766854882240295
+        },
+        {
+          "w_days": 0.02,
+          "w_minutes": 28.8,
+          "table_events": 371,
+          "predicted_events_in_span": 371,
+          "matched_events": 371,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.106526037271454,
+          "max_abs_s": 35.766854882240295
+        },
+        {
+          "w_days": 0.05,
+          "w_minutes": 72.0,
+          "table_events": 371,
+          "predicted_events_in_span": 371,
+          "matched_events": 371,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.106526037271454,
+          "max_abs_s": 35.766854882240295
+        },
+        {
+          "w_days": 0.1,
+          "w_minutes": 144.0,
+          "table_events": 371,
+          "predicted_events_in_span": 371,
+          "matched_events": 371,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.106526037271454,
+          "max_abs_s": 35.766854882240295
+        },
+        {
+          "w_days": 0.2,
+          "w_minutes": 288.0,
+          "table_events": 371,
+          "predicted_events_in_span": 371,
+          "matched_events": 371,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.106526037271454,
+          "max_abs_s": 35.766854882240295
+        }
+      ]
+    },
+    "nakshatra": {
+      "table_events_total": 361,
+      "predicted_events_in_span": 361,
+      "sweep": [
+        {
+          "w_days": 0.005,
+          "w_minutes": 7.2,
+          "table_events": 361,
+          "predicted_events_in_span": 361,
+          "matched_events": 361,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 14.942677364455035,
+          "max_abs_s": 35.71125268936157
+        },
+        {
+          "w_days": 0.01,
+          "w_minutes": 14.4,
+          "table_events": 361,
+          "predicted_events_in_span": 361,
+          "matched_events": 361,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 14.942677364455035,
+          "max_abs_s": 35.71125268936157
+        },
+        {
+          "w_days": 0.02,
+          "w_minutes": 28.8,
+          "table_events": 361,
+          "predicted_events_in_span": 361,
+          "matched_events": 361,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 14.942677364455035,
+          "max_abs_s": 35.71125268936157
+        },
+        {
+          "w_days": 0.05,
+          "w_minutes": 72.0,
+          "table_events": 361,
+          "predicted_events_in_span": 361,
+          "matched_events": 361,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 14.942677364455035,
+          "max_abs_s": 35.71125268936157
+        },
+        {
+          "w_days": 0.1,
+          "w_minutes": 144.0,
+          "table_events": 361,
+          "predicted_events_in_span": 361,
+          "matched_events": 361,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 14.942677364455035,
+          "max_abs_s": 35.71125268936157
+        },
+        {
+          "w_days": 0.2,
+          "w_minutes": 288.0,
+          "table_events": 361,
+          "predicted_events_in_span": 361,
+          "matched_events": 361,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 14.942677364455035,
+          "max_abs_s": 35.71125268936157
+        }
+      ]
+    },
+    "yoga": {
+      "table_events_total": 388,
+      "predicted_events_in_span": 388,
+      "sweep": [
+        {
+          "w_days": 0.005,
+          "w_minutes": 7.2,
+          "table_events": 388,
+          "predicted_events_in_span": 388,
+          "matched_events": 388,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.383804447411261,
+          "max_abs_s": 34.0795174241066
+        },
+        {
+          "w_days": 0.01,
+          "w_minutes": 14.4,
+          "table_events": 388,
+          "predicted_events_in_span": 388,
+          "matched_events": 388,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.383804447411261,
+          "max_abs_s": 34.0795174241066
+        },
+        {
+          "w_days": 0.02,
+          "w_minutes": 28.8,
+          "table_events": 388,
+          "predicted_events_in_span": 388,
+          "matched_events": 388,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.383804447411261,
+          "max_abs_s": 34.0795174241066
+        },
+        {
+          "w_days": 0.05,
+          "w_minutes": 72.0,
+          "table_events": 388,
+          "predicted_events_in_span": 388,
+          "matched_events": 388,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.383804447411261,
+          "max_abs_s": 34.0795174241066
+        },
+        {
+          "w_days": 0.1,
+          "w_minutes": 144.0,
+          "table_events": 388,
+          "predicted_events_in_span": 388,
+          "matched_events": 388,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.383804447411261,
+          "max_abs_s": 34.0795174241066
+        },
+        {
+          "w_days": 0.2,
+          "w_minutes": 288.0,
+          "table_events": 388,
+          "predicted_events_in_span": 388,
+          "matched_events": 388,
+          "unmatched_table": 0,
+          "unmatched_predicted": 0,
+          "mae_s": 15.383804447411261,
+          "max_abs_s": 34.0795174241066
+        }
+      ]
+    }
+  },
+  "ingress_baselines": {
+    "n_transits": 13,
+    "models": [
+      {
+        "model_id": "imd_variable_eq5",
+        "label": "Anchored variable Eq. (5) [24\u00b013'30'' + \u0394P + \u0394\u0394\u03c8]",
+        "n_transits": 13,
+        "mae_s": 11.747673153877258,
+        "bias_s": -2.4866367761905375,
+        "sd_s": 15.075718839005791,
+        "max_abs_s": 27.04950124025345,
+        "implied_ayanamsa_offset_arcsec": 0.09928662754222516,
+        "implied_ayanamsa_se_arcsec": 0.17136028729548697
+      },
+      {
+        "model_id": "mean_anchored_24_13_24",
+        "label": "Mean anchored [24\u00b013'24'' + \u0394P, no nutation]",
+        "n_transits": 13,
+        "mae_s": 219.6903299826842,
+        "bias_s": -219.6903299826842,
+        "sd_s": 39.75282021474278,
+        "max_abs_s": 276.85076147317886,
+        "implied_ayanamsa_offset_arcsec": 9.038841340286954,
+        "implied_ayanamsa_se_arcsec": 0.47885700171457185
+      },
+      {
+        "model_id": "lieske_from_24_13_30",
+        "label": "Lieske precession [24\u00b013'30'' + \u0394P, no nutation]",
+        "n_transits": 13,
+        "mae_s": 74.72580671310425,
+        "bias_s": -73.54898131810702,
+        "sd_s": 41.28441771107907,
+        "max_abs_s": 134.44380909204483,
+        "implied_ayanamsa_offset_arcsec": 3.038840684875429,
+        "implied_ayanamsa_se_arcsec": 0.4788558732637719
+      },
+      {
+        "model_id": "saha_1956_lieske_mean",
+        "label": "CRC/Saha 1956 + Lieske mean [no nutation]",
+        "n_transits": 13,
+        "mae_s": 177.32316427505933,
+        "bias_s": 177.32316427505933,
+        "sd_s": 44.41279761782842,
+        "max_abs_s": 263.8115644454956,
+        "implied_ayanamsa_offset_arcsec": -7.260998453114331,
+        "implied_ayanamsa_se_arcsec": 0.47885732899903133
+      },
+      {
+        "model_id": "linear_chitrapaksa_j2000",
+        "label": "Linear Chitrapak\u1e63a (J2000 50.291''/yr)",
+        "n_transits": 13,
+        "mae_s": 217.0861196059447,
+        "bias_s": -217.0861196059447,
+        "sd_s": 39.815706076469624,
+        "max_abs_s": 274.3604511022568,
+        "implied_ayanamsa_offset_arcsec": 8.931950294936238,
+        "implied_ayanamsa_se_arcsec": 0.4793041247912745
+      },
+      {
+        "model_id": "frozen_24_13_30",
+        "label": "Frozen Chaitra 1 anchor (24\u00b013'30'' const.)",
+        "n_transits": 13,
+        "mae_s": 763.9466633017247,
+        "bias_s": -763.9466633017247,
+        "sd_s": 422.67448156250697,
+        "max_abs_s": 1409.5171585679054,
+        "implied_ayanamsa_offset_arcsec": 31.620181272517268,
+        "implied_ayanamsa_se_arcsec": 4.928532580377528
+      }
+    ]
+  },
+  "timestamp_hypothesis_test": [
+    {
+      "hypothesis": "00:00 TT",
+      "n_epochs": 365,
+      "sun_mae_arcsec": 0.2986743787782372,
+      "sun_max_arcsec": 0.7693016427538169,
+      "moon_mae_arcsec": 0.24668610012552825,
+      "moon_bias_arcsec": -0.022300985567653697,
+      "moon_max_arcsec": 0.5171035554440095
+    },
+    {
+      "hypothesis": "05:29:00 IST",
+      "n_epochs": 365,
+      "sun_mae_arcsec": 0.610977202178244,
+      "sun_max_arcsec": 1.1348697584367073,
+      "moon_mae_arcsec": 5.025653669809606,
+      "moon_bias_arcsec": 5.025653669809606,
+      "moon_max_arcsec": 6.1692797564660395
+    },
+    {
+      "hypothesis": "05:30:00 IST (00:00 UTC)",
+      "n_epochs": 365,
+      "sun_mae_arcsec": 3.075020955924853,
+      "sun_max_arcsec": 3.651249590188854,
+      "moon_mae_arcsec": 38.004434414868925,
+      "moon_bias_arcsec": 38.004434414868925,
+      "moon_max_arcsec": 44.21398998100585
+    },
+    {
+      "hypothesis": "00:00 UT1",
+      "n_epochs": 365,
+      "sun_mae_arcsec": 3.076871685371484,
+      "sun_max_arcsec": 3.657845785369318,
+      "moon_mae_arcsec": 38.02846651498662,
+      "moon_bias_arcsec": 38.02846651498662,
+      "moon_max_arcsec": 44.286681383982796
+    }
+  ],
   "max_root_residual_deg": 8.065592282946454e-07,
   "daily_0h_tt_longitudes_count": 365,
   "de440_0h_tt_sun_mae_arcsec": 0.2986743787782372,

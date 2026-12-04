@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E7-REPRODUCIBILITY",
-  "created_at_utc": "2026-12-03T22:24:12.186599+00:00",
+  "created_at_utc": "2026-12-04T03:00:11.150207+00:00",
   "experiment_id": "E7_reproducibility_performance",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,8 +12,8 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "71456c08d43f81d38f7a2429011e09423467c7c6",
-  "lockfile_sha256": "0368b5b01cfbc7bf59cf6e17a3184decb1f5b9d58cb322ec93e01bcddc8867bf",
+  "code_git_commit": "b1564d71bf7d9b6e3275b4919f41a1ed6785cbaa",
+  "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
     "artifact_id": "JPL-DE440S-SPK",
@@ -26,9 +26,11 @@
     "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
   },
-  "dataset_version_hash": "b6529dde9742113e33806888790d8136ab040fe009bd31c08b909fd600224c29",
+  "dataset_version_hash": "aad2f64db5f2bd1d5e614f56b563e9dc7a92597a2b12cf7103643295a057ae92",
   "dataset_checksums": {
     "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "data/eop/finals2000A.all": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
+    "data/eop/dut1_window.json": "58279a21bc88152b57587331b622da5736bf28d2c86c5d45c5928df0252bbd30",
     "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
     "data/benchmark/e4_heldout_scenarios.json": "31b22e13ec1d43aa3e05639b8edada380d5b6a211a6f02b1affdb00189bda5ab",
     "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
@@ -49,33 +51,129 @@
       "scipy": "1.18.1",
       "numpy": "2.5.5",
       "pydantic": "2.14.4",
-      "tzdata": "2026.6"
+      "tzdata": "2026.6",
+      "psutil": "7.2.2"
     },
     "iers_eop": {
       "skyfield_builtin_files": {
         "iers.npz": {
           "size_bytes": 62966,
-          "sha256": "c7d7536d898dfa9f8cd43e8044ff51e108cc8289675a13fee9822010a1c4935c"
+          "sha256": "c7d7536d898dfa9f8cd43e8044ff51e108cc8289675a13fee9822010a1c4935c",
+          "arrays": {
+            "tt_jd_minus_arange": [
+              19745
+            ],
+            "delta_t_1e7": [
+              19745
+            ],
+            "leap_dates": [
+              27
+            ],
+            "leap_offsets": [
+              27
+            ]
+          }
         },
         "delta_t.npz": {
           "size_bytes": 1547,
-          "sha256": "2d12bd3e789543b78a1f53c8b76ed7fecffdf7e5149cfb6a0aed21a8b3db5ff6"
+          "sha256": "2d12bd3e789543b78a1f53c8b76ed7fecffdf7e5149cfb6a0aed21a8b3db5ff6",
+          "arrays": {
+            "Table-S15.2020.txt": [
+              6,
+              58
+            ]
+          }
         },
         "nutation.npz": {
           "size_bytes": 15728,
-          "sha256": "db231254da3bcbef24faa994eadb80f378d39460aa407026c156e6627c30f11a"
+          "sha256": "db231254da3bcbef24faa994eadb80f378d39460aa407026c156e6627c30f11a",
+          "arrays": {
+            "ke0_t": [
+              33,
+              14
+            ],
+            "ke1": [
+              14
+            ],
+            "lunisolar_longitude_coefficients": [
+              678,
+              3
+            ],
+            "lunisolar_obliquity_coefficients": [
+              678,
+              3
+            ],
+            "nals_t": [
+              678,
+              5
+            ],
+            "napl_t": [
+              687,
+              14
+            ],
+            "nutation_coefficients_longitude": [
+              687,
+              2
+            ],
+            "nutation_coefficients_obliquity": [
+              687,
+              2
+            ],
+            "se0_t_0": [
+              33
+            ],
+            "se0_t_1": [
+              33
+            ]
+          }
         }
       },
-      "iers_start_utc": "1973-01-02T00:00:00Z",
-      "iers_end_utc": "2027-01-23T00:00:00Z",
-      "last_leap_utc": "2016-12-31T23:58:52Z",
-      "last_leap_tai_minus_utc_sec": 37.0,
-      "tt_minus_utc_sec_2026": 69.184,
+      "iers_builtin_start_utc": "1973-01-02T00:00:00Z",
+      "iers_builtin_end_utc": "2027-01-23T00:00:00Z",
+      "leap_seconds": {
+        "last_leap_utc": "2016-12-31T23:58:52Z",
+        "tai_minus_utc_sec": 37.0,
+        "tt_minus_utc_sec": 69.184,
+        "note": "Valid while TAI-UTC=37 s remains unchanged; subject to 27th CGPM Resolution 4 (2022) UTC continuity roadmap."
+      },
+      "usno_finals2000A": {
+        "source_file": "data/eop/finals2000A.all",
+        "source_url": "https://maia.usno.navy.mil/ser7/finals2000A.all",
+        "sha256": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
+        "size_bytes": 3781808,
+        "tt_minus_utc_sec": 69.184,
+        "mjd_start": 61121.0,
+        "mjd_end": 61485.0,
+        "n_days": 365,
+        "dut1_on_2026_03_22_s": 0.0556433,
+        "dT_on_2026_03_22_s": 69.1283567,
+        "dut1_min_s": -0.2071468,
+        "dut1_min_mjd": 61485.0,
+        "dut1_max_s": 0.0556433,
+        "dut1_max_mjd": 61121.0,
+        "dT_min_s": 69.1283567,
+        "dT_max_s": 69.3911468,
+        "status_counts": {
+          "I": 257,
+          "P": 108
+        },
+        "last_measured_mjd": 61377.0,
+        "first_predicted_mjd": 61378.0
+      },
+      "active_timescale_eop_source": "data/eop/finals2000A.all (Bulletin A / IERS Rapid Service)",
+      "eop_product_usage": {
+        "tai_minus_utc_leap_seconds": "Active in both Skyfield Timescale and TT-UTC offset",
+        "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
+        "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
+        "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
+        "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz uses 678 lunisolar + 687 planetary IAU 2000A terms; AE uses 5-term _iau2000b"
+      },
       "jpl_horizons_eop": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)"
     }
   },
   "solver_config": {
-    "repetitions": 2,
+    "repetitions": 10,
+    "isolated_subprocesses": true,
     "days_per_engine": 120,
     "locations": [
       "IMD_Central_Station",
@@ -84,28 +182,28 @@
   },
   "inputs_summary": {
     "platform": "Windows-11-10.0.26300-SP0",
-    "repro_scope": "same_host_locked_env"
+    "repro_scope": "same_host_n10_subprocesses"
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "a02c4c56584eed0a8f50b9558f347439c15152f526407b81d9a7b9193d905bae",
-  "content_addressed_id": "308360ceb7a572acd1d7a7e5",
-  "ledger_chain_hash": "4a8c22febc81d12117898c889af8325323fe4fde815303afa0c558cc6a30e4ac",
+  "canonical_output_sha256": "513b9bff28587bbc1eeecb9c2c6c5b51bd4ed85123f5971599e8299bfee68356",
+  "content_addressed_id": "72d84a4f7a97b792639a36c6",
+  "ledger_chain_hash": "5b5b02f6e2f52a9183c53a7e4979a3144da3f8f7cd53abca5d7c24a6179b26a4",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E7-REPRODUCIBILITY/events.parquet",
       "format": "parquet",
-      "sha256": "b6763eb57cb310cd7c821f8f3197dc5dc35908031d4f1c9a508696f174b3adb9",
-      "size_bytes": 6778,
+      "sha256": "3bba1d4037ef3ddb4de94df735b0bf9c845a321ca66e7c081d5bd20df2510403",
+      "size_bytes": 11177,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E7-REPRODUCIBILITY/summary.json",
       "format": "json",
-      "sha256": "7498b38053548eb597589475832480edd7ad877d3aa1accda945b24ca78af7f1",
-      "size_bytes": 1583,
+      "sha256": "7299bbd9894f7aa86032da9960c6047483e359d48284dae9c9d83bab722679fd",
+      "size_bytes": 2574,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "ed7759b47a32fdfd1d54af34afaba4e6d93f601ce26e6387c5530b5cf5f7cc4b"
+  "manifest_sha256": "5792cafb8c6d27d655f9b98effe2dcb5dcc4226649216686c1b8d69a46e5248d"
 }

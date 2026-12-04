@@ -1,18 +1,19 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters) and out-of-graph held-out scenarios (n=80, 20 clusters, H3).}
+\caption{Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters), out-of-graph held-out scenarios (n=80, 20 clusters), and Saka 1948 real-almanac cases (n=12); selective abstention reported explicitly without inflating coverage (H3).}
 \label{tab:e4_attr}
 \scriptsize
 \resizebox{\textwidth}{!}{
-\begin{tabular}{lrrrl}
+\begin{tabular}{llllll}
 \toprule
-Method & Graph Acc (n=48) & Held-Out Acc (n=80) & False Hybrid Rate & Notes \\
+Method & Graph (n=48) & Held-Out (n=80) & Real-Almanac (n=12) & Abstain (HO) & False Hybrid \\
 \midrule
-B0: Raw Label Comparison & 0.000 & 0.000 & 0.000 & No factor isolation \\
-B1: Config-Aligned Diff & 0.583 & 0.600 & 0.000 & Misses interactions \& cross-bundle illegality \\
-B2: Unprovenanced OFAT & 0.583 & 0.000 & 0.000 & Fails multi-factor \& coupled scenarios \\
-B3: Unconstrained Substitution & 0.583 & 0.600 & 0.417 & Held-out hybrid rate=0.200 \\
-B4: Compatibility + Bundle Factorial (Ours) & 1.000 & 1.000 & 0.000 & Cluster Wilson CI=[0.76,1.00] / [0.84,1.00] \\
+B0: Raw Label Comparison & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+B1: Config-Aligned Diff & 0.583 & 0.600 & 0.167 & 0.200 & 0.000 \\
+B2: Unprovenanced OFAT & 0.583 & 0.000 & 0.250 & 0.200 & 0.000 \\
+B3: Unconstrained Substitution & 0.583 & 0.600 & 0.917 & 0.000 & 0.417 \\
+B4: Compatibility + Bundle Factorial & 1.000 [0.76,1.00] & 1.000 [0.84,1.00] & 1.000 & 0.200 & 0.000 \\
+B5: Bundle-Safe Exact Shapley & 0.833 & 1.000 & 1.000 & 0.200 & 0.000 \\
 \bottomrule
 \end{tabular}
 }

@@ -1,6 +1,6 @@
 label,half_width_s,class
 Numerical Tol (1e-3s),2.3419901396894352e-05,Numerical Bound
-GUM Rect ±1' (Chennai Jun 21),2.5458183222259363,Probabilistic GUM
-GUM Rect ±1' (Delhi Jun 21),2.683574524174047,Probabilistic GUM
+GUM Rect ±1' (Chennai Jun 21),1.2729091611129681,Probabilistic GUM
+GUM Rect ±1' (Delhi Jun 21),1.341795428449776,Probabilistic GUM
 Saura Mandocca 77.13 vs 77.28,7.515227794647217,Discrete Variant
-Sunrise 47' vs 50' Scenario,13.046875,Discrete Scenario
+Sunrise 47' vs 50' Scenario,13.046905517578125,Discrete Scenario

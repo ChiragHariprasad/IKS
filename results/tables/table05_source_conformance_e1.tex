@@ -1,20 +1,20 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E1: Matched-event accounting and DE440s residuals against IMD 1948 SE minute-rounded tables (~15.0 s expected nearest-minute quantization) and 1-arcsec tabulated 00:00 TT (5h -29m IST) solar/lunar longitudes.}
+\caption{Experiment E1: DE440s residual distributions against IMD 1948 SE minute-rounded tables (Uniform[-30,+30]s baseline MAE=15.00 s, SD=17.32 s) and 1-arcsec 00:00 TT (5h-29m IST) tabulated longitudes.}
 \label{tab:e1_conformance}
 \scriptsize
 \resizebox{\textwidth}{!}{
-\begin{tabular}{lrrrlll}
+\begin{tabular}{lrlllll}
 \toprule
-Benchmark Target & Total & Ahoratra & Matched & MAE & 95\% CI / Spec & p95 / Max \\
+Benchmark Target & Matched & Mean $\pm$ SD & MAE [95\% CI] & p95 & Max & >30s \\
 \midrule
-Tithi Boundary (1-min rounded) & 365 & 11 & 354 & 15.05 s & [14.13, 15.93] s & 29.04 s \\
-Nakshatra Boundary (1-min rounded) & 365 & 15 & 350 & 14.84 s & [13.86, 15.81] s & 29.70 s \\
-Yoga Boundary (1-min rounded) & 365 & 3 & 362 & 15.19 s & [14.26, 16.10] s & 30.75 s \\
-Local Sunrise 47' (1-min rounded) & 365 & 0 & 365 & 16.27 s & [15.25, 17.38] s & 35.82 s \\
-Solar Rasi Transit (IMD Var. Aya.) & 13 & 0 & 13 & 11.75 s & All 13 ingresses & 27.05 s max \\
-Daily Sun Lon (1'' Table @ 00:00 TT) & 365 & 0 & 365 & 0.299'' & DE440s vs 1'' table (5h29m IST) & 0.769'' max \\
-Daily Moon Lon (1'' Table @ 00:00 TT) & 365 & 0 & 365 & 0.247'' & DE440s vs 1'' table (5h29m IST) & 0.517'' max \\
+Tithi Boundary & 354 & -1.14 $\pm$ 17.34 s & 15.05 [14.13, 15.93] s & 29.04 s & 35.77 s & 12 (3.4\%) \\
+Nakshatra Boundary & 350 & -0.30 $\pm$ 17.48 s & 14.84 [13.86, 15.81] s & 29.70 s & 35.71 s & 14 (4.0\%) \\
+Yoga Boundary & 362 & -4.03 $\pm$ 17.36 s & 15.19 [14.26, 16.10] s & 30.75 s & 34.08 s & 25 (6.9\%) \\
+Local Sunrise (47') & 365 & -2.90 $\pm$ 19.01 s & 16.26 [15.23, 17.36] s & 35.90 s & 41.05 s & 45 (12.3\%) \\
+Rasi Transit (Eq. 5) & 13 & -2.49 $\pm$ 15.08 s & 11.75 s (all 13) & — & 27.05 s & 0 (0.0\%) \\
+Sun Lon (00:00 TT 1'') & 365 & 1'' rounded & 0.299'' & — & 0.769'' & — \\
+Moon Lon (00:00 TT 1'') & 365 & bias -0.022'' & 0.247'' & — & 0.517'' & — \\
 \bottomrule
 \end{tabular}
 }

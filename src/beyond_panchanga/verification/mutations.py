@@ -8,8 +8,28 @@ from datetime import date
 from beyond_panchanga.astronomy.base import BaseAstronomyEngine, SolarLunarState
 from beyond_panchanga.calendar.assignment import evaluate_instant_elements
 from beyond_panchanga.profiles.models import CalendarProfile
-from beyond_panchanga.time.scales import Location, gregorian_to_jd, wrap_360
+from beyond_panchanga.time.scales import Location, gregorian_to_jd, wrap_180, wrap_360
 from beyond_panchanga.verification.metamorphic import run_metamorphic_suite
+
+
+@dataclass(frozen=True)
+class VerifierConfig:
+    """Ablatable verification configuration (F11.3)."""
+
+    golden: bool = True
+    property_based: bool = True
+    metamorphic: bool = True
+    differential: bool = True
+    capability_alignment: bool = True
+
+
+def tolerance_for(engine_a_id: str, engine_b_id: str, scale: str = "UT") -> float:
+    """Calibrated angular equivalence tolerance in degrees (justified from Table IX / E2 bounds)."""
+    if engine_a_id == engine_b_id:
+        return 0.0001  # 0.36 arcsec same-engine deterministic roundoff guard
+    if scale == "TT":
+        return 4.0 / 3600.0  # 4.0 arcsec cross-ephemeris TT bound (> 2.98" AE vs DE441 max)
+    return 6.0 / 3600.0  # 6.0 arcsec cross-ephemeris UT bound (accommodates ~6s ΔT model delta)
 
 
 @dataclass(frozen=True)
@@ -119,57 +139,96 @@ def evaluate_verifier_on_engine(
     ref_profile: CalendarProfile,
     sample_dates: list[date],
     location: Location,
-    mode: str,  # "example_only" or "hybrid_full"
+    mode: str = "hybrid_full",  # "example_only" or "hybrid_full"
+    config: VerifierConfig | None = None,
 ) -> tuple[bool, list[str]]:
-    """
-    Returns (detected_as_defect, triggered_checks).
-    In hybrid_full mode, configuration alignment checks distinguish legitimate profile changes
-    from implementation defects (preventing false positives when profile != ref_profile).
-    """
-    triggered: list[str] = []
-    # Check 1: Single golden-instant label comparison (used by naive example-only tester)
-    for d in sample_dates[:3]:
-        jd = gregorian_to_jd(d.year, d.month, float(d.day)) + 0.5
-        try:
-            el_test = evaluate_instant_elements(engine, profile, jd)
-        except ValueError as exc:
-            triggered.append(f"domain_exception@{d.isoformat()}:{exc}")
-            continue
-        el_ref = evaluate_instant_elements(ref_engine, ref_profile, jd)
+    """Evaluate verifier checks under mode or explicit VerifierConfig (F11)."""
+    if config is None:
         if mode == "example_only":
-            # Naive example-only checks exact string/index equality without checking profile alignment!
-            if el_test.tithi_index != el_ref.tithi_index or el_test.nakshatra_index != el_ref.nakshatra_index:
-                triggered.append(f"example_mismatch@{d.isoformat()}")
+            cfg = VerifierConfig(
+                golden=True,
+                property_based=False,
+                metamorphic=False,
+                differential=False,
+                capability_alignment=False,
+            )
         else:
-            # Hybrid verifier only compares outputs against ref_engine when profile matches ref_profile!
-            if profile.profile_id == ref_profile.profile_id:
-                dt_s = abs(el_test.elongation_deg - el_ref.elongation_deg)
-                if dt_s > 1e-4 or el_test.tithi_index != el_ref.tithi_index or el_test.karana_slot != el_ref.karana_slot:
+            cfg = VerifierConfig()
+    else:
+        cfg = config
+
+    triggered: list[str] = []
+    # Check 1: Golden / example-only single-instant label comparison (used by naive example-only tester & -differential ablation)
+    if cfg.golden:
+        for d in sample_dates[:3]:
+            jd = gregorian_to_jd(d.year, d.month, float(d.day)) + 0.5
+            try:
+                el_test = evaluate_instant_elements(engine, profile, jd)
+            except ValueError as exc:
+                triggered.append(f"domain_exception@{d.isoformat()}:{exc}")
+                continue
+            if not cfg.capability_alignment or (profile.profile_id == ref_profile.profile_id):
+                el_ref = evaluate_instant_elements(ref_engine, ref_profile, jd)
+                # Golden label oracle checks discrete Tithi / Nakshatra strings (misses sub-bin angular faults & karana slot map)
+                if el_test.tithi_index != el_ref.tithi_index or el_test.nakshatra_index != el_ref.nakshatra_index:
+                    triggered.append(f"golden_label_mismatch@{d.isoformat()}")
+
+    # Check 2: Aligned differential oracle comparison across angular + all discrete elements
+    if cfg.differential:
+        tol_deg = tolerance_for(engine.engine_id.split("__mut_")[0], ref_engine.engine_id, scale="UT")
+        aligned = (not cfg.capability_alignment) or (
+            profile.profile_id == ref_profile.profile_id
+            and (
+                engine.check_profile_alignment(profile).is_compatible
+                if profile.profile_id != ref_profile.profile_id
+                else True
+            )
+        )
+        # Enforce profile alignment gate unless capability_alignment is explicitly disabled
+        if (not cfg.capability_alignment) or (profile.profile_id == ref_profile.profile_id):
+            for d in sample_dates:
+                jd = gregorian_to_jd(d.year, d.month, float(d.day)) + 0.5
+                try:
+                    el_test = evaluate_instant_elements(engine, profile, jd)
+                except ValueError as exc:
+                    triggered.append(f"diff_domain_exception@{d.isoformat()}:{exc}")
+                    continue
+                el_ref = evaluate_instant_elements(ref_engine, ref_profile, jd)
+                d_elong = abs(float(wrap_180(el_test.elongation_deg - el_ref.elongation_deg)))
+                d_moon = abs(float(wrap_180(el_test.moon_sidereal_lon_deg - el_ref.moon_sidereal_lon_deg)))
+                d_sun = abs(float(wrap_180(el_test.sun_sidereal_lon_deg - el_ref.sun_sidereal_lon_deg)))
+                if (
+                    d_elong > tol_deg
+                    or d_moon > tol_deg
+                    or d_sun > tol_deg
+                    or el_test.tithi_index != el_ref.tithi_index
+                    or el_test.karana_slot != el_ref.karana_slot
+                ):
                     triggered.append(f"differential_aligned@{d.isoformat()}")
 
-    if mode == "example_only":
-        return len(triggered) > 0, triggered
+    # Check 3: Property-based invariants (range [0, 360) and 1h forward solar motion rate)
+    if cfg.property_based:
+        for d in sample_dates:
+            jd = gregorian_to_jd(d.year, d.month, float(d.day)) + 0.5
+            st = engine.compute_state(profile, jd)
+            if not (0.0 <= st.elongation_deg < 360.0):
+                triggered.append(f"prop_domain_elong@{d.isoformat()}")
+            if not (0.0 <= st.moon_sidereal_lon_deg < 360.0):
+                triggered.append(f"prop_domain_moon@{d.isoformat()}")
+            st1 = engine.compute_state(profile, jd + 1.0 / 24.0)
+            d_sun = (st1.sun_tropical_lon_deg - st.sun_tropical_lon_deg + 180.0) % 360.0 - 180.0
+            if not (0.02 < d_sun < 0.06):
+                triggered.append(f"prop_sun_rate@{d.isoformat()}")
 
-    # Property invariants & range checks across all sample dates
-    for d in sample_dates:
-        jd = gregorian_to_jd(d.year, d.month, float(d.day)) + 0.5
-        st = engine.compute_state(profile, jd)
-        if not (0.0 <= st.elongation_deg < 360.0):
-            triggered.append(f"prop_domain_elong@{d.isoformat()}")
-        if not (0.0 <= st.moon_sidereal_lon_deg < 360.0):
-            triggered.append(f"prop_domain_moon@{d.isoformat()}")
-        # Metamorphic suite on each profile using ITS OWN spec (independent of external reference profile!)
-        try:
-            for mr in run_metamorphic_suite(engine, profile, jd, location):
-                if not mr.passed:
-                    triggered.append(f"{mr.relation_id}@{d.isoformat()}")
-        except (ValueError, RuntimeError) as exc:
-            triggered.append(f"mr_domain_exception@{d.isoformat()}:{exc}")
-            continue
-        # Local monotonicity / 1-hour forward check on sidereal longitude & elongation
-        st1 = engine.compute_state(profile, jd + 1.0 / 24.0)
-        d_sun = (st1.sun_tropical_lon_deg - st.sun_tropical_lon_deg + 180.0) % 360.0 - 180.0
-        if not (0.02 < d_sun < 0.06):
-            triggered.append(f"prop_sun_rate@{d.isoformat()}")
+    # Check 4: Metamorphic suite on each profile using its own specification (oracle-free!)
+    if cfg.metamorphic:
+        for d in sample_dates:
+            jd = gregorian_to_jd(d.year, d.month, float(d.day)) + 0.5
+            try:
+                for mr in run_metamorphic_suite(engine, profile, jd, location):
+                    if not mr.passed:
+                        triggered.append(f"{mr.relation_id}@{d.isoformat()}")
+            except (ValueError, RuntimeError) as exc:
+                triggered.append(f"mr_domain_exception@{d.isoformat()}:{exc}")
 
     return len(triggered) > 0, triggered

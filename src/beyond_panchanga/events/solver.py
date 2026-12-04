@@ -299,13 +299,13 @@ def find_local_sunrise_sunset(
         return engine.solar_altitude_deg(profile, t, location) - dep
 
     # Fast narrow scan around local mean 04:30-07:30 sunrise and 16:30-19:30 sunset (9 pts vs 29),
-    # with automatic fallback to wide [03:00-10:00] / [15:00-21:00] for high-latitude locations.
+    # with automatic fallback to wide [00:30-11:30] / [12:30-23:30] LMT for high-latitude locations.
     lmt_offset_days = location.longitude_deg / 360.0
     jd_0h_lmt = gregorian_to_jd(year, month, float(day)) - lmt_offset_days
     rise_grid_fast = np.linspace(jd_0h_lmt + 4.5 / 24.0, jd_0h_lmt + 7.5 / 24.0, 7)
     set_grid_fast = np.linspace(jd_0h_lmt + 16.5 / 24.0, jd_0h_lmt + 19.5 / 24.0, 7)
-    rise_grid_wide = np.linspace(jd_0h_local + 3.0 / 24.0, jd_0h_local + 10.0 / 24.0, 29)
-    set_grid_wide = np.linspace(jd_0h_local + 15.0 / 24.0, jd_0h_local + 21.0 / 24.0, 25)
+    rise_grid_wide = np.linspace(jd_0h_lmt + 0.5 / 24.0, jd_0h_lmt + 11.5 / 24.0, 45)
+    set_grid_wide = np.linspace(jd_0h_lmt + 12.5 / 24.0, jd_0h_lmt + 23.5 / 24.0, 45)
 
     def _solve_horizon(grid_fast: np.ndarray, grid_wide: np.ndarray, ev_type: EventType, rising: bool) -> EventRecord:
         for grid in (grid_fast, grid_wide):

@@ -109,13 +109,17 @@ def _vectorized_skyfield_sunrise_mc(
     location: Location,
     d_phi_deg: np.ndarray,
     d_lam_deg: np.ndarray,
+    span_seconds: float = 30.0,
 ) -> np.ndarray:
-    """Fast vectorized ITRS cubic-spline horizon solver verified to < 0.001 s against direct Brent altaz()."""
+    """Fast vectorized ITRS polynomial-interpolated horizon solver with adaptive knot span."""
     from skyfield.api import wgs84
     from skyfield.framelib import itrs
 
     dep = float(profile.observer.solar_depression_deg.value or 0.0)
-    dt_knots = np.linspace(-30.0, 30.0, 13) / 86400.0
+    span_s = max(30.0, float(span_seconds))
+    n_knots = 25 if span_s > 60.0 else 13
+    deg = 5 if span_s > 60.0 else 3
+    dt_knots = np.linspace(-span_s, span_s, n_knots) / 86400.0
     t_knots = engine.ts.from_datetimes([jd_to_datetime_utc(float(jd_nom + d)) for d in dt_knots])
     topo0 = engine.earth + wgs84.latlon(
         location.latitude_deg, location.longitude_deg, elevation_m=location.elevation_m
@@ -124,7 +128,7 @@ def _vectorized_skyfield_sunrise_mc(
         location.latitude_deg, location.longitude_deg, elevation_m=location.elevation_m
     ).itrs_xyz.km[:, None]
     r_sun_k = topo0.at(t_knots).observe(engine.sun).apparent().frame_xyz(itrs).km + geo0_itrs
-    cx, cy, cz = (np.polyfit(dt_knots, r_sun_k[i], 3) for i in range(3))
+    coeffs = [np.polyfit(dt_knots, r_sun_k[i], deg) for i in range(3)]
 
     lat_a = location.latitude_deg + d_phi_deg
     lon_a = location.longitude_deg + d_lam_deg
@@ -136,15 +140,13 @@ def _vectorized_skyfield_sunrise_mc(
     uz = np.sin(lat_r)
 
     def _f(ov: np.ndarray) -> np.ndarray:
-        sx = ((cx[0] * ov + cx[1]) * ov + cx[2]) * ov + cx[3]
-        sy = ((cy[0] * ov + cy[1]) * ov + cy[2]) * ov + cy[3]
-        sz = ((cz[0] * ov + cz[1]) * ov + cz[2]) * ov + cz[3]
+        sx, sy, sz = (np.polyval(c, ov) for c in coeffs)
         dx, dy, dz = sx - ox, sy - oy, sz - oz
         return np.rad2deg(np.arcsin((dx * ux + dy * uy + dz * uz) / np.sqrt(dx * dx + dy * dy + dz * dz))) - dep
 
     off_d = np.zeros_like(lat_a, dtype=float)
     eps = 1e-7
-    for _ in range(5):
+    for _ in range(7):
         fv = _f(off_d)
         dfv = (_f(off_d + eps) - _f(off_d - eps)) / (2.0 * eps)
         off_d -= fv / dfv
@@ -213,11 +215,14 @@ def sunrise_coordinate_gum_sensitivity(
     mc_q025: float | None = None
     mc_q975: float | None = None
     if mc_samples > 0:
-        seeds_to_run = list(mc_seeds) if mc_seeds is not None else [seed]
+        if mc_seeds is not None:
+            rng_streams = [np.random.default_rng(s_val) for s_val in mc_seeds]
+        else:
+            rng_streams = [np.random.default_rng(child_ss) for child_ss in np.random.SeedSequence(seed).spawn(3)]
+        span_s = max(30.0, 2.5 * half_width_arcmin * (abs(j_lat) + abs(j_lon)))
         seed_sigmas: list[float] = []
         primary_deltas: np.ndarray | None = None
-        for s_val in seeds_to_run:
-            rng = np.random.default_rng(s_val)
+        for rng in rng_streams:
             if distribution == "rectangular_halfwidth":
                 d_phi = rng.uniform(-half_width_arcmin, half_width_arcmin, size=mc_samples) / 60.0
                 d_lam = rng.uniform(-half_width_arcmin, half_width_arcmin, size=mc_samples) / 60.0
@@ -225,7 +230,9 @@ def sunrise_coordinate_gum_sensitivity(
                 d_phi = rng.normal(0.0, half_width_arcmin, size=mc_samples) / 60.0
                 d_lam = rng.normal(0.0, half_width_arcmin, size=mc_samples) / 60.0
             if engine.engine_id == "skyfield_de440s":
-                deltas_i = _vectorized_skyfield_sunrise_mc(engine, profile, r0.jd_ut, location, d_phi, d_lam)
+                deltas_i = _vectorized_skyfield_sunrise_mc(
+                    engine, profile, r0.jd_ut, location, d_phi, d_lam, span_seconds=span_s
+                )
             else:
                 deltas_i = np.empty(mc_samples, dtype=float)
                 for idx in range(mc_samples):

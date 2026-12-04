@@ -27,16 +27,26 @@ uv sync --python 3.12
 uv run python scripts/acquire_references.py
 uv run python scripts/parse_imd_golden.py
 
-# 3. Run unit, property, metamorphic, golden, differential, and mutation test suites
+# 3. Run unit, property, metamorphic, golden, differential, and paper-integrity tests
 uv run pytest
 
 # 4. Run reproducible experiment suite E1-E7 (generates results/raw, results/processed, tables, figures)
 uv run python scripts/run_all_experiments.py
 
-# 5. Start API backend + Research Workbench UI
+# 5. Regenerate Paper-as-Code macros & supplementary LaTeX tables and run AST mutation sweep
+uv run python scripts/build_paper_numbers.py
+uv run python scripts/run_ast_mutation.py
+
+# 6. Start API backend + Research Workbench UI
 uv run uvicorn beyond_panchanga.api.app:app --reload --port 8000
 cd frontend && npm install && npm run dev
 ```
+
+## Governance, Provenance & Cross-Platform CI
+
+- **Source Audit & Blinding Protocol:** Parameter-by-parameter critical-edition groundings reside in `docs/source_audit.csv` and external blinding instructions reside in `data/benchmark/annotator_protocol_v1.md` (pending external domain scholar / annotator review without fabricated human kappa numbers).
+- **EOP & Time Scale Pinning:** USNO Bulletin A `finals2000A.all` and its SHA-256 summary (`data/eop/dut1_window.json`, generated via `scripts/extract_dut1.py`) pin `TT`, `UTC`, `UT1`, and `DUT1` across the 365-day Saka 1948 window.
+- **License & Citation Governance:** Full dependency license audit via `pip-licenses` lives in `docs/licences.md` (confirming zero GPL/AGPL Python runtime dependencies); citation metadata resides in `CITATION.cff`; Linux/macOS/Windows verification workflow is defined in `.github/workflows/repro.yml`; claim-to-evidence bindings reside in `docs/claims_ledger.csv`.
 
 ## Licensing, Third-Party Ephemerides & Archival Availability
 

@@ -530,6 +530,211 @@
         "moon_max_arcsec": 44.286681383982796
       }
     ],
+    "yoga_diagnostics": {
+      "imd_1arcsec_spline_vs_printed_yoga": {
+        "n": 387,
+        "mean_s": -3.7514459601668424,
+        "se_s": 0.8907452124872713,
+        "sd_s": 17.523020915104812,
+        "n_exceed_30s": 23
+      },
+      "de440s_eq5_all_transitions": {
+        "n": 388,
+        "mean_s": -4.12524468889556,
+        "se_s": 0.8885967983751217,
+        "sd_s": 17.503327020655714,
+        "n_exceed_30s": 27
+      },
+      "de440s_minus_imd_spline_yoga_s": {
+        "mean_s": -0.3615090666815292,
+        "sd_s": 0.7373669606480512,
+        "max_s": 2.8255730867385864
+      },
+      "diurnal_mean_s": {
+        "day_lt_18h": -4.053844098407443,
+        "night_ge_18h": -4.2027872656622245
+      },
+      "alternative_ayanamsa_hypotheses": {
+        "mean_24_13_24_plus_dP_no_nut": {
+          "n": 388,
+          "mean_s": -33.58619842179043,
+          "se_s": 0.9522476856637921,
+          "sd_s": 18.757104096384246,
+          "n_exceed_30s": 216
+        },
+        "true_24_13_30_plus_dP_no_nut": {
+          "n": 388,
+          "mean_s": -13.270986652404991,
+          "se_s": 0.9441505219881822,
+          "sd_s": 18.597608469106344,
+          "n_exceed_30s": 80
+        },
+        "fixed_24_13_30": {
+          "n": 388,
+          "mean_s": -98.34098471808679,
+          "se_s": 2.9486687852847178,
+          "sd_s": 58.08203914172807,
+          "n_exceed_30s": 330
+        },
+        "fixed_24_13_24": {
+          "n": 388,
+          "mean_s": -118.65609351968028,
+          "se_s": 2.9581609596763947,
+          "sd_s": 58.269013293355016,
+          "n_exceed_30s": 366
+        }
+      }
+    },
+    "daily_longitude_diagnostics": {
+      "de440s_minus_imd_sun": {
+        "n": 365,
+        "signed_mean_arcsec": 0.23381404864749877,
+        "sd_arcsec": 0.28049783734006756,
+        "mae_arcsec": 0.2986743787782372,
+        "max_abs_arcsec": 0.7693016427538169,
+        "n_exceed_0_5_arcsec": 80,
+        "frac_exceed_0_5_arcsec": 0.2191780821917808,
+        "harmonic_resid_sd_arcsec": 0.278935378930025
+      },
+      "de440s_minus_imd_moon": {
+        "n": 365,
+        "signed_mean_arcsec": -0.022300985567653697,
+        "sd_arcsec": 0.28501940050173563,
+        "mae_arcsec": 0.24668610012552825,
+        "max_abs_arcsec": 0.5171035554440095,
+        "n_exceed_0_5_arcsec": 6,
+        "frac_exceed_0_5_arcsec": 0.01643835616438356,
+        "harmonic_resid_sd_arcsec": 0.28444683420061095
+      },
+      "horizons_de441_minus_imd_sun": {
+        "n": 365,
+        "signed_mean_arcsec": 0.18710745183961866,
+        "sd_arcsec": 0.2804733540575943,
+        "mae_arcsec": 0.27810799508764433,
+        "max_abs_arcsec": 0.7228864628814335,
+        "n_exceed_0_5_arcsec": 63,
+        "frac_exceed_0_5_arcsec": 0.1726027397260274,
+        "harmonic_resid_sd_arcsec": 0.27892549758621377
+      },
+      "horizons_de441_minus_imd_moon": {
+        "n": 365,
+        "signed_mean_arcsec": -0.06615337007874648,
+        "sd_arcsec": 0.2850796123936449,
+        "mae_arcsec": 0.2521761883336034,
+        "max_abs_arcsec": 0.5477234904219586,
+        "n_exceed_0_5_arcsec": 11,
+        "frac_exceed_0_5_arcsec": 0.030136986301369864,
+        "harmonic_resid_sd_arcsec": 0.2845054858294201
+      }
+    },
+    "sunrise_hypotheses_and_metros": {
+      "central_hypotheses": {
+        "baseline_fixed_47am": {
+          "mean_s": -2.9000647917185742,
+          "sd_s": 19.007133042865227,
+          "mae_s": 16.257527413433547,
+          "max_s": 41.04773551225662,
+          "n_exceed_30s": 45
+        },
+        "variable_solar_semidiameter": {
+          "mean_s": -2.9067294932391547,
+          "sd_s": 19.07124443364241,
+          "mae_s": 16.285274718722253,
+          "max_s": 40.82009643316269,
+          "n_exceed_30s": 43
+        },
+        "refraction_30am_plus_16am": {
+          "mean_s": 1.6802746139160574,
+          "sd_s": 18.980400498061357,
+          "mae_s": 16.027991755367957,
+          "max_s": 45.39830535650253,
+          "n_exceed_30s": 40
+        },
+        "refraction_34am_plus_16am": {
+          "mean_s": -16.64115212143284,
+          "sd_s": 19.0959670314593,
+          "mae_s": 20.96367274653422,
+          "max_s": 53.13211977481842,
+          "n_exceed_30s": 101
+        },
+        "geocentric_latitude": {
+          "mean_s": -2.378403613828633,
+          "sd_s": 23.656060264089962,
+          "mae_s": 19.273611670487547,
+          "max_s": 55.795714259147644,
+          "n_exceed_30s": 91
+        },
+        "elevation_300m_dip": {
+          "mean_s": -5.227163111510342,
+          "sd_s": 19.021266731311837,
+          "mae_s": 16.619316882466617,
+          "max_s": 41.139668226242065,
+          "n_exceed_30s": 52
+        },
+        "closed_form_noon_12h_ist": {
+          "mean_s": -3.5602900998233116,
+          "sd_s": 17.745722129662905,
+          "mae_s": 15.645271686658468,
+          "max_s": 32.94542580842972,
+          "n_exceed_30s": 22
+        }
+      },
+      "metro_4cities_sunrise": {
+        "Chennai": {
+          "sr_47am": {
+            "mean_s": 12.02338939660216,
+            "sd_s": 20.145132951518633,
+            "n_exceed_30s": 77
+          },
+          "sr_50am": {
+            "mean_s": -0.8646715830450189,
+            "sd_s": 20.193854212597916,
+            "n_exceed_30s": 52
+          }
+        },
+        "Delhi": {
+          "sr_47am": {
+            "mean_s": 11.559869949131796,
+            "sd_s": 20.180953070864653,
+            "n_exceed_30s": 69
+          },
+          "sr_50am": {
+            "mean_s": -2.9140831183080804,
+            "sd_s": 20.38336901063337,
+            "n_exceed_30s": 60
+          }
+        },
+        "Kolkata": {
+          "sr_47am": {
+            "mean_s": 0.8192690961981473,
+            "sd_s": 20.896084962630507,
+            "n_exceed_30s": 63
+          },
+          "sr_50am": {
+            "mean_s": -12.852579873718627,
+            "sd_s": 20.7067648953219,
+            "n_exceed_30s": 90
+          }
+        },
+        "Mumbai": {
+          "sr_47am": {
+            "mean_s": 18.134774088043056,
+            "sd_s": 20.01591961393036,
+            "n_exceed_30s": 109
+          },
+          "sr_50am": {
+            "mean_s": 4.819497286456905,
+            "sd_s": 20.14434467517801,
+            "n_exceed_30s": 59
+          }
+        }
+      }
+    },
+    "lunar_outliers_summary": {
+      "n_outliers": 26,
+      "mean_moon_dist_all_km": 384212.1090074991,
+      "mean_moon_dist_outliers_km": 383020.60219332506
+    },
     "max_root_residual_deg": 8.065592282946454e-07,
     "daily_0h_tt_longitudes_count": 365,
     "de440_0h_tt_sun_mae_arcsec": 0.2986743787782372,
@@ -591,6 +796,11 @@
     "krishna_paksha_days_in_sample": 59,
     "krishna_paksha_fraction": 0.49166666666666664,
     "ae_internals_audit": {
+      "astronomy_engine_version": "2.1.19",
+      "astronomy_py_sha256": "5f3a17c0b14290d084eeb0d29b00b3139cd1703a8d30fa5eb141398a24719261",
+      "skyfield_version": "1.55",
+      "skyfield_active_nutation_fn": "iau2000a_radians",
+      "skyfield_table6_benchmark_fn": "iau2000b_radians",
       "delta_t_model": "Espenak-Meeus polynomial (2005<=y<2050 in astronomy.py:L248-250)",
       "ae_delta_t_min_s": 75.18584302997098,
       "ae_delta_t_max_s": 75.80412721100512,
@@ -604,17 +814,34 @@
     },
     "angular_residuals_365d_de440_vs_vsop": {
       "sun_trop_mae_arcsec": 0.6783041973953415,
+      "sun_trop_tt_rms_arcsec": 1.0181253124792675,
       "sun_trop_p95_arcsec": 1.4102374440312815,
       "sun_trop_max_arcsec": 1.7191458238926316,
       "moon_trop_ut_mae_arcsec": 2.9808194601793283,
       "moon_trop_ut_p95_arcsec": 4.362780238129744,
       "moon_trop_ut_max_arcsec": 5.23832573708205,
       "moon_trop_tt_mae_arcsec": 0.6741815789828003,
+      "moon_trop_tt_rms_arcsec": 0.8633294758869797,
       "moon_trop_tt_max_arcsec": 3.0252210369553723,
       "elongation_ut_mae_arcsec": 3.6079749999549824,
       "elongation_ut_p95_arcsec": 5.180391266958395,
       "elongation_ut_max_arcsec": 5.892069185244964,
       "sun_imd_var_ayanamsa_mae_arcsec": 0.6783041973964629
+    },
+    "ae_sun_horizon_seasonal_regression": {
+      "signed_mean_arcsec": -0.8397278159249291,
+      "sd_arcsec": 0.5016130980673755,
+      "harmonic_coeffs_const_sin1y_cos1y": [
+        -0.8394251697250819,
+        -0.23462754543328146,
+        0.43936118486787257
+      ],
+      "r_squared": 0.4941502339122621,
+      "subset_signed_means_arcsec": {
+        "measured_0_256": -1.0077692406453842,
+        "predicted_256_343": -0.5098221200482996,
+        "beyond_343_365": -0.1889637619626683
+      }
     },
     "jpl_horizons_daily_validation": {
       "n_epochs": 365,
@@ -1023,6 +1250,65 @@
         ]
       }
     },
+    "unique_detections_by_layer": {
+      "minus_golden": {
+        "unique_defects_missed": [],
+        "unique_legit_false_positives": []
+      },
+      "minus_property": {
+        "unique_defects_missed": [],
+        "unique_legit_false_positives": []
+      },
+      "minus_metamorphic": {
+        "unique_defects_missed": [],
+        "unique_legit_false_positives": []
+      },
+      "minus_differential": {
+        "unique_defects_missed": [
+          "imd_pac_variable_ayanamsa_de440_v1__F04_wrong_tithi_sector_13",
+          "imd_pac_variable_ayanamsa_de440_v1__F08_utc_tt_conflation",
+          "imd_pac_variable_ayanamsa_de440_v1__F11_broken_bracket_root",
+          "saura_paksa_burgess_v1__F04_wrong_tithi_sector_13",
+          "saura_paksa_burgess_v1__F06_wrong_civil_divisor",
+          "saura_paksa_burgess_v1__F08_utc_tt_conflation",
+          "saura_paksa_burgess_v1__F11_broken_bracket_root"
+        ],
+        "unique_legit_false_positives": []
+      },
+      "minus_alignment": {
+        "unique_defects_missed": [],
+        "unique_legit_false_positives": [
+          "LEGIT__lahiri_vs_sayana",
+          "LEGIT__arya_vs_saura",
+          "LEGIT__ardharatrike_vs_saura",
+          "LEGIT__trig_vs_rsine",
+          "LEGIT__mean_vs_true",
+          "LEGIT__rsine_midnight_vs_trig_sunrise",
+          "LEGIT__saura_vs_de440_model",
+          "LEGIT__arya_vs_de440_model"
+        ]
+      }
+    },
+    "out_of_sample_unseen_dates_fpr": {
+      "n_dates": 12,
+      "dates_iso": [
+        "2026-03-23",
+        "2026-04-22",
+        "2026-05-22",
+        "2026-06-21",
+        "2026-07-21",
+        "2026-08-20",
+        "2026-09-19",
+        "2026-10-19",
+        "2026-11-18",
+        "2026-12-18",
+        "2027-01-17",
+        "2027-02-16"
+      ],
+      "n_legit_pairs": 12,
+      "fp_count": 0,
+      "fpr": 0.0
+    },
     "mcnemar_exact": {
       "n_instances": 37,
       "b_hybrid_correct_example_wrong": 9,
@@ -1030,10 +1316,12 @@
       "p_value_two_sided": 0.00390625
     },
     "ast_mutation_summary": {
-      "total_mutants": 138,
-      "killed_count": 58,
-      "survived_count": 80,
-      "raw_mutation_score": 0.42028985507246375,
+      "total_mutants": 294,
+      "killed_count": 175,
+      "survived_count": 119,
+      "equivalent_or_dead_count": 16,
+      "raw_mutation_score": 0.5952380952380952,
+      "adjusted_non_equivalent_score": 0.603448275862069,
       "by_file": {
         "src/beyond_panchanga/calendar/assignment.py": {
           "total": 61,
@@ -1044,6 +1332,16 @@
           "total": 77,
           "killed": 29,
           "score": 0.37662337662337664
+        },
+        "src/beyond_panchanga/events/solver.py": {
+          "total": 93,
+          "killed": 54,
+          "score": 0.5806451612903226
+        },
+        "src/beyond_panchanga/astronomy/siddhanta.py": {
+          "total": 63,
+          "killed": 63,
+          "score": 1.0
         }
       }
     }
@@ -5022,7 +5320,7 @@
   },
   "E7": {
     "experiment_id": "E7_reproducibility_performance",
-    "scope_note": "Within-environment N=10 fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock; cross-OS CI matrix defined in .github/workflows/repro.yml",
+    "scope_note": "Within-host N=10 fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock, plus cross-OS Windows win32 vs WSL Fedora Linux x86_64 validation; macOS runner encoded in .github/workflows/repro.yml",
     "n_subprocesses": 10,
     "reproduction_exact_ratio": 1.0,
     "quantized_reproduction_ratio": 1.0,
@@ -5038,11 +5336,11 @@
         "quantized_hash_reproduced": 1,
         "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
         "quantized_output_sha256": "7046367b974c64865c91ace09fa547fd6defa76bfa7129dacc4e616ee7399c1f",
-        "median_day_ms": 8.811100000457373,
-        "p95_day_ms": 10.611810001864797,
-        "events_per_sec": 111.87494767716433,
-        "peak_memory_mb": 162.34375,
-        "traced_py_heap_mb": 0.5624866485595703
+        "median_day_ms": 9.212700002535712,
+        "p95_day_ms": 12.398479997500544,
+        "events_per_sec": 104.10377966692262,
+        "peak_memory_mb": 162.1171875,
+        "traced_py_heap_mb": 0.5584793090820312
       },
       {
         "engine_id": "skyfield_de440s",
@@ -5055,11 +5353,11 @@
         "quantized_hash_reproduced": 1,
         "canonical_output_sha256": "b1a305a18db65be8d8948c071b6507aa165ae717f151b58e381e16010fc18699",
         "quantized_output_sha256": "b7e697b1d4911c9c203fb3c5c9702d3cb22f39d1c0f7e3f73f3aa351da02272a",
-        "median_day_ms": 366.7416000025696,
-        "p95_day_ms": 432.1292499975243,
-        "events_per_sec": 2.53461363426907,
-        "peak_memory_mb": 170.65625,
-        "traced_py_heap_mb": 1.4965085983276367
+        "median_day_ms": 1359.010149993992,
+        "p95_day_ms": 1685.725250010728,
+        "events_per_sec": 0.8894833708177802,
+        "peak_memory_mb": 170.60546875,
+        "traced_py_heap_mb": 1.4965991973876953
       },
       {
         "engine_id": "astronomy_engine_vsop",
@@ -5072,12 +5370,54 @@
         "quantized_hash_reproduced": 1,
         "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
         "quantized_output_sha256": "0f5492c3c5a73e0b7c1abb059da7985baaa91b76cafaa795fac1a6bea51665af",
-        "median_day_ms": 68.08945000375388,
-        "p95_day_ms": 82.92594499762345,
-        "events_per_sec": 13.154610555614783,
-        "peak_memory_mb": 164.69140625,
-        "traced_py_heap_mb": 1.1476716995239258
+        "median_day_ms": 281.78390000539366,
+        "p95_day_ms": 364.2174300031911,
+        "events_per_sec": 3.817496110849015,
+        "peak_memory_mb": 164.6484375,
+        "traced_py_heap_mb": 1.1476221084594727
       }
-    ]
+    ],
+    "cross_os_wsl_linux_comparison": {
+      "windows_platform": "Windows-11-10.0.26300-SP0",
+      "windows_python_version": "3.12.11",
+      "linux_platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+      "linux_python_version": "3.13.12",
+      "all_quantized_hashes_matched_across_win_linux": true,
+      "per_engine": {
+        "siddhanta_exact": {
+          "win_strict_sha256_prefix": "ede234c39161",
+          "linux_strict_sha256_prefix": "8e0eaf0ad178",
+          "strict_match_across_os": false,
+          "win_quantized_sha256_prefix": "7046367b974c",
+          "linux_quantized_sha256_prefix": "7046367b974c",
+          "quantized_match_across_os": true,
+          "linux_median_day_ms": 14.416726000000324,
+          "linux_days_per_sec": 68.23401161792333,
+          "linux_peak_rss_mb": 197.546875
+        },
+        "skyfield_de440s": {
+          "win_strict_sha256_prefix": "b1a305a18db6",
+          "linux_strict_sha256_prefix": "a16e87fb9b55",
+          "strict_match_across_os": false,
+          "win_quantized_sha256_prefix": "b7e697b1d491",
+          "linux_quantized_sha256_prefix": "b7e697b1d491",
+          "quantized_match_across_os": true,
+          "linux_median_day_ms": 628.1453979999937,
+          "linux_days_per_sec": 1.5790734443874561,
+          "linux_peak_rss_mb": 192.55859375
+        },
+        "astronomy_engine_vsop": {
+          "win_strict_sha256_prefix": "2d869ab12d54",
+          "linux_strict_sha256_prefix": "99609b4b481a",
+          "strict_match_across_os": false,
+          "win_quantized_sha256_prefix": "0f5492c3c5a7",
+          "linux_quantized_sha256_prefix": "0f5492c3c5a7",
+          "quantized_match_across_os": true,
+          "linux_median_day_ms": 111.22250800000444,
+          "linux_days_per_sec": 8.902319114123486,
+          "linux_peak_rss_mb": 186.34765625
+        }
+      }
+    }
   }
 }

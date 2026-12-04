@@ -1,4 +1,4 @@
-Method,Graph (n=48),Held-Out (n=80),Real-Almanac (n=12),Abstain (HO),False Hybrid
+Method,Graph (n=48),Held-Out (n=80),Regional Conv. (n=12),Abstain (HO),False Hybrid
 B0: Raw Label Comparison,0.000,0.000,0.000,0.000,0.000
 B1: Config-Aligned Diff,0.583,0.600,0.167,0.200,0.000
 B2: Unprovenanced OFAT,0.583,0.000,0.250,0.200,0.000

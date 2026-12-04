@@ -1,7 +1,9 @@
 Partition,Window,Cases,Location
-A1: IMD 1948 SE Daily + 0h TT (5h29m IST) Lon,2026-03-22..2027-03-21,365,"Central Station (23°11'N, 82°30'E)"
+A1: IMD 1948 SE Daily + 0h TT (5h-29m IST) Lon,2026-03-22..2027-03-21,365,"Central Station (23°11'N, 82°30'E)"
 A2: IMD Solar Rasi Transits,2026-04-14..2027-04-14,13,Geocentric Ecliptic (IMD Variable Aya.)
-B: Cross-Engine (DE440s vs AE + 365 Horizons DE441),2026-03-22..2027-03-21,120,Central Station + Geocentric 00:00 TT
-C1: Fault Injection + Legitimate,5 Anchor Dates x 38 cases,38,Central Station
-C2: Discrepancy Attribution (Graph + Out-of-Graph Held-Out),12 Graph x 4 + 20 Held-Out x 4,128,Central Station
-C3: Boundary & GUM Sensitivity,12 Lunations x 6 strata + 3 Seasons,96,Central Station + 4 Metro Cities
+B1: Cross-Engine Civil & 365d TT/UT Angular,2026-03-22..2027-03-21,120,Central Station + Geocentric 00:00 TT/UT
+B2: NASA JPL Horizons DE441 Parity,2026-03-22..2027-03-21,365,Geocentric 00:00 TT (256M/87P/22B EOP)
+C1: Fault Injection + Legit (+294 AST),5 Anchor + 12 Unseen Dates,38,Central Station
+C2: Attribution (48 Graph + 80 HO + 12 Reg.),12 Graph x 4 + 20 HO x 4 + 12,140,Central + Delhi / Mumbai
+C3: Boundary Geometry + GUM/MC Sensitivity,12 x 8 Strata + 3 x 5 Cities,126,5 Indian Cities + 64.5°N Stress
+C4: Subprocess Repeatability (N=10 x 3 Eng.),120 Civil Days x 2 Stations,30,Central + Delhi (Win32 + WSL Linux)

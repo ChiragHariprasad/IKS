@@ -130,20 +130,20 @@ def _collect_skyfield_eop_metadata(root: Path | None = None) -> dict[str, Any]:
                 "last_leap_utc": ts.tt_jd(float(d["leap_dates"][-1])).utc_iso(),
                 "tai_minus_utc_sec": float(d["leap_offsets"][-1]),
                 "tt_minus_utc_sec": float(d["leap_offsets"][-1]) + 32.184,
-                "note": "Valid while TAI-UTC=37 s remains unchanged; subject to 27th CGPM Resolution 4 (2022) UTC continuity roadmap.",
+                "note": "Valid while TAI-UTC=37 s remains unchanged; 27th CGPM Res. 4 (2022) and 28th CGPM Res. 5 (Oct 2026) expand |UT1-UTC| tolerance to 3,600 s effective 20 May 2027.",
             }
         if root is not None:
             dut_fp = root / "data" / "eop" / "dut1_window.json"
             if dut_fp.exists():
                 dut_meta = json.loads(dut_fp.read_text(encoding="utf-8"))
                 out["usno_finals2000A"] = dut_meta
-                out["active_timescale_eop_source"] = "data/eop/finals2000A.all (Bulletin A / IERS Rapid Service)"
+                out["active_timescale_eop_source"] = "data/eop/finals2000A.all (2026-12-03 snapshot; Bulletin B final + Bulletin A rapid/predicted)"
             out["eop_product_usage"] = {
                 "tai_minus_utc_leap_seconds": "Active in both Skyfield Timescale and TT-UTC offset",
                 "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
                 "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
                 "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
-                "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz uses 678 lunisolar + 687 planetary IAU 2000A terms; AE uses 5-term _iau2000b",
+                "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz / Time._nutation_angles_radians invokes iau2000a_radians (678+687 terms; Table VI benchmarks iau2000b_radians); AE v2.1.19 uses 5-term _iau2000b",
             }
     except Exception as exc:
         out["error"] = str(exc)

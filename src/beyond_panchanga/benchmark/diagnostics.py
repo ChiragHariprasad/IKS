@@ -407,9 +407,27 @@ def classify_horizons_subsets(
 
 
 def audit_astronomy_engine_internals(de440: Any) -> dict[str, Any]:
-    """Audit AE Espenak-Meeus DeltaT range and 5-term _iau2000b vs Skyfield 77-term IAU2000B (F06/F14)."""
+    """Audit AE Espenak-Meeus DeltaT, 5-term _iau2000b, package version/SHA-256, and Skyfield nutation API (F06/N12)."""
+    import hashlib
+    import importlib.metadata
+    import inspect
+    from pathlib import Path
     from astronomy import astronomy as ae_mod
     from skyfield.nutationlib import iau2000b_radians
+    from skyfield.timelib import Time
+
+    ae_file = Path(ae_mod.__file__).resolve()
+    ae_sha256 = hashlib.sha256(ae_file.read_bytes()).hexdigest()
+    try:
+        ae_ver = importlib.metadata.version("astronomy-engine")
+    except Exception:
+        ae_ver = "unknown"
+    try:
+        sf_ver = importlib.metadata.version("skyfield")
+    except Exception:
+        sf_ver = "unknown"
+    sf_nut_src = inspect.getsource(Time._nutation_angles_radians.method)
+    sf_active_fn = "iau2000a_radians" if "iau2000a_radians" in sf_nut_src else "unknown"
 
     start_d = date(2026, 3, 22)
     jds_tt = []
@@ -426,6 +444,11 @@ def audit_astronomy_engine_internals(de440: Any) -> dict[str, Any]:
     sf_dpsi_as = np.rad2deg(iau2000b_radians(de440.ts.tt_jd(np.asarray(jds_tt)))[0]) * 3600.0
     ae_nut_diff = np.abs(np.asarray(ae_dpsi_as) - sf_dpsi_as)
     return {
+        "astronomy_engine_version": ae_ver,
+        "astronomy_py_sha256": ae_sha256,
+        "skyfield_version": sf_ver,
+        "skyfield_active_nutation_fn": sf_active_fn,
+        "skyfield_table6_benchmark_fn": "iau2000b_radians",
         "delta_t_model": "Espenak-Meeus polynomial (2005<=y<2050 in astronomy.py:L248-250)",
         "ae_delta_t_min_s": float(min(ae_dts)),
         "ae_delta_t_max_s": float(max(ae_dts)),
@@ -435,5 +458,334 @@ def audit_astronomy_engine_internals(de440: Any) -> dict[str, Any]:
             "mae": float(np.mean(ae_nut_diff)),
             "p95": float(np.percentile(ae_nut_diff, 95)),
             "max": float(np.max(ae_nut_diff)),
+        },
+    }
+
+
+def diagnose_yoga_residuals(
+    de440: Any,
+    imd_prof: Any,
+    daily_golden: list[dict[str, Any]],
+    lons_golden: list[dict[str, Any]],
+    yoga_evs: list[Any],
+) -> dict[str, Any]:
+    """Diagnose the -4.03 s Yoga mean bias via IMD's own 1\" longitude spline & alternative ayanamsas (N1)."""
+    from scipy.interpolate import CubicSpline
+
+    jds_0h_tt = np.array([gregorian_to_jd(*map(int, r["gregorian_date"].split("-"))) for r in lons_golden], dtype=float)
+    cs_sun = CubicSpline(jds_0h_tt, np.rad2deg(np.unwrap(np.deg2rad([float(r["sun_nirayana_deg"]) for r in lons_golden]))))
+    cs_moon = CubicSpline(jds_0h_tt, np.rad2deg(np.unwrap(np.deg2rad([float(r["moon_nirayana_deg"]) for r in lons_golden]))))
+    tt_grid = np.linspace(jds_0h_tt[0], jds_0h_tt[-1], 365 * 48 + 1)
+    y_span = 360.0 / 27.0
+    raw_u = cs_sun(tt_grid) + cs_moon(tt_grid)
+    spline_utc: list[float] = []
+    for k in range(int(math.floor(raw_u[0] / y_span)), int(math.ceil(raw_u[-1] / y_span)) + 1):
+        tgt = k * y_span
+        diff = raw_u - tgt
+        idx = np.where((diff[:-1] <= 0) & (diff[1:] > 0))[0]
+        if len(idx):
+            i = int(idx[0])
+            rtt = brentq(lambda t: float(cs_sun(t) + cs_moon(t) - tgt), tt_grid[i], tt_grid[i + 1], xtol=1e-9)
+            spline_utc.append(float(de440.ts.tt_jd(rtt).utc_datetime().timestamp() / 86400.0 + 2440587.5))
+
+    pub_all: list[float] = []
+    day_hrs: list[tuple[float, float]] = []
+    for rec in daily_golden:
+        y, m, d = map(int, rec["gregorian_date"].split("-"))
+        jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
+        for h in parse_all_hm(rec["yoga_raw"]):
+            pub_all.append(jd0 + h / 24.0)
+            day_hrs.append((h, jd0 + h / 24.0))
+    pub_all.sort()
+
+    def _match_arr(preds: list[float]) -> tuple[np.ndarray, float]:
+        used: set[int] = set()
+        errs: list[float] = []
+        for tp in pub_all:
+            cand = [(i, p) for i, p in enumerate(preds) if i not in used and abs(p - tp) < 0.08]
+            if cand:
+                bi, bp = min(cand, key=lambda x: abs(x[1] - tp))
+                used.add(bi)
+                errs.append((bp - tp) * 86400.0)
+        arr = np.asarray(errs, dtype=float)
+        return arr, float(np.std(arr, ddof=1) / math.sqrt(len(arr))) if len(arr) > 1 else 0.0
+
+    pred_eq5 = sorted(e.jd_ut for e in yoga_evs)
+    arr_sp, se_sp = _match_arr(spline_utc)
+    arr_de, se_de = _match_arr(pred_eq5)
+
+    # DE440s Eq.(5) minus IMD 1"-table spline Yoga
+    de_vs_sp: list[float] = []
+    for tp in spline_utc:
+        cand = [p for p in pred_eq5 if abs(p - tp) < 0.05]
+        if cand:
+            bp = min(cand, key=lambda p: abs(p - tp))
+            de_vs_sp.append((bp - tp) * 86400.0)
+
+    # Diurnal (<18h vs >=18h IST) check on matched DE440s Yoga residuals
+    used_d: set[int] = set()
+    errs_day, errs_night = [], []
+    for h, tp in sorted(day_hrs, key=lambda x: x[1]):
+        cand = [(i, p) for i, p in enumerate(pred_eq5) if i not in used_d and abs(p - tp) < 0.05]
+        if cand:
+            bi, bp = min(cand, key=lambda x: abs(x[1] - tp))
+            used_d.add(bi)
+            (errs_day if h < 18.0 else errs_night).append((bp - tp) * 86400.0)
+
+    # Alternate ayanamsa checks specifically on Yoga
+    p_ref = lieske1977_general_precession_deg(IMD_REF_JD)
+    t_aya_grid = np.linspace(jds_0h_tt[0] - 1.0, jds_0h_tt[-1] + 1.0, 367 * 16 + 1)
+    trop_sum_grid = []
+    for t in t_aya_grid:
+        st, mt = de440._raw_ecliptic_lons(float(t), scale="UT")
+        trop_sum_grid.append(st + mt)
+    trop_u = np.rad2deg(np.unwrap(np.deg2rad([v % 360.0 for v in trop_sum_grid])))
+
+    def _alt_yoga(aya_fn: Callable[[float], float]) -> dict[str, Any]:
+        y_u = trop_u - np.array([2.0 * aya_fn(float(t)) for t in t_aya_grid])
+        def _raw_y(t: float) -> float:
+            st, mt = de440._raw_ecliptic_lons(float(t), scale="UT")
+            return (st + mt - 2.0 * aya_fn(float(t))) % 360.0
+        roots = []
+        for k in range(int(math.floor(y_u[0] / y_span)), int(math.ceil(y_u[-1] / y_span)) + 1):
+            tgt_u = k * y_span
+            diff = y_u - tgt_u
+            idx = np.where((diff[:-1] <= 0) & (diff[1:] > 0))[0]
+            if len(idx):
+                i = int(idx[0])
+                tgt_m = tgt_u % 360.0
+                roots.append(float(brentq(lambda t: float(wrap_180(_raw_y(t) - tgt_m)), float(t_aya_grid[i]), float(t_aya_grid[i + 1]), xtol=1e-9)))
+        a, se = _match_arr(sorted(roots))
+        return {"n": int(len(a)), "mean_s": float(np.mean(a)), "se_s": se, "sd_s": float(np.std(a, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0))}
+
+    alt_models = {
+        "mean_24_13_24_plus_dP_no_nut": _alt_yoga(lambda t: IMD_MEAN_REF_AYANAMSA_DEG + (lieske1977_general_precession_deg(t + 69.184 / 86400.0) - p_ref)),
+        "true_24_13_30_plus_dP_no_nut": _alt_yoga(lambda t: IMD_REF_AYANAMSA_DEG + (lieske1977_general_precession_deg(t + 69.184 / 86400.0) - p_ref)),
+        "fixed_24_13_30": _alt_yoga(lambda t: IMD_REF_AYANAMSA_DEG),
+        "fixed_24_13_24": _alt_yoga(lambda t: IMD_MEAN_REF_AYANAMSA_DEG),
+    }
+    return {
+        "imd_1arcsec_spline_vs_printed_yoga": {"n": int(len(arr_sp)), "mean_s": float(np.mean(arr_sp)), "se_s": se_sp, "sd_s": float(np.std(arr_sp, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(arr_sp) > 30.0))},
+        "de440s_eq5_all_transitions": {"n": int(len(arr_de)), "mean_s": float(np.mean(arr_de)), "se_s": se_de, "sd_s": float(np.std(arr_de, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(arr_de) > 30.0))},
+        "de440s_minus_imd_spline_yoga_s": {"mean_s": float(np.mean(de_vs_sp)), "sd_s": float(np.std(de_vs_sp, ddof=1)), "max_s": float(np.max(np.abs(de_vs_sp)))},
+        "diurnal_mean_s": {"day_lt_18h": float(np.mean(errs_day)), "night_ge_18h": float(np.mean(errs_night))},
+        "alternative_ayanamsa_hypotheses": alt_models,
+    }
+
+
+def diagnose_daily_longitudes(
+    de440: Any,
+    imd_prof: Any,
+    lons_golden: list[dict[str, Any]],
+    hor_epochs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Compute signed residuals, >0.5\" exceedances, and harmonics on 365 daily 00:00 TT longitudes (N2)."""
+    de_s, de_m, hor_s, hor_m = [], [], [], []
+    for lr, hr in zip(lons_golden, hor_epochs):
+        y, m, d = map(int, lr["gregorian_date"].split("-"))
+        jd = gregorian_to_jd(y, m, float(d))
+        sd = de440.compute_state(imd_prof, jd, scale="TT")
+        aya = sd.ayanamsa_deg
+        s_tab = float(lr["sun_nirayana_deg"])
+        m_tab = float(lr["moon_nirayana_deg"])
+        de_s.append(float(wrap_180(sd.sun_sidereal_lon_deg - s_tab)) * 3600.0)
+        de_m.append(float(wrap_180(sd.moon_sidereal_lon_deg - m_tab)) * 3600.0)
+        hor_s.append(float(wrap_180((float(hr["sun_ecl_lon_deg"]) - aya) - s_tab)) * 3600.0)
+        hor_m.append(float(wrap_180((float(hr["moon_ecl_lon_deg"]) - aya) - m_tab)) * 3600.0)
+
+    doy = np.arange(len(de_s), dtype=float)
+    X = np.column_stack([np.ones_like(doy), np.sin(2 * np.pi * doy / 365.25), np.cos(2 * np.pi * doy / 365.25), np.sin(4 * np.pi * doy / 365.25), np.cos(4 * np.pi * doy / 365.25)])
+
+    def _stats(vals: list[float]) -> dict[str, Any]:
+        arr = np.asarray(vals, dtype=float)
+        beta = np.linalg.lstsq(X, arr, rcond=None)[0]
+        return {
+            "n": int(len(arr)),
+            "signed_mean_arcsec": float(np.mean(arr)),
+            "sd_arcsec": float(np.std(arr, ddof=1)),
+            "mae_arcsec": float(np.mean(np.abs(arr))),
+            "max_abs_arcsec": float(np.max(np.abs(arr))),
+            "n_exceed_0_5_arcsec": int(np.sum(np.abs(arr) > 0.5)),
+            "frac_exceed_0_5_arcsec": float(np.mean(np.abs(arr) > 0.5)),
+            "harmonic_resid_sd_arcsec": float(np.std(arr - X @ beta, ddof=1)),
+        }
+
+    return {
+        "de440s_minus_imd_sun": _stats(de_s),
+        "de440s_minus_imd_moon": _stats(de_m),
+        "horizons_de441_minus_imd_sun": _stats(hor_s),
+        "horizons_de441_minus_imd_moon": _stats(hor_m),
+    }
+
+
+def analyze_sunrise_hypotheses_and_metros(
+    root: Any,
+    de440: Any,
+    daily_golden: list[dict[str, Any]],
+    central: Any,
+) -> dict[str, Any]:
+    """Test named sunrise hypotheses (semi-diameter, refraction, 12h noon dec, elevation, coords) and 4 metro tables (N15)."""
+    from skyfield.api import wgs84
+
+    sr_dates = []
+    for rec in daily_golden:
+        y, m, d = map(int, rec["gregorian_date"].split("-"))
+        jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
+        sr_dates.append((jd0, jd0 + rec["sunrise_ist_hours"] / 24.0))
+
+    R_SUN_KM = 696340.0
+    topo0 = de440.earth + wgs84.latlon(central.latitude_deg, central.longitude_deg, elevation_m=0.0)
+
+    def _run_topo(topo_obj: Any, dip_fn: Callable[..., float]) -> dict[str, Any]:
+        errs = []
+        for _, tp in sr_dates:
+            def _f(t: float) -> float:
+                obs = topo_obj.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent()
+                alt, _, dist = obs.altaz()
+                return float(alt.degrees - dip_fn(dist))
+            r = float(brentq(_f, tp - 0.02, tp + 0.02, xtol=1e-9))
+            errs.append((r - tp) * 86400.0)
+        a = np.asarray(errs, dtype=float)
+        return {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "mae_s": float(np.mean(np.abs(a))), "max_s": float(np.max(np.abs(a))), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0))}
+
+    phi = math.radians(central.latitude_deg)
+    lon_e = central.longitude_deg
+    h0 = math.radians(-47.0 / 60.0)
+    f_wgs = 1.0 / 298.257223563
+    lat_gc = math.degrees(math.atan((1.0 - f_wgs) ** 2 * math.tan(phi)))
+    topo_gc = de440.earth + wgs84.latlon(lat_gc, lon_e, elevation_m=0.0)
+    topo_300m = de440.earth + wgs84.latlon(central.latitude_deg, lon_e, elevation_m=300.0)
+    dip_300m_deg = -(47.0 + 1.76 * math.sqrt(300.0) / 60.0) / 60.0
+
+    # Closed-form 12:00 IST reference declination
+    cf_12_sr = []
+    for jd0, tp in sr_dates:
+        tsf = de440.ts.from_datetime(jd_to_datetime_utc(jd0 + 0.5))
+        ra, dec, _ = de440.earth.at(tsf).observe(de440.sun).apparent().radec(epoch="date")
+        lha = ((float(tsf.gast) * 15.0 + lon_e - float(ra.hours) * 15.0 + 180.0) % 360.0) - 180.0
+        jd_n = (jd0 + 0.5) - lha / 360.0
+        cosH = (math.sin(h0) - math.sin(phi) * math.sin(math.radians(float(dec.degrees)))) / (math.cos(phi) * math.cos(math.radians(float(dec.degrees))))
+        pred = jd_n - math.degrees(math.acos(cosH)) / 360.0
+        cf_12_sr.append((pred - tp) * 86400.0)
+    a_cf12 = np.asarray(cf_12_sr, dtype=float)
+
+    hyps = {
+        "baseline_fixed_47am": _run_topo(topo0, lambda dist: -47.0 / 60.0),
+        "variable_solar_semidiameter": _run_topo(topo0, lambda dist: -(31.0 / 60.0 + math.degrees(math.asin(R_SUN_KM / dist.km)))),
+        "refraction_30am_plus_16am": _run_topo(topo0, lambda dist: -46.0 / 60.0),
+        "refraction_34am_plus_16am": _run_topo(topo0, lambda dist: -50.0 / 60.0),
+        "geocentric_latitude": _run_topo(topo_gc, lambda dist: -47.0 / 60.0),
+        "elevation_300m_dip": _run_topo(topo_300m, lambda dist: dip_300m_deg),
+        "closed_form_noon_12h_ist": {"mean_s": float(np.mean(a_cf12)), "sd_s": float(np.std(a_cf12, ddof=1)), "mae_s": float(np.mean(np.abs(a_cf12))), "max_s": float(np.max(np.abs(a_cf12))), "n_exceed_30s": int(np.sum(np.abs(a_cf12) > 30.0))},
+    }
+
+    # Parse 4-metro tables.html (-47' vs -50')
+    metro_results: dict[str, Any] = {}
+    tbl_path = root / "data" / "external_manifests" / "imd_1948se_raw" / "tables.html"
+    if tbl_path.exists():
+        tbl = tbl_path.read_text(encoding="utf-8", errors="replace")
+        clean_fn = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+        all_rows = []
+        for tab in re.findall(r"<table[^>]*>(.*?)</table>", tbl, re.S | re.I):
+            for r in re.findall(r"<tr[^>]*>(.*?)</tr>", tab, re.S | re.I):
+                cols = [clean_fn(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S | re.I)]
+                if len(cols) == 19 and cols[0].isdigit():
+                    all_rows.append(cols)
+        if len(all_rows) >= 365:
+            start_d = date(2026, 3, 22)
+            def _hm(tok: str) -> float:
+                p = tok.split()
+                return int(p[0]) + int(p[1]) / 60.0
+            for cname, clat, clon, sr_c, ss_c in [("Chennai", 13 + 4/60, 80 + 15/60, 3, 4), ("Delhi", 28 + 39/60, 77 + 13/60, 7, 8), ("Kolkata", 22 + 34/60, 88 + 22/60, 11, 12), ("Mumbai", 18 + 58/60, 72 + 50/60, 15, 16)]:
+                tc = de440.earth + wgs84.latlon(clat, clon, elevation_m=0.0)
+                metro_results[cname] = {}
+                for dep_am in (47.0, 50.0):
+                    esr = []
+                    for k in range(365):
+                        gd = start_d + timedelta(days=k)
+                        jd0 = gregorian_to_jd(gd.year, gd.month, float(gd.day)) - 5.5 / 24.0
+                        srp = jd0 + _hm(all_rows[k][sr_c]) / 24.0
+                        r_sr = float(brentq(lambda t: float(tc.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent().altaz()[0].degrees + dep_am / 60.0), srp - 0.02, srp + 0.02, xtol=1e-9))
+                        esr.append((r_sr - srp) * 86400.0)
+                    a = np.asarray(esr, dtype=float)
+                    metro_results[cname][f"sr_{int(dep_am)}am"] = {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0))}
+    return {"central_hypotheses": hyps, "metro_4cities_sunrise": metro_results}
+
+
+def extract_lunar_outliers(
+    de440: Any,
+    daily_golden: list[dict[str, Any]],
+    tithi_evs: list[Any],
+    nak_evs: list[Any],
+) -> dict[str, Any]:
+    """List all first-ending Tithi and Nakshatra outliers exceeding +/-30 s with lunar distance & sunrise margin (N16)."""
+    outliers: list[dict[str, Any]] = []
+    all_dist_km: list[float] = []
+    out_dist_km: list[float] = []
+    for elem_key, ev_list, col_h in (("tithi", tithi_evs, "tithi_end_ist_hours"), ("nakshatra", nak_evs, "nakshatra_end_ist_hours")):
+        evs = sorted(ev_list, key=lambda e: e.jd_ut)
+        used: set[int] = set()
+        for rec in daily_golden:
+            th = rec.get(col_h)
+            if th is None:
+                continue
+            y, m, d = map(int, rec["gregorian_date"].split("-"))
+            jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
+            tgt = jd0 + th / 24.0
+            cand = [(i, e) for i, e in enumerate(evs) if i not in used and abs(e.jd_ut - tgt) < 0.2]
+            if not cand:
+                continue
+            bi, be = min(cand, key=lambda x: abs(x[1].jd_ut - tgt))
+            used.add(bi)
+            err_s = (be.jd_ut - tgt) * 86400.0
+            tsf = de440.ts.from_datetime(jd_to_datetime_utc(be.jd_ut))
+            _, _, dist = de440.earth.at(tsf).observe(de440.moon).apparent().radec()
+            d_km = float(dist.km)
+            all_dist_km.append(d_km)
+            if abs(err_s) > 30.0:
+                out_dist_km.append(d_km)
+                sr_h = rec.get("sunrise_ist_hours") or 6.0
+                outliers.append({
+                    "date": rec["gregorian_date"],
+                    "element": elem_key.capitalize(),
+                    "residual_s": float(err_s),
+                    "moon_dist_km": float(d_km),
+                    "sunrise_margin_min": float((th - sr_h) * 60.0),
+                })
+    outliers.sort(key=lambda r: (r["element"], r["date"]))
+    return {
+        "n_outliers": len(outliers),
+        "mean_moon_dist_all_km": float(np.mean(all_dist_km)) if all_dist_km else 0.0,
+        "mean_moon_dist_outliers_km": float(np.mean(out_dist_km)) if out_dist_km else 0.0,
+        "outliers": outliers,
+    }
+
+
+def ae_sun_horizon_regression(
+    vsop: Any,
+    say_prof: Any,
+    hor_epochs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Fit annual solar harmonic on AE minus Horizons DE441 Sun residuals to check EOP confounding (N8)."""
+    res = []
+    for hr in hor_epochs:
+        jd_tt = float(hr["jd_tt"])
+        sv = vsop.compute_state(say_prof, jd_tt, scale="TT")
+        res.append(float(wrap_180(sv.sun_tropical_lon_deg - float(hr["sun_ecl_lon_deg"]))) * 3600.0)
+    y = np.asarray(res, dtype=float)
+    doy = np.arange(len(y), dtype=float)
+    X = np.column_stack([np.ones_like(doy), np.sin(2 * np.pi * doy / 365.25), np.cos(2 * np.pi * doy / 365.25)])
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+    pred = X @ beta
+    r2 = 1.0 - float(np.var(y - pred) / np.var(y)) if np.var(y) > 0 else 0.0
+    return {
+        "signed_mean_arcsec": float(np.mean(y)),
+        "sd_arcsec": float(np.std(y, ddof=1)),
+        "harmonic_coeffs_const_sin1y_cos1y": [float(v) for v in beta],
+        "r_squared": r2,
+        "subset_signed_means_arcsec": {
+            "measured_0_256": float(np.mean(y[:256])),
+            "predicted_256_343": float(np.mean(y[256:343])),
+            "beyond_343_365": float(np.mean(y[343:])),
         },
     }

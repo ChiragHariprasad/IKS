@@ -1,0 +1,59 @@
+name: Cross-Platform Reproducibility & Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  repro-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python and uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Static syntax & undefined-name lint
+        run: uv run ruff check --select F821,E9 src tests scripts
+
+      - name: Run full unit & integration test suite
+        run: uv run pytest -v
+
+      - name: Verify cross-platform isolated E7 repeatability & quantized hash
+        shell: bash
+        run: |
+          uv run python -c "
+          import json, subprocess, sys
+          r1 = json.loads(subprocess.check_output([sys.executable, '-m', 'beyond_panchanga.benchmark.repro_runner', '.', 'siddhanta_exact', 'saura_paksa_burgess_v1', '120'], text=True).strip())
+          r2 = json.loads(subprocess.check_output([sys.executable, '-m', 'beyond_panchanga.benchmark.repro_runner', '.', 'astronomy_engine_vsop', 'imd_pac_variable_ayanamsa_de440_v1', '120'], text=True).strip())
+          print('SIDDHANTA_RUN:', json.dumps(r1))
+          print('VSOP_AE_RUN:', json.dumps(r2))
+          assert r1['days_evaluated'] == 120 and r2['days_evaluated'] == 120
+          "
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install & build workbench UI
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build

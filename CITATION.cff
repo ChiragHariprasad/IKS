@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Beyond Panchanga Calculation in research, please cite the software and paper as indicated below."
+title: "Beyond Panchanga Calculation: A Variant-Aware, Source-Grounded Framework for Reproducible Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "[INSERT-GITHUB-REPO-URL]"
+doi: "[INSERT-ZENODO-DOI]"
+authors:
+  - family-names: "[INSERT-AUTHOR-1-FAMILY]"
+    given-names: "[INSERT-AUTHOR-1-GIVEN]"
+    orcid: "[INSERT-ORCID-1]"
+keywords:
+  - indian calendrics
+  - panchanga
+  - reproducible computational humanities
+  - metamorphic testing
+  - discrepancy attribution
+  - astronomical ephemerides
+  - uncertainty quantification

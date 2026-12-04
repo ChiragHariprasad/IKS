@@ -17,6 +17,15 @@
   doi       = {10.1017/CBO9781107051119}
 }
 
+@book{dershowitz2018calendrical,
+  author    = {Nachum Dershowitz and Edward M. Reingold},
+  title     = {Calendrical Calculations: The Ultimate Edition},
+  edition   = {4th},
+  publisher = {Cambridge University Press},
+  isbn      = {978-1-107-05762-3},
+  year      = {2018}
+}
+
 @article{cidambi2024grahalaghava,
   author  = {Sahana Cidambi and Clemency Montelle and Kim Plofker},
   title   = {Astronomical handbooks in 16th-century South Asia: Analysis of mean planetary motions in the 1520 {Graha-lāghava} of {Gaṇeśa Daivajña}},
@@ -86,12 +95,17 @@
   year        = {2008}
 }
 
-@inproceedings{lundberg2017shap,
-  author    = {Scott M. Lundberg and Su-In Lee},
-  title     = {A Unified Approach to Interpreting Model Predictions},
-  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
-  pages     = {4765--4774},
-  year      = {2017}
+@incollection{shapley1953value,
+  author    = {Lloyd S. Shapley},
+  title     = {A Value for $n$-Person Games},
+  booktitle = {Contributions to the Theory of Games, Volume {II}},
+  editor    = {Harold W. Kuhn and Albert W. Tucker},
+  series    = {Annals of Mathematics Studies},
+  number    = {28},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ, USA},
+  pages     = {307--317},
+  year      = {1953}
 }
 
 @misc{webresh2014drik,
@@ -207,12 +221,12 @@
   year        = {2011}
 }
 
-@misc{cross2026astronomyengine,
+@misc{cross2023astronomyengine,
   author       = {Don Cross},
   title        = {Astronomy Engine (v2.1.19)},
   howpublished = {\url{https://github.com/cosinekitty/astronomy}},
-  year         = {2026},
-  note         = {MIT-licensed multi-language astronomy library using VSOP87, NOVAS C 3.1, and Improved Lunar Ephemeris 1954}
+  year         = {2023},
+  note         = {Released December 2023; MIT-licensed library using VSOP87, NOVAS C 3.1, and Improved Lunar Ephemeris 1954; accessed 2026}
 }
 
 @article{lieske1977precession,
@@ -236,13 +250,25 @@
 
 @article{mathews2002nutation,
   author    = {P. M. Mathews and T. A. Herring and B. A. Buffett},
-  title     = {Modeling of nutation-precession: New nutation series for nonrigid {Earth} and insights into the {Earth}'s interior},
+  title     = {Modeling of nutation-precession: New nutation series for nonrigid {Earth} and insights into the {Earth}'s interior ({IAU 2000A})},
   journal   = {Journal of Geophysical Research: Solid Earth},
   volume    = {107},
   number    = {B4},
   pages     = {2068},
   doi       = {10.1029/2001JB000390},
   year      = {2002}
+}
+
+@article{mccarthy2003iau2000b,
+  author    = {Dennis D. McCarthy and Brian J. Luzum},
+  title     = {An Abridged Model of the Precession-Nutation of the Celestial Pole ({IAU 2000B})},
+  journal   = {Celestial Mechanics and Dynamical Astronomy},
+  volume    = {85},
+  number    = {1},
+  pages     = {37--49},
+  month     = jan,
+  doi       = {10.1023/A:1021762727016},
+  year      = {2003}
 }
 
 @article{giorgini1996horizons,
@@ -323,4 +349,64 @@
   pages     = {1891},
   doi       = {10.21105/joss.01891},
   year      = {2019}
+}
+
+@article{kanewala2014scientific,
+  author    = {Upulee Kanewala and James M. Bieman},
+  title     = {Testing scientific software: A systematic literature review},
+  journal   = {Information and Software Technology},
+  volume    = {56},
+  number    = {10},
+  pages     = {1219--1232},
+  month     = oct,
+  doi       = {10.1016/j.infsof.2014.05.006},
+  year      = {2014}
+}
+
+@article{jia2011mutation,
+  author    = {Yue Jia and Mark Harman},
+  title     = {An Analysis and Survey of the Development of Mutation Testing},
+  journal   = {IEEE Transactions on Software Engineering},
+  volume    = {37},
+  number    = {5},
+  pages     = {649--678},
+  month     = sep,
+  doi       = {10.1109/TSE.2010.62},
+  year      = {2011}
+}
+
+@article{wilson1927probable,
+  author    = {Edwin B. Wilson},
+  title     = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {22},
+  number    = {158},
+  pages     = {209--212},
+  month     = jun,
+  doi       = {10.1080/01621459.1927.10502953},
+  year      = {1927}
+}
+
+@techreport{cgpm2022res4,
+  author      = {{Conf{\'e}rence G{\'e}n{\'e}rale des Poids et Mesures (CGPM)}},
+  title       = {Resolution 4 of the 27th {CGPM}: On the use and future definitions of {UTC}},
+  institution = {Bureau International des Poids et Mesures (BIPM)},
+  year        = {2022},
+  url         = {https://www.bipm.org/en/cgpm-2022/resolution-4}
+}
+
+@misc{iers2026finals2000a,
+  author       = {{IERS Rapid Service / Prediction Center, U.S. Naval Observatory}},
+  title        = {Earth Orientation Parameters {finals2000A.all} ({IAU2000A} Bulletin {A})},
+  howpublished = {\url{https://maia.usno.navy.mil/ser7/finals2000A.all}},
+  year         = {2026},
+  note         = {Bulletin A snapshot MJD 61121--61485; SHA-256 verified 2026}
+}
+
+@misc{imd2026iae,
+  author       = {{India Meteorological Department, Positional Astronomy Centre}},
+  title        = {The {Indian Astronomical Ephemeris} for the Year 2026},
+  howpublished = {\url{https://packolkata.imd.gov.in/iae.php}},
+  year         = {2026},
+  note         = {Kolkata; declares Terrestrial Time (TT) as ephemeris argument}
 }

@@ -1,4 +1,4 @@
-engine_id,profile_id,days_evaluated,exact_hash_reproduced,median_day_ms,p95_day_ms,events_per_sec,peak_memory_mb,canonical_hash_prefix
-siddhanta_exact,saura_paksa_burgess_v1,120,1,31.721150002340437,39.32995999984996,31.56400928562152,0.5565767288208008,ede234c39161a208
-skyfield_de440s,imd_pac_variable_ayanamsa_de440_v1,120,1,1412.4288999992132,1593.3039699979417,0.7065720004639947,1.4874982833862305,704b726adde246c6
-astronomy_engine_vsop,imd_pac_variable_ayanamsa_de440_v1,120,1,287.35034999954223,341.6065699979299,3.4802987610262774,1.085902214050293,2d869ab12d545c74
+engine_id,days_evaluated,n_subprocesses,distinct_strict_hashes,distinct_quantized_hashes,median_day_ms,p95_day_ms,events_per_sec,peak_memory_mb,strict_hash_prefix
+siddhanta_exact,120,10,1,1,8.811100000457373,10.611810001864797,111.87494767716433,162.34375,ede234c39161
+skyfield_de440s,120,10,1,1,366.7416000025696,432.1292499975243,2.53461363426907,170.65625,b1a305a18db6
+astronomy_engine_vsop,120,10,1,1,68.08945000375388,82.92594499762345,13.154610555614783,164.69140625,2d869ab12d54

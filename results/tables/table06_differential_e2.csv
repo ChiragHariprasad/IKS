@@ -1,5 +1,5 @@
-Element / Regime,Vara,Tithi,Nakshatra,Yoga,Karana,Lunar Month,Any-Element Rate
+Convention Regime,Vara,Tithi,Nakshatra,Yoga,Karana,Lunar Month,Any-Element
 Unaligned (50' Purnimanta AE vs 47' Amanta DE440s),0.0,0.0,0.0,0.0,0.0,0.4916666666666667,0.49166666666666664
-Sunrise-Aligned Only (47' Purnimanta),0.0,0.0,0.0,0.0,0.0,0.4916666666666667,0.49166666666666664
-Month-Aligned Only (50' Amanta),0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sunrise Aligned Only (47' Purnimanta),0.0,0.0,0.0,0.0,0.0,0.4916666666666667,0.49166666666666664
+Month Aligned Only (50' Amanta),0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Fully Aligned (47' Amanta IMD Var. Aya.),0.0,0.0,0.0,0.0,0.0,0.0,0.0

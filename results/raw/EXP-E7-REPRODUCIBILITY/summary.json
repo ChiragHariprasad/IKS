@@ -1,40 +1,60 @@
 {
   "experiment_id": "E7_reproducibility_performance",
-  "scope_note": "Within-environment deterministic canonical JSON repeatability under pinned uv.lock on host OS",
+  "scope_note": "Within-environment N=10 fresh OS subprocess canonical & quantized SHA-256 repeatability under pinned uv.lock; cross-OS CI matrix defined in .github/workflows/repro.yml",
+  "n_subprocesses": 10,
   "reproduction_exact_ratio": 1.0,
+  "quantized_reproduction_ratio": 1.0,
   "benchmarks": [
     {
       "engine_id": "siddhanta_exact",
       "profile_id": "saura_paksa_burgess_v1",
       "days_evaluated": 120,
+      "n_subprocesses": 10,
+      "distinct_strict_hashes": 1,
+      "distinct_quantized_hashes": 1,
       "exact_hash_reproduced": 1,
+      "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
-      "median_day_ms": 31.721150002340437,
-      "p95_day_ms": 39.32995999984996,
-      "events_per_sec": 31.56400928562152,
-      "peak_memory_mb": 0.5565767288208008
+      "quantized_output_sha256": "7046367b974c64865c91ace09fa547fd6defa76bfa7129dacc4e616ee7399c1f",
+      "median_day_ms": 8.811100000457373,
+      "p95_day_ms": 10.611810001864797,
+      "events_per_sec": 111.87494767716433,
+      "peak_memory_mb": 162.34375,
+      "traced_py_heap_mb": 0.5624866485595703
     },
     {
       "engine_id": "skyfield_de440s",
       "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
       "days_evaluated": 120,
+      "n_subprocesses": 10,
+      "distinct_strict_hashes": 1,
+      "distinct_quantized_hashes": 1,
       "exact_hash_reproduced": 1,
-      "canonical_output_sha256": "704b726adde246c6afe83c85a6c5dc5ae94a1f4256b6fee624f627b56634ce8d",
-      "median_day_ms": 1412.4288999992132,
-      "p95_day_ms": 1593.3039699979417,
-      "events_per_sec": 0.7065720004639947,
-      "peak_memory_mb": 1.4874982833862305
+      "quantized_hash_reproduced": 1,
+      "canonical_output_sha256": "b1a305a18db65be8d8948c071b6507aa165ae717f151b58e381e16010fc18699",
+      "quantized_output_sha256": "b7e697b1d4911c9c203fb3c5c9702d3cb22f39d1c0f7e3f73f3aa351da02272a",
+      "median_day_ms": 366.7416000025696,
+      "p95_day_ms": 432.1292499975243,
+      "events_per_sec": 2.53461363426907,
+      "peak_memory_mb": 170.65625,
+      "traced_py_heap_mb": 1.4965085983276367
     },
     {
       "engine_id": "astronomy_engine_vsop",
       "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
       "days_evaluated": 120,
+      "n_subprocesses": 10,
+      "distinct_strict_hashes": 1,
+      "distinct_quantized_hashes": 1,
       "exact_hash_reproduced": 1,
+      "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
-      "median_day_ms": 287.35034999954223,
-      "p95_day_ms": 341.6065699979299,
-      "events_per_sec": 3.4802987610262774,
-      "peak_memory_mb": 1.085902214050293
+      "quantized_output_sha256": "0f5492c3c5a73e0b7c1abb059da7985baaa91b76cafaa795fac1a6bea51665af",
+      "median_day_ms": 68.08945000375388,
+      "p95_day_ms": 82.92594499762345,
+      "events_per_sec": 13.154610555614783,
+      "peak_memory_mb": 164.69140625,
+      "traced_py_heap_mb": 1.1476716995239258
     }
   ]
 }

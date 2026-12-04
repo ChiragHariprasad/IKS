@@ -12,8 +12,8 @@
     7.4109530038500235
   ],
   "tithi_boundary_diff_max_sec": 11.257794499397278,
-  "sunrise_diff_aligned_mae_sec": 0.05281437188386917,
-  "sunrise_diff_unaligned_mae_sec": 13.727361671626568,
+  "sunrise_diff_aligned_mae_sec": 0.09915657341480255,
+  "sunrise_diff_unaligned_mae_sec": 13.842083439230919,
   "aligned_tithi_agreement": 1.0,
   "aligned_nakshatra_agreement": 1.0,
   "aligned_month_agreement": 1.0,
@@ -39,6 +39,20 @@
     "karana": 0.0,
     "lunar_month": 0.0,
     "overall_any_element": 0.0
+  },
+  "krishna_paksha_days_in_sample": 59,
+  "krishna_paksha_fraction": 0.49166666666666664,
+  "ae_internals_audit": {
+    "delta_t_model": "Espenak-Meeus polynomial (2005<=y<2050 in astronomy.py:L248-250)",
+    "ae_delta_t_min_s": 75.18584302997098,
+    "ae_delta_t_max_s": 75.80412721100512,
+    "nutation_model": "5-term truncated _iau2000b in astronomy.py:L1055-1092",
+    "ae_5term_vs_sf_77term_dpsi_arcsec": {
+      "n_epochs": 365,
+      "mae": 0.06182307893912075,
+      "p95": 0.1449318123177278,
+      "max": 0.19075403543735892
+    }
   },
   "angular_residuals_365d_de440_vs_vsop": {
     "sun_trop_mae_arcsec": 0.6783041973953415,
@@ -69,6 +83,77 @@
     "ae_vs_horizons_sun_max_arcsec": 1.9334427297962975,
     "ae_vs_horizons_moon_mae_arcsec": 0.6526718362617231,
     "ae_vs_horizons_moon_p95_arcsec": 1.648868181719081,
-    "ae_vs_horizons_moon_max_arcsec": 2.982173753457573
+    "ae_vs_horizons_moon_max_arcsec": 2.982173753457573,
+    "eop_coverage_subsets": {
+      "measured": {
+        "n_epochs": 256,
+        "de440s_sun_arcsec": {
+          "mae": 0.04663716700865628,
+          "p95": 0.046965589817205,
+          "max": 0.047048225053458737
+        },
+        "de440s_moon_arcsec": {
+          "mae": 0.04383802742333742,
+          "p95": 0.04571928325844965,
+          "max": 0.045964713353896514
+        },
+        "ae_sun_arcsec": {
+          "mae": 1.0247928974520093,
+          "p95": 1.680055175862094,
+          "max": 1.9334427297962975
+        },
+        "ae_moon_arcsec": {
+          "mae": 0.7021989853248201,
+          "p95": 1.7501048292871246,
+          "max": 2.982173753457573
+        }
+      },
+      "predicted": {
+        "n_epochs": 87,
+        "de440s_sun_arcsec": {
+          "mae": 0.046639671934215206,
+          "p95": 0.04682559212824344,
+          "max": 0.04687164100687369
+        },
+        "de440s_moon_arcsec": {
+          "mae": 0.04357933291885274,
+          "p95": 0.04544597426956898,
+          "max": 0.04558602629458619
+        },
+        "ae_sun_arcsec": {
+          "mae": 0.5098221200482996,
+          "p95": 0.814060890888868,
+          "max": 0.891792160246041
+        },
+        "ae_moon_arcsec": {
+          "mae": 0.5336840018759992,
+          "p95": 1.441985035057769,
+          "max": 1.722001521011407
+        }
+      },
+      "held_out_beyond_eop": {
+        "n_epochs": 22,
+        "de440s_sun_arcsec": {
+          "mae": 0.04777916462589102,
+          "p95": 0.048701752334636694,
+          "max": 0.04890885459190031
+        },
+        "de440s_moon_arcsec": {
+          "mae": 0.04509924374257356,
+          "p95": 0.04690484063871736,
+          "max": 0.047066473086943006
+        },
+        "ae_sun_arcsec": {
+          "mae": 0.2609514879741875,
+          "p95": 0.4973593431373047,
+          "max": 0.5042029242758872
+        },
+        "ae_moon_arcsec": {
+          "mae": 0.546898719507412,
+          "p95": 1.065299660212986,
+          "max": 1.2842189578122998
+        }
+      }
+    }
   }
 }

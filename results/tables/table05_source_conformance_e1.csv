@@ -1,8 +1,8 @@
-Benchmark Target,Total,Ahoratra,Matched,MAE,95% CI / Spec,p95 / Max
-Tithi Boundary (1-min rounded),365,11,354,15.05 s,"[14.13, 15.93] s",29.04 s
-Nakshatra Boundary (1-min rounded),365,15,350,14.84 s,"[13.86, 15.81] s",29.70 s
-Yoga Boundary (1-min rounded),365,3,362,15.19 s,"[14.26, 16.10] s",30.75 s
-Local Sunrise 47' (1-min rounded),365,0,365,16.27 s,"[15.25, 17.38] s",35.82 s
-Solar Rasi Transit (IMD Var. Aya.),13,0,13,11.75 s,All 13 ingresses,27.05 s max
-Daily Sun Lon (1'' Table @ 00:00 TT),365,0,365,0.299'',DE440s vs 1'' table (5h29m IST),0.769'' max
-Daily Moon Lon (1'' Table @ 00:00 TT),365,0,365,0.247'',DE440s vs 1'' table (5h29m IST),0.517'' max
+Benchmark Target,Matched,Mean ± SD,MAE [95% CI],p95,Max,>30s
+Tithi Boundary,354,-1.14 ± 17.34 s,"15.05 [14.13, 15.93] s",29.04 s,35.77 s,12 (3.4%)
+Nakshatra Boundary,350,-0.30 ± 17.48 s,"14.84 [13.86, 15.81] s",29.70 s,35.71 s,14 (4.0%)
+Yoga Boundary,362,-4.03 ± 17.36 s,"15.19 [14.26, 16.10] s",30.75 s,34.08 s,25 (6.9%)
+Local Sunrise (47'),365,-2.90 ± 19.01 s,"16.26 [15.23, 17.36] s",35.90 s,41.05 s,45 (12.3%)
+Rasi Transit (Eq. 5),13,-2.49 ± 15.08 s,11.75 s (all 13),—,27.05 s,0 (0.0%)
+Sun Lon (00:00 TT 1''),365,1'' rounded,0.299'',—,0.769'',—
+Moon Lon (00:00 TT 1''),365,bias -0.022'',0.247'',—,0.517'',—

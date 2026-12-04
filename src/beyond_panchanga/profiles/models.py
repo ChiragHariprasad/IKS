@@ -123,6 +123,52 @@ class CalendricalRules(BaseModel):
     adhika_kshaya_rule: ProfileField[str]  # "solar_ingress_count", "mean_lunar_excess", "unresolved"
 
 
+class CoverageSummary(BaseModel):
+    """Self-validating partition of profile field evidence statuses (F05 invariant)."""
+
+    required_total: int
+    documented: int
+    inferred: int
+    disputed: int
+    experimental_assumption: int
+    unresolved: int
+    missing: int = 0
+    resolved_fields: int
+    evidence_coverage_ratio: float
+    primary_documented_fraction: float
+
+    @model_validator(mode="after")
+    def _validate_partition(self) -> "CoverageSummary":
+        accounted = (
+            self.documented
+            + self.inferred
+            + self.disputed
+            + self.experimental_assumption
+            + self.unresolved
+            + self.missing
+        )
+        if accounted != self.required_total:
+            raise ValueError(
+                f"Coverage status partition mismatch: sum({accounted}) != required_total({self.required_total})"
+            )
+        expected_resolved = self.required_total - self.unresolved - self.missing
+        if self.resolved_fields != expected_resolved:
+            raise ValueError(
+                f"resolved_fields({self.resolved_fields}) != required_total - unresolved({expected_resolved})"
+            )
+        expected_cov = round(expected_resolved / self.required_total, 4) if self.required_total else 0.0
+        if abs(self.evidence_coverage_ratio - expected_cov) > 1e-6:
+            raise ValueError(
+                f"evidence_coverage_ratio({self.evidence_coverage_ratio}) != {expected_cov}"
+            )
+        expected_prim = round(self.documented / self.required_total, 4) if self.required_total else 0.0
+        if abs(self.primary_documented_fraction - expected_prim) > 1e-6:
+            raise ValueError(
+                f"primary_documented_fraction({self.primary_documented_fraction}) != {expected_prim}"
+            )
+        return self
+
+
 class CalendarProfile(BaseModel):
     profile_id: str
     version: str
@@ -169,10 +215,23 @@ class CalendarProfile(BaseModel):
                 missing_evidence_paths.append(path)
         total = len(fields)
         resolved = total - len(unresolved_paths)
+        cov = CoverageSummary(
+            required_total=total,
+            documented=counts[EvidenceStatus.DOCUMENTED.value],
+            inferred=counts[EvidenceStatus.INFERRED.value],
+            disputed=counts[EvidenceStatus.DISPUTED.value],
+            experimental_assumption=counts[EvidenceStatus.EXPERIMENTAL_ASSUMPTION.value],
+            unresolved=counts[EvidenceStatus.UNRESOLVED.value],
+            missing=0,
+            resolved_fields=resolved,
+            evidence_coverage_ratio=round(resolved / total, 4) if total else 0.0,
+            primary_documented_fraction=round(counts[EvidenceStatus.DOCUMENTED.value] / total, 4) if total else 0.0,
+        )
         return {
-            "total_fields": total,
-            "resolved_fields": resolved,
-            "evidence_coverage_ratio": round(resolved / total, 4) if total else 0.0,
+            "total_fields": cov.required_total,
+            "resolved_fields": cov.resolved_fields,
+            "evidence_coverage_ratio": cov.evidence_coverage_ratio,
+            "primary_documented_fraction": cov.primary_documented_fraction,
             "status_counts": counts,
             "unresolved_paths": unresolved_paths,
             "disputed_paths": disputed_paths,

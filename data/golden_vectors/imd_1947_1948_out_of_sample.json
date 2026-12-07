@@ -2213,6 +2213,72 @@
       "saka_year": 1948,
       "sun_nirayana_deg": 255.06315969444447,
       "moon_nirayana_deg": 167.55672119444446
+    },
+    {
+      "gregorian_date": "2027-01-01",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 256.0823325,
+      "moon_nirayana_deg": 180.36667672222222
+    },
+    {
+      "gregorian_date": "2027-01-02",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 257.10161683333337,
+      "moon_nirayana_deg": 192.88494572222223
+    },
+    {
+      "gregorian_date": "2027-01-03",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 258.12099275,
+      "moon_nirayana_deg": 205.17242869444445
+    },
+    {
+      "gregorian_date": "2027-01-04",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 259.14044144444443,
+      "moon_nirayana_deg": 217.28455172222223
+    },
+    {
+      "gregorian_date": "2027-01-05",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 260.15994233333333,
+      "moon_nirayana_deg": 229.26903361111113
+    },
+    {
+      "gregorian_date": "2027-01-06",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 261.1794691388889,
+      "moon_nirayana_deg": 241.16574566666668
+    },
+    {
+      "gregorian_date": "2027-01-07",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 262.1990006666667,
+      "moon_nirayana_deg": 253.008253
+    },
+    {
+      "gregorian_date": "2027-01-08",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 263.21851652777775,
+      "moon_nirayana_deg": 264.8264150277778
+    },
+    {
+      "gregorian_date": "2027-01-09",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 264.23798475,
+      "moon_nirayana_deg": 276.6496986111111
+    },
+    {
+      "gregorian_date": "2027-01-10",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 265.2573909722222,
+      "moon_nirayana_deg": 288.51043508333333
+    },
+    {
+      "gregorian_date": "2027-01-11",
+      "saka_year": 1948,
+      "sun_nirayana_deg": 266.2767010277778,
+      "moon_nirayana_deg": 300.44673480555554
     }
   ],
   "smrs_stations": {
@@ -4513,6 +4579,114 @@
           "saka_year": 1948,
           "sunrise_ist_hours": 6.516666666666667,
           "sunset_ist_hours": 17.9
+        },
+        {
+          "gregorian_date": "2027-01-01",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.516666666666667,
+          "sunset_ist_hours": 17.9
+        },
+        {
+          "gregorian_date": "2027-01-02",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.516666666666667,
+          "sunset_ist_hours": 17.916666666666668
+        },
+        {
+          "gregorian_date": "2027-01-03",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.533333333333333,
+          "sunset_ist_hours": 17.916666666666668
+        },
+        {
+          "gregorian_date": "2027-01-04",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.533333333333333,
+          "sunset_ist_hours": 17.933333333333334
+        },
+        {
+          "gregorian_date": "2027-01-05",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.55,
+          "sunset_ist_hours": 17.933333333333334
+        },
+        {
+          "gregorian_date": "2027-01-06",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.55,
+          "sunset_ist_hours": 17.95
+        },
+        {
+          "gregorian_date": "2027-01-07",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.55,
+          "sunset_ist_hours": 17.95
+        },
+        {
+          "gregorian_date": "2027-01-08",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.55,
+          "sunset_ist_hours": 17.966666666666665
+        },
+        {
+          "gregorian_date": "2027-01-09",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.566666666666666,
+          "sunset_ist_hours": 17.983333333333334
+        },
+        {
+          "gregorian_date": "2027-01-10",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.566666666666666,
+          "sunset_ist_hours": 17.983333333333334
+        },
+        {
+          "gregorian_date": "2027-01-11",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.566666666666666,
+          "sunset_ist_hours": 18.0
+        },
+        {
+          "gregorian_date": "2027-01-12",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.583333333333333,
+          "sunset_ist_hours": 18.0
+        },
+        {
+          "gregorian_date": "2027-01-13",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.583333333333333,
+          "sunset_ist_hours": 18.016666666666666
+        },
+        {
+          "gregorian_date": "2027-01-14",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.583333333333333,
+          "sunset_ist_hours": 18.016666666666666
+        },
+        {
+          "gregorian_date": "2027-01-15",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.583333333333333,
+          "sunset_ist_hours": 18.033333333333335
+        },
+        {
+          "gregorian_date": "2027-01-16",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.583333333333333,
+          "sunset_ist_hours": 18.033333333333335
+        },
+        {
+          "gregorian_date": "2027-01-17",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.583333333333333,
+          "sunset_ist_hours": 18.05
+        },
+        {
+          "gregorian_date": "2027-01-18",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.6,
+          "sunset_ist_hours": 18.05
         }
       ]
     },
@@ -6813,6 +6987,114 @@
           "saka_year": 1948,
           "sunrise_ist_hours": 7.233333333333333,
           "sunset_ist_hours": 17.583333333333332
+        },
+        {
+          "gregorian_date": "2027-01-01",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 17.6
+        },
+        {
+          "gregorian_date": "2027-01-02",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 17.6
+        },
+        {
+          "gregorian_date": "2027-01-03",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 17.616666666666667
+        },
+        {
+          "gregorian_date": "2027-01-04",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.633333333333333
+        },
+        {
+          "gregorian_date": "2027-01-05",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.65
+        },
+        {
+          "gregorian_date": "2027-01-06",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.65
+        },
+        {
+          "gregorian_date": "2027-01-07",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.666666666666668
+        },
+        {
+          "gregorian_date": "2027-01-08",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.683333333333334
+        },
+        {
+          "gregorian_date": "2027-01-09",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.7
+        },
+        {
+          "gregorian_date": "2027-01-10",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.7
+        },
+        {
+          "gregorian_date": "2027-01-11",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.716666666666665
+        },
+        {
+          "gregorian_date": "2027-01-12",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.733333333333334
+        },
+        {
+          "gregorian_date": "2027-01-13",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.75
+        },
+        {
+          "gregorian_date": "2027-01-14",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.766666666666666
+        },
+        {
+          "gregorian_date": "2027-01-15",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.766666666666666
+        },
+        {
+          "gregorian_date": "2027-01-16",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.783333333333335
+        },
+        {
+          "gregorian_date": "2027-01-17",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.8
+        },
+        {
+          "gregorian_date": "2027-01-18",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 17.816666666666666
         }
       ]
     },
@@ -9113,6 +9395,114 @@
           "saka_year": 1948,
           "sunrise_ist_hours": 6.266666666666667,
           "sunset_ist_hours": 17.05
+        },
+        {
+          "gregorian_date": "2027-01-01",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.266666666666667,
+          "sunset_ist_hours": 17.066666666666666
+        },
+        {
+          "gregorian_date": "2027-01-02",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.283333333333333,
+          "sunset_ist_hours": 17.066666666666666
+        },
+        {
+          "gregorian_date": "2027-01-03",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.283333333333333,
+          "sunset_ist_hours": 17.083333333333332
+        },
+        {
+          "gregorian_date": "2027-01-04",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.283333333333333,
+          "sunset_ist_hours": 17.1
+        },
+        {
+          "gregorian_date": "2027-01-05",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.283333333333333,
+          "sunset_ist_hours": 17.1
+        },
+        {
+          "gregorian_date": "2027-01-06",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.3,
+          "sunset_ist_hours": 17.116666666666667
+        },
+        {
+          "gregorian_date": "2027-01-07",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.3,
+          "sunset_ist_hours": 17.133333333333333
+        },
+        {
+          "gregorian_date": "2027-01-08",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.3,
+          "sunset_ist_hours": 17.133333333333333
+        },
+        {
+          "gregorian_date": "2027-01-09",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.3,
+          "sunset_ist_hours": 17.15
+        },
+        {
+          "gregorian_date": "2027-01-10",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.3,
+          "sunset_ist_hours": 17.166666666666668
+        },
+        {
+          "gregorian_date": "2027-01-11",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.166666666666668
+        },
+        {
+          "gregorian_date": "2027-01-12",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.183333333333334
+        },
+        {
+          "gregorian_date": "2027-01-13",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.2
+        },
+        {
+          "gregorian_date": "2027-01-14",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.216666666666665
+        },
+        {
+          "gregorian_date": "2027-01-15",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.216666666666665
+        },
+        {
+          "gregorian_date": "2027-01-16",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.233333333333334
+        },
+        {
+          "gregorian_date": "2027-01-17",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.25
+        },
+        {
+          "gregorian_date": "2027-01-18",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 6.316666666666666,
+          "sunset_ist_hours": 17.25
         }
       ]
     },
@@ -11413,6 +11803,114 @@
           "saka_year": 1948,
           "sunrise_ist_hours": 7.183333333333334,
           "sunset_ist_hours": 18.2
+        },
+        {
+          "gregorian_date": "2027-01-01",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.2,
+          "sunset_ist_hours": 18.2
+        },
+        {
+          "gregorian_date": "2027-01-02",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.2,
+          "sunset_ist_hours": 18.216666666666665
+        },
+        {
+          "gregorian_date": "2027-01-03",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.2,
+          "sunset_ist_hours": 18.233333333333334
+        },
+        {
+          "gregorian_date": "2027-01-04",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.216666666666667,
+          "sunset_ist_hours": 18.233333333333334
+        },
+        {
+          "gregorian_date": "2027-01-05",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.216666666666667,
+          "sunset_ist_hours": 18.25
+        },
+        {
+          "gregorian_date": "2027-01-06",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.216666666666667,
+          "sunset_ist_hours": 18.266666666666666
+        },
+        {
+          "gregorian_date": "2027-01-07",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 18.266666666666666
+        },
+        {
+          "gregorian_date": "2027-01-08",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 18.283333333333335
+        },
+        {
+          "gregorian_date": "2027-01-09",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 18.283333333333335
+        },
+        {
+          "gregorian_date": "2027-01-10",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 18.3
+        },
+        {
+          "gregorian_date": "2027-01-11",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 18.316666666666666
+        },
+        {
+          "gregorian_date": "2027-01-12",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.233333333333333,
+          "sunset_ist_hours": 18.316666666666666
+        },
+        {
+          "gregorian_date": "2027-01-13",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 18.333333333333332
+        },
+        {
+          "gregorian_date": "2027-01-14",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 18.35
+        },
+        {
+          "gregorian_date": "2027-01-15",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 18.35
+        },
+        {
+          "gregorian_date": "2027-01-16",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 18.366666666666667
+        },
+        {
+          "gregorian_date": "2027-01-17",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 18.383333333333333
+        },
+        {
+          "gregorian_date": "2027-01-18",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.25,
+          "sunset_ist_hours": 18.383333333333333
         }
       ]
     },
@@ -13713,6 +14211,114 @@
           "saka_year": 1948,
           "sunrise_ist_hours": 7.133333333333334,
           "sunset_ist_hours": 17.866666666666667
+        },
+        {
+          "gregorian_date": "2027-01-01",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.133333333333334,
+          "sunset_ist_hours": 17.883333333333333
+        },
+        {
+          "gregorian_date": "2027-01-02",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.15,
+          "sunset_ist_hours": 17.883333333333333
+        },
+        {
+          "gregorian_date": "2027-01-03",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.15,
+          "sunset_ist_hours": 17.9
+        },
+        {
+          "gregorian_date": "2027-01-04",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.15,
+          "sunset_ist_hours": 17.916666666666668
+        },
+        {
+          "gregorian_date": "2027-01-05",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.15,
+          "sunset_ist_hours": 17.916666666666668
+        },
+        {
+          "gregorian_date": "2027-01-06",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 17.933333333333334
+        },
+        {
+          "gregorian_date": "2027-01-07",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 17.95
+        },
+        {
+          "gregorian_date": "2027-01-08",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 17.95
+        },
+        {
+          "gregorian_date": "2027-01-09",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 17.966666666666665
+        },
+        {
+          "gregorian_date": "2027-01-10",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 17.983333333333334
+        },
+        {
+          "gregorian_date": "2027-01-11",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 17.983333333333334
+        },
+        {
+          "gregorian_date": "2027-01-12",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.0
+        },
+        {
+          "gregorian_date": "2027-01-13",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.016666666666666
+        },
+        {
+          "gregorian_date": "2027-01-14",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.016666666666666
+        },
+        {
+          "gregorian_date": "2027-01-15",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.033333333333335
+        },
+        {
+          "gregorian_date": "2027-01-16",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.05
+        },
+        {
+          "gregorian_date": "2027-01-17",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.05
+        },
+        {
+          "gregorian_date": "2027-01-18",
+          "saka_year": 1948,
+          "sunrise_ist_hours": 7.166666666666667,
+          "sunset_ist_hours": 18.066666666666666
         }
       ]
     }

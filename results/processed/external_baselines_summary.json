@@ -38,6 +38,40 @@
       "n_exceed_30s": 215
     }
   },
+  "swisseph_eq5_aligned_de431": {
+    "description": "Fair convention-aligned SwissEph DE431 using identical Eq.(5) variable ayanamsa and EOP \u0394T",
+    "longitudes_0h_tt": {
+      "ayanamsa_minus_imd_eq5_mean_arcsec": 0.0,
+      "sun_1arcsec_signed_mean_arcsec": 0.23418789717521726,
+      "sun_1arcsec_mae_arcsec": 0.2986620064998595,
+      "moon_1arcsec_signed_mean_arcsec": 0.031554903268617436,
+      "moon_1arcsec_mae_arcsec": 0.5842251831806718
+    },
+    "tithi_events": {
+      "n_events": 371,
+      "signed_mean_s": -1.505674550314798,
+      "sd_s": 17.302972565863506,
+      "mae_s": 14.956310258882064,
+      "max_abs_s": 36.54778003692627,
+      "n_exceed_30s": 17
+    },
+    "nakshatra_events": {
+      "n_events": 361,
+      "signed_mean_s": -0.5138694166806926,
+      "sd_s": 17.749731237305408,
+      "mae_s": 15.107871051310171,
+      "max_abs_s": 35.61537712812424,
+      "n_exceed_30s": 19
+    },
+    "yoga_events": {
+      "n_events": 388,
+      "signed_mean_s": -4.282718009709083,
+      "sd_s": 17.48058062604225,
+      "mae_s": 15.321841478808638,
+      "max_abs_s": 34.47142839431763,
+      "n_exceed_30s": 28
+    }
+  },
   "swisseph_se_sidm_true_citra": {
     "longitudes_0h_tt": {
       "ayanamsa_minus_imd_eq5_mean_arcsec": -66.37967370727645,
@@ -74,6 +108,84 @@
       "mae_s": 16.194458881911544,
       "max_abs_s": 39.833539724349976,
       "n_exceed_30s": 53
+    }
+  },
+  "surendrajat_panchang_actual": {
+    "repo": "surendrajat/panchang",
+    "commit": "3945f838",
+    "runtime": "Node v22.22.2 + astronomy-engine@2.1.19 (IAU-2006 mean Lahiri without nutation; -50 arcmin sunrise)",
+    "unmodified_run_ok": true,
+    "sunrise_events_50arcmin_vs_47": {
+      "n_events": 365,
+      "signed_mean_s": -16.682731358155813,
+      "sd_s": 19.163486117336717,
+      "mae_s": 21.014479590605383,
+      "max_abs_s": 54.446013271808624,
+      "n_exceed_30s": 105
+    },
+    "tithi_events": {
+      "n_events": 354,
+      "signed_mean_s": -8.237696249606246,
+      "sd_s": 17.404983534650118,
+      "mae_s": 16.027029439554376,
+      "max_abs_s": 42.24201589822769,
+      "n_exceed_30s": 46
+    },
+    "nakshatra_events": {
+      "n_events": 350,
+      "signed_mean_s": -21.439218827656337,
+      "sd_s": 17.57416566878012,
+      "mae_s": 22.62527303184782,
+      "max_abs_s": 61.34301871061325,
+      "n_exceed_30s": 116
+    },
+    "yoga_events": {
+      "n_events": 362,
+      "signed_mean_s": -37.28210999738445,
+      "sd_s": 18.89559747461231,
+      "mae_s": 37.464463015122966,
+      "max_abs_s": 79.62101250886917,
+      "n_exceed_30s": 225
+    }
+  },
+  "webresh_drik_panchanga_actual": {
+    "repo": "webresh/drik-panchanga",
+    "commit": "325c7f37",
+    "runtime": "Python 3.12 + pyswisseph 20230604",
+    "unmodified_run_ok": false,
+    "unmodified_failure": "TypeError: 'float' object cannot be interpreted as an integer",
+    "shimmed_api_notes": "Thin wrapper restoring legacy swe.rise_trans/calc_ut signatures; unmodified code also fails on swe.calc_ut(flag=...) kwarg and 6-tuple indexing.",
+    "sunrise_events_bit_disc_center_vs_47": {
+      "n_events": 365,
+      "signed_mean_s": 44.0410958904109,
+      "sd_s": 18.81053477644763,
+      "mae_s": 44.0410958904109,
+      "max_abs_s": 86.00000000000065,
+      "n_exceed_30s": 277
+    },
+    "tithi_events": {
+      "n_events": 354,
+      "signed_mean_s": -0.8559338117049913,
+      "sd_s": 17.27036006943524,
+      "mae_s": 14.86158302779925,
+      "max_abs_s": 36.00000590085983,
+      "n_exceed_30s": 13
+    },
+    "nakshatra_events": {
+      "n_events": 350,
+      "signed_mean_s": -15.842858689171928,
+      "sd_s": 17.669066411454228,
+      "mae_s": 19.117144116333552,
+      "max_abs_s": 54.00002896785736,
+      "n_exceed_30s": 81
+    },
+    "yoga_events": {
+      "n_events": 362,
+      "signed_mean_s": -33.23756827257615,
+      "sd_s": 18.719948131507966,
+      "mae_s": 33.56353513361341,
+      "max_abs_s": 73.00000637769699,
+      "n_exceed_30s": 198
     }
   }
 }

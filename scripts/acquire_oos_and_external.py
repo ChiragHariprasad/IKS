@@ -1,4 +1,4 @@
-"""Acquire official IMD PAC 0.0001" Nirayana longitude PDFs (2025-12-29..2026-12-31) and SMRS metro PDFs (2025-12-15..2026-12-31) into verified golden JSON."""
+"""Acquire official IMD PAC 0.0001" Nirayana longitude PDFs (2025-12-29..2027-01-11) and SMRS metro PDFs (2025-12-15..2027-01-18) into verified golden JSON."""
 from __future__ import annotations
 
 import hashlib
@@ -47,7 +47,7 @@ def main() -> None:
         }
         out: dict[str, float] = {}
         for l in txt.splitlines():
-            m = re.match(r"\s*(\d+)\s+(\d+)\s+([0-9.]+)\s+(202[56])\s+([A-Z]{3})\s+(\d+)", l)
+            m = re.match(r"\s*(\d+)\s+(\d+)\s+([0-9.]+)\s+(202[567])\s+([A-Z]{3})\s+(\d+)", l)
             if m:
                 d, mn, sc = int(m.group(1)), int(m.group(2)), float(m.group(3))
                 yr, mo, dy = int(m.group(4)), MON[m.group(5)], int(m.group(6))
@@ -77,7 +77,7 @@ def main() -> None:
         rows = []
         for l in txt.splitlines():
             m = re.match(
-                r"\s*(202[56])/\s*(\d+)/\s*(\d+)\s+(?:-----|\d+-\s*\d+)\s+(?:-----|\d+-\s*\d+)\s+(\d+-\s*\d+)\s+(\d+-\s*\d+)",
+                r"\s*(202[567])/\s*(\d+)/\s*(\d+)\s+(?:-----|\d+-\s*\d+)\s+(?:-----|\d+-\s*\d+)\s+(\d+-\s*\d+)\s+(\d+-\s*\d+)",
                 l,
             )
             if m:

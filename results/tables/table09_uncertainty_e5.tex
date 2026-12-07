@@ -1,28 +1,28 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E5: Non-conflated uncertainty classes including Wilson boundary strata (n=96), ±0.5'/±1.0' Type-B GUM + JCGM 101 MC, 64.5°N nonlinear stress test, and separated Tithi vs. sunrise discrete branches (H4).}
+\caption{Experiment E5: Non-conflated uncertainty classes including Wilson boundary strata (n=96), ±0.5'/±1.0' Type-B GUM + JCGM 101 MC, 64.5°N nonlinear stress test, and separated Tithi vs. sunrise discrete branches (VC4).}
 \label{tab:e5_uncertainty}
 \scriptsize
 \resizebox{\textwidth}{!}{
-\begin{tabular}{lllll}
+\begin{tabular}{llll}
 \toprule
-Uncertainty / Sensitivity Quantity & Epistemic Type & Estimate / Sigma & 95\% CI / Detail & Unit \\
+Quantity & Class & Estimate & Detail / 95\% CI \\
 \midrule
-Sub-Minute Tithi Boundary ($\pm$60s, m$\le$0.017\textdegree{}, n=36) & scenario\_only & 0.667 & [0.50, 0.80] & fraction \\
-Boundary-Proximal Tithi ($\pm$60s, m$\le$0.15\textdegree{}, n=60) & scenario\_only & 0.400 & [0.29, 0.53] & fraction \\
-Boundary-Distant Tithi ($\pm$60s, m$\ge$1.0\textdegree{}, n=24) & scenario\_only & 0.000 & [0.00, 0.14] & fraction \\
-Sunrise Time GUM $\pm$0.5' (Delhi-2026-03-22) & probabilistic\_gum & u\_c=1.154 s & J=[-0.08, -4.00] s/' & seconds \\
-Sunrise Time GUM $\pm$0.5' (Delhi-2026-06-21) & probabilistic\_gum & u\_c=1.342 s & J=[-2.37, -4.00] s/' & seconds \\
-Sunrise Time GUM $\pm$1.0' (IMD\_Central\_Station-2026-03-22) & probabilistic\_gum & u\_c=2.308 s & J=[-0.07, -4.00] s/' & seconds \\
-Sunrise Time GUM $\pm$1.0' (Chennai-2026-03-22) & probabilistic\_gum & u\_c=2.309 s & J=[-0.05, -4.00] s/' & seconds \\
-Sunrise Time GUM $\pm$1.0' (Delhi-2026-03-22) & probabilistic\_gum & u\_c=2.308 s & J=[-0.08, -4.00] s/' & seconds \\
-Sunrise Time GUM $\pm$1.0' (IMD\_Central\_Station-2026-06-21) & probabilistic\_gum & u\_c=2.615 s & J=[-2.12, -4.00] s/'; MC(20k)=2.612s & seconds \\
-Sunrise Time GUM $\pm$1.0' (Chennai-2026-06-21) & probabilistic\_gum & u\_c=2.546 s & J=[-1.85, -4.00] s/'; MC(20k)=2.543s & seconds \\
-Sunrise Time GUM $\pm$1.0' (Delhi-2026-06-21) & probabilistic\_gum & u\_c=2.684 s & J=[-2.37, -4.00] s/'; MC(20k)=2.680s & seconds \\
-High-Lat Sunrise Stress (64.5\textdegree{}N $\pm$30', 2026-06-21) & probabilistic\_gum & GUM=508.4s vs MC=516.5s & q2.5..97.5=[-947.7, 781.1] s & seconds \\
-Tithi Boundary Shift: saura\_paksa\_burgess\_v1-77.2833 & discrete\_textual\_variant & -7.52 s & Distinct textual mandocca branch & seconds \\
-Tithi Boundary Shift: ardharatrike\_paksa\_v1-77.0000 & discrete\_textual\_variant & 169.43 s & Distinct textual mandocca branch & seconds \\
-Sunrise Time Shift: SCEN-modern\_de440\_generic\_0833\_v1 & scenario\_only & -13.05 s & Upper-limb 47' vs 50' branch & seconds \\
+Tithi $\pm$60s Sub-min (m$\le$0.017\textdegree{}, n=36) & Scenario & 0.667 & [0.50, 0.80] frac \\
+Tithi $\pm$60s Proximal (m$\le$0.15\textdegree{}, n=60) & Scenario & 0.400 & [0.29, 0.53] frac \\
+Tithi $\pm$60s Distant (m$\ge$1.0\textdegree{}, n=24) & Scenario & 0.000 & [0.00, 0.14] frac \\
+Sunrise GUM $\pm$0.5' (Delhi 03-22) & GUM & 1.154 s & J=[-0.08, -4.00] s/' \\
+Sunrise GUM $\pm$0.5' (Delhi 06-21) & GUM & 1.342 s & J=[-2.37, -4.00] s/' \\
+Sunrise GUM $\pm$1.0' (Central 03-22) & GUM & 2.308 s & J=[-0.07, -4.00] s/' \\
+Sunrise GUM $\pm$1.0' (Chennai 03-22) & GUM & 2.309 s & J=[-0.05, -4.00] s/' \\
+Sunrise GUM $\pm$1.0' (Delhi 03-22) & GUM & 2.308 s & J=[-0.08, -4.00] s/' \\
+Sunrise GUM $\pm$1.0' (Central 06-21) & GUM & 2.615 s & J=[-2.12, -4.00] s/'; MC=2.61s \\
+Sunrise GUM $\pm$1.0' (Chennai 06-21) & GUM & 2.546 s & J=[-1.85, -4.00] s/'; MC=2.54s \\
+Sunrise GUM $\pm$1.0' (Delhi 06-21) & GUM & 2.684 s & J=[-2.37, -4.00] s/'; MC=2.68s \\
+High-Lat 64.5\textdegree{}N $\pm$30' (06-21) & GUM/MC & 508.4 vs 516.5 s & q2.5..97.5=[-947.7, 781.1] s \\
+Tithi Shift: Saura Mandocca 77.28\textdegree{} & Discrete & -7.52 s & Textual mandocca branch \\
+Tithi Shift: Ārdharātrika Mandocca 77.00\textdegree{} & Discrete & 169.43 s & Textual mandocca branch \\
+Sunrise Shift: 47' vs 50' Limb & Scenario & -13.05 s & Upper-limb depression branch \\
 \bottomrule
 \end{tabular}
 }

@@ -383,31 +383,51 @@
   },
   "ast_mutation_summary": {
     "total_mutants": 294,
-    "killed_count": 175,
-    "survived_count": 119,
-    "equivalent_or_dead_count": 16,
-    "raw_mutation_score": 0.5952380952380952,
-    "adjusted_non_equivalent_score": 0.603448275862069,
+    "killed_count": 261,
+    "survived_count": 33,
+    "equivalent_or_dead_count": 21,
+    "raw_mutation_score": 0.8877551020408163,
+    "adjusted_non_equivalent_score": 0.9094076655052264,
+    "survivor_triage_counts": {
+      "equivalent_or_boundary_tie": 7,
+      "unexercised_branch_or_defensive_guard": 14,
+      "test_or_oracle_gap": 12
+    },
+    "killed_by_counts": {
+      "unit_pytest": 247,
+      "civil_adhika": 6,
+      "golden_lon_sun": 4,
+      "civil_purnimanta": 3,
+      "runtime_error": 1
+    },
+    "executed_test_suite": [
+      "pytest:tests/unit",
+      "golden_longitudes_3epochs",
+      "civil_assignment_checks",
+      "solver_event_sunrise_checks",
+      "siddhanta_rsine_sunrise_checks",
+      "metamorphic_suite_de440_and_siddhanta"
+    ],
     "by_file": {
       "src/beyond_panchanga/calendar/assignment.py": {
         "total": 61,
-        "killed": 29,
-        "score": 0.47540983606557374
+        "killed": 58,
+        "score": 0.9508196721311475
       },
       "src/beyond_panchanga/coordinates/sidereal.py": {
         "total": 77,
-        "killed": 29,
-        "score": 0.37662337662337664
+        "killed": 77,
+        "score": 1.0
       },
       "src/beyond_panchanga/events/solver.py": {
         "total": 93,
-        "killed": 54,
-        "score": 0.5806451612903226
+        "killed": 75,
+        "score": 0.8064516129032258
       },
       "src/beyond_panchanga/astronomy/siddhanta.py": {
         "total": 63,
-        "killed": 63,
-        "score": 1.0
+        "killed": 51,
+        "score": 0.8095238095238095
       }
     }
   }

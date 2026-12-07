@@ -86,3 +86,8 @@ def test_manuscript_latex_integrity_and_abstract_limits():
 
     # 5. Balanced last page check (IEEEtran native \IEEEtriggeratref or balance)
     assert ("\\IEEEtriggeratref{" in tex) or ("\\usepackage{balance}" in tex and "\\balance" in tex)
+
+    # 6. Single-anonymized IEEE Access compliance & cusp wording guard
+    for forbidden in ("Anonymous Authors", "Blind Review Draft", "double-blind", "will be populated upon acceptance"):
+        assert forbidden.lower() not in tex.lower(), f"Forbidden anonymization string present in main.tex: {forbidden}"
+    assert "sub-minute" not in tex.lower(), "m <= 0.017 deg is <= 2 min (~2.0 min), not sub-minute"

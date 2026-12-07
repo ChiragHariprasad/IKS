@@ -1,18 +1,22 @@
 \begin{table*}[t]
 \centering
-\caption{Comparison Against External Panchanga Backends Over Saka 1948 ({\normalfont\ttfamily pyswisseph} 2.10 as Proxy for {\normalfont\itshape VedicDateTime}/{\normalfont\ttfamily drik-panchanga}/{\normalfont\ttfamily jyotisha}; {\normalfont\ttfamily astronomy-engine} for {\normalfont\ttfamily surendrajat/panchang}).}
+\caption{Comparison Against Unaligned vs.\ Fair Eq.~(5)-Aligned {\normalfont\ttfamily pyswisseph} 2.10, Aligned {\normalfont\ttfamily astronomy-engine}, and Executed External Panchanga Repositories Over Saka 1948.}
 \label{tab:external_baselines}
 \scriptsize
 \resizebox{\textwidth}{!}{
 \begin{tabular}{lrrrrrr}
 \toprule
-Backend / Baseline & $\Delta A$ vs.\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE & Nak\d{s}atra MAE & Yoga MAE ($>30$ s) \\
+Backend / External Tool & $\Delta A$ vs.\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\
 \midrule
-Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & 0.30'' & 0.25'' & 15.05 s & 14.84 s & 15.19 s (25) \\
-SwissEph (\texttt{SE\_SIDM\_LAHIRI}) & $-8.59''$ & 8.82'' & 8.62'' & 14.96 s & 19.44 s & 33.68 s (215) \\
-SwissEph (\texttt{SE\_SIDM\_TRUE\_CITRA}) & $-66.38''$ & 66.61'' & 66.41'' & --- & --- & --- \\
-Astronomy Engine (Aligned VSOP/ILE54) & $0.00''$ & 0.74'' & 0.73'' & 16.20 s & 15.50 s & 16.19 s (53) \\
+Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & 0.30'' & 0.25'' & 15.05 s (12) & 14.84 s (14) & 15.19 s (25) \\
+SwissEph (\texttt{SE\_SIDM\_LAHIRI}, DE431) & $-8.59''$ & 8.82'' & 8.62'' & 14.96 s (17) & 19.44 s (89) & 33.68 s (215) \\
+SwissEph (Fair Eq.~(5)-Aligned DE431) & $0.00''$ & 0.30'' & 0.58'' & 14.96 s (17) & 15.11 s (19) & 15.32 s (28) \\
+SwissEph (\texttt{SE\_SIDM\_TRUE\_CITRA}, DE431) & $-66.38''$ & 66.61'' & 66.41'' & --- & --- & --- \\
+Astronomy Engine 2.1.19 (Eq.~(5)-Aligned) & $0.00''$ & 0.74'' & 0.73'' & 16.20 s (48) & 15.50 s (39) & 16.19 s (53) \\
+\texttt{surendrajat/panchang} (Actual Node 22) & Mean IAU06 & --- & --- & 16.03 s (46) & 22.63 s (116) & 37.46 s (225) \\
+\texttt{webresh/drik-panchanga} (Shimmed*) & \texttt{SIDM\_LAHIRI} & --- & --- & 14.86 s (13) & 19.12 s (81) & 33.56 s (198) \\
 \bottomrule
 \end{tabular}
 }
+\\[2pt]\raggedright\scriptsize*Unmodified \texttt{webresh/drik-panchanga} (commit \texttt{325c7f37}) raises \texttt{TypeError} under \texttt{pyswisseph} 2.10 due to upstream \texttt{rise\_trans}/\texttt{calc\_ut} API changes; row reports API-shimmed 365-day execution (plus $+44.04$\,s disc-center sunrise offset). Live \texttt{surendrajat/panchang} (Node~v22, commit \texttt{3945f838}) yields $-16.68$\,s ($-50'$ vs.\ $47'$) sunrise bias.
 \end{table*}

@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E3-FAULT-INJECTION",
-  "created_at_utc": "2026-12-07T08:06:02.305754+00:00",
+  "created_at_utc": "2026-12-07T09:29:01.897175+00:00",
   "experiment_id": "E3_fault_injection",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -11,7 +11,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "b751ff6423a24152cec3cb99c2a4d760b47736fb",
+  "code_git_commit": "20872572a113c72cbcdfaf79c38bc5f1bf27665a",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -186,7 +186,7 @@
   "status": "completed",
   "canonical_output_sha256": "a02c80bece68ccb78c9d261021e394870f7d85deb0e0b68dbc03ad55f1528b3d",
   "content_addressed_id": "e03bbbbb7277753ea6cb31e3",
-  "ledger_chain_hash": "f550e94b234e2e44797058e4e27e0beedc99367501b01b1a071c2e82f1fec339",
+  "ledger_chain_hash": "68eb43d663b9efb5ca305b49b649bae91ce3a0e17d8b7d49443bb7c198d057b2",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E3-FAULT-INJECTION/events.parquet",
@@ -203,5 +203,5 @@
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "330853e03f9f35734abd436c4449c19a3648d182fd1ee4e6255b032b8e13fb5c"
+  "manifest_sha256": "5f38e26aaa358becda06cf21b9441b4d8fd6ccd6bbf3dd44e2ea1a27dd42b28d"
 }

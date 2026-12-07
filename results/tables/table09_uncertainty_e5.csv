@@ -1,5 +1,5 @@
 Quantity,Class,Estimate,Detail / 95% CI
-"Tithi ±60s Sub-min (m<=0.017°, n=36)",Scenario,0.667,"[0.50, 0.80] frac"
+"Tithi ±60s Near-Cusp (m<=0.017°, <=2m, n=36)",Scenario,0.667,"[0.50, 0.80] frac"
 "Tithi ±60s Proximal (m<=0.15°, n=60)",Scenario,0.400,"[0.29, 0.53] frac"
 "Tithi ±60s Distant (m>=1.0°, n=24)",Scenario,0.000,"[0.00, 0.14] frac"
 Sunrise GUM ±0.5' (Delhi 03-22),GUM,1.154 s,"J=[-0.08, -4.00] s/'"

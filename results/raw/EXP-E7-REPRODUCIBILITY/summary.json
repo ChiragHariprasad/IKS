@@ -16,11 +16,11 @@
       "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
       "quantized_output_sha256": "7046367b974c64865c91ace09fa547fd6defa76bfa7129dacc4e616ee7399c1f",
-      "median_day_ms": 9.783900000002177,
-      "p95_day_ms": 14.231169999811755,
-      "events_per_sec": 97.14663337084485,
-      "peak_memory_mb": 162.29296875,
-      "traced_py_heap_mb": 0.5620059967041016
+      "median_day_ms": 9.403700000802928,
+      "p95_day_ms": 12.042290001409128,
+      "events_per_sec": 103.8545261182275,
+      "peak_memory_mb": 162.5,
+      "traced_py_heap_mb": 0.562103271484375
     },
     {
       "engine_id": "skyfield_de440s",
@@ -33,11 +33,11 @@
       "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "b1a305a18db65be8d8948c071b6507aa165ae717f151b58e381e16010fc18699",
       "quantized_output_sha256": "b7e697b1d4911c9c203fb3c5c9702d3cb22f39d1c0f7e3f73f3aa351da02272a",
-      "median_day_ms": 369.1849000001639,
-      "p95_day_ms": 465.38021999940605,
-      "events_per_sec": 2.464557364840337,
-      "peak_memory_mb": 170.87890625,
-      "traced_py_heap_mb": 1.4967012405395508
+      "median_day_ms": 389.9050999998508,
+      "p95_day_ms": 1306.495984999765,
+      "events_per_sec": 1.9917207454950443,
+      "peak_memory_mb": 170.66015625,
+      "traced_py_heap_mb": 1.495039939880371
     },
     {
       "engine_id": "astronomy_engine_vsop",
@@ -50,11 +50,11 @@
       "quantized_hash_reproduced": 1,
       "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
       "quantized_output_sha256": "0f5492c3c5a73e0b7c1abb059da7985baaa91b76cafaa795fac1a6bea51665af",
-      "median_day_ms": 235.28035000026648,
-      "p95_day_ms": 324.6892600007868,
-      "events_per_sec": 4.616601427225943,
-      "peak_memory_mb": 164.7265625,
-      "traced_py_heap_mb": 1.1475744247436523
+      "median_day_ms": 77.94214999921678,
+      "p95_day_ms": 410.03904500012135,
+      "events_per_sec": 9.276233334744727,
+      "peak_memory_mb": 165.0,
+      "traced_py_heap_mb": 1.148005485534668
     }
   ],
   "cross_os_wsl_linux_comparison": {

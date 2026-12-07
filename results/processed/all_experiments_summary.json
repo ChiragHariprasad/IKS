@@ -606,6 +606,13 @@
           "se_s": 2.9581609596763947,
           "sd_s": 58.269013293355016,
           "n_exceed_30s": 366
+        },
+        "eq5_plus_1_10arcsec": {
+          "n": 388,
+          "mean_s": -0.40075914915075006,
+          "se_s": 0.8882231384493517,
+          "sd_s": 17.495966773705437,
+          "n_exceed_30s": 12
         }
       }
     },
@@ -875,7 +882,9 @@
           "pre_vs_in_welch_t": 5.406486091072496,
           "pre_vs_in_welch_p": 1.852248483400417e-07,
           "annual_harmonic_amp_s": 12.092104202747937,
-          "annual_harmonic_r2": 0.18992839788041993
+          "annual_harmonic_r2": 0.18992839788041993,
+          "coord_pert_0_03deg_mean_s": -7.000314373522997,
+          "coord_pert_0_03deg_seasonal_amp_s": 3.242123094425815
         },
         "Delhi": {
           "printed_lat_deg": 28.58,
@@ -889,7 +898,9 @@
           "pre_vs_in_welch_t": 2.395215950157489,
           "pre_vs_in_welch_p": 0.017722548965094818,
           "annual_harmonic_amp_s": 7.661704893493756,
-          "annual_harmonic_r2": 0.07253632693808121
+          "annual_harmonic_r2": 0.07253632693808121,
+          "coord_pert_0_03deg_mean_s": -6.990377090871334,
+          "coord_pert_0_03deg_seasonal_amp_s": 4.064358528754856
         },
         "Kolkata": {
           "printed_lat_deg": 22.53,
@@ -903,7 +914,9 @@
           "pre_vs_in_welch_t": 5.458907056296598,
           "pre_vs_in_welch_p": 1.7206658971880737e-07,
           "annual_harmonic_amp_s": 6.7177236233124455,
-          "annual_harmonic_r2": 0.053687388082715226
+          "annual_harmonic_r2": 0.053687388082715226,
+          "coord_pert_0_03deg_mean_s": -6.998398471623659,
+          "coord_pert_0_03deg_seasonal_amp_s": 3.639391817487281
         },
         "Mumbai": {
           "printed_lat_deg": 18.9,
@@ -917,7 +930,9 @@
           "pre_vs_in_welch_t": -6.605829818013694,
           "pre_vs_in_welch_p": 4.89698803767705e-10,
           "annual_harmonic_amp_s": 9.621630493207153,
-          "annual_harmonic_r2": 0.11487529691828435
+          "annual_harmonic_r2": 0.11487529691828435,
+          "coord_pert_0_03deg_mean_s": -7.000594597309828,
+          "coord_pert_0_03deg_seasonal_amp_s": 3.4549987691975526
         },
         "Ujjain": {
           "printed_lat_deg": 23.18,
@@ -931,7 +946,9 @@
           "pre_vs_in_welch_t": 0.23406514260215458,
           "pre_vs_in_welch_p": 0.8151814029511973,
           "annual_harmonic_amp_s": 6.5123653606762355,
-          "annual_harmonic_r2": 0.05380712747236116
+          "annual_harmonic_r2": 0.05380712747236116,
+          "coord_pert_0_03deg_mean_s": -6.997856732457876,
+          "coord_pert_0_03deg_seasonal_amp_s": 3.677427308824229
         }
       }
     },
@@ -939,6 +956,7 @@
       "n_outliers": 26,
       "mean_moon_dist_all_km": 384212.1090074991,
       "mean_moon_dist_outliers_km": 383020.60219332506,
+      "exploratory_multiplicity_note": "Post-hoc diagnostic tests report unadjusted p-values with effect sizes/CIs and require exploratory interpretation.",
       "nll_shift_jitter_models": {
         "tithi": {
           "n": 354,
@@ -1167,6 +1185,11 @@
           "spearman_dist_vs_abs_tost_0_10_p": 0.09707485340096933,
           "abs_slope_s_per_10k_km": 0.18128712869906252,
           "abs_slope_se": 0.29887591107230566,
+          "perigee_apogee_50k_km_effect_s": 0.9064356434953126,
+          "perigee_apogee_50k_km_ci95_s": [
+            -2.02249448734929,
+            3.835365774339915
+          ],
           "quartile_gt30s_rates": [
             0.0449438202247191,
             0.03409090909090909,
@@ -1202,6 +1225,11 @@
           "spearman_dist_vs_abs_tost_0_10_p": 0.08291792716191859,
           "abs_slope_s_per_10k_km": -0.20818374215936788,
           "abs_slope_se": 0.31916296134647965,
+          "perigee_apogee_50k_km_effect_s": -1.0409187107968394,
+          "perigee_apogee_50k_km_ci95_s": [
+            -4.1686582826592975,
+            2.086820861065619
+          ],
           "quartile_gt30s_rates": [
             0.03409090909090909,
             0.06896551724137931,
@@ -1237,6 +1265,11 @@
           "spearman_dist_vs_abs_tost_0_10_p": 0.004189772544569358,
           "abs_slope_s_per_10k_km": -0.012327057621902273,
           "abs_slope_se": 0.21838502798533183,
+          "perigee_apogee_50k_km_effect_s": -0.06163528810951137,
+          "perigee_apogee_50k_km_ci95_s": [
+            -2.2017692530607262,
+            2.0784986768417033
+          ],
           "quartile_gt30s_rates": [
             0.03977272727272727,
             0.05113636363636364,
@@ -1284,12 +1317,14 @@
     },
     "external_baselines": {
       "pyswisseph_version": 20230604,
+      "pyswisseph_ephemeris_flag": "FLG_MOSEPH_fallback_no_se1",
       "swisseph_se_sidm_lahiri": {
         "proxy_for": [
           "ext_vedicdatetime",
           "ext_drik_panchanga",
           "ext_jyotisha"
         ],
+        "ephemeris_backend": "FLG_MOSEPH_fallback_no_se1",
         "longitudes_0h_tt": {
           "ayanamsa_minus_imd_eq5_mean_arcsec": -8.58613504380925,
           "sun_1arcsec_signed_mean_arcsec": 8.820322940987726,
@@ -1299,31 +1334,32 @@
         },
         "tithi_events": {
           "n_events": 371,
-          "signed_mean_s": -1.505674550314798,
+          "signed_mean_s": -1.4396922085484405,
           "sd_s": 17.302972565863506,
-          "mae_s": 14.956310258882064,
-          "max_abs_s": 36.54778003692627,
+          "mae_s": 14.955065309037417,
+          "max_abs_s": 36.48179769515991,
           "n_exceed_30s": 17
         },
         "nakshatra_events": {
           "n_events": 361,
-          "signed_mean_s": -16.154678496132266,
-          "sd_s": 17.882378224512106,
-          "mae_s": 19.4407212643412,
-          "max_abs_s": 54.10499721765518,
+          "signed_mean_s": -16.088696265815038,
+          "sd_s": 17.882378305716152,
+          "mae_s": 19.40582620800367,
+          "max_abs_s": 54.039014875888824,
           "n_exceed_30s": 89
         },
         "yoga_events": {
           "n_events": 388,
-          "signed_mean_s": -33.37652063784525,
+          "signed_mean_s": -33.310538296078896,
           "sd_s": 18.683073848878433,
-          "mae_s": 33.678821839161756,
-          "max_abs_s": 73.39666485786438,
+          "mae_s": 33.616370473479485,
+          "max_abs_s": 73.33068251609802,
           "n_exceed_30s": 215
         }
       },
-      "swisseph_eq5_aligned_de431": {
-        "description": "Fair convention-aligned SwissEph DE431 using identical Eq.(5) variable ayanamsa and EOP \u0394T",
+      "swisseph_eq5_aligned": {
+        "description": "Fair convention-aligned SwissEph (FLG_MOSEPH_fallback_no_se1) using identical Eq.(5) variable ayanamsa and EOP \u0394T",
+        "ephemeris_backend": "FLG_MOSEPH_fallback_no_se1",
         "longitudes_0h_tt": {
           "ayanamsa_minus_imd_eq5_mean_arcsec": 0.0,
           "sun_1arcsec_signed_mean_arcsec": 0.23418789717521726,
@@ -1333,27 +1369,27 @@
         },
         "tithi_events": {
           "n_events": 371,
-          "signed_mean_s": -1.505674550314798,
+          "signed_mean_s": -1.4396922085484405,
           "sd_s": 17.302972565863506,
-          "mae_s": 14.956310258882064,
-          "max_abs_s": 36.54778003692627,
+          "mae_s": 14.955065309037417,
+          "max_abs_s": 36.48179769515991,
           "n_exceed_30s": 17
         },
         "nakshatra_events": {
           "n_events": 361,
-          "signed_mean_s": -0.5138694166806926,
-          "sd_s": 17.749731237305408,
-          "mae_s": 15.107871051310171,
-          "max_abs_s": 35.61537712812424,
-          "n_exceed_30s": 19
+          "signed_mean_s": -0.44788718636346325,
+          "sd_s": 17.749731318172532,
+          "mae_s": 15.107532134511795,
+          "max_abs_s": 35.54939478635788,
+          "n_exceed_30s": 20
         },
         "yoga_events": {
           "n_events": 388,
-          "signed_mean_s": -4.282718009709083,
-          "sd_s": 17.48058062604225,
-          "mae_s": 15.321841478808638,
-          "max_abs_s": 34.47142839431763,
-          "n_exceed_30s": 28
+          "signed_mean_s": -4.216735771636373,
+          "sd_s": 17.480580598701255,
+          "mae_s": 15.3126582656939,
+          "max_abs_s": 34.40544605255127,
+          "n_exceed_30s": 27
         }
       },
       "swisseph_se_sidm_true_citra": {
@@ -2055,22 +2091,23 @@
     },
     "ast_mutation_summary": {
       "total_mutants": 294,
-      "killed_count": 261,
-      "survived_count": 33,
+      "killed_count": 262,
+      "survived_count": 32,
       "equivalent_or_dead_count": 21,
-      "raw_mutation_score": 0.8877551020408163,
-      "adjusted_non_equivalent_score": 0.9094076655052264,
+      "raw_mutation_score": 0.891156462585034,
+      "adjusted_non_equivalent_score": 0.9128919860627178,
       "survivor_triage_counts": {
         "equivalent_or_boundary_tie": 7,
         "unexercised_branch_or_defensive_guard": 14,
-        "test_or_oracle_gap": 12
+        "test_or_oracle_gap": 11
       },
       "killed_by_counts": {
         "unit_pytest": 247,
         "civil_adhika": 6,
         "golden_lon_sun": 4,
         "civil_purnimanta": 3,
-        "runtime_error": 1
+        "runtime_error": 1,
+        "timeout": 1
       },
       "executed_test_suite": [
         "pytest:tests/unit",
@@ -2093,8 +2130,8 @@
         },
         "src/beyond_panchanga/events/solver.py": {
           "total": 93,
-          "killed": 75,
-          "score": 0.8064516129032258
+          "killed": 76,
+          "score": 0.8172043010752689
         },
         "src/beyond_panchanga/astronomy/siddhanta.py": {
           "total": 63,
@@ -6130,11 +6167,11 @@
         "quantized_hash_reproduced": 1,
         "canonical_output_sha256": "ede234c39161a208b94ec1f0943d79d95b5bce58edc8c288c718612a3b61dcc9",
         "quantized_output_sha256": "7046367b974c64865c91ace09fa547fd6defa76bfa7129dacc4e616ee7399c1f",
-        "median_day_ms": 9.403700000802928,
-        "p95_day_ms": 12.042290001409128,
-        "events_per_sec": 103.8545261182275,
-        "peak_memory_mb": 162.5,
-        "traced_py_heap_mb": 0.562103271484375
+        "median_day_ms": 34.80160000253818,
+        "p95_day_ms": 43.77081000347971,
+        "events_per_sec": 28.94884779587255,
+        "peak_memory_mb": 162.61328125,
+        "traced_py_heap_mb": 0.5609588623046875
       },
       {
         "engine_id": "skyfield_de440s",
@@ -6147,11 +6184,11 @@
         "quantized_hash_reproduced": 1,
         "canonical_output_sha256": "b1a305a18db65be8d8948c071b6507aa165ae717f151b58e381e16010fc18699",
         "quantized_output_sha256": "b7e697b1d4911c9c203fb3c5c9702d3cb22f39d1c0f7e3f73f3aa351da02272a",
-        "median_day_ms": 389.9050999998508,
-        "p95_day_ms": 1306.495984999765,
-        "events_per_sec": 1.9917207454950443,
-        "peak_memory_mb": 170.66015625,
-        "traced_py_heap_mb": 1.495039939880371
+        "median_day_ms": 1496.113500001229,
+        "p95_day_ms": 1667.7516550018481,
+        "events_per_sec": 0.6758362750761752,
+        "peak_memory_mb": 170.95703125,
+        "traced_py_heap_mb": 1.4963312149047852
       },
       {
         "engine_id": "astronomy_engine_vsop",
@@ -6164,11 +6201,11 @@
         "quantized_hash_reproduced": 1,
         "canonical_output_sha256": "2d869ab12d545c744f97983ea1e7c5cc8e6b8a1acb38ea854f3ee85ad2b15910",
         "quantized_output_sha256": "0f5492c3c5a73e0b7c1abb059da7985baaa91b76cafaa795fac1a6bea51665af",
-        "median_day_ms": 77.94214999921678,
-        "p95_day_ms": 410.03904500012135,
-        "events_per_sec": 9.276233334744727,
-        "peak_memory_mb": 165.0,
-        "traced_py_heap_mb": 1.148005485534668
+        "median_day_ms": 71.72640000135289,
+        "p95_day_ms": 93.04431000018666,
+        "events_per_sec": 13.578869007689915,
+        "peak_memory_mb": 165.265625,
+        "traced_py_heap_mb": 1.1475744247436523
       }
     ],
     "cross_os_wsl_linux_comparison": {

@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run N=1 WSL2 Fedora Linux (Python 3.13; macOS unbenchmarked) strict/quantized SHA-256 repeatability (k = distinct hashes), median per-day civil-assignment latency (120 civil days across Central+Delhi inside pre-initialized subprocesses), throughput, and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).}
+\caption{Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run N=1 WSL2 Fedora Linux (Python 3.13; macOS unbenchmarked) strict/quantized SHA-256 repeatability (k = distinct hashes), relative engine ordering (absolute ms/day varies 3.5--4x on identical code under host CPU power scaling), and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).}
 \label{tab:e7_perf}
 \scriptsize
 \resizebox{\textwidth}{!}{
@@ -8,11 +8,11 @@
 \toprule
 Engine & OS (N, Py) & Med ms/d & Days/s & RSS MB & Strict SHA-256 (k) & Quant SHA-256 (k) \\
 \midrule
-Siddhanta Exact & Win32 (10, 3.12) & 9.40 & 103.85 & 162.5 & ede234c391 (1) & 7046367b97 (1) \\
+Siddhanta Exact & Win32 (10, 3.12) & 34.80 & 28.95 & 162.6 & ede234c391 (1) & 7046367b97 (1) \\
 Siddhanta Exact & WSL2 Linux (1, 3.13) & 14.42 & 68.23 & 197.5 & 8e0eaf0ad1 (1) & 7046367b97 (1) \\
-Skyfield DE440s & Win32 (10, 3.12) & 389.91 & 1.99 & 170.7 & b1a305a18d (1) & b7e697b1d4 (1) \\
+Skyfield DE440s & Win32 (10, 3.12) & 1496.11 & 0.68 & 171.0 & b1a305a18d (1) & b7e697b1d4 (1) \\
 Skyfield DE440s & WSL2 Linux (1, 3.13) & 628.15 & 1.58 & 192.6 & a16e87fb9b (1) & b7e697b1d4 (1) \\
-AstroEngine VSOP & Win32 (10, 3.12) & 77.94 & 9.28 & 165.0 & 2d869ab12d (1) & 0f5492c3c5 (1) \\
+AstroEngine VSOP & Win32 (10, 3.12) & 71.73 & 13.58 & 165.3 & 2d869ab12d (1) & 0f5492c3c5 (1) \\
 AstroEngine VSOP & WSL2 Linux (1, 3.13) & 111.22 & 8.90 & 186.3 & 99609b4b48 (1) & 0f5492c3c5 (1) \\
 \bottomrule
 \end{tabular}

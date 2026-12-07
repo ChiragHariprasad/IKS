@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E2-DIFFERENTIAL",
-  "created_at_utc": "2026-12-07T09:26:49.210915+00:00",
+  "created_at_utc": "2026-12-07T19:10:04.968867+00:00",
   "experiment_id": "E2_differential",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "20872572a113c72cbcdfaf79c38bc5f1bf27665a",
+  "code_git_commit": "ebf4427393016c8f9f4b7a2ce7e8cff9d65d3859",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -189,7 +189,7 @@
   "status": "completed",
   "canonical_output_sha256": "98a2f05ba56149772b6c91a330a051e661dca7d1771cb372dfb1a2247800c914",
   "content_addressed_id": "bdace8d17e842f27504d710e",
-  "ledger_chain_hash": "fa36d8667625dc2ad64d5b95b6ac5c3772e15f2d36c14889abeb15ed3cfaef1e",
+  "ledger_chain_hash": "4cd70da7950f9a0edbd89e60aafe76d21eb4f8588ac1eb407127e8da6a72ed4d",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/events.parquet",
@@ -206,5 +206,5 @@
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "772157b5225505f32884cd6731f03ed9517fea044d35b8bc7db8488be2186ae1"
+  "manifest_sha256": "2dc984c7a5faccb5d75800c379230ca2d480065b458cd02535a767b9e74ce984"
 }

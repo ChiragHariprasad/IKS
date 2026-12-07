@@ -4,10 +4,12 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from beyond_panchanga.astronomy import get_engine
 from beyond_panchanga.attribution import run_exact_bundle_shapley, score_attribution_outcomes
+from beyond_panchanga.benchmark.diagnostics import _fit_uniform_normal_nll
 from beyond_panchanga.benchmark.repro_runner import quantize_value
 from beyond_panchanga.profiles import ProfileRegistry
 from beyond_panchanga.time import gregorian_to_jd, load_benchmark_locations
@@ -86,3 +88,15 @@ def test_quantize_value_preserves_structure():
     assert q["jd_ut"] == round(rec["jd_ut"], 9)
     assert q["angle"] == round(rec["angle"], 8)
     assert q["nested"][0]["sunrise_jd_ut"] == round(rec["nested"][0]["sunrise_jd_ut"], 9)
+
+
+def test_uniform_normal_nll_bootstrap_and_binomial_tail():
+    rng = np.random.default_rng(42)
+    synth = rng.uniform(-30.0, 30.0, size=360) - 3.5 + rng.normal(0.0, 2.5, size=360)
+    res = _fit_uniform_normal_nll(synth, half_width=30.0, n_bootstrap=200)
+    assert res["shift_s"] < -2.0
+    assert 0.0 <= res["p_shift_boot"] <= 1.0
+    assert res["p_shift_boot"] < 0.05
+    assert res["neg_exceed_half_width"] > res["pos_exceed_half_width"]
+    assert res["binomial_tail_p"] < 0.05
+    assert set(res["half_width_sensitivity"].keys()) == {"H_29.5", "H_30.0", "H_30.5"}

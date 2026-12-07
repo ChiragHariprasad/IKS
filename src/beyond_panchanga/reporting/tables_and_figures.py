@@ -385,7 +385,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     sw = e5["strata_wilsons"]
     stress = e5["high_latitude_stress_test"]
     t9_rows = [
-        {"Quantity": f"Tithi ±60s Sub-min (m<=0.017°, n={sw['sub_minute_0_017deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['sub_minute_0_017deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['sub_minute_0_017deg_60s']['wilson_ci95'][0]:.2f}, {sw['sub_minute_0_017deg_60s']['wilson_ci95'][1]:.2f}] frac"},
+        {"Quantity": f"Tithi ±60s Near-Cusp (m<=0.017°, <=2m, n={sw['near_cusp_2min_0_017deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['near_cusp_2min_0_017deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['near_cusp_2min_0_017deg_60s']['wilson_ci95'][0]:.2f}, {sw['near_cusp_2min_0_017deg_60s']['wilson_ci95'][1]:.2f}] frac"},
         {"Quantity": f"Tithi ±60s Proximal (m<=0.15°, n={sw['proximal_0_15deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['proximal_0_15deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['proximal_0_15deg_60s']['wilson_ci95'][0]:.2f}, {sw['proximal_0_15deg_60s']['wilson_ci95'][1]:.2f}] frac"},
         {"Quantity": f"Tithi ±60s Distant (m>=1.0°, n={sw['distant_1_0deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['distant_1_0deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['distant_1_0deg_60s']['wilson_ci95'][0]:.2f}, {sw['distant_1_0deg_60s']['wilson_ci95'][1]:.2f}] frac"},
     ]
@@ -485,7 +485,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         pd.DataFrame(t12_rows),
         tables_dir,
         "table12_reproducibility_e7",
-        "Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run WSL2 Fedora Linux (Python 3.13) strict/quantized SHA-256 repeatability (k = distinct hashes), median per-day civil-assignment latency (120 civil days across Central+Delhi inside pre-initialized subprocesses), throughput, and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).",
+        "Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run N=1 WSL2 Fedora Linux (Python 3.13; macOS unbenchmarked) strict/quantized SHA-256 repeatability (k = distinct hashes), median per-day civil-assignment latency (120 civil days across Central+Delhi inside pre-initialized subprocesses), throughput, and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).",
         "tab:e7_perf",
     )
 

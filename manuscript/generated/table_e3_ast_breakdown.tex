@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Per-Module AST Mutation Breakdown Across Pre-Hardening ($60$\,s Timeout), Survivor-Guided Hardening, and Untouched Held-Out Modules.}
+\label{tab:ast_breakdown}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrl}
+\toprule
+Module / Cohort & Split & Mutants & Pre-Hardening (60 s) & Post-Hardening / Frozen Suite & Notes \\
+\midrule
+\texttt{calendar/assignment.py} & Hardened & 61 & 29 (47.5\%) & 58 (95.1\%) & Survivor-guided unit hardening \\
+\texttt{coordinates/sidereal.py} & Hardened & 77 & 29 (37.7\%) & 77 (100.0\%) & Survivor-guided unit hardening \\
+\texttt{events/solver.py} & Hardened & 93 & 39 (41.9\%) & 76 (81.7\%) & Survivor-guided unit hardening \\
+\texttt{astronomy/siddhanta.py} & Hardened & 63 & 25 (39.7\%) & 51 (81.0\%) & 20 s timeout inflated prior 100\% count \\
+Hardened Total (4 modules) & Hardened & 294 & 122 (41.5\%) & 262 (89.1\%) & Adj.\ non-equiv.: 91.3\% \\
+\texttt{time/scales.py} & Held-Out & 38 & --- & 24 (63.2\%) & Untouched zero-shot module \\
+\texttt{attribution/graph.py} & Held-Out & 88 & --- & 31 (35.2\%) & Untouched zero-shot module \\
+Held-Out Total (Unseen) & Held-Out & 126 & --- & 55 (43.7\%) & No survivor-guided tests added \\
+\bottomrule
+\end{tabular}
+}
+\\[2pt]\raggedright\scriptsize All runs use identical $60$\,s subprocess limits; prior commit \texttt{8043ccb6} used $20$\,s limits that caused parallel test runs on late \texttt{solver.py}/\texttt{siddhanta.py} mutants to time out cleanly (spuriously inflating pre-hardening kills to 175/294, incl.\ 63/63 in \texttt{siddhanta.py}).
+\end{table*}

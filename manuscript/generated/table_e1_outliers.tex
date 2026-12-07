@@ -1,19 +1,19 @@
 \begin{table*}[t]
 \centering
-\caption{Model-Free Binomial Tails, Parametric-Bootstrap Uniform+$\mathcal{N}(b,\sigma_j^2)$ NLL ($B=2{,}000$), Shared-$\Delta T$ LRT, and Perigee Equivalence (TOST $|r|<0.10$).}
+\caption{Exploratory Residual Diagnostics: Model-Free Binomial Tails, Parametric-Bootstrap NLL ($B=2{,}000$), Unadjusted Shared-Shift Contrast, and Perigee Distance Slopes.}
 \label{tab:e1_outliers}
 \scriptsize
 \resizebox{\textwidth}{!}{
 \begin{tabular}{lrrr}
 \toprule
-Cohort & Neg / Pos $>30$ s (Binom.\ $p$) & NLL Shift $b$ / $\sigma_j$ (Bootstrap $p$) & Perigee $|\Delta t|$ vs.\ $d_{\text{Moon}}$ [95\% CI] / Shared-Shift Test \\
+Cohort & Neg / Pos $>30$ s (Binom.\ $p$) & NLL Shift $b$ / $\sigma_j$ (Bootstrap $p$) & Perigee Linear Effect / Explor.\ Contrast \\
 \midrule
-Tithi ($n=354$) & 12 / 0 ($p=0.0005$) & -1.73 s / 2.25 s ($p_\text{boot}=0.0020$) & $r=+0.031$, $p_\text{TOST}=0.097$ \\
-Nak\d{s}atra ($n=350$) & 13 / 1 ($p=0.0018$) & -1.35 s / 2.35 s ($p_\text{boot}=0.0055$) & $r=-0.026$, $p_\text{TOST}=0.083$ \\
-Yoga ($n=362$) & 22 / 3 ($p=0.0002$) & -3.04 s / 2.65 s ($p_\text{boot}=0.0005$) & Common $b_{T,N,Y}$ rej.: $p=0.0308$ \\
-Combined T+N ($n=704$) & 26 (25 neg.) & $b_{T,N}=-1.53$ s (LR $p=0.56$) & $r=+0.001$ $[-0.07,+0.07]$, $p_\text{TOST}=0.0042$ \\
+Tithi ($n=354$) & 12 / 0 ($p=0.0005$) & -1.73 s / 2.25 s ($p_\text{boot}=0.0020$) & Slope $+0.18\pm0.30$\,s/$10^4$\,km ($p_\text{TOST}=0.097$ n.s.) \\
+Nak\d{s}atra ($n=350$) & 13 / 1 ($p=0.0018$) & -1.35 s / 2.35 s ($p_\text{boot}=0.0055$) & Slope $-0.21\pm0.32$\,s/$10^4$\,km ($p_\text{TOST}=0.083$ n.s.) \\
+Yoga ($n=362$) & 22 / 3 ($p=0.0002$) & -3.04 s / 2.65 s ($p_\text{boot}=0.0005$) & Common $b_{T,N,Y}$ unadj.\ LR $p=0.0308$ (expl.) \\
+Combined T+N ($n=704$) & 26 (25 neg.) & $b_{T,N}=-1.53$ s (LR $p=0.56$) & $50\text{k km}$ effect $-0.06$\,s $[-2.20,+2.08]$ ($r=+0.001$) \\
 \bottomrule
 \end{tabular}
 }
-\\[2pt]\raggedright\scriptsize\textbf{All 14 Nak\d{s}atra $>30$ s dates:} 2026-05-01, 2026-05-23, 2026-07-16, 2026-09-12, 2026-10-05, 2026-11-10, 2026-11-28, 2026-12-08, 2026-12-14, 2027-01-19, 2027-01-25, 2027-02-09, 2027-02-23, 2027-03-15. \textbf{Combined $|\Delta t|$ slope:} $-0.01 \pm 0.22$\,s/$10^4$\,km. \textbf{HTML string omissions:} \texttt{2026-04-17}: \texttt{(Chaitra Krishna)avasya h. 17-22}; \texttt{2026-05-16}: \texttt{(Vaisakha Krishna)avasya h. 25-31}.
+\\[2pt]\raggedright\scriptsize\textbf{All 14 Nak\d{s}atra $>30$ s dates:} 2026-05-01, 2026-05-23, 2026-07-16, 2026-09-12, 2026-10-05, 2026-11-10, 2026-11-28, 2026-12-08, 2026-12-14, 2027-01-19, 2027-01-25, 2027-02-09, 2027-02-23, 2027-03-15. \textbf{Note:} Post-hoc diagnostic $p$-values are exploratory and unadjusted for multiplicity; individually, Tithi and Nak\d{s}atra do not reject $|r|\ge 0.10$ under TOST ($p>0.05$), whereas pooled OLS limits the full $50{,}000$\,km lunar distance swing to $[-2.2, +2.1]$\,s. \textbf{HTML string omissions:} \texttt{2026-04-17}: \texttt{(Chaitra Krishna)avasya h. 17-22}; \texttt{2026-05-16}: \texttt{(Vaisakha Krishna)avasya h. 25-31}.
 \end{table*}

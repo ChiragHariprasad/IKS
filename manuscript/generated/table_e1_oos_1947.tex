@@ -8,17 +8,17 @@
 \toprule
 Out-of-Sample Target (IMD Archive) & $N$ & Mean Bias & SD & MAE / SMRS Annual Amp. \\
 \midrule
-Nirlon 0.0001'' Moon (Saka 1947 pre-anchor, 14t / IAU2000A) & 83 & +0.0197 / +0.0007'' & 0.0198 / 0.0147'' & 0.0225 / 0.0119'' \\
-Nirlon 0.0001'' Sun (Saka 1947 pre-anchor, 14t / IAU2000A) & 83 & +0.2339 / +0.2149'' & 0.0107 / 0.0053'' & 0.2339 / 0.2149'' \\
-Nirlon 0.0001'' Moon (Saka 1948 in-window, 14t / IAU2000A) & 296 & +0.0023 / -0.0048'' & 0.0199 / 0.0157'' & 0.0159 / 0.0132'' \\
-Nirlon 0.0001'' Sun (Saka 1948 in-window, 14t / IAU2000A) & 296 & +0.2409 / +0.2338'' & 0.0162 / 0.0110'' & 0.2409 / 0.2338'' \\
-SMRS 50' Sunrise (Chennai, Saka 1947 / 1948) & 97 / 303 & +10.67 / -0.48 s & 16.67 / 20.47 s & $A_\text{seas}=12.1$\,s \\
-SMRS 50' Sunrise (Delhi, Saka 1947 / 1948) & 97 / 303 & +1.87 / -3.79 s & 20.12 / 20.72 s & $A_\text{seas}=7.7$\,s \\
-SMRS 50' Sunrise (Kolkata, Saka 1947 / 1948) & 97 / 303 & +6.93 / -5.45 s & 19.31 / 19.84 s & $A_\text{seas}=6.7$\,s \\
-SMRS 50' Sunrise (Mumbai, Saka 1947 / 1948) & 97 / 303 & -7.33 / +6.99 s & 18.33 / 19.31 s & $A_\text{seas}=9.6$\,s \\
-SMRS 50' Sunrise (Ujjain, Saka 1947 / 1948) & 97 / 303 & -0.19 / -0.69 s & 17.17 / 20.81 s & $A_\text{seas}=6.5$\,s \\
+Nirlon 0.0001'' Moon (Saka 1947 pre-anchor, Can.\ 14t / IAU2000A) & 83 & +0.0197 / +0.0007'' & 0.0198 / 0.0147'' & 0.0225 / 0.0119'' \\
+Nirlon 0.0001'' Sun (Saka 1947 pre-anchor, Can.\ 14t / IAU2000A) & 83 & +0.2339 / +0.2149'' & 0.0107 / 0.0053'' & 0.2339 / 0.2149'' \\
+Nirlon 0.0001'' Moon (Saka 1948 in-window, Can.\ 14t / IAU2000A) & 296 & +0.0023 / -0.0048'' & 0.0199 / 0.0157'' & 0.0159 / 0.0132'' \\
+Nirlon 0.0001'' Sun (Saka 1948 in-window, Can.\ 14t / IAU2000A) & 296 & +0.2409 / +0.2338'' & 0.0162 / 0.0110'' & 0.2409 / 0.2338'' \\
+SMRS 50' Sunrise (Chennai, Saka 1947 / 1948) & 97 / 303 & +10.67 / -0.48 s & 16.67 / 20.47 s & Obs.\ 12.1 s (\texttt{+0.03}\textdegree{} sim.: 3.2 s) \\
+SMRS 50' Sunrise (Delhi, Saka 1947 / 1948) & 97 / 303 & +1.87 / -3.79 s & 20.12 / 20.72 s & Obs.\ 7.7 s (\texttt{+0.03}\textdegree{} sim.: 4.1 s) \\
+SMRS 50' Sunrise (Kolkata, Saka 1947 / 1948) & 97 / 303 & +6.93 / -5.45 s & 19.31 / 19.84 s & Obs.\ 6.7 s (\texttt{+0.03}\textdegree{} sim.: 3.6 s) \\
+SMRS 50' Sunrise (Mumbai, Saka 1947 / 1948) & 97 / 303 & -7.33 / +6.99 s & 18.33 / 19.31 s & Obs.\ 9.6 s (\texttt{+0.03}\textdegree{} sim.: 3.5 s) \\
+SMRS 50' Sunrise (Ujjain, Saka 1947 / 1948) & 97 / 303 & -0.19 / -0.69 s & 17.17 / 20.81 s & Obs.\ 6.5 s (\texttt{+0.03}\textdegree{} sim.: 3.7 s) \\
 \bottomrule
 \end{tabular}
 }
-\\[2pt]\raggedright\scriptsize\textit{Nirlon} denotes IMD's official $0.0001''$ \texttt{00:00~TT} nirayana longitude bulletin (69 late Saka 1948 days unpublished in rolling archive). Upgrading Eq.~(5) nutation to full IAU~2000A shrinks the inter-year lunar shift from $-0.0174''$ to $-0.0055''$. SMRS denotes IMD Sunrise/Sunset/Moonrise/Moonset tables; winter vs.\ spring--autumn SMRS sign reversals track annual harmonics ($6.5$--$12.1$\,s; Welch $p<10^{-6}$ in Chennai, Kolkata, Mumbai).
+\\[2pt]\raggedright\scriptsize Canonical profile uses Eq.~(5) with closed-form 14-term IAU~1980 nutation; IAU~2000A lowers inter-year Moon step ($-0.0174''\to -0.0055''$) while shifting inter-year Sun difference from $+0.0070''$ to $+0.0189''$. For SMRS, re-simulating $+0.03^\circ$ coordinate shifts yields only $3.2$--$4.1$\,s seasonal amplitude, leaving the $6.5$--$12.1$\,s station harmonics unresolved inside IMD's SMRS table generator.
 \end{table*}

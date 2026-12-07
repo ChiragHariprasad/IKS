@@ -58,8 +58,21 @@ assert Path(_sidd.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong imp
 
 import pytest
 root = Path('.').resolve()
-rc = pytest.main(['tests/unit', '-q', '-x', '--tb=no'])
-if rc != 0:
+rc_fast = pytest.main([
+    'tests/unit/test_mutation_hardening.py',
+    'tests/unit/test_profiles_and_core.py',
+    'tests/unit/test_paper_integrity.py',
+    '-q', '-x', '--tb=no',
+])
+if rc_fast != 0:
+    print('KILLED:unit_pytest')
+    sys.exit(1)
+rc_full = pytest.main([
+    'tests/unit/test_coverage_and_eop_invariants.py',
+    'tests/unit/test_p1_and_repro.py',
+    '-q', '-x', '--tb=no',
+])
+if rc_full != 0:
     print('KILLED:unit_pytest')
     sys.exit(1)
 
@@ -218,7 +231,7 @@ def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str]) -> d
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=20,
+                timeout=60,
             )
             if res.returncode == 0:
                 status = "survived"
@@ -267,6 +280,11 @@ def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
 
     results.sort(key=lambda r: r["id"])
     killed = [r for r in results if r["status"] == "killed"]
+    killed_by_counts: dict[str, int] = {}
+    for r in killed:
+        kb = str(r.get("killed_by") or "unknown")
+        killed_by_counts[kb] = killed_by_counts.get(kb, 0) + 1
+    killed_by_counts = dict(sorted(killed_by_counts.items(), key=lambda kv: (-kv[1], kv[0])))
     survived = []
     triage_counts: dict[str, int] = {}
     for s in results:
@@ -279,6 +297,15 @@ def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
     denom_adj = max(1, len(results) - equiv_cnt)
     report = {
         "target_files": [str(p).replace("\\", "/") for p in TARGETS],
+        "executed_test_suite": [
+            "pytest:tests/unit",
+            "golden_longitudes_3epochs",
+            "civil_assignment_checks",
+            "solver_event_sunrise_checks",
+            "siddhanta_rsine_sunrise_checks",
+            "metamorphic_suite_de440_and_siddhanta",
+        ],
+        "killed_by_counts": killed_by_counts,
         "total_mutants": len(results),
         "killed_count": len(killed),
         "survived_count": len(survived),

@@ -82,6 +82,10 @@ def build_all() -> dict[str, str]:
     guard_only = int(triage.get("unexercised_branch_or_defensive_guard", 0))
     test_gaps = int(triage.get("test_or_oracle_gap", 0)) + int(triage.get("oracle_precision_or_test_gap", 0))
     ast_by_file = ast_rep.get("by_file", {})
+    ast_pre = ast_rep.get("pre_hardening_baseline_timeout60", {})
+    ast_pre_by_file = ast_pre.get("by_file", {})
+    ast_ho = ast_rep.get("held_out_unseen_modules", {})
+    ast_ho_by_file = ast_ho.get("by_file", {})
 
     yd = e1["yoga_diagnostics"]
     y_sp = yd["imd_1arcsec_spline_vs_printed_yoga"]
@@ -109,7 +113,7 @@ def build_all() -> dict[str, str]:
     oos48_s = oos.get("in_sample_saka1948_sun", {})
     ext = e1.get("external_baselines", {})
     sw_lah = ext.get("swisseph_se_sidm_lahiri", {})
-    sw_al = ext.get("swisseph_eq5_aligned_de431", {})
+    sw_al = ext.get("swisseph_eq5_aligned", ext.get("swisseph_eq5_aligned_de431", {}))
     sw_tc = ext.get("swisseph_se_sidm_true_citra", {})
     ae_ext = ext.get("astronomy_engine_aligned_vsop_ile54", {})
     sj_act = ext.get("surendrajat_panchang_actual", {})
@@ -257,6 +261,17 @@ def build_all() -> dict[str, str]:
         _macro("NumAstSolverScorePct", _fmt_pct(ast_by_file.get("src/beyond_panchanga/events/solver.py", {}).get("score", 0.0), 1)),
         _macro("NumAstAssignScorePct", _fmt_pct(ast_by_file.get("src/beyond_panchanga/calendar/assignment.py", {}).get("score", 0.0), 1)),
         _macro("NumAstSiderealScorePct", _fmt_pct(ast_by_file.get("src/beyond_panchanga/coordinates/sidereal.py", {}).get("score", 0.0), 1)),
+        _macro("NumAstPreKilled", str(ast_pre.get("killed_count", 0))),
+        _macro("NumAstPreScorePct", _fmt_pct(ast_pre.get("raw_mutation_score", 0.0), 1)),
+        _macro("NumAstPreAssignScorePct", _fmt_pct(ast_pre_by_file.get("src/beyond_panchanga/calendar/assignment.py", {}).get("score", 0.0), 1)),
+        _macro("NumAstPreSiderealScorePct", _fmt_pct(ast_pre_by_file.get("src/beyond_panchanga/coordinates/sidereal.py", {}).get("score", 0.0), 1)),
+        _macro("NumAstPreSolverScorePct", _fmt_pct(ast_pre_by_file.get("src/beyond_panchanga/events/solver.py", {}).get("score", 0.0), 1)),
+        _macro("NumAstPreSidScorePct", _fmt_pct(ast_pre_by_file.get("src/beyond_panchanga/astronomy/siddhanta.py", {}).get("score", 0.0), 1)),
+        _macro("NumAstHoTotalMutants", str(ast_ho.get("total_mutants", 0))),
+        _macro("NumAstHoKilled", str(ast_ho.get("killed_count", 0))),
+        _macro("NumAstHoScorePct", _fmt_pct(ast_ho.get("raw_mutation_score", 0.0), 1)),
+        _macro("NumAstHoScalesPct", _fmt_pct(ast_ho_by_file.get("src/beyond_panchanga/time/scales.py", {}).get("score", 0.0), 1)),
+        _macro("NumAstHoGraphPct", _fmt_pct(ast_ho_by_file.get("src/beyond_panchanga/attribution/graph.py", {}).get("score", 0.0), 1)),
         # Quantization NLL shift/jitter (bootstrap + binomial + H-sensitivity), shared timescale, perigee TOST/CI, Saka 1947 OOS, External Baselines
         _macro("NumNllTithiShiftS", f"{nll.get('tithi', {}).get('shift_s', 0.0):+.2f}"),
         _macro("NumNllTithiJitterS", _fmt_float(nll.get('tithi', {}).get('jitter_sd_s', 0.0), 2)),
@@ -297,6 +312,9 @@ def build_all() -> dict[str, str]:
         _macro("NumPerigeeCombSignedTostP", f"{psp.get('combined', {}).get('spearman_dist_vs_signed_tost_0_10_p', 1.0):.4f}"),
         _macro("NumPerigeeCombSlopeS", f"{psp.get('combined', {}).get('abs_slope_s_per_10k_km', 0.0):+.2f}"),
         _macro("NumPerigeeCombSlopeSeS", _fmt_float(psp.get("combined", {}).get("abs_slope_se", 0.0), 2)),
+        _macro("NumPerigeeSpanS", f"{psp.get('combined', {}).get('perigee_apogee_50k_km_effect_s', 0.0):+.2f}"),
+        _macro("NumPerigeeSpanCiLoS", f"{psp.get('combined', {}).get('perigee_apogee_50k_km_ci95_s', [0.0, 0.0])[0]:+.2f}"),
+        _macro("NumPerigeeSpanCiHiS", f"{psp.get('combined', {}).get('perigee_apogee_50k_km_ci95_s', [0.0, 0.0])[1]:+.2f}"),
         _macro("NumPerigeeNakAbsP", f"{psp.get('nakshatra', {}).get('spearman_dist_vs_abs_p', 1.0):.3f}"),
         _macro("NumPerigeeTithiAbsP", f"{psp.get('tithi', {}).get('spearman_dist_vs_abs_p', 1.0):.3f}"),
         _macro("NumSrDhFiveMeanS", f"{sh_c.get('dh_plus_5_5h_ist_as_ut_sr', {}).get('mean_s', 0.0):+.2f}"),
@@ -332,6 +350,9 @@ def build_all() -> dict[str, str]:
         _macro("NumSmrsInMumbaiMeanS", f"{smrs_oos.get('Mumbai', {}).get('in_mean_s', 0.0):+.2f}"),
         _macro("NumSmrsChennaiAmpS", _fmt_float(smrs_oos.get("Chennai", {}).get("annual_harmonic_amp_s", 0.0), 1)),
         _macro("NumSmrsMumbaiAmpS", _fmt_float(smrs_oos.get("Mumbai", {}).get("annual_harmonic_amp_s", 0.0), 1)),
+        _macro("NumSmrsCoordMaxAmpS", _fmt_float(max([float(v.get("coord_pert_0_03deg_seasonal_amp_s", 0.0)) for v in smrs_oos.values()] + [0.0]), 1)),
+        _macro("NumYogaAltShiftOneAsMeanS", f"{y_alt.get('eq5_plus_1_10arcsec', {}).get('mean_s', 0.0):+.2f}"),
+        _macro("NumYogaAltShiftOneAsGtThirty", str(y_alt.get("eq5_plus_1_10arcsec", {}).get("n_exceed_30s", 0))),
         _macro("NumSwLahAyaOffsetAs", f"{sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}"),
         _macro("NumSwLahSunMaeAs", _fmt_float(sw_lah.get("longitudes_0h_tt", {}).get("sun_1arcsec_mae_arcsec", 0.0), 2)),
         _macro("NumSwLahMoonMaeAs", _fmt_float(sw_lah.get("longitudes_0h_tt", {}).get("moon_1arcsec_mae_arcsec", 0.0), 2)),
@@ -512,29 +533,71 @@ def build_all() -> dict[str, str]:
     ]
     (GEN_DIR / "numbers.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")
 
-    # Supplementary Table I-A: RQ <-> Empirical Validation Criteria (structuring invariants separated explicitly)
+    # Supplementary Table I-A: RQ <-> Pre-Specified Evaluation Targets & Invariants (no post-hoc fitted cutoffs)
     t_rq = r"""\begin{table*}[t]
 \centering
-\caption{Research Questions (RQ1--RQ6) Aligned to Empirical Validation Criteria, Invariants, and Paper Sections.}
+\caption{Research Questions (RQ1--RQ6) Aligned to Reported Benchmarks, Empirical Validation Targets, and Software Invariants.}
 \label{tab:rq_matrix}
 \scriptsize
 \resizebox{\textwidth}{!}{
 \begin{tabular}{llllll}
 \toprule
-RQ & Theme & Criterion & Benchmark Partition & Quantitative Criterion (vs.\ Software Invariant) & Location \\
+RQ & Theme & Criterion & Benchmark Partition & Primary Reported Metric (vs.\ Software Invariant) & Location \\
 \midrule
-RQ1 & Source-grounded specification & VC1 & 12 YAML profiles & Primary-documented ratio $\ge 80\%$ in modern profiles (inv.: partition sum $=N$) & Sec.~III-D, Tab.~\ref{tab:profile_completeness} \\
-RQ2 & Empirical verification \& recall & VC2 & E1--E3 + 294 AST & OOS Moon MAE $<0.03''$; Hyb $F_1>\text{Ex}$, $\text{FPR}=0$, AST $\ge 80\%$/file (inv.: aligned E2 $=0\%$) & Sec.~VI-A--C, Tab.~\ref{tab:e3_fault} \\
-RQ3 & Multi-factor discrepancy attribution & VC3 & E4 (Graph+HO+Reg.) & Selective accuracy $>90\%$ on identifiable tiers with $0\%$ invalid hybrids (inv.: Shapley eff.\ $=0$) & Sec.~III-E, Sec.~VI-D, Tab.~\ref{tab:e4_attr} \\
-RQ4 & Separated uncertainty \& nonlinearity & VC4 & E5 (96 cusp + GUM/MC) & Linear vs.\ MC agrees at Indian latitudes; exposes $64.5^\circ$N skewness (inv.: linear flip check) & Sec.~III-F, Sec.~VI-E, Tab.~\ref{tab:e5_uncertainty} \\
-RQ5 & Cross-OS determinism & VC5 & E7 (Win + WSL2) & Identical quantized SHA-256 across OSes and $1$ distinct strict hash within Win32 & Sec.~VI-F, Tab.~\ref{tab:e7_perf} \\
-RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural case study: $0$ core Python edits; all 5 test suites reused cleanly & Sec.~VI-F, Tab.~\ref{tab:e6_ext} \\
+RQ1 & Source-grounded specification & VC1 & 12 YAML profiles & Primary-documented fraction \& resolved coverage (inv.: partition sum $=N$) & Sec.~III-D, Tab.~\ref{tab:profile_completeness} \\
+RQ2 & Empirical verification \& recall & VC2 & E1--E3 + 294/126 AST & IMD/Horizons/OOS parity; Hyb $F_1>\text{Ex}$ at $\text{FPR}=0$; hardened \& held-out AST scores (inv.: aligned E2 $=0\%$) & Sec.~VI-A--C, Tab.~\ref{tab:e3_fault} \\
+RQ3 & Multi-factor discrepancy attribution & VC3 & E4 (Graph+HO+Reg.) & Selective accuracy, coverage, \& zero invalid hybrids on coupled tiers (inv.: Shapley eff.\ $=0$) & Sec.~III-E, Sec.~VI-D, Tab.~\ref{tab:e4_attr} \\
+RQ4 & Separated uncertainty \& nonlinearity & VC4 & E5 (96 cusp + GUM/MC) & Linear GUM vs.\ MC comparison across Indian vs.\ $64.5^\circ$N regimes (inv.: linear flip consistency) & Sec.~III-F, Sec.~VI-E, Tab.~\ref{tab:e5_uncertainty} \\
+RQ5 & Cross-OS determinism & VC5 & E7 (Win + WSL2) & Identical quantized SHA-256 across Windows/Linux \& peak RSS telemetry & Sec.~VI-F, Tab.~\ref{tab:e7_perf} \\
+RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural demonstration: YAML-only onboarding \& test-suite reuse & Sec.~VI-F, Tab.~\ref{tab:e6_ext} \\
 \bottomrule
 \end{tabular}
 }
 \end{table*}
 """
     (GEN_DIR / "table_ia_rqs.tex").write_text(t_rq, encoding="utf-8")
+
+    # Supplementary E3 Per-Module Before/After (60s timeout) + Fresh Held-Out Unseen AST Breakdown
+    _ast_rows = []
+    for mod_path, lbl in (
+        ("src/beyond_panchanga/calendar/assignment.py", "\\texttt{calendar/assignment.py}"),
+        ("src/beyond_panchanga/coordinates/sidereal.py", "\\texttt{coordinates/sidereal.py}"),
+        ("src/beyond_panchanga/events/solver.py", "\\texttt{events/solver.py}"),
+        ("src/beyond_panchanga/astronomy/siddhanta.py", "\\texttt{astronomy/siddhanta.py}"),
+    ):
+        pb = ast_pre_by_file.get(mod_path, {})
+        pa = ast_by_file.get(mod_path, {})
+        tot = pa.get("total", pb.get("total", 0))
+        kp, ka = pb.get("killed", 0), pa.get("killed", 0)
+        note = "20 s timeout inflated prior 100\\% count" if "siddhanta" in mod_path else "Survivor-guided unit hardening"
+        _ast_rows.append(
+            f"{lbl} & Hardened & {tot} & {kp} ({pb.get('score', 0.0)*100:.1f}\\%) & {ka} ({pa.get('score', 0.0)*100:.1f}\\%) & {note} \\\\"
+        )
+    _ast_rows.append(
+        f"Hardened Total (4 modules) & Hardened & {ast_rep.get('total_mutants', 294)} & {ast_pre.get('killed_count', 0)} ({ast_pre.get('raw_mutation_score', 0.0)*100:.1f}\\%) & {ast_rep.get('killed_count', 0)} ({ast_rep.get('raw_mutation_score', 0.0)*100:.1f}\\%) & Adj.\\ non-equiv.: {ast_rep.get('adjusted_non_equivalent_score', 0.0)*100:.1f}\\% \\\\"
+    )
+    for mod_path, lbl in (
+        ("src/beyond_panchanga/time/scales.py", "\\texttt{time/scales.py}"),
+        ("src/beyond_panchanga/attribution/graph.py", "\\texttt{attribution/graph.py}"),
+    ):
+        ph = ast_ho_by_file.get(mod_path, {})
+        _ast_rows.append(
+            f"{lbl} & Held-Out & {ph.get('total', 0)} & --- & {ph.get('killed', 0)} ({ph.get('score', 0.0)*100:.1f}\\%) & Untouched zero-shot module \\\\"
+        )
+    _ast_rows.append(
+        f"Held-Out Total (Unseen) & Held-Out & {ast_ho.get('total_mutants', 126)} & --- & {ast_ho.get('killed_count', 0)} ({ast_ho.get('raw_mutation_score', 0.0)*100:.1f}\\%) & No survivor-guided tests added \\\\"
+    )
+    t_ast = (
+        "\\begin{table*}[t]\n\\centering\n"
+        "\\caption{Per-Module AST Mutation Breakdown Across Pre-Hardening ($60$\\,s Timeout), Survivor-Guided Hardening, and Untouched Held-Out Modules.}\n"
+        "\\label{tab:ast_breakdown}\n\\scriptsize\n\\resizebox{\\textwidth}{!}{\n\\begin{tabular}{llrrrrl}\n\\toprule\n"
+        "Module / Cohort & Split & Mutants & Pre-Hardening (60 s) & Post-Hardening / Frozen Suite & Notes \\\\\n\\midrule\n"
+        + "\n".join(_ast_rows)
+        + "\n\\bottomrule\n\\end{tabular}\n}\n"
+        + "\\\\[2pt]\\raggedright\\scriptsize All runs use identical $60$\\,s subprocess limits; prior commit \\texttt{8043ccb6} used $20$\\,s limits that caused parallel test runs on late \\texttt{solver.py}/\\texttt{siddhanta.py} mutants to time out cleanly (spuriously inflating pre-hardening kills to 175/294, incl.\\ 63/63 in \\texttt{siddhanta.py}).\n"
+        + "\\end{table*}\n"
+    )
+    (GEN_DIR / "table_e3_ast_breakdown.tex").write_text(t_ast, encoding="utf-8")
 
     # Supplementary E1 4-way Timestamp Hypothesis Table
     ts_rows = []
@@ -649,43 +712,40 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural cas
     out_summary_rows = [
         f"Tithi ($n={tithi_psp.get('n', 354)}$) & {t_nll.get('neg_exceed_half_width', 12)} / {t_nll.get('pos_exceed_half_width', 0)} ($p={t_nll.get('binomial_tail_p', 1.0):.4f}$) & "
         f"{t_nll.get('shift_s', 0.0):+.2f} s / {t_nll.get('jitter_sd_s', 0.0):.2f} s ($p_\\text{{boot}}={t_nll.get('p_shift_boot', 1.0):.4f}$) & "
-        f"$r={tithi_psp.get('spearman_dist_vs_abs_r', 0.0):+.3f}$, $p_\\text{{TOST}}={tithi_psp.get('spearman_dist_vs_abs_tost_0_10_p', 1.0):.3f}$ \\\\",
+        f"Slope ${tithi_psp.get('abs_slope_s_per_10k_km', 0.0):+.2f}\\pm{tithi_psp.get('abs_slope_se', 0.0):.2f}$\\,s/$10^4$\\,km ($p_\\text{{TOST}}={tithi_psp.get('spearman_dist_vs_abs_tost_0_10_p', 1.0):.3f}$ n.s.) \\\\",
         f"Nak\\d{{s}}atra ($n={nak_psp.get('n', 350)}$) & {n_nll.get('neg_exceed_half_width', 13)} / {n_nll.get('pos_exceed_half_width', 1)} ($p={n_nll.get('binomial_tail_p', 1.0):.4f}$) & "
         f"{n_nll.get('shift_s', 0.0):+.2f} s / {n_nll.get('jitter_sd_s', 0.0):.2f} s ($p_\\text{{boot}}={n_nll.get('p_shift_boot', 1.0):.4f}$) & "
-        f"$r={nak_psp.get('spearman_dist_vs_abs_r', 0.0):+.3f}$, $p_\\text{{TOST}}={nak_psp.get('spearman_dist_vs_abs_tost_0_10_p', 1.0):.3f}$ \\\\",
+        f"Slope ${nak_psp.get('abs_slope_s_per_10k_km', 0.0):+.2f}\\pm{nak_psp.get('abs_slope_se', 0.0):.2f}$\\,s/$10^4$\\,km ($p_\\text{{TOST}}={nak_psp.get('spearman_dist_vs_abs_tost_0_10_p', 1.0):.3f}$ n.s.) \\\\",
         f"Yoga ($n={y_nll.get('n', 362)}$) & {y_nll.get('neg_exceed_half_width', 22)} / {y_nll.get('pos_exceed_half_width', 3)} ($p={y_nll.get('binomial_tail_p', 1.0):.4f}$) & "
         f"{y_nll.get('shift_s', 0.0):+.2f} s / {y_nll.get('jitter_sd_s', 0.0):.2f} s ($p_\\text{{boot}}={y_nll.get('p_shift_boot', 1.0):.4f}$) & "
-        f"Common $b_{{T,N,Y}}$ rej.: $p={st_tny.get('p_chi2', 1.0):.4f}$ \\\\",
+        f"Common $b_{{T,N,Y}}$ unadj.\\ LR $p={st_tny.get('p_chi2', 1.0):.4f}$ (expl.) \\\\",
         f"Combined T+N ($n={comb_psp.get('n', 704)}$) & {len(out_rows)} ({sum(1 for r in out_rows if r['residual_s'] < 0)} neg.) & "
         f"$b_{{T,N}}={st_tn.get('shared_shift_s', 0.0):+.2f}$ s (LR $p={st_tn.get('p_chi2', 1.0):.2f}$) & "
-        f"$r={comb_psp.get('spearman_dist_vs_abs_r', 0.0):+.3f}$ $[{comb_ci[0]:+.2f},{comb_ci[1]:+.2f}]$, $p_\\text{{TOST}}={comb_psp.get('spearman_dist_vs_abs_tost_0_10_p', 1.0):.4f}$ \\\\",
+        f"$50\\text{{k km}}$ effect ${comb_psp.get('perigee_apogee_50k_km_effect_s', 0.0):+.2f}$\\,s $[{comb_psp.get('perigee_apogee_50k_km_ci95_s', [0.0,0.0])[0]:+.2f},{comb_psp.get('perigee_apogee_50k_km_ci95_s', [0.0,0.0])[1]:+.2f}]$ ($r={comb_psp.get('spearman_dist_vs_abs_r', 0.0):+.3f}$) \\\\",
     ]
     t_out = (
         "\\begin{table*}[t]\n\\centering\n"
-        "\\caption{Model-Free Binomial Tails, Parametric-Bootstrap Uniform+$\\mathcal{N}(b,\\sigma_j^2)$ NLL ($B=2{,}000$), Shared-$\\Delta T$ LRT, and Perigee Equivalence (TOST $|r|<0.10$).}\n"
+        "\\caption{Exploratory Residual Diagnostics: Model-Free Binomial Tails, Parametric-Bootstrap NLL ($B=2{,}000$), Unadjusted Shared-Shift Contrast, and Perigee Distance Slopes.}\n"
         "\\label{tab:e1_outliers}\n\\scriptsize\n\\resizebox{\\textwidth}{!}{\n\\begin{tabular}{lrrr}\n\\toprule\n"
-        "Cohort & Neg / Pos $>30$ s (Binom.\\ $p$) & NLL Shift $b$ / $\\sigma_j$ (Bootstrap $p$) & Perigee $|\\Delta t|$ vs.\\ $d_{\\text{Moon}}$ [95\\% CI] / Shared-Shift Test \\\\\n\\midrule\n"
+        "Cohort & Neg / Pos $>30$ s (Binom.\\ $p$) & NLL Shift $b$ / $\\sigma_j$ (Bootstrap $p$) & Perigee Linear Effect / Explor.\\ Contrast \\\\\n\\midrule\n"
         + "\n".join(out_summary_rows)
         + "\n\\bottomrule\n\\end{tabular}\n}\n"
         + f"\\\\[2pt]\\raggedright\\scriptsize\\textbf{{All 14 Nak\\d{{s}}atra $>30$ s dates:}} {nak_dates_str}. "
-        + f"\\textbf{{Combined $|\\Delta t|$ slope:}} ${comb_psp.get('abs_slope_s_per_10k_km', 0.0):+.2f} \\pm {comb_psp.get('abs_slope_se', 0.0):.2f}$\\,s/$10^4$\\,km. "
+        + "\\textbf{Note:} Post-hoc diagnostic $p$-values are exploratory and unadjusted for multiplicity; individually, Tithi and Nak\\d{s}atra do not reject $|r|\\ge 0.10$ under TOST ($p>0.05$), whereas pooled OLS limits the full $50{,}000$\\,km lunar distance swing to $[-2.2, +2.1]$\\,s. "
         + f"\\textbf{{HTML string omissions:}} {typo_str}.\n"
         + "\\end{table*}\n"
     )
     (GEN_DIR / "table_e1_outliers.tex").write_text(t_out, encoding="utf-8")
 
-    # Supplementary External Panchanga Baselines Table (FAIR aligned SwissEph + real surendrajat/panchang & drik-panchanga)
-    def _m(obj: dict[str, Any], k: str, f: str = "mae_s") -> str:
-        sub = obj.get(k, {})
-        return f"{sub.get(f, 0.0):.2f} s" if sub else "---"
+    # Supplementary External Panchanga Baselines Table (FAIR aligned SwissEph FLG_MOSEPH + real tools)
     ext_rows = [
         f"Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & {dl_de_sun['mae_arcsec']:.2f}'' & {dl_de_moon['mae_arcsec']:.2f}'' & {rr['tithi']['mae_s']:.2f} s ({rr['tithi']['n_exceed_30s']}) & {rr['nakshatra']['mae_s']:.2f} s ({rr['nakshatra']['n_exceed_30s']}) & {rr['yoga']['mae_s']:.2f} s ({rr['yoga']['n_exceed_30s']}) \\\\",
-        f"SwissEph (\\texttt{{SE\\_SIDM\\_LAHIRI}}, DE431) & ${sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_lah.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"SwissEph (Fair Eq.~(5)-Aligned DE431) & $0.00''$ & {sw_al.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"SwissEph (\\texttt{{SE\\_SIDM\\_TRUE\\_CITRA}}, DE431) & ${sw_tc.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_tc.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_tc.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & --- & --- & --- \\\\",
+        f"SwissEph (\\texttt{{SE\\_SIDM\\_LAHIRI}}, \\texttt{{MOSEPH}}*) & ${sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_lah.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"SwissEph (Fair Eq.~(5)-Aligned \\texttt{{MOSEPH}}*) & $0.00''$ & {sw_al.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"SwissEph (\\texttt{{SE\\_SIDM\\_TRUE\\_CITRA}}, \\texttt{{MOSEPH}}*) & ${sw_tc.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_tc.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_tc.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & --- & --- & --- \\\\",
         f"Astronomy Engine 2.1.19 (Eq.~(5)-Aligned) & $0.00''$ & {e1['vsop_0h_tt_sun_mae_arcsec']:.2f}'' & {e1['vsop_0h_tt_moon_mae_arcsec']:.2f}'' & {ae_ext.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"\\texttt{{surendrajat/panchang}} (Actual Node 22) & Mean IAU06 & --- & --- & {sj_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"\\texttt{{webresh/drik-panchanga}} (Shimmed*) & \\texttt{{SIDM\\_LAHIRI}} & --- & --- & {drik_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"\\texttt{{surendrajat/panchang}} (Default Node 22**) & Mean IAU06 & --- & --- & {sj_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"\\texttt{{webresh/drik-panchanga}} (Shimmed\\dag) & \\texttt{{SIDM\\_LAHIRI}} & --- & --- & {drik_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
     ]
     t_ext = (
         "\\begin{table*}[t]\n\\centering\n"
@@ -694,27 +754,27 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural cas
         "Backend / External Tool & $\\Delta A$ vs.\\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\\\\n\\midrule\n"
         + "\n".join(ext_rows)
         + "\n\\bottomrule\n\\end{tabular}\n}\n"
-        + "\\\\[2pt]\\raggedright\\scriptsize*Unmodified \\texttt{webresh/drik-panchanga} (commit \\texttt{325c7f37}) raises \\texttt{TypeError} under \\texttt{pyswisseph} 2.10 due to upstream \\texttt{rise\\_trans}/\\texttt{calc\\_ut} API changes; row reports API-shimmed 365-day execution (plus $+44.04$\\,s disc-center sunrise offset). Live \\texttt{surendrajat/panchang} (Node~v22, commit \\texttt{3945f838}) yields $-16.68$\\,s ($-50'$ vs.\\ $47'$) sunrise bias.\n"
+        + "\\\\[2pt]\\raggedright\\scriptsize*PyPI \\texttt{pyswisseph} 2.10 ships without external \\texttt{.se1} JPL ephemeris files, so \\texttt{FLG\\_SWIEPH} falls back silently to built-in analytical Moshier series (\\texttt{FLG\\_MOSEPH}, return flag 4; $0.58''$ TT Moon MAE). Once Eq.~(5)-aligned, SwissEph matches our solver accuracy closely (15.31 vs.\\ 15.19 s Yoga MAE). **Differs under legitimate default settings ($-50'$ sunrise, IAU-2006 mean Lahiri, Espenak--Meeus $\\Delta T$), not software bugs. \\dag{}Unmodified repo raises \\texttt{TypeError} under \\texttt{pyswisseph} 2.10; row reports API-shimmed run (\\texttt{BIT\\_DISC\\_CENTER} $+44.04$\\,s sunrise offset).\n"
         + "\\end{table*}\n"
     )
     (GEN_DIR / "table_external_baselines.tex").write_text(t_ext, encoding="utf-8")
 
-    # Supplementary Out-of-Sample Saka 1947/1948 (0.0001" Nirlon + IAU 2000A + 5-city SMRS 50' Seasonality) Table
+    # Supplementary Out-of-Sample Saka 1947/1948 (Canonical Eq.(5) vs IAU 2000A + SMRS Seasonality & Coord Check)
     oos47_m2a = oos.get("pre_anchor_saka1947_moon_iau2000a", {})
     oos48_m2a = oos.get("in_sample_saka1948_moon_iau2000a", {})
     oos47_s2a = oos.get("pre_anchor_saka1947_sun_iau2000a", {})
     oos48_s2a = oos.get("in_sample_saka1948_sun_iau2000a", {})
     oos_rows = [
-        f"Nirlon 0.0001'' Moon (Saka 1947 pre-anchor, 14t / IAU2000A) & {oos47_m.get('n', 83)} & {oos47_m.get('mean_arcsec', 0.0):+.4f} / {oos47_m2a.get('mean_arcsec', 0.0):+.4f}'' & {oos47_m.get('sd_arcsec', 0.0):.4f} / {oos47_m2a.get('sd_arcsec', 0.0):.4f}'' & {oos47_m.get('mae_arcsec', 0.0):.4f} / {oos47_m2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
-        f"Nirlon 0.0001'' Sun (Saka 1947 pre-anchor, 14t / IAU2000A) & {oos47_s.get('n', 83)} & {oos47_s.get('mean_arcsec', 0.0):+.4f} / {oos47_s2a.get('mean_arcsec', 0.0):+.4f}'' & {oos47_s.get('sd_arcsec', 0.0):.4f} / {oos47_s2a.get('sd_arcsec', 0.0):.4f}'' & {oos47_s.get('mae_arcsec', 0.0):.4f} / {oos47_s2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
-        f"Nirlon 0.0001'' Moon (Saka 1948 in-window, 14t / IAU2000A) & {oos48_m.get('n', 296)} & {oos48_m.get('mean_arcsec', 0.0):+.4f} / {oos48_m2a.get('mean_arcsec', 0.0):+.4f}'' & {oos48_m.get('sd_arcsec', 0.0):.4f} / {oos48_m2a.get('sd_arcsec', 0.0):.4f}'' & {oos48_m.get('mae_arcsec', 0.0):.4f} / {oos48_m2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
-        f"Nirlon 0.0001'' Sun (Saka 1948 in-window, 14t / IAU2000A) & {oos48_s.get('n', 296)} & {oos48_s.get('mean_arcsec', 0.0):+.4f} / {oos48_s2a.get('mean_arcsec', 0.0):+.4f}'' & {oos48_s.get('sd_arcsec', 0.0):.4f} / {oos48_s2a.get('sd_arcsec', 0.0):.4f}'' & {oos48_s.get('mae_arcsec', 0.0):.4f} / {oos48_s2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
+        f"Nirlon 0.0001'' Moon (Saka 1947 pre-anchor, Can.\\ 14t / IAU2000A) & {oos47_m.get('n', 83)} & {oos47_m.get('mean_arcsec', 0.0):+.4f} / {oos47_m2a.get('mean_arcsec', 0.0):+.4f}'' & {oos47_m.get('sd_arcsec', 0.0):.4f} / {oos47_m2a.get('sd_arcsec', 0.0):.4f}'' & {oos47_m.get('mae_arcsec', 0.0):.4f} / {oos47_m2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
+        f"Nirlon 0.0001'' Sun (Saka 1947 pre-anchor, Can.\\ 14t / IAU2000A) & {oos47_s.get('n', 83)} & {oos47_s.get('mean_arcsec', 0.0):+.4f} / {oos47_s2a.get('mean_arcsec', 0.0):+.4f}'' & {oos47_s.get('sd_arcsec', 0.0):.4f} / {oos47_s2a.get('sd_arcsec', 0.0):.4f}'' & {oos47_s.get('mae_arcsec', 0.0):.4f} / {oos47_s2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
+        f"Nirlon 0.0001'' Moon (Saka 1948 in-window, Can.\\ 14t / IAU2000A) & {oos48_m.get('n', 296)} & {oos48_m.get('mean_arcsec', 0.0):+.4f} / {oos48_m2a.get('mean_arcsec', 0.0):+.4f}'' & {oos48_m.get('sd_arcsec', 0.0):.4f} / {oos48_m2a.get('sd_arcsec', 0.0):.4f}'' & {oos48_m.get('mae_arcsec', 0.0):.4f} / {oos48_m2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
+        f"Nirlon 0.0001'' Sun (Saka 1948 in-window, Can.\\ 14t / IAU2000A) & {oos48_s.get('n', 296)} & {oos48_s.get('mean_arcsec', 0.0):+.4f} / {oos48_s2a.get('mean_arcsec', 0.0):+.4f}'' & {oos48_s.get('sd_arcsec', 0.0):.4f} / {oos48_s2a.get('sd_arcsec', 0.0):.4f}'' & {oos48_s.get('mae_arcsec', 0.0):.4f} / {oos48_s2a.get('mae_arcsec', 0.0):.4f}'' \\\\",
     ]
     for cname in ("Chennai", "Delhi", "Kolkata", "Mumbai", "Ujjain"):
         cs = smrs_oos.get(cname, {})
         if cs:
             oos_rows.append(
-                f"SMRS 50' Sunrise ({cname}, Saka 1947 / 1948) & {cs['n_pre']} / {cs['n_in']} & {cs['pre_mean_s']:+.2f} / {cs['in_mean_s']:+.2f} s & {cs['pre_sd_s']:.2f} / {cs['in_sd_s']:.2f} s & $A_\\text{{seas}}={cs['annual_harmonic_amp_s']:.1f}$\\,s \\\\"
+                f"SMRS 50' Sunrise ({cname}, Saka 1947 / 1948) & {cs['n_pre']} / {cs['n_in']} & {cs['pre_mean_s']:+.2f} / {cs['in_mean_s']:+.2f} s & {cs['pre_sd_s']:.2f} / {cs['in_sd_s']:.2f} s & Obs.\\ {cs['annual_harmonic_amp_s']:.1f} s (\\texttt{{+0.03}}\\textdegree{{}} sim.: {cs.get('coord_pert_0_03deg_seasonal_amp_s', 0.0):.1f} s) \\\\"
             )
     t_oos = (
         "\\begin{table*}[t]\n\\centering\n"
@@ -723,7 +783,7 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural cas
         "Out-of-Sample Target (IMD Archive) & $N$ & Mean Bias & SD & MAE / SMRS Annual Amp. \\\\\n\\midrule\n"
         + "\n".join(oos_rows)
         + "\n\\bottomrule\n\\end{tabular}\n}\n"
-        + "\\\\[2pt]\\raggedright\\scriptsize\\textit{Nirlon} denotes IMD's official $0.0001''$ \\texttt{00:00~TT} nirayana longitude bulletin (69 late Saka 1948 days unpublished in rolling archive). Upgrading Eq.~(5) nutation to full IAU~2000A shrinks the inter-year lunar shift from $-0.0174''$ to $-0.0055''$. SMRS denotes IMD Sunrise/Sunset/Moonrise/Moonset tables; winter vs.\\ spring--autumn SMRS sign reversals track annual harmonics ($6.5$--$12.1$\\,s; Welch $p<10^{-6}$ in Chennai, Kolkata, Mumbai).\n"
+        + "\\\\[2pt]\\raggedright\\scriptsize Canonical profile uses Eq.~(5) with closed-form 14-term IAU~1980 nutation; IAU~2000A lowers inter-year Moon step ($-0.0174''\\to -0.0055''$) while shifting inter-year Sun difference from $+0.0070''$ to $+0.0189''$. For SMRS, re-simulating $+0.03^\\circ$ coordinate shifts yields only $3.2$--$4.1$\\,s seasonal amplitude, leaving the $6.5$--$12.1$\\,s station harmonics unresolved inside IMD's SMRS table generator.\n"
         + "\\end{table*}\n"
     )
     (GEN_DIR / "table_e1_oos_1947.tex").write_text(t_oos, encoding="utf-8")
@@ -739,6 +799,7 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural cas
             "table_e1_outliers.tex",
             "table_external_baselines.tex",
             "table_e1_oos_1947.tex",
+            "table_e3_ast_breakdown.tex",
         ],
     }
 

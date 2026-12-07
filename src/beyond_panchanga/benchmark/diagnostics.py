@@ -138,6 +138,8 @@ def analyze_sunrise_sunset_systematics(
     resid_sr = y_sr - X @ beta
     corr_decl = float(np.corrcoef(np.asarray(dur_half_h), np.asarray(d_decl))[0, 1]) if len(dur_half_h) > 2 else 0.0
     corr_eot = float(np.corrcoef(np.asarray(mid_h), np.asarray(d_eot_s))[0, 1]) if len(mid_h) > 2 else 0.0
+    slope_decl = float(np.polyfit(np.asarray(d_decl), np.asarray(dur_half_h), 1)[0]) if len(dur_half_h) > 2 else 0.0
+    slope_eot = float(np.polyfit(np.asarray(d_eot_s), np.asarray(mid_h), 1)[0]) if len(mid_h) > 2 else 0.0
     return {
         "harmonic_coefficients_s": [float(v) for v in beta],
         "harmonic_labels": ["const", "sin_lam", "cos_lam", "sin_2lam", "cos_2lam"],
@@ -152,7 +154,9 @@ def analyze_sunrise_sunset_systematics(
         "sunset_mae_s": float(np.mean(np.abs(err_ss))),
         "sunset_n_exceed_30s": int(np.sum(np.abs(err_ss) > 30.0)),
         "corr_half_duration_residual_vs_12h_decl_change": corr_decl,
+        "half_duration_slope_s_per_deg": slope_decl,
         "corr_midpoint_residual_vs_12h_eot_change": corr_eot,
+        "midpoint_slope_s_per_min": slope_eot,
     }
 
 
@@ -574,12 +578,16 @@ def diagnose_yoga_residuals(
 
 
 def diagnose_daily_longitudes(
+    root: Any,
     de440: Any,
     imd_prof: Any,
     lons_golden: list[dict[str, Any]],
     hor_epochs: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Compute signed residuals, >0.5\" exceedances, and harmonics on 365 daily 00:00 TT longitudes (N2)."""
+    """Compute signed residuals, re-anchoring test (v3 2.3), and Saka 1947/1948 0.0001\" validation."""
+    import json
+    from pathlib import Path
+
     de_s, de_m, hor_s, hor_m = [], [], [], []
     for lr, hr in zip(lons_golden, hor_epochs):
         y, m, d = map(int, lr["gregorian_date"].split("-"))
@@ -602,6 +610,7 @@ def diagnose_daily_longitudes(
         return {
             "n": int(len(arr)),
             "signed_mean_arcsec": float(np.mean(arr)),
+            "se_arcsec": float(np.std(arr, ddof=1) / math.sqrt(len(arr))),
             "sd_arcsec": float(np.std(arr, ddof=1)),
             "mae_arcsec": float(np.mean(np.abs(arr))),
             "max_abs_arcsec": float(np.max(np.abs(arr))),
@@ -610,11 +619,78 @@ def diagnose_daily_longitudes(
             "harmonic_resid_sd_arcsec": float(np.std(arr - X @ beta, ddof=1)),
         }
 
+    # Test Fix Plan v3 Sec 2.3: re-anchor on Sun alone (within +-0.5" print rounding of 24d13'30")
+    dA_1as = float(np.mean(de_s))
+    sun_re_1as = np.asarray(de_s) - dA_1as
+    moon_re_1as = np.asarray(de_m) - dA_1as
+
+    # Out-of-sample Saka 1947 (n=83) & Saka 1948 (n=285) against official 0.0001" IMD nirlon PDFs
+    oos_summary: dict[str, Any] = {}
+    oos_path = Path(root) / "data" / "golden_vectors" / "imd_1947_1948_out_of_sample.json"
+    if oos_path.exists():
+        oos = json.loads(oos_path.read_text(encoding="utf-8"))
+        nirl = oos.get("nirlon_daily_0h_tt", [])
+        pre_s, pre_m, in_s, in_m = [], [], [], []
+        for rec in nirl:
+            y, m, d = map(int, rec["gregorian_date"].split("-"))
+            st = de440.compute_state(imd_prof, gregorian_to_jd(y, m, float(d)), scale="TT")
+            rs = float(wrap_180(st.sun_sidereal_lon_deg - rec["sun_nirayana_deg"])) * 3600.0
+            rm = float(wrap_180(st.moon_sidereal_lon_deg - rec["moon_nirayana_deg"])) * 3600.0
+            if rec["saka_year"] == 1947:
+                pre_s.append(rs)
+                pre_m.append(rm)
+            else:
+                in_s.append(rs)
+                in_m.append(rm)
+        def _sub_stat(v: list[float]) -> dict[str, Any]:
+            a = np.asarray(v, dtype=float)
+            return {"n": int(len(a)), "mean_arcsec": float(np.mean(a)), "sd_arcsec": float(np.std(a, ddof=1)), "mae_arcsec": float(np.mean(np.abs(a))), "max_abs_arcsec": float(np.max(np.abs(a)))}
+        dA_nirl = float(np.mean(in_s)) if in_s else 0.0
+        oos_summary = {
+            "precision_arcsec": oos.get("nirlon_precision_arcsec", 0.0001),
+            "pre_anchor_saka1947_sun": _sub_stat(pre_s),
+            "pre_anchor_saka1947_moon": _sub_stat(pre_m),
+            "in_sample_saka1948_sun": _sub_stat(in_s),
+            "in_sample_saka1948_moon": _sub_stat(in_m),
+            "sun_reanchor_delta_arcsec": dA_nirl,
+            "moon_resid_after_sun_reanchor_arcsec": float(np.mean(np.asarray(in_m) - dA_nirl)) if in_m else 0.0,
+        }
+
     return {
         "de440s_minus_imd_sun": _stats(de_s),
         "de440s_minus_imd_moon": _stats(de_m),
         "horizons_de441_minus_imd_sun": _stats(hor_s),
         "horizons_de441_minus_imd_moon": _stats(hor_m),
+        "reanchor_1arcsec_sun_delta_arcsec": dA_1as,
+        "reanchor_1arcsec_sun_resid_mae": float(np.mean(np.abs(sun_re_1as))),
+        "reanchor_1arcsec_moon_resid_mean": float(np.mean(moon_re_1as)),
+        "reanchor_1arcsec_moon_resid_mae": float(np.mean(np.abs(moon_re_1as))),
+        "nirlon_0_0001arcsec_saka1947_1948": oos_summary,
+    }
+
+
+def _fit_uniform_normal_nll(r: np.ndarray, half_width: float = 30.0) -> dict[str, Any]:
+    """Fit Uniform[-A, +A] + Normal(b, sigma) NLL & likelihood-ratio test for b != 0 (v3 Sec 2.1)."""
+    from scipy import optimize, stats
+
+    def _nll(theta: list[float] | np.ndarray) -> float:
+        b, log_s = float(theta[0]), float(theta[1])
+        s = math.exp(max(-10.0, min(6.0, log_s)))
+        p = (stats.norm.cdf((r - b + half_width) / s) - stats.norm.cdf((r - b - half_width) / s)) / (2.0 * half_width)
+        return float(-np.log(np.maximum(p, 1e-300)).sum())
+
+    res = optimize.minimize(_nll, [float(np.mean(r)), math.log(max(1.0, float(np.std(r)) * 0.25))], method="Nelder-Mead")
+    b_hat, s_hat = float(res.x[0]), float(math.exp(max(-10.0, min(6.0, float(res.x[1])))))
+    res0 = optimize.minimize(lambda t: _nll([0.0, float(t[0])]), [math.log(max(1.0, s_hat))], method="Nelder-Mead")
+    lr = max(0.0, 2.0 * (float(res0.fun) - float(res.fun)))
+    return {
+        "n": int(len(r)),
+        "shift_s": b_hat,
+        "jitter_sd_s": s_hat,
+        "lrt_chi2_1df": lr,
+        "p_shift": float(stats.chi2.sf(lr, 1)),
+        "expected_exceedances_from_shift_alone": abs(float(np.mean(r))) / (2.0 * half_width) * len(r),
+        "observed_exceedances_gt_30s": int(np.sum(np.abs(r) > half_width)),
     }
 
 
@@ -624,21 +700,25 @@ def analyze_sunrise_hypotheses_and_metros(
     daily_golden: list[dict[str, Any]],
     central: Any,
 ) -> dict[str, Any]:
-    """Test named sunrise hypotheses (semi-diameter, refraction, 12h noon dec, elevation, coords) and 4 metro tables (N15)."""
+    """Test 8 sunrise hypotheses (incl. +5.5h IST-as-UT solar ephemeris scan, v3 2.2), 4-metro tables.html, and SMRS 1947/48 PDFs."""
+    import json
+    from pathlib import Path
     from skyfield.api import wgs84
 
     sr_dates = []
+    ss_dates = []
     for rec in daily_golden:
         y, m, d = map(int, rec["gregorian_date"].split("-"))
         jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
         sr_dates.append((jd0, jd0 + rec["sunrise_ist_hours"] / 24.0))
+        ss_dates.append((jd0, jd0 + rec["sunset_ist_hours"] / 24.0))
 
     R_SUN_KM = 696340.0
     topo0 = de440.earth + wgs84.latlon(central.latitude_deg, central.longitude_deg, elevation_m=0.0)
 
-    def _run_topo(topo_obj: Any, dip_fn: Callable[..., float]) -> dict[str, Any]:
+    def _run_topo(topo_obj: Any, dip_fn: Callable[..., float], dates_list: list[tuple[float, float]]) -> dict[str, Any]:
         errs = []
-        for _, tp in sr_dates:
+        for _, tp in dates_list:
             def _f(t: float) -> float:
                 obs = topo_obj.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent()
                 alt, _, dist = obs.altaz()
@@ -646,7 +726,8 @@ def analyze_sunrise_hypotheses_and_metros(
             r = float(brentq(_f, tp - 0.02, tp + 0.02, xtol=1e-9))
             errs.append((r - tp) * 86400.0)
         a = np.asarray(errs, dtype=float)
-        return {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "mae_s": float(np.mean(np.abs(a))), "max_s": float(np.max(np.abs(a))), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0))}
+        nll = _fit_uniform_normal_nll(a)
+        return {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "mae_s": float(np.mean(np.abs(a))), "max_s": float(np.max(np.abs(a))), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0)), "jitter_sd_s": nll["jitter_sd_s"]}
 
     phi = math.radians(central.latitude_deg)
     lon_e = central.longitude_deg
@@ -657,31 +738,48 @@ def analyze_sunrise_hypotheses_and_metros(
     topo_300m = de440.earth + wgs84.latlon(central.latitude_deg, lon_e, elevation_m=300.0)
     dip_300m_deg = -(47.0 + 1.76 * math.sqrt(300.0) / 60.0) / 60.0
 
-    # Closed-form 12:00 IST reference declination
-    cf_12_sr = []
-    for jd0, tp in sr_dates:
+    # Closed-form 12:00 IST reference & +5.5h IST-as-UT solar ephemeris shift (decl & EoT evaluated at t_event + 5.5h IST)
+    cf_12_sr, dh55_sr, dh55_ss = [], [], []
+    for (jd0, tp_sr), (_, tp_ss) in zip(sr_dates, ss_dates):
         tsf = de440.ts.from_datetime(jd_to_datetime_utc(jd0 + 0.5))
         ra, dec, _ = de440.earth.at(tsf).observe(de440.sun).apparent().radec(epoch="date")
         lha = ((float(tsf.gast) * 15.0 + lon_e - float(ra.hours) * 15.0 + 180.0) % 360.0) - 180.0
         jd_n = (jd0 + 0.5) - lha / 360.0
         cosH = (math.sin(h0) - math.sin(phi) * math.sin(math.radians(float(dec.degrees)))) / (math.cos(phi) * math.cos(math.radians(float(dec.degrees))))
-        pred = jd_n - math.degrees(math.acos(cosH)) / 360.0
-        cf_12_sr.append((pred - tp) * 86400.0)
-    a_cf12 = np.asarray(cf_12_sr, dtype=float)
+        cf_12_sr.append(((jd_n - math.degrees(math.acos(cosH)) / 360.0) - tp_sr) * 86400.0)
+
+        for is_sr, tp_ev, out_l in [(True, tp_sr, dh55_sr), (False, tp_ss, dh55_ss)]:
+            jd_eph = tp_ev + 5.5 / 24.0
+            ts_eph = de440.ts.from_datetime(jd_to_datetime_utc(jd_eph))
+            ra_e, dec_e, _ = de440.earth.at(ts_eph).observe(de440.sun).apparent().radec(epoch="date")
+            lha_e = ((float(ts_eph.gast) * 15.0 + lon_e - float(ra_e.hours) * 15.0 + 180.0) % 360.0) - 180.0
+            jn_e = jd_eph - lha_e / 360.0
+            jn_e -= round(jn_e - (jd0 + 0.5))
+            cH_e = (math.sin(h0) - math.sin(phi) * math.sin(math.radians(float(dec_e.degrees)))) / (math.cos(phi) * math.cos(math.radians(float(dec_e.degrees))))
+            H_e = math.degrees(math.acos(cH_e)) / 360.0
+            pred_e = (jn_e - H_e) if is_sr else (jn_e + H_e)
+            out_l.append((pred_e - tp_ev) * 86400.0)
+
+    def _arr_stat(v: list[float]) -> dict[str, Any]:
+        a = np.asarray(v, dtype=float)
+        nll = _fit_uniform_normal_nll(a)
+        return {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "mae_s": float(np.mean(np.abs(a))), "max_s": float(np.max(np.abs(a))), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0)), "jitter_sd_s": nll["jitter_sd_s"], "min_s": float(np.min(a)), "raw_max_s": float(np.max(a))}
 
     hyps = {
-        "baseline_fixed_47am": _run_topo(topo0, lambda dist: -47.0 / 60.0),
-        "variable_solar_semidiameter": _run_topo(topo0, lambda dist: -(31.0 / 60.0 + math.degrees(math.asin(R_SUN_KM / dist.km)))),
-        "refraction_30am_plus_16am": _run_topo(topo0, lambda dist: -46.0 / 60.0),
-        "refraction_34am_plus_16am": _run_topo(topo0, lambda dist: -50.0 / 60.0),
-        "geocentric_latitude": _run_topo(topo_gc, lambda dist: -47.0 / 60.0),
-        "elevation_300m_dip": _run_topo(topo_300m, lambda dist: dip_300m_deg),
-        "closed_form_noon_12h_ist": {"mean_s": float(np.mean(a_cf12)), "sd_s": float(np.std(a_cf12, ddof=1)), "mae_s": float(np.mean(np.abs(a_cf12))), "max_s": float(np.max(np.abs(a_cf12))), "n_exceed_30s": int(np.sum(np.abs(a_cf12) > 30.0))},
+        "baseline_fixed_47am": _run_topo(topo0, lambda dist: -47.0 / 60.0, sr_dates),
+        "variable_solar_semidiameter": _run_topo(topo0, lambda dist: -(31.0 / 60.0 + math.degrees(math.asin(R_SUN_KM / dist.km))), sr_dates),
+        "refraction_30am_plus_16am": _run_topo(topo0, lambda dist: -46.0 / 60.0, sr_dates),
+        "refraction_34am_plus_16am": _run_topo(topo0, lambda dist: -50.0 / 60.0, sr_dates),
+        "geocentric_latitude": _run_topo(topo_gc, lambda dist: -47.0 / 60.0, sr_dates),
+        "elevation_300m_dip": _run_topo(topo_300m, lambda dist: dip_300m_deg, sr_dates),
+        "closed_form_noon_12h_ist": _arr_stat(cf_12_sr),
+        "dh_plus_5_5h_ist_as_ut_sr": _arr_stat(dh55_sr),
+        "dh_plus_5_5h_ist_as_ut_ss": _arr_stat(dh55_ss),
     }
 
-    # Parse 4-metro tables.html (-47' vs -50')
+    # Parse 4-metro tables.html (-47' vs -50') using exact IMD observatory coordinates printed in SMRS PDFs
     metro_results: dict[str, Any] = {}
-    tbl_path = root / "data" / "external_manifests" / "imd_1948se_raw" / "tables.html"
+    tbl_path = Path(root) / "data" / "external_manifests" / "imd_1948se_raw" / "tables.html"
     if tbl_path.exists():
         tbl = tbl_path.read_text(encoding="utf-8", errors="replace")
         clean_fn = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
@@ -696,7 +794,7 @@ def analyze_sunrise_hypotheses_and_metros(
             def _hm(tok: str) -> float:
                 p = tok.split()
                 return int(p[0]) + int(p[1]) / 60.0
-            for cname, clat, clon, sr_c, ss_c in [("Chennai", 13 + 4/60, 80 + 15/60, 3, 4), ("Delhi", 28 + 39/60, 77 + 13/60, 7, 8), ("Kolkata", 22 + 34/60, 88 + 22/60, 11, 12), ("Mumbai", 18 + 58/60, 72 + 50/60, 15, 16)]:
+            for cname, clat, clon, sr_c in [("Chennai", 13 + 4/60, 80 + 15/60, 3), ("Delhi", 28 + 39/60, 77 + 13/60, 7), ("Kolkata", 22.53, 88.33, 11), ("Mumbai", 18 + 58/60, 72 + 50/60, 15)]:
                 tc = de440.earth + wgs84.latlon(clat, clon, elevation_m=0.0)
                 metro_results[cname] = {}
                 for dep_am in (47.0, 50.0):
@@ -709,7 +807,33 @@ def analyze_sunrise_hypotheses_and_metros(
                         esr.append((r_sr - srp) * 86400.0)
                     a = np.asarray(esr, dtype=float)
                     metro_results[cname][f"sr_{int(dep_am)}am"] = {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0))}
-    return {"central_hypotheses": hyps, "metro_4cities_sunrise": metro_results}
+
+    # SMRS PDF pre-anchor Saka 1947 (n=97) + Saka 1948 (n=285) validation at printed SMRS coordinates (50')
+    smrs_oos: dict[str, Any] = {}
+    oos_path = Path(root) / "data" / "golden_vectors" / "imd_1947_1948_out_of_sample.json"
+    if oos_path.exists():
+        smrs_map = json.loads(oos_path.read_text(encoding="utf-8")).get("smrs_stations", {})
+        for cname, cdata in smrs_map.items():
+            tc = de440.earth + wgs84.latlon(float(cdata["printed_latitude_deg"]), float(cdata["printed_longitude_deg"]), elevation_m=0.0)
+            pre_e, in_e = [], []
+            for row in cdata["rows"]:
+                y, m, d = map(int, row["gregorian_date"].split("-"))
+                jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
+                srp = jd0 + row["sunrise_ist_hours"] / 24.0
+                r_sr = float(brentq(lambda t: float(tc.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent().altaz()[0].degrees + 50.0 / 60.0), srp - 0.03, srp + 0.03, xtol=1e-9))
+                err = (r_sr - srp) * 86400.0
+                (pre_e if row["saka_year"] == 1947 else in_e).append(err)
+            apre, ain = np.asarray(pre_e), np.asarray(in_e)
+            smrs_oos[cname] = {
+                "printed_lat_deg": cdata["printed_latitude_deg"],
+                "printed_lon_deg": cdata["printed_longitude_deg"],
+                "saka1947_n97_mean_s": float(np.mean(apre)),
+                "saka1947_n97_sd_s": float(np.std(apre, ddof=1)),
+                "saka1948_n285_mean_s": float(np.mean(ain)),
+                "saka1948_n285_sd_s": float(np.std(ain, ddof=1)),
+            }
+
+    return {"central_hypotheses": hyps, "metro_4cities_sunrise": metro_results, "smrs_out_of_sample_50am": smrs_oos}
 
 
 def extract_lunar_outliers(
@@ -717,14 +841,20 @@ def extract_lunar_outliers(
     daily_golden: list[dict[str, Any]],
     tithi_evs: list[Any],
     nak_evs: list[Any],
+    yoga_evs: list[Any] | None = None,
+    sunrise_errs_s: list[float] | None = None,
+    sunset_errs_s: list[float] | None = None,
 ) -> dict[str, Any]:
-    """List all first-ending Tithi and Nakshatra outliers exceeding +/-30 s with lunar distance & sunrise margin (N16)."""
+    """Run NLL shift-jitter LRT + full-sample Spearman perigee test + list all >30 s outliers (v3 Sec 2.1)."""
+    from scipy import stats
+
     outliers: list[dict[str, Any]] = []
-    all_dist_km: list[float] = []
-    out_dist_km: list[float] = []
+    per_elem_all: dict[str, tuple[list[float], list[float]]] = {}
     for elem_key, ev_list, col_h in (("tithi", tithi_evs, "tithi_end_ist_hours"), ("nakshatra", nak_evs, "nakshatra_end_ist_hours")):
         evs = sorted(ev_list, key=lambda e: e.jd_ut)
         used: set[int] = set()
+        errs_l: list[float] = []
+        dist_l: list[float] = []
         for rec in daily_golden:
             th = rec.get(col_h)
             if th is None:
@@ -741,22 +871,82 @@ def extract_lunar_outliers(
             tsf = de440.ts.from_datetime(jd_to_datetime_utc(be.jd_ut))
             _, _, dist = de440.earth.at(tsf).observe(de440.moon).apparent().radec()
             d_km = float(dist.km)
-            all_dist_km.append(d_km)
+            errs_l.append(float(err_s))
+            dist_l.append(d_km)
             if abs(err_s) > 30.0:
-                out_dist_km.append(d_km)
                 sr_h = rec.get("sunrise_ist_hours") or 6.0
                 outliers.append({
                     "date": rec["gregorian_date"],
                     "element": elem_key.capitalize(),
                     "residual_s": float(err_s),
-                    "moon_dist_km": float(d_km),
+                    "moon_dist_km": d_km,
                     "sunrise_margin_min": float((th - sr_h) * 60.0),
                 })
+        per_elem_all[elem_key] = (errs_l, dist_l)
+
+    y_errs_l: list[float] = []
+    if yoga_evs is not None:
+        ye = sorted(yoga_evs, key=lambda e: e.jd_ut)
+        used_y: set[int] = set()
+        for rec in daily_golden:
+            yh = rec.get("yoga_end_ist_hours")
+            if yh is None:
+                continue
+            y, m, d = map(int, rec["gregorian_date"].split("-"))
+            jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
+            tgt = jd0 + yh / 24.0
+            cand = [(i, e) for i, e in enumerate(ye) if i not in used_y and abs(e.jd_ut - tgt) < 0.2]
+            if cand:
+                bi, be = min(cand, key=lambda x: abs(x[1].jd_ut - tgt))
+                used_y.add(bi)
+                y_errs_l.append(float((be.jd_ut - tgt) * 86400.0))
+
+    nll_models = {
+        "tithi": _fit_uniform_normal_nll(np.asarray(per_elem_all["tithi"][0], dtype=float)),
+        "nakshatra": _fit_uniform_normal_nll(np.asarray(per_elem_all["nakshatra"][0], dtype=float)),
+    }
+    if y_errs_l:
+        nll_models["yoga"] = _fit_uniform_normal_nll(np.asarray(y_errs_l, dtype=float))
+    if sunrise_errs_s:
+        nll_models["sunrise"] = _fit_uniform_normal_nll(np.asarray(sunrise_errs_s, dtype=float))
+    if sunset_errs_s:
+        nll_models["sunset"] = _fit_uniform_normal_nll(np.asarray(sunset_errs_s, dtype=float))
+
+    def _perigee_stats(r_arr: np.ndarray, d_arr: np.ndarray) -> dict[str, Any]:
+        sp_r = stats.spearmanr(d_arr, r_arr)
+        sp_abs = stats.spearmanr(d_arr, np.abs(r_arr))
+        q = np.digitize(d_arr, np.quantile(d_arr, [0.25, 0.5, 0.75]))
+        return {
+            "n": int(len(r_arr)),
+            "spearman_dist_vs_signed_r": float(sp_r.statistic),
+            "spearman_dist_vs_signed_p": float(sp_r.pvalue),
+            "spearman_dist_vs_abs_r": float(sp_abs.statistic),
+            "spearman_dist_vs_abs_p": float(sp_abs.pvalue),
+            "quartile_gt30s_rates": [float((np.abs(r_arr[q == k]) > 30.0).mean()) for k in range(4)],
+            "quartile_gt30s_counts": [int((np.abs(r_arr[q == k]) > 30.0).sum()) for k in range(4)],
+        }
+
+    rt, dt = np.asarray(per_elem_all["tithi"][0]), np.asarray(per_elem_all["tithi"][1])
+    rn, dn = np.asarray(per_elem_all["nakshatra"][0]), np.asarray(per_elem_all["nakshatra"][1])
+    perigee_tests = {
+        "tithi": _perigee_stats(rt, dt),
+        "nakshatra": _perigee_stats(rn, dn),
+        "combined": _perigee_stats(np.concatenate([rt, rn]), np.concatenate([dt, dn])),
+    }
+
     outliers.sort(key=lambda r: (r["element"], r["date"]))
+    nak_dates = [r["date"] for r in outliers if r["element"] == "Nakshatra"]
+    tithi_dates = [r["date"] for r in outliers if r["element"] == "Tithi"]
+    all_dist = np.concatenate([dt, dn])
+    out_dist = np.asarray([r["moon_dist_km"] for r in outliers], dtype=float)
     return {
         "n_outliers": len(outliers),
-        "mean_moon_dist_all_km": float(np.mean(all_dist_km)) if all_dist_km else 0.0,
-        "mean_moon_dist_outliers_km": float(np.mean(out_dist_km)) if out_dist_km else 0.0,
+        "mean_moon_dist_all_km": float(np.mean(all_dist)) if len(all_dist) else 0.0,
+        "mean_moon_dist_outliers_km": float(np.mean(out_dist)) if len(out_dist) else 0.0,
+        "nll_shift_jitter_models": nll_models,
+        "perigee_spearman_tests": perigee_tests,
+        "nakshatra_outlier_dates_14": nak_dates,
+        "tithi_outlier_dates_12": tithi_dates,
         "outliers": outliers,
     }
 

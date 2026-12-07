@@ -203,11 +203,17 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     for rec in daily_golden:
         y, m, d = map(int, rec["gregorian_date"].split("-"))
         jd_0h_ist = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
-        rise, _ = find_local_sunrise_sunset(de440, imd_prof, y, m, d, central)
+        rise, sunset = find_local_sunrise_sunset(de440, imd_prof, y, m, d, central)
         rise_ist_h = (rise.jd_ut - jd_0h_ist) * 24.0
         sunrise_err_s = (
             (rise_ist_h - rec["sunrise_ist_hours"]) * 3600.0
             if rec["sunrise_ist_hours"] is not None
+            else None
+        )
+        sunset_ist_h = (sunset.jd_ut - jd_0h_ist) * 24.0
+        sunset_err_s = (
+            (sunset_ist_h - rec["sunset_ist_hours"]) * 3600.0
+            if rec.get("sunset_ist_hours") is not None
             else None
         )
 
@@ -259,6 +265,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
                 "gregorian_date": rec["gregorian_date"],
                 "lunation_cluster": rec["saka_month"],
                 "sunrise_err_sec": sunrise_err_s,
+                "sunset_err_sec": sunset_err_s,
                 "tithi_err_sec": t_err_s,
                 "nakshatra_err_sec": n_err_s,
                 "yoga_err_sec": y_err_s,
@@ -336,6 +343,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         "nakshatra": compute_residual_report(df["nakshatra_err_sec"].dropna().to_numpy(), bootstrap_ci),
         "yoga": compute_residual_report(df["yoga_err_sec"].dropna().to_numpy(), bootstrap_ci),
         "sunrise": compute_residual_report(df["sunrise_err_sec"].dropna().to_numpy(), bootstrap_ci),
+        "sunset": compute_residual_report(df["sunset_err_sec"].dropna().to_numpy(), bootstrap_ci),
     }
     sunrise_systematics = analyze_sunrise_sunset_systematics(
         de440, imd_prof, central, daily_golden, df["sunrise_err_sec"].tolist(), find_local_sunrise_sunset
@@ -348,9 +356,21 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
     hor_path_e1 = root / "data/golden_vectors/jpl_horizons_2026_sample.json"
     hor_epochs_e1 = json.loads(hor_path_e1.read_text(encoding="utf-8")).get("epochs", []) if hor_path_e1.exists() else []
     yoga_diag = diagnose_yoga_residuals(de440, imd_prof, daily_golden, lons_golden, yoga_evs) if lons_golden else {}
-    lon_diag = diagnose_daily_longitudes(de440, imd_prof, lons_golden, hor_epochs_e1) if (lons_golden and hor_epochs_e1) else {}
+    lon_diag = diagnose_daily_longitudes(root, de440, imd_prof, lons_golden, hor_epochs_e1) if (lons_golden and hor_epochs_e1) else {}
     sunrise_hyps = analyze_sunrise_hypotheses_and_metros(root, de440, daily_golden, central)
-    lunar_outliers = extract_lunar_outliers(de440, daily_golden, tithi_evs, nak_evs)
+    sr_errs = [float(v) for v in df["sunrise_err_sec"].dropna().tolist()]
+    ss_errs = [float(v) for v in df["sunset_err_sec"].dropna().tolist()]
+    lunar_outliers = extract_lunar_outliers(
+        de440,
+        daily_golden,
+        tithi_evs,
+        nak_evs,
+        yoga_evs=yoga_evs,
+        sunrise_errs_s=sr_errs,
+        sunset_errs_s=ss_errs,
+    )
+    ext_path = root / "results" / "processed" / "external_baselines_summary.json"
+    external_baselines = json.loads(ext_path.read_text(encoding="utf-8")) if ext_path.exists() else {}
     proc_out = root / "results" / "processed" / "e1_lunar_outliers.json"
     proc_out.parent.mkdir(parents=True, exist_ok=True)
     proc_out.write_text(json.dumps(lunar_outliers, indent=2), encoding="utf-8")
@@ -402,6 +422,7 @@ def run_e1_source_conformance(root: Path, reg: ProfileRegistry, store: RunArchiv
         "daily_longitude_diagnostics": lon_diag,
         "sunrise_hypotheses_and_metros": sunrise_hyps,
         "lunar_outliers_summary": {k: v for k, v in lunar_outliers.items() if k != "outliers"},
+        "external_baselines": external_baselines,
         "max_root_residual_deg": float(df["tithi_root_res_deg"].dropna().max()),
         "daily_0h_tt_longitudes_count": len(lons_golden),
         "de440_0h_tt_sun_mae_arcsec": float(np.mean(de_sun_arcsec)) if de_sun_arcsec else 0.0,
@@ -814,6 +835,9 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
                 "equivalent_or_dead_count",
                 "raw_mutation_score",
                 "adjusted_non_equivalent_score",
+                "survivor_triage_counts",
+                "killed_by_counts",
+                "executed_test_suite",
                 "by_file",
             )
             if k in raw_ast
@@ -1130,6 +1154,15 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         )
     ra_df = pd.DataFrame(ra_rows)
 
+    def _score_4way_split(frame: pd.DataFrame, method: str) -> dict[str, Any]:
+        outs = frame[f"{method}_out"].tolist()
+        res_m = score_attribution_outcomes(outs)
+        if len(frame):
+            exps = frame["expected_status"].tolist()
+            res_m["correct_abstain"] = sum(1 for o, e in zip(outs, exps) if o == "abstain" and e != "identifiable")
+            res_m["wrong_abstain"] = sum(1 for o, e in zip(outs, exps) if o == "abstain" and e == "identifiable")
+        return res_m
+
     summary = {
         "experiment_id": "E4_attribution",
         "n_scenarios": len(df),
@@ -1148,7 +1181,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         "conservation_check_max_abs_sec": float(df["conservation_check_sec"].dropna().abs().max()),
         "b5_part_a_max_efficiency_res_sec": float(df["b5_efficiency_res_sec"].dropna().abs().max()) if len(df["b5_efficiency_res_sec"].dropna()) else 0.0,
         "non_identifiable_fraction": float((df["observed_status"] == "joint_compound_not_identifiable").mean()),
-        "outcomes_4way_part_a": {m: score_attribution_outcomes(df[f"{m}_out"].tolist()) for m in ("b0", "b1", "b2", "b3", "b4", "b5")},
+        "outcomes_4way_part_a": {m: _score_4way_split(df, m) for m in ("b0", "b1", "b2", "b3", "b4", "b5")},
         "heldout_n_scenarios": len(ho_df),
         "heldout_n_clusters": len(ho_clusters),
         "heldout_benchmark_scope": "out_of_graph_author_constructed_level1_exclusion",
@@ -1166,7 +1199,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         "heldout_interaction_mean_abs_sec": float(
             ho_df[ho_df["expected_interaction"] == 1]["interaction_residual_sec"].dropna().abs().mean()
         ),
-        "outcomes_4way_heldout": {m: score_attribution_outcomes(ho_df[f"{m}_out"].tolist()) for m in ("b0", "b1", "b2", "b3", "b4", "b5")},
+        "outcomes_4way_heldout": {m: _score_4way_split(ho_df, m) for m in ("b0", "b1", "b2", "b3", "b4", "b5")},
         "heldout_attribution_ablations": {
             "full_b4": {"accuracy": float(ho_df["b4_ok"].mean()), "invalid_hybrid_rate": 0.0},
             "minus_provenance": {"accuracy": float(ho_df["ab_noprov_ok"].mean()), "invalid_hybrid_rate": 0.0},
@@ -1180,7 +1213,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
         "real_almanac_b4_accuracy": float(ra_df["b4_cls_ok"].mean()) if len(ra_df) else 0.0,
         "real_almanac_b5_accuracy": float(ra_df["b5_cls_ok"].mean()) if len(ra_df) else 0.0,
         "real_almanac_outcomes_4way": {
-            m: score_attribution_outcomes(ra_df[f"{m}_out"].tolist()) for m in ("b0", "b1", "b2", "b3", "b4", "b5")
+            m: _score_4way_split(ra_df, m) for m in ("b0", "b1", "b2", "b3", "b4", "b5")
         } if len(ra_df) else {},
         "real_almanac_cases": ra_rows,
         "heldout_cases": ho_rows,

@@ -5,301 +5,55 @@
     "src/beyond_panchanga/events/solver.py",
     "src/beyond_panchanga/astronomy/siddhanta.py"
   ],
-  "total_mutants": 294,
-  "killed_count": 175,
-  "survived_count": 119,
-  "equivalent_or_dead_count": 16,
-  "survivor_triage_counts": {
-    "test_or_oracle_gap": 76,
-    "unexercised_branch_or_defensive_guard": 12,
-    "equivalent_or_boundary_tie": 4,
-    "oracle_precision_or_test_gap": 27
+  "executed_test_suite": [
+    "pytest:tests/unit",
+    "golden_longitudes_3epochs",
+    "civil_assignment_checks",
+    "solver_event_sunrise_checks",
+    "siddhanta_rsine_sunrise_checks",
+    "metamorphic_suite_de440_and_siddhanta"
+  ],
+  "killed_by_counts": {
+    "unit_pytest": 247,
+    "civil_adhika": 6,
+    "golden_lon_sun": 4,
+    "civil_purnimanta": 3,
+    "runtime_error": 1
   },
-  "raw_mutation_score": 0.5952380952380952,
-  "adjusted_non_equivalent_score": 0.603448275862069,
+  "total_mutants": 294,
+  "killed_count": 261,
+  "survived_count": 33,
+  "equivalent_or_dead_count": 21,
+  "survivor_triage_counts": {
+    "equivalent_or_boundary_tie": 7,
+    "unexercised_branch_or_defensive_guard": 14,
+    "test_or_oracle_gap": 12
+  },
+  "raw_mutation_score": 0.8877551020408163,
+  "adjusted_non_equivalent_score": 0.9094076655052264,
   "by_file": {
     "src/beyond_panchanga/calendar/assignment.py": {
       "total": 61,
-      "killed": 29,
-      "score": 0.47540983606557374
+      "killed": 58,
+      "score": 0.9508196721311475
     },
     "src/beyond_panchanga/coordinates/sidereal.py": {
       "total": 77,
-      "killed": 29,
-      "score": 0.37662337662337664
+      "killed": 77,
+      "score": 1.0
     },
     "src/beyond_panchanga/events/solver.py": {
       "total": 93,
-      "killed": 54,
-      "score": 0.5806451612903226
+      "killed": 75,
+      "score": 0.8064516129032258
     },
     "src/beyond_panchanga/astronomy/siddhanta.py": {
       "total": 63,
-      "killed": 63,
-      "score": 1.0
+      "killed": 51,
+      "score": 0.8095238095238095
     }
   },
   "survivors": [
-    {
-      "id": "assignment__M001",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "tithi_label_from_index",
-      "lineno": 60,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 1,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M002",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "tithi_label_from_index",
-      "lineno": 62,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 2,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M004",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "tithi_label_from_index",
-      "lineno": 62,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 4,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M012",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 135,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 12,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
-    },
-    {
-      "id": "assignment__M013",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 143,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 13,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
-    },
-    {
-      "id": "assignment__M016",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 139,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 16,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M018",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 141,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 18,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M019",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 147,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 19,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M022",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 138,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 22,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M023",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 146,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 23,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M024",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 132,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 24,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M025",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 157,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 25,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M026",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 158,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 26,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M027",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 139,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 27,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M028",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 141,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 28,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M029",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 147,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 29,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M030",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 154,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 30,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M031",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 141,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 31,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M032",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_instant_elements",
-      "lineno": 141,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 32,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M038",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 216,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 38,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
     {
       "id": "assignment__M039",
       "file": "src/beyond_panchanga/calendar/assignment.py",
@@ -340,755 +94,157 @@
       "triage_category": "equivalent_or_boundary_tie"
     },
     {
-      "id": "assignment__M045",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 217,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 45,
+      "id": "siddhanta__M000",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "rsine_lookup",
+      "lineno": 33,
+      "op_kind": "cmp",
+      "orig": "Gt",
+      "mut": "GtE",
+      "index_in_ast": 0,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "triage_category": "equivalent_or_boundary_tie"
     },
     {
-      "id": "assignment__M046",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 218,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 46,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M047",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 221,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 47,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M048",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 222,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 48,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M052",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 217,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 52,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M053",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "determine_lunar_month",
-      "lineno": 221,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 53,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M055",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_civil_day",
-      "lineno": 250,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 55,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M057",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_civil_day",
-      "lineno": 250,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 57,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "assignment__M058",
-      "file": "src/beyond_panchanga/calendar/assignment.py",
-      "func": "evaluate_civil_day",
-      "lineno": 267,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 58,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M001",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
+      "id": "siddhanta__M001",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "rsine_lookup",
+      "lineno": 36,
+      "op_kind": "cmp",
+      "orig": "Gt",
+      "mut": "GtE",
       "index_in_ast": 1,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "triage_category": "equivalent_or_boundary_tie"
     },
     {
-      "id": "sidereal__M004",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 4,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M005",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
+      "id": "siddhanta__M011",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "inv_rsine_deg",
+      "lineno": 54,
       "op_kind": "binop",
       "orig": "Mult",
       "mut": "Div",
-      "index_in_ast": 5,
+      "index_in_ast": 11,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
-      "id": "sidereal__M007",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 7,
+      "id": "siddhanta__M012",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "inv_rsine_deg",
+      "lineno": 47,
+      "op_kind": "cmp",
+      "orig": "GtE",
+      "mut": "Gt",
+      "index_in_ast": 12,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "triage_category": "equivalent_or_boundary_tie"
     },
     {
-      "id": "sidereal__M008",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 8,
+      "id": "siddhanta__M013",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "inv_rsine_deg",
+      "lineno": 51,
+      "op_kind": "cmp",
+      "orig": "LtE",
+      "mut": "Lt",
+      "index_in_ast": 13,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
-      "id": "sidereal__M009",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 9,
+      "id": "siddhanta__M014",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "inv_rsine_deg",
+      "lineno": 51,
+      "op_kind": "cmp",
+      "orig": "Eq",
+      "mut": "NotEq",
+      "index_in_ast": 14,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
-      "id": "sidereal__M010",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "lieske1977_general_precession_deg",
-      "lineno": 21,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 10,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M015",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 35,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 15,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M016",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 36,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 16,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M022",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 34,
+      "id": "siddhanta__M020",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "inv_rsine_deg",
+      "lineno": 52,
       "op_kind": "binop",
       "orig": "Sub",
       "mut": "Add",
-      "index_in_ast": 22,
+      "index_in_ast": 20,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
-      "id": "sidereal__M023",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 35,
+      "id": "siddhanta__M021",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "inv_rsine_deg",
+      "lineno": 52,
       "op_kind": "binop",
       "orig": "Sub",
       "mut": "Add",
+      "index_in_ast": 21,
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
+    },
+    {
+      "id": "siddhanta__M023",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "check_profile_alignment",
+      "lineno": 104,
+      "op_kind": "cmp",
+      "orig": "NotEq",
+      "mut": "Eq",
       "index_in_ast": 23,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
-      "id": "sidereal__M024",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 36,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 24,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M025",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 37,
+      "id": "siddhanta__M025",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "_mean_lon_deg",
+      "lineno": 129,
       "op_kind": "binop",
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 25,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "triage_category": "test_or_oracle_gap"
     },
     {
-      "id": "sidereal__M026",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 38,
+      "id": "siddhanta__M054",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "solar_altitude_deg",
+      "lineno": 233,
       "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 26,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M029",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 58,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 29,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M031",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 34,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 31,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M032",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 35,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 32,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M033",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 35,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 33,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M034",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 36,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 34,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M035",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 36,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 35,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M037",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 37,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 37,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M039",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 38,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 39,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M040",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 57,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 40,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M042",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 58,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 42,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M044",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 34,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 44,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M045",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 35,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 45,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M046",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 35,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 46,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M047",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 36,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 47,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M048",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 36,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 48,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M050",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 37,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 50,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M052",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 38,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 52,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M053",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 57,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 53,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M054",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 57,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
+      "orig": "Sub",
+      "mut": "Add",
       "index_in_ast": 54,
       "status": "survived",
       "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M056",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "iau_nutation_dpsi_deg",
-      "lineno": 57,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 56,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
-    },
-    {
-      "id": "sidereal__M058",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 85,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 58,
-      "status": "survived",
-      "killed_by": null,
       "triage_category": "test_or_oracle_gap"
     },
     {
-      "id": "sidereal__M059",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 73,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 59,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M060",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 73,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 60,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M061",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 76,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 61,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M062",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 77,
+      "id": "siddhanta__M062",
+      "file": "src/beyond_panchanga/astronomy/siddhanta.py",
+      "func": "solar_altitude_deg",
+      "lineno": 232,
       "op_kind": "binop",
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 62,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M066",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 87,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 66,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M067",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 88,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 67,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M069",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 76,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 69,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M070",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 77,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 70,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M072",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 87,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 72,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M073",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 88,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 73,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M074",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 77,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 74,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M075",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "ayanamsa_deg",
-      "lineno": 88,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 75,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "sidereal__M076",
-      "file": "src/beyond_panchanga/coordinates/sidereal.py",
-      "func": "sidereal_longitude",
-      "lineno": 95,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 76,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M000",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_unwrap_step",
-      "lineno": 52,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 0,
       "status": "survived",
       "killed_by": null,
       "triage_category": "test_or_oracle_gap"
@@ -1120,66 +276,14 @@
       "triage_category": "equivalent_or_boundary_tie"
     },
     {
-      "id": "solver__M009",
+      "id": "solver__M013",
       "file": "src/beyond_panchanga/events/solver.py",
       "func": "_find_angular_crossings",
-      "lineno": 87,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 9,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M016",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 121,
-      "op_kind": "cmp",
-      "orig": "Gt",
-      "mut": "GtE",
-      "index_in_ast": 16,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M017",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 124,
+      "lineno": 102,
       "op_kind": "binop",
       "orig": "Div",
       "mut": "Mult",
-      "index_in_ast": 17,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M018",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 125,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 18,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M019",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 126,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 19,
+      "index_in_ast": 13,
       "status": "survived",
       "killed_by": null,
       "triage_category": "test_or_oracle_gap"
@@ -1198,97 +302,6 @@
       "triage_category": "test_or_oracle_gap"
     },
     {
-      "id": "solver__M022",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 108,
-      "op_kind": "cmp",
-      "orig": "Gt",
-      "mut": "GtE",
-      "index_in_ast": 22,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M025",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 121,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 25,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M026",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 125,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 26,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M027",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 125,
-      "op_kind": "binop",
-      "orig": "Mult",
-      "mut": "Div",
-      "index_in_ast": 27,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M028",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 126,
-      "op_kind": "binop",
-      "orig": "Mod",
-      "mut": "FloorDiv",
-      "index_in_ast": 28,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M033",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 126,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 33,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M034",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 108,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 34,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
       "id": "solver__M035",
       "file": "src/beyond_panchanga/events/solver.py",
       "func": "_find_angular_crossings",
@@ -1297,84 +310,6 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 35,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M036",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 125,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 36,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M037",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 125,
-      "op_kind": "binop",
-      "orig": "Sub",
-      "mut": "Add",
-      "index_in_ast": 37,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M040",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_nakshatra_boundaries",
-      "lineno": 236,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 40,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
-    },
-    {
-      "id": "solver__M041",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_nakshatra_boundaries",
-      "lineno": 238,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 41,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M042",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_yoga_boundaries",
-      "lineno": 264,
-      "op_kind": "cmp",
-      "orig": "Eq",
-      "mut": "NotEq",
-      "index_in_ast": 42,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
-    },
-    {
-      "id": "solver__M043",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_yoga_boundaries",
-      "lineno": 266,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 43,
       "status": "survived",
       "killed_by": null,
       "triage_category": "test_or_oracle_gap"
@@ -1401,45 +336,6 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 47,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M049",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_local_sunrise_sunset",
-      "lineno": 305,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 49,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M051",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_local_sunrise_sunset",
-      "lineno": 306,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 51,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M052",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_local_sunrise_sunset",
-      "lineno": 306,
-      "op_kind": "binop",
-      "orig": "Add",
-      "mut": "Sub",
-      "index_in_ast": 52,
       "status": "survived",
       "killed_by": null,
       "triage_category": "test_or_oracle_gap"
@@ -1497,45 +393,6 @@
       "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
-      "id": "solver__M058",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_local_sunrise_sunset",
-      "lineno": 305,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 58,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M059",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_local_sunrise_sunset",
-      "lineno": 306,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 59,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
-      "id": "solver__M060",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "find_local_sunrise_sunset",
-      "lineno": 306,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 60,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
-    },
-    {
       "id": "solver__M061",
       "file": "src/beyond_panchanga/events/solver.py",
       "func": "find_local_sunrise_sunset",
@@ -1586,6 +443,45 @@
       "status": "survived",
       "killed_by": null,
       "triage_category": "unexercised_branch_or_defensive_guard"
+    },
+    {
+      "id": "solver__M065",
+      "file": "src/beyond_panchanga/events/solver.py",
+      "func": "find_local_sunrise_sunset",
+      "lineno": 313,
+      "op_kind": "binop",
+      "orig": "Sub",
+      "mut": "Add",
+      "index_in_ast": 65,
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
+    },
+    {
+      "id": "solver__M076",
+      "file": "src/beyond_panchanga/events/solver.py",
+      "func": "_solve_horizon",
+      "lineno": 313,
+      "op_kind": "binop",
+      "orig": "Sub",
+      "mut": "Add",
+      "index_in_ast": 76,
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
+    },
+    {
+      "id": "solver__M090",
+      "file": "src/beyond_panchanga/events/solver.py",
+      "func": "residual",
+      "lineno": 116,
+      "op_kind": "binop",
+      "orig": "Add",
+      "mut": "Sub",
+      "index_in_ast": 90,
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     }
   ],
   "all_mutants": [
@@ -1610,9 +506,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 1,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M002",
@@ -1623,9 +518,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 2,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M003",
@@ -1648,9 +542,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 4,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M005",
@@ -1745,9 +638,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 12,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M013",
@@ -1758,9 +650,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 13,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M014",
@@ -1772,7 +663,7 @@
       "mut": "NotEq",
       "index_in_ast": 14,
       "status": "killed",
-      "killed_by": "runtime_error"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M015",
@@ -1784,7 +675,7 @@
       "mut": "Sub",
       "index_in_ast": 15,
       "status": "killed",
-      "killed_by": "domain_bounds"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M016",
@@ -1795,9 +686,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 16,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M017",
@@ -1820,9 +710,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 18,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M019",
@@ -1833,9 +722,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 19,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M020",
@@ -1870,9 +758,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 22,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M023",
@@ -1883,9 +770,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 23,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M024",
@@ -1896,9 +782,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 24,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M025",
@@ -1909,9 +794,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 25,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M026",
@@ -1922,9 +806,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 26,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M027",
@@ -1935,9 +818,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 27,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M028",
@@ -1948,9 +830,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 28,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M029",
@@ -1961,9 +842,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 29,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M030",
@@ -1974,9 +854,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 30,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M031",
@@ -1987,9 +866,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 31,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M032",
@@ -2000,9 +878,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 32,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M033",
@@ -2014,7 +891,7 @@
       "mut": "NotEq",
       "index_in_ast": 33,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M034",
@@ -2073,9 +950,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 38,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M039",
@@ -2161,9 +1037,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 45,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M046",
@@ -2174,9 +1049,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 46,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M047",
@@ -2187,9 +1061,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 47,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M048",
@@ -2200,9 +1073,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 48,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M049",
@@ -2249,9 +1121,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 52,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M053",
@@ -2262,9 +1133,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 53,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M054",
@@ -2276,7 +1146,7 @@
       "mut": "NotEq",
       "index_in_ast": 54,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M055",
@@ -2287,9 +1157,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 55,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M056",
@@ -2312,9 +1181,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 57,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M058",
@@ -2325,9 +1193,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 58,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "assignment__M059",
@@ -2362,8 +1229,9 @@
       "orig": "Gt",
       "mut": "GtE",
       "index_in_ast": 0,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "equivalent_or_boundary_tie"
     },
     {
       "id": "siddhanta__M001",
@@ -2374,8 +1242,9 @@
       "orig": "Gt",
       "mut": "GtE",
       "index_in_ast": 1,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "equivalent_or_boundary_tie"
     },
     {
       "id": "siddhanta__M002",
@@ -2494,8 +1363,9 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 11,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
       "id": "siddhanta__M012",
@@ -2506,8 +1376,9 @@
       "orig": "GtE",
       "mut": "Gt",
       "index_in_ast": 12,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "equivalent_or_boundary_tie"
     },
     {
       "id": "siddhanta__M013",
@@ -2518,8 +1389,9 @@
       "orig": "LtE",
       "mut": "Lt",
       "index_in_ast": 13,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
       "id": "siddhanta__M014",
@@ -2530,8 +1402,9 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 14,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
       "id": "siddhanta__M015",
@@ -2602,8 +1475,9 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 20,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
       "id": "siddhanta__M021",
@@ -2614,8 +1488,9 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 21,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
       "id": "siddhanta__M022",
@@ -2638,8 +1513,9 @@
       "orig": "NotEq",
       "mut": "Eq",
       "index_in_ast": 23,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "unexercised_branch_or_defensive_guard"
     },
     {
       "id": "siddhanta__M024",
@@ -2662,8 +1538,9 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 25,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "siddhanta__M026",
@@ -3010,8 +1887,9 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 54,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "siddhanta__M055",
@@ -3106,8 +1984,9 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 62,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "sidereal__M000",
@@ -3119,7 +1998,7 @@
       "mut": "Mult",
       "index_in_ast": 0,
       "status": "killed",
-      "killed_by": "timeout"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M001",
@@ -3130,9 +2009,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 1,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M002",
@@ -3144,7 +2022,7 @@
       "mut": "Mult",
       "index_in_ast": 2,
       "status": "killed",
-      "killed_by": "timeout"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M003",
@@ -3156,7 +2034,7 @@
       "mut": "Add",
       "index_in_ast": 3,
       "status": "killed",
-      "killed_by": "golden_lon_moon"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M004",
@@ -3167,9 +2045,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 4,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M005",
@@ -3180,9 +2057,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 5,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M006",
@@ -3194,7 +2070,7 @@
       "mut": "Div",
       "index_in_ast": 6,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M007",
@@ -3205,9 +2081,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 7,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M008",
@@ -3218,9 +2093,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 8,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M009",
@@ -3231,9 +2105,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 9,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M010",
@@ -3244,9 +2117,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 10,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M011",
@@ -3258,7 +2130,7 @@
       "mut": "Mult",
       "index_in_ast": 11,
       "status": "killed",
-      "killed_by": "timeout"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M012",
@@ -3270,7 +2142,7 @@
       "mut": "Mult",
       "index_in_ast": 12,
       "status": "killed",
-      "killed_by": "timeout"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M013",
@@ -3282,7 +2154,7 @@
       "mut": "Add",
       "index_in_ast": 13,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M014",
@@ -3294,7 +2166,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 14,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M015",
@@ -3305,9 +2177,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 15,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M016",
@@ -3318,9 +2189,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 16,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M017",
@@ -3332,7 +2202,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 17,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M018",
@@ -3344,7 +2214,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 18,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M019",
@@ -3356,7 +2226,7 @@
       "mut": "Sub",
       "index_in_ast": 19,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M020",
@@ -3368,7 +2238,7 @@
       "mut": "Div",
       "index_in_ast": 20,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M021",
@@ -3380,7 +2250,7 @@
       "mut": "Div",
       "index_in_ast": 21,
       "status": "killed",
-      "killed_by": "timeout"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M022",
@@ -3391,9 +2261,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 22,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M023",
@@ -3404,9 +2273,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 23,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M024",
@@ -3417,9 +2285,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 24,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M025",
@@ -3430,9 +2297,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 25,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M026",
@@ -3443,9 +2309,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 26,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M027",
@@ -3457,7 +2322,7 @@
       "mut": "Sub",
       "index_in_ast": 27,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M028",
@@ -3469,7 +2334,7 @@
       "mut": "Div",
       "index_in_ast": 28,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M029",
@@ -3480,9 +2345,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 29,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M030",
@@ -3494,7 +2358,7 @@
       "mut": "Sub",
       "index_in_ast": 30,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M031",
@@ -3505,9 +2369,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 31,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M032",
@@ -3518,9 +2381,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 32,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M033",
@@ -3531,9 +2393,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 33,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M034",
@@ -3544,9 +2405,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 34,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M035",
@@ -3557,9 +2417,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 35,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M036",
@@ -3571,7 +2430,7 @@
       "mut": "Sub",
       "index_in_ast": 36,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M037",
@@ -3582,9 +2441,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 37,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M038",
@@ -3596,7 +2454,7 @@
       "mut": "Add",
       "index_in_ast": 38,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M039",
@@ -3607,9 +2465,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 39,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M040",
@@ -3620,9 +2477,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 40,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M041",
@@ -3634,7 +2490,7 @@
       "mut": "Div",
       "index_in_ast": 41,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M042",
@@ -3645,9 +2501,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 42,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M043",
@@ -3659,7 +2514,7 @@
       "mut": "Div",
       "index_in_ast": 43,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M044",
@@ -3670,9 +2525,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 44,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M045",
@@ -3683,9 +2537,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 45,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M046",
@@ -3696,9 +2549,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 46,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M047",
@@ -3709,9 +2561,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 47,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M048",
@@ -3722,9 +2573,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 48,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M049",
@@ -3736,7 +2586,7 @@
       "mut": "Div",
       "index_in_ast": 49,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M050",
@@ -3747,9 +2597,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 50,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M051",
@@ -3761,7 +2610,7 @@
       "mut": "Div",
       "index_in_ast": 51,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M052",
@@ -3772,9 +2621,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 52,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M053",
@@ -3785,9 +2633,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 53,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M054",
@@ -3798,9 +2645,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 54,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M055",
@@ -3812,7 +2658,7 @@
       "mut": "Div",
       "index_in_ast": 55,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M056",
@@ -3823,9 +2669,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 56,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "oracle_precision_or_test_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M057",
@@ -3837,7 +2682,7 @@
       "mut": "NotEq",
       "index_in_ast": 57,
       "status": "killed",
-      "killed_by": "golden_lon_sun"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M058",
@@ -3848,9 +2693,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 58,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M059",
@@ -3861,9 +2705,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 59,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M060",
@@ -3874,9 +2717,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 60,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M061",
@@ -3887,9 +2729,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 61,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M062",
@@ -3900,9 +2741,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 62,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M063",
@@ -3949,9 +2789,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 66,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M067",
@@ -3962,9 +2801,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 67,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M068",
@@ -3976,7 +2814,7 @@
       "mut": "Mult",
       "index_in_ast": 68,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M069",
@@ -3987,9 +2825,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 69,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M070",
@@ -4000,9 +2837,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 70,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M071",
@@ -4025,9 +2861,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 72,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M073",
@@ -4038,9 +2873,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 73,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M074",
@@ -4051,9 +2885,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 74,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M075",
@@ -4064,9 +2897,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 75,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "sidereal__M076",
@@ -4077,9 +2909,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 76,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M000",
@@ -4090,9 +2921,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 0,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M001",
@@ -4104,7 +2934,7 @@
       "mut": "Sub",
       "index_in_ast": 1,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M002",
@@ -4116,7 +2946,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 2,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M003",
@@ -4141,7 +2971,7 @@
       "mut": "Add",
       "index_in_ast": 4,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M005",
@@ -4153,7 +2983,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 5,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M006",
@@ -4165,7 +2995,7 @@
       "mut": "NotEq",
       "index_in_ast": 6,
       "status": "killed",
-      "killed_by": "solver_tithi_root"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M007",
@@ -4177,7 +3007,7 @@
       "mut": "NotEq",
       "index_in_ast": 7,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M008",
@@ -4201,9 +3031,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 9,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M010",
@@ -4227,7 +3056,7 @@
       "mut": "Div",
       "index_in_ast": 11,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M012",
@@ -4239,7 +3068,7 @@
       "mut": "Mult",
       "index_in_ast": 12,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M013",
@@ -4250,8 +3079,9 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 13,
-      "status": "killed",
-      "killed_by": "timeout"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "solver__M014",
@@ -4263,7 +3093,7 @@
       "mut": "Sub",
       "index_in_ast": 14,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M015",
@@ -4275,7 +3105,7 @@
       "mut": "Div",
       "index_in_ast": 15,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M016",
@@ -4286,9 +3116,8 @@
       "orig": "Gt",
       "mut": "GtE",
       "index_in_ast": 16,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M017",
@@ -4299,9 +3128,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 17,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M018",
@@ -4312,9 +3140,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 18,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M019",
@@ -4325,9 +3152,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 19,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M020",
@@ -4339,7 +3165,7 @@
       "mut": "Sub",
       "index_in_ast": 20,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M021",
@@ -4363,9 +3189,8 @@
       "orig": "Gt",
       "mut": "GtE",
       "index_in_ast": 22,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M023",
@@ -4377,7 +3202,7 @@
       "mut": "Add",
       "index_in_ast": 23,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M024",
@@ -4389,7 +3214,7 @@
       "mut": "Add",
       "index_in_ast": 24,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M025",
@@ -4400,9 +3225,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 25,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M026",
@@ -4413,9 +3237,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 26,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M027",
@@ -4426,9 +3249,8 @@
       "orig": "Mult",
       "mut": "Div",
       "index_in_ast": 27,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M028",
@@ -4439,9 +3261,8 @@
       "orig": "Mod",
       "mut": "FloorDiv",
       "index_in_ast": 28,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M029",
@@ -4465,7 +3286,7 @@
       "mut": "Sub",
       "index_in_ast": 30,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M031",
@@ -4477,7 +3298,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 31,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M032",
@@ -4489,7 +3310,7 @@
       "mut": "Sub",
       "index_in_ast": 32,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M033",
@@ -4500,9 +3321,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 33,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M034",
@@ -4513,9 +3333,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 34,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M035",
@@ -4539,9 +3358,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 36,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M037",
@@ -4552,9 +3370,8 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 37,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M038",
@@ -4566,7 +3383,7 @@
       "mut": "Add",
       "index_in_ast": 38,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M039",
@@ -4578,7 +3395,7 @@
       "mut": "FloorDiv",
       "index_in_ast": 39,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M040",
@@ -4589,9 +3406,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 40,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M041",
@@ -4602,9 +3418,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 41,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M042",
@@ -4615,9 +3430,8 @@
       "orig": "Eq",
       "mut": "NotEq",
       "index_in_ast": 42,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "unexercised_branch_or_defensive_guard"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M043",
@@ -4628,9 +3442,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 43,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M044",
@@ -4692,7 +3505,7 @@
       "mut": "Add",
       "index_in_ast": 48,
       "status": "killed",
-      "killed_by": "solver_sunrise"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M049",
@@ -4703,9 +3516,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 49,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M050",
@@ -4717,7 +3529,7 @@
       "mut": "Sub",
       "index_in_ast": 50,
       "status": "killed",
-      "killed_by": "civil_adhika"
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M051",
@@ -4728,9 +3540,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 51,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M052",
@@ -4741,9 +3552,8 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 52,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M053",
@@ -4818,9 +3628,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 58,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M059",
@@ -4831,9 +3640,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 59,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M060",
@@ -4844,9 +3652,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 60,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "unit_pytest"
     },
     {
       "id": "solver__M061",
@@ -4909,8 +3716,9 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 65,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "solver__M066",
@@ -5041,8 +3849,9 @@
       "orig": "Sub",
       "mut": "Add",
       "index_in_ast": 76,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "solver__M077",
@@ -5209,8 +4018,9 @@
       "orig": "Add",
       "mut": "Sub",
       "index_in_ast": 90,
-      "status": "killed",
-      "killed_by": "unit_pytest"
+      "status": "survived",
+      "killed_by": null,
+      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "solver__M091",

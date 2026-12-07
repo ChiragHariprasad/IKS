@@ -1,0 +1,79 @@
+{
+  "pyswisseph_version": 20230604,
+  "swisseph_se_sidm_lahiri": {
+    "proxy_for": [
+      "ext_vedicdatetime",
+      "ext_drik_panchanga",
+      "ext_jyotisha"
+    ],
+    "longitudes_0h_tt": {
+      "ayanamsa_minus_imd_eq5_mean_arcsec": -8.58613504380925,
+      "sun_1arcsec_signed_mean_arcsec": 8.820322940987726,
+      "sun_1arcsec_mae_arcsec": 8.820322940987726,
+      "moon_1arcsec_signed_mean_arcsec": 8.617689947076641,
+      "moon_1arcsec_mae_arcsec": 8.617689947076641
+    },
+    "tithi_events": {
+      "n_events": 371,
+      "signed_mean_s": -1.505674550314798,
+      "sd_s": 17.302972565863506,
+      "mae_s": 14.956310258882064,
+      "max_abs_s": 36.54778003692627,
+      "n_exceed_30s": 17
+    },
+    "nakshatra_events": {
+      "n_events": 361,
+      "signed_mean_s": -16.154678496132266,
+      "sd_s": 17.882378224512106,
+      "mae_s": 19.4407212643412,
+      "max_abs_s": 54.10499721765518,
+      "n_exceed_30s": 89
+    },
+    "yoga_events": {
+      "n_events": 388,
+      "signed_mean_s": -33.37652063784525,
+      "sd_s": 18.683073848878433,
+      "mae_s": 33.678821839161756,
+      "max_abs_s": 73.39666485786438,
+      "n_exceed_30s": 215
+    }
+  },
+  "swisseph_se_sidm_true_citra": {
+    "longitudes_0h_tt": {
+      "ayanamsa_minus_imd_eq5_mean_arcsec": -66.37967370727645,
+      "sun_1arcsec_signed_mean_arcsec": 66.61386160445548,
+      "sun_1arcsec_mae_arcsec": 66.61386160445548,
+      "moon_1arcsec_signed_mean_arcsec": 66.4112286105486,
+      "moon_1arcsec_mae_arcsec": 66.4112286105486
+    }
+  },
+  "astronomy_engine_aligned_vsop_ile54": {
+    "proxy_for": [
+      "ext_surendrajat_panchang"
+    ],
+    "tithi_events": {
+      "n_events": 371,
+      "signed_mean_s": -8.433750054906964,
+      "sd_s": 17.432973071496914,
+      "mae_s": 16.196589047375394,
+      "max_abs_s": 42.23964214324951,
+      "n_exceed_30s": 48
+    },
+    "nakshatra_events": {
+      "n_events": 361,
+      "signed_mean_s": -5.7746938845127245,
+      "sd_s": 17.494473954439595,
+      "mae_s": 15.497124628512152,
+      "max_abs_s": 41.333431005477905,
+      "n_exceed_30s": 39
+    },
+    "yoga_events": {
+      "n_events": 388,
+      "signed_mean_s": -8.108505191876716,
+      "sd_s": 17.423130787899797,
+      "mae_s": 16.194458881911544,
+      "max_abs_s": 39.833539724349976,
+      "n_exceed_30s": 53
+    }
+  }
+}

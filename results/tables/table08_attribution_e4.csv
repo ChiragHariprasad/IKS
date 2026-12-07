@@ -1,7 +1,7 @@
-Method,Graph (n=48),Held-Out (n=80),Regional Conv. (n=12),Abstain (HO),False Hybrid
-B0: Raw Label Comparison,0.000,0.000,0.000,0.000,0.000
-B1: Config-Aligned Diff,0.583,0.600,0.167,0.200,0.000
-B2: Unprovenanced OFAT,0.583,0.000,0.250,0.200,0.000
-B3: Unconstrained Substitution,0.583,0.600,0.917,0.000,0.417
-B4: Compatibility + Bundle Factorial,"1.000 [0.76,1.00]","1.000 [0.84,1.00]",1.000,0.200,0.000
-B5: Bundle-Safe Exact Shapley,0.833,1.000,1.000,0.200,0.000
+Method,Graph (n=48),HO (n=80),HO Cov / Sel,Reg (n=12),Reg Cov / Sel,Hyb (Gr/HO/Reg)
+B0: Raw Label Diff,0.000,0.000,1.00 / 0.00,0.000,1.00 / 0.00,0.00 / 0.00 / 0.00
+B1: Config-Aligned,0.583,0.600,0.80 / 0.75,0.250,0.92 / 0.18,0.00 / 0.00 / 0.00
+B2: Unprov. OFAT,0.583,0.000,0.80 / 0.00,0.333,0.92 / 0.27,0.00 / 0.00 / 0.00
+B3: Unconstrained,0.583,0.600,1.00 / 0.60,0.917,1.00 / 0.92,0.42 / 0.20 / 0.08
+B4: Compat. Fact.,"1.000 [0.76,1.00]","1.000 [0.84,1.00]",0.80 / 1.00,1.000,0.92 / 1.00,0.00 / 0.00 / 0.00
+B5: Bundle Shapley,0.833,1.000,0.80 / 1.00,1.000,0.92 / 1.00,0.00 / 0.00 / 0.00

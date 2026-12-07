@@ -172,6 +172,28 @@
       "frac_exceed_30s": 0.1232876712328767,
       "ks_shape_p": 0.08142471649808669,
       "ks_full_p": 0.01930406584298304
+    },
+    "sunset": {
+      "n": 365,
+      "signed_mean_s": -0.28970964314173886,
+      "signed_mean_ci95": [
+        -2.313775016816468,
+        1.7482473442405955
+      ],
+      "sd_s": 20.50706112094278,
+      "mae_s": 17.554455546483695,
+      "mae_ci95": [
+        16.477275018169628,
+        18.686657255949115
+      ],
+      "median_abs_s": 16.454514563089617,
+      "p95_abs_s": 36.50806832313947,
+      "max_abs_s": 41.98811799287796,
+      "implied_constant_bias_if_uniform_s": 12.380118448101443,
+      "n_exceed_30s": 55,
+      "frac_exceed_30s": 0.1506849315068493,
+      "ks_shape_p": 0.0258105032444913,
+      "ks_full_p": 0.024224821458883605
     }
   },
   "sunrise_sunset_systematics": {
@@ -200,7 +222,9 @@
     "sunset_mae_s": 17.554455546483695,
     "sunset_n_exceed_30s": 55,
     "corr_half_duration_residual_vs_12h_decl_change": -0.5213119243777083,
-    "corr_midpoint_residual_vs_12h_eot_change": 0.38169463072673265
+    "half_duration_slope_s_per_deg": -53.47528141387626,
+    "corr_midpoint_residual_vs_12h_eot_change": 0.38169463072673265,
+    "midpoint_slope_s_per_min": 39.127099855636324
   },
   "event_matching_sweep": {
     "tithi": {
@@ -588,6 +612,7 @@
     "de440s_minus_imd_sun": {
       "n": 365,
       "signed_mean_arcsec": 0.23381404864749877,
+      "se_arcsec": 0.014681927829860988,
       "sd_arcsec": 0.28049783734006756,
       "mae_arcsec": 0.2986743787782372,
       "max_abs_arcsec": 0.7693016427538169,
@@ -598,6 +623,7 @@
     "de440s_minus_imd_moon": {
       "n": 365,
       "signed_mean_arcsec": -0.022300985567653697,
+      "se_arcsec": 0.01491859726249296,
       "sd_arcsec": 0.28501940050173563,
       "mae_arcsec": 0.24668610012552825,
       "max_abs_arcsec": 0.5171035554440095,
@@ -608,6 +634,7 @@
     "horizons_de441_minus_imd_sun": {
       "n": 365,
       "signed_mean_arcsec": 0.18710745183961866,
+      "se_arcsec": 0.014680646316285986,
       "sd_arcsec": 0.2804733540575943,
       "mae_arcsec": 0.27810799508764433,
       "max_abs_arcsec": 0.7228864628814335,
@@ -618,12 +645,50 @@
     "horizons_de441_minus_imd_moon": {
       "n": 365,
       "signed_mean_arcsec": -0.06615337007874648,
+      "se_arcsec": 0.014921748896957932,
       "sd_arcsec": 0.2850796123936449,
       "mae_arcsec": 0.2521761883336034,
       "max_abs_arcsec": 0.5477234904219586,
       "n_exceed_0_5_arcsec": 11,
       "frac_exceed_0_5_arcsec": 0.030136986301369864,
       "harmonic_resid_sd_arcsec": 0.2845054858294201
+    },
+    "reanchor_1arcsec_sun_delta_arcsec": 0.23381404864749877,
+    "reanchor_1arcsec_sun_resid_mae": 0.2424430846697921,
+    "reanchor_1arcsec_moon_resid_mean": -0.2561150342151524,
+    "reanchor_1arcsec_moon_resid_mae": 0.32045004620357315,
+    "nirlon_0_0001arcsec_saka1947_1948": {
+      "precision_arcsec": 0.0001,
+      "pre_anchor_saka1947_sun": {
+        "n": 83,
+        "mean_arcsec": 0.23389386741756832,
+        "sd_arcsec": 0.01066969990898272,
+        "mae_arcsec": 0.23389386741756832,
+        "max_abs_arcsec": 0.25973692613661115
+      },
+      "pre_anchor_saka1947_moon": {
+        "n": 83,
+        "mean_arcsec": 0.01968234903484064,
+        "sd_arcsec": 0.019767304405938466,
+        "mae_arcsec": 0.022514671515872612,
+        "max_abs_arcsec": 0.05802945124742109
+      },
+      "in_sample_saka1948_sun": {
+        "n": 285,
+        "mean_arcsec": 0.2411508069389799,
+        "sd_arcsec": 0.016296028258219197,
+        "mae_arcsec": 0.2411508069389799,
+        "max_abs_arcsec": 0.28292560501768094
+      },
+      "in_sample_saka1948_moon": {
+        "n": 285,
+        "mean_arcsec": 0.0014160725359751698,
+        "sd_arcsec": 0.019658648508557343,
+        "mae_arcsec": 0.015548823720397004,
+        "max_abs_arcsec": 0.04402545988568818
+      },
+      "sun_reanchor_delta_arcsec": 0.2411508069389799,
+      "moon_resid_after_sun_reanchor_arcsec": -0.23973473440300472
     }
   },
   "sunrise_hypotheses_and_metros": {
@@ -633,49 +698,78 @@
         "sd_s": 19.007133042865227,
         "mae_s": 16.257527413433547,
         "max_s": 41.04773551225662,
-        "n_exceed_30s": 45
+        "n_exceed_30s": 45,
+        "jitter_sd_s": 8.090511798595697
       },
       "variable_solar_semidiameter": {
         "mean_s": -2.9067294932391547,
         "sd_s": 19.07124443364241,
         "mae_s": 16.285274718722253,
         "max_s": 40.82009643316269,
-        "n_exceed_30s": 43
+        "n_exceed_30s": 43,
+        "jitter_sd_s": 8.212525599639113
       },
       "refraction_30am_plus_16am": {
         "mean_s": 1.6802746139160574,
         "sd_s": 18.980400498061357,
         "mae_s": 16.027991755367957,
         "max_s": 45.39830535650253,
-        "n_exceed_30s": 40
+        "n_exceed_30s": 40,
+        "jitter_sd_s": 8.020343436803916
       },
       "refraction_34am_plus_16am": {
         "mean_s": -16.64115212143284,
         "sd_s": 19.0959670314593,
         "mae_s": 20.96367274653422,
         "max_s": 53.13211977481842,
-        "n_exceed_30s": 101
+        "n_exceed_30s": 101,
+        "jitter_sd_s": 8.312963348128521
       },
       "geocentric_latitude": {
         "mean_s": -2.378403613828633,
         "sd_s": 23.656060264089962,
         "mae_s": 19.273611670487547,
         "max_s": 55.795714259147644,
-        "n_exceed_30s": 91
+        "n_exceed_30s": 91,
+        "jitter_sd_s": 15.63752156526693
       },
       "elevation_300m_dip": {
         "mean_s": -5.227163111510342,
         "sd_s": 19.021266731311837,
         "mae_s": 16.619316882466617,
         "max_s": 41.139668226242065,
-        "n_exceed_30s": 52
+        "n_exceed_30s": 52,
+        "jitter_sd_s": 8.126836947744893
       },
       "closed_form_noon_12h_ist": {
         "mean_s": -3.5602900998233116,
         "sd_s": 17.745722129662905,
         "mae_s": 15.645271686658468,
         "max_s": 32.94542580842972,
-        "n_exceed_30s": 22
+        "n_exceed_30s": 22,
+        "jitter_sd_s": 0.4305767420590968,
+        "min_s": -32.94542580842972,
+        "raw_max_s": 27.397437393665314
+      },
+      "dh_plus_5_5h_ist_as_ut_sr": {
+        "mean_s": -3.561326130612256,
+        "sd_s": 17.711103871114258,
+        "mae_s": 15.619895601109283,
+        "max_s": 32.26584792137146,
+        "n_exceed_30s": 21,
+        "jitter_sd_s": 0.03086118731322926,
+        "min_s": -32.26584792137146,
+        "raw_max_s": 27.11210399866104
+      },
+      "dh_plus_5_5h_ist_as_ut_ss": {
+        "mean_s": 0.3801970653337975,
+        "sd_s": 17.51802100977208,
+        "mae_s": 15.383236804237104,
+        "max_s": 32.271842658519745,
+        "n_exceed_30s": 11,
+        "jitter_sd_s": 0.24068569125308592,
+        "min_s": -32.271842658519745,
+        "raw_max_s": 27.938009798526764
       }
     },
     "metro_4cities_sunrise": {
@@ -705,14 +799,14 @@
       },
       "Kolkata": {
         "sr_47am": {
-          "mean_s": 0.8192690961981473,
-          "sd_s": 20.896084962630507,
-          "n_exceed_30s": 63
+          "mean_s": 9.754154261660902,
+          "sd_s": 20.511274059124617,
+          "n_exceed_30s": 69
         },
         "sr_50am": {
-          "mean_s": -12.852579873718627,
-          "sd_s": 20.7067648953219,
-          "n_exceed_30s": 90
+          "mean_s": -3.9136543094295346,
+          "sd_s": 20.31268095311124,
+          "n_exceed_30s": 56
         }
       },
       "Mumbai": {
@@ -727,12 +821,269 @@
           "n_exceed_30s": 59
         }
       }
+    },
+    "smrs_out_of_sample_50am": {
+      "Chennai": {
+        "printed_lat_deg": 13.0,
+        "printed_lon_deg": 80.18,
+        "saka1947_n97_mean_s": 10.668575671530261,
+        "saka1947_n97_sd_s": 16.67201398820658,
+        "saka1948_n285_mean_s": -1.389360553339908,
+        "saka1948_n285_sd_s": 20.24329630322697
+      },
+      "Delhi": {
+        "printed_lat_deg": 28.58,
+        "printed_lon_deg": 77.2,
+        "saka1947_n97_mean_s": 1.8695425434210866,
+        "saka1947_n97_sd_s": 20.11879824388871,
+        "saka1948_n285_mean_s": -3.8330877297802974,
+        "saka1948_n285_sd_s": 21.101052643765225
+      },
+      "Kolkata": {
+        "printed_lat_deg": 22.53,
+        "printed_lon_deg": 88.33,
+        "saka1947_n97_mean_s": 6.930601351039925,
+        "saka1947_n97_sd_s": 19.31043610868097,
+        "saka1948_n285_mean_s": -6.282651957712676,
+        "saka1948_n285_sd_s": 19.672178005126426
+      },
+      "Mumbai": {
+        "printed_lat_deg": 18.9,
+        "printed_lon_deg": 72.82,
+        "saka1947_n97_mean_s": -7.327517821002252,
+        "saka1947_n97_sd_s": 18.330828082924018,
+        "saka1948_n285_mean_s": 8.2763230957483,
+        "saka1948_n285_sd_s": 18.747606691534745
+      },
+      "Ujjain": {
+        "printed_lat_deg": 23.18,
+        "printed_lon_deg": 75.78,
+        "saka1947_n97_mean_s": -0.19308130458458184,
+        "saka1947_n97_sd_s": 17.168107509625376,
+        "saka1948_n285_mean_s": -0.7718989566752785,
+        "saka1948_n285_sd_s": 20.914126522278607
+      }
     }
   },
   "lunar_outliers_summary": {
     "n_outliers": 26,
     "mean_moon_dist_all_km": 384212.1090074991,
-    "mean_moon_dist_outliers_km": 383020.60219332506
+    "mean_moon_dist_outliers_km": 383020.60219332506,
+    "nll_shift_jitter_models": {
+      "tithi": {
+        "n": 354,
+        "shift_s": -1.7252363900855998,
+        "jitter_sd_s": 2.247051194444724,
+        "lrt_chi2_1df": 10.987840326280548,
+        "p_shift": 0.0009171161951155253,
+        "expected_exceedances_from_shift_alone": 6.710353195667266,
+        "observed_exceedances_gt_30s": 12
+      },
+      "nakshatra": {
+        "n": 350,
+        "shift_s": -1.3506710923757166,
+        "jitter_sd_s": 2.353429361175387,
+        "lrt_chi2_1df": 7.67867165321104,
+        "p_shift": 0.005587728427888228,
+        "expected_exceedances_from_shift_alone": 1.7284604161977766,
+        "observed_exceedances_gt_30s": 14
+      },
+      "yoga": {
+        "n": 362,
+        "shift_s": -3.044466657279975,
+        "jitter_sd_s": 2.646623188392717,
+        "lrt_chi2_1df": 34.29129962183288,
+        "p_shift": 4.744982947967813e-09,
+        "expected_exceedances_from_shift_alone": 24.294238239526752,
+        "observed_exceedances_gt_30s": 25
+      },
+      "sunrise": {
+        "n": 365,
+        "shift_s": -1.8271681119292287,
+        "jitter_sd_s": 8.090551602160486,
+        "lrt_chi2_1df": 4.474489113748859,
+        "p_shift": 0.03440448666622788,
+        "expected_exceedances_from_shift_alone": 17.641860455274774,
+        "observed_exceedances_gt_30s": 45
+      },
+      "sunset": {
+        "n": 365,
+        "shift_s": -0.11803232958045026,
+        "jitter_sd_s": 8.627500152009029,
+        "lrt_chi2_1df": 0.019856448549944616,
+        "p_shift": 0.8879387422424021,
+        "expected_exceedances_from_shift_alone": 1.7624003291122448,
+        "observed_exceedances_gt_30s": 55
+      }
+    },
+    "perigee_spearman_tests": {
+      "tithi": {
+        "n": 354,
+        "spearman_dist_vs_signed_r": -0.00795784453685188,
+        "spearman_dist_vs_signed_p": 0.8813967987615032,
+        "spearman_dist_vs_abs_r": 0.031021892627189657,
+        "spearman_dist_vs_abs_p": 0.5607356863973889,
+        "quartile_gt30s_rates": [
+          0.0449438202247191,
+          0.03409090909090909,
+          0.011363636363636364,
+          0.0449438202247191
+        ],
+        "quartile_gt30s_counts": [
+          4,
+          3,
+          1,
+          4
+        ]
+      },
+      "nakshatra": {
+        "n": 350,
+        "spearman_dist_vs_signed_r": -0.007108116334477366,
+        "spearman_dist_vs_signed_p": 0.8945835709389922,
+        "spearman_dist_vs_abs_r": -0.025940783190066857,
+        "spearman_dist_vs_abs_p": 0.6286322117796519,
+        "quartile_gt30s_rates": [
+          0.03409090909090909,
+          0.06896551724137931,
+          0.011494252873563218,
+          0.045454545454545456
+        ],
+        "quartile_gt30s_counts": [
+          3,
+          6,
+          1,
+          4
+        ]
+      },
+      "combined": {
+        "n": 704,
+        "spearman_dist_vs_signed_r": -0.00938338317957579,
+        "spearman_dist_vs_signed_p": 0.8037225525990225,
+        "spearman_dist_vs_abs_r": 0.0007605908361787422,
+        "spearman_dist_vs_abs_p": 0.9839277850317145,
+        "quartile_gt30s_rates": [
+          0.03977272727272727,
+          0.05113636363636364,
+          0.011363636363636364,
+          0.045454545454545456
+        ],
+        "quartile_gt30s_counts": [
+          7,
+          9,
+          2,
+          8
+        ]
+      }
+    },
+    "nakshatra_outlier_dates_14": [
+      "2026-05-01",
+      "2026-05-23",
+      "2026-07-16",
+      "2026-09-12",
+      "2026-10-05",
+      "2026-11-10",
+      "2026-11-28",
+      "2026-12-08",
+      "2026-12-14",
+      "2027-01-19",
+      "2027-01-25",
+      "2027-02-09",
+      "2027-02-23",
+      "2027-03-15"
+    ],
+    "tithi_outlier_dates_12": [
+      "2026-05-07",
+      "2026-05-28",
+      "2026-07-04",
+      "2026-07-16",
+      "2026-08-15",
+      "2026-09-08",
+      "2026-10-08",
+      "2026-10-30",
+      "2026-11-14",
+      "2026-12-11",
+      "2026-12-25",
+      "2027-02-23"
+    ]
+  },
+  "external_baselines": {
+    "pyswisseph_version": 20230604,
+    "swisseph_se_sidm_lahiri": {
+      "proxy_for": [
+        "ext_vedicdatetime",
+        "ext_drik_panchanga",
+        "ext_jyotisha"
+      ],
+      "longitudes_0h_tt": {
+        "ayanamsa_minus_imd_eq5_mean_arcsec": -8.58613504380925,
+        "sun_1arcsec_signed_mean_arcsec": 8.820322940987726,
+        "sun_1arcsec_mae_arcsec": 8.820322940987726,
+        "moon_1arcsec_signed_mean_arcsec": 8.617689947076641,
+        "moon_1arcsec_mae_arcsec": 8.617689947076641
+      },
+      "tithi_events": {
+        "n_events": 371,
+        "signed_mean_s": -1.505674550314798,
+        "sd_s": 17.302972565863506,
+        "mae_s": 14.956310258882064,
+        "max_abs_s": 36.54778003692627,
+        "n_exceed_30s": 17
+      },
+      "nakshatra_events": {
+        "n_events": 361,
+        "signed_mean_s": -16.154678496132266,
+        "sd_s": 17.882378224512106,
+        "mae_s": 19.4407212643412,
+        "max_abs_s": 54.10499721765518,
+        "n_exceed_30s": 89
+      },
+      "yoga_events": {
+        "n_events": 388,
+        "signed_mean_s": -33.37652063784525,
+        "sd_s": 18.683073848878433,
+        "mae_s": 33.678821839161756,
+        "max_abs_s": 73.39666485786438,
+        "n_exceed_30s": 215
+      }
+    },
+    "swisseph_se_sidm_true_citra": {
+      "longitudes_0h_tt": {
+        "ayanamsa_minus_imd_eq5_mean_arcsec": -66.37967370727645,
+        "sun_1arcsec_signed_mean_arcsec": 66.61386160445548,
+        "sun_1arcsec_mae_arcsec": 66.61386160445548,
+        "moon_1arcsec_signed_mean_arcsec": 66.4112286105486,
+        "moon_1arcsec_mae_arcsec": 66.4112286105486
+      }
+    },
+    "astronomy_engine_aligned_vsop_ile54": {
+      "proxy_for": [
+        "ext_surendrajat_panchang"
+      ],
+      "tithi_events": {
+        "n_events": 371,
+        "signed_mean_s": -8.433750054906964,
+        "sd_s": 17.432973071496914,
+        "mae_s": 16.196589047375394,
+        "max_abs_s": 42.23964214324951,
+        "n_exceed_30s": 48
+      },
+      "nakshatra_events": {
+        "n_events": 361,
+        "signed_mean_s": -5.7746938845127245,
+        "sd_s": 17.494473954439595,
+        "mae_s": 15.497124628512152,
+        "max_abs_s": 41.333431005477905,
+        "n_exceed_30s": 39
+      },
+      "yoga_events": {
+        "n_events": 388,
+        "signed_mean_s": -8.108505191876716,
+        "sd_s": 17.423130787899797,
+        "mae_s": 16.194458881911544,
+        "max_abs_s": 39.833539724349976,
+        "n_exceed_30s": 53
+      }
+    }
   },
   "max_root_residual_deg": 8.065592282946454e-07,
   "daily_0h_tt_longitudes_count": 365,

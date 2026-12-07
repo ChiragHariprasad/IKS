@@ -1,16 +1,16 @@
-Uncertainty / Sensitivity Quantity,Epistemic Type,Estimate / Sigma,95% CI / Detail,Unit
-"Sub-Minute Tithi Boundary (±60s, m≤0.017°, n=36)",scenario_only,0.667,"[0.50, 0.80]",fraction
-"Boundary-Proximal Tithi (±60s, m≤0.15°, n=60)",scenario_only,0.400,"[0.29, 0.53]",fraction
-"Boundary-Distant Tithi (±60s, m≥1.0°, n=24)",scenario_only,0.000,"[0.00, 0.14]",fraction
-Sunrise Time GUM ±0.5' (Delhi-2026-03-22),probabilistic_gum,u_c=1.154 s,"J=[-0.08, -4.00] s/'",seconds
-Sunrise Time GUM ±0.5' (Delhi-2026-06-21),probabilistic_gum,u_c=1.342 s,"J=[-2.37, -4.00] s/'",seconds
-Sunrise Time GUM ±1.0' (IMD_Central_Station-2026-03-22),probabilistic_gum,u_c=2.308 s,"J=[-0.07, -4.00] s/'",seconds
-Sunrise Time GUM ±1.0' (Chennai-2026-03-22),probabilistic_gum,u_c=2.309 s,"J=[-0.05, -4.00] s/'",seconds
-Sunrise Time GUM ±1.0' (Delhi-2026-03-22),probabilistic_gum,u_c=2.308 s,"J=[-0.08, -4.00] s/'",seconds
-Sunrise Time GUM ±1.0' (IMD_Central_Station-2026-06-21),probabilistic_gum,u_c=2.615 s,"J=[-2.12, -4.00] s/'; MC(20k)=2.612s",seconds
-Sunrise Time GUM ±1.0' (Chennai-2026-06-21),probabilistic_gum,u_c=2.546 s,"J=[-1.85, -4.00] s/'; MC(20k)=2.543s",seconds
-Sunrise Time GUM ±1.0' (Delhi-2026-06-21),probabilistic_gum,u_c=2.684 s,"J=[-2.37, -4.00] s/'; MC(20k)=2.680s",seconds
-"High-Lat Sunrise Stress (64.5°N ±30', 2026-06-21)",probabilistic_gum,GUM=508.4s vs MC=516.5s,"q2.5..97.5=[-947.7, 781.1] s",seconds
-Tithi Boundary Shift: saura_paksa_burgess_v1-77.2833,discrete_textual_variant,-7.52 s,Distinct textual mandocca branch,seconds
-Tithi Boundary Shift: ardharatrike_paksa_v1-77.0000,discrete_textual_variant,169.43 s,Distinct textual mandocca branch,seconds
-Sunrise Time Shift: SCEN-modern_de440_generic_0833_v1,scenario_only,-13.05 s,Upper-limb 47' vs 50' branch,seconds
+Quantity,Class,Estimate,Detail / 95% CI
+"Tithi ±60s Sub-min (m<=0.017°, n=36)",Scenario,0.667,"[0.50, 0.80] frac"
+"Tithi ±60s Proximal (m<=0.15°, n=60)",Scenario,0.400,"[0.29, 0.53] frac"
+"Tithi ±60s Distant (m>=1.0°, n=24)",Scenario,0.000,"[0.00, 0.14] frac"
+Sunrise GUM ±0.5' (Delhi 03-22),GUM,1.154 s,"J=[-0.08, -4.00] s/'"
+Sunrise GUM ±0.5' (Delhi 06-21),GUM,1.342 s,"J=[-2.37, -4.00] s/'"
+Sunrise GUM ±1.0' (Central 03-22),GUM,2.308 s,"J=[-0.07, -4.00] s/'"
+Sunrise GUM ±1.0' (Chennai 03-22),GUM,2.309 s,"J=[-0.05, -4.00] s/'"
+Sunrise GUM ±1.0' (Delhi 03-22),GUM,2.308 s,"J=[-0.08, -4.00] s/'"
+Sunrise GUM ±1.0' (Central 06-21),GUM,2.615 s,"J=[-2.12, -4.00] s/'; MC=2.61s"
+Sunrise GUM ±1.0' (Chennai 06-21),GUM,2.546 s,"J=[-1.85, -4.00] s/'; MC=2.54s"
+Sunrise GUM ±1.0' (Delhi 06-21),GUM,2.684 s,"J=[-2.37, -4.00] s/'; MC=2.68s"
+High-Lat 64.5°N ±30' (06-21),GUM/MC,508.4 vs 516.5 s,"q2.5..97.5=[-947.7, 781.1] s"
+Tithi Shift: Saura Mandocca 77.28°,Discrete,-7.52 s,Textual mandocca branch
+Tithi Shift: Ārdharātrika Mandocca 77.00°,Discrete,169.43 s,Textual mandocca branch
+Sunrise Shift: 47' vs 50' Limb,Scenario,-13.05 s,Upper-limb depression branch

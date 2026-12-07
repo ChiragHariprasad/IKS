@@ -1,4 +1,4 @@
-Profile,Epoch,Civil Days (D),Moon / Apogee / Node,Sun Mandocca (deg),Sun Epi Even/Odd (deg),Moon Epi Even/Odd (deg)
-arya_paksa_strict_v1,sunrise,1577917500,57753336 / 488219 / -232226,78.0,13.50 / 13.50,31.50 / 31.50
-ardharatrike_paksa_v1,midnight,1577917800,57753336 / 488219 / -232226,80.0,14.00 / 14.00,31.00 / 31.00
-saura_paksa_burgess_v1,midnight,1577917828,57753336 / 488203 / -232238,77.13,14.00 / 13.67,32.00 / 31.67
+Profile,Epoch,Civil Days,Moon / Apo / Node,Mandocca,Sun Epi E/O,Moon Epi E/O
+Ārya-pakṣa (Strict),sunrise,1577917500,57753336 / 488219 / -232226,78.0°,13.50° / 13.50°,31.50° / 31.50°
+Ārdharātrika-pakṣa,midnight,1577917800,57753336 / 488219 / -232226,80.0°,14.00° / 14.00°,31.00° / 31.00°
+Saura-pakṣa (Burgess),midnight,1577917828,57753336 / 488203 / -232238,77.13°,14.00° / 13.67°,32.00° / 31.67°

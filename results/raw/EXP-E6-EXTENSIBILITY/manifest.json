@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E6-EXTENSIBILITY",
-  "created_at_utc": "2026-12-04T05:58:32.855228+00:00",
+  "created_at_utc": "2026-12-07T08:08:39.471818+00:00",
   "experiment_id": "E6_extensibility",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -9,7 +9,7 @@
   "engine_ids_and_versions": {
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "696953688b3ea1f14653980c62d6eb863b19b394",
+  "code_git_commit": "b751ff6423a24152cec3cb99c2a4d760b47736fb",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -182,7 +182,7 @@
   "status": "completed",
   "canonical_output_sha256": "5568a54ddf8f4b191ba2f0a6c6d0ce99200876e83ad42ef34cde7273188ff56a",
   "content_addressed_id": "1b8a9484b7a03c76e14bbc9f",
-  "ledger_chain_hash": "8506888432bf6b73c6280b43c4fc4b41439ff66a177e37eb4c1dc62fe8bfcc5f",
+  "ledger_chain_hash": "375f6c5baf869d627259e396d46cba833dc34bb83f170b6c59e5e165de05ab37",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E6-EXTENSIBILITY/summary.json",
@@ -192,5 +192,5 @@
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "e1ef9dccab87f7a4f65f8ab11a7d1d9923e1554460e45bf95488b10e61568ba1"
+  "manifest_sha256": "fd4c8d1c8e04b7f06e189053fc15749c5749232fcfa457763351dd5a349504ab"
 }

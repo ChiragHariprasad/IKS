@@ -108,41 +108,53 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     comp_df.to_csv(root / "research" / "source_register" / "profile_completeness.csv", index=False)
 
     # --- TABLE 1: Historical profile definitions (with explicit even & odd epicycles, Review 4.2) ---
+    _p_labels = {
+        "arya_paksa_strict_v1": "Ārya-pakṣa (Strict)",
+        "ardharatrike_paksa_v1": "Ārdharātrika-pakṣa",
+        "saura_paksa_burgess_v1": "Saura-pakṣa (Burgess)",
+    }
     t1_rows = []
     for pid in ("arya_paksa_strict_v1", "ardharatrike_paksa_v1", "saura_paksa_burgess_v1"):
         p = reg.get(pid)
         t1_rows.append({
-            "Profile": p.profile_id,
+            "Profile": _p_labels[pid],
             "Epoch": p.epoch.epoch_time_of_day.value,
-            "Civil Days (D)": p.constants.civil_days_in_period.value,
-            "Moon / Apogee / Node": f"{p.constants.moon_revolutions.value} / {p.constants.moon_apogee_revolutions.value} / {p.constants.moon_node_revolutions.value}",
-            "Sun Mandocca (deg)": f"{p.manda.sun_apogee_deg.value}",
-            "Sun Epi Even/Odd (deg)": f"{p.manda.sun_epicycle_even_deg.value:.2f} / {p.manda.sun_epicycle_odd_deg.value:.2f}",
-            "Moon Epi Even/Odd (deg)": f"{p.manda.moon_epicycle_even_deg.value:.2f} / {p.manda.moon_epicycle_odd_deg.value:.2f}",
+            "Civil Days": p.constants.civil_days_in_period.value,
+            "Moon / Apo / Node": f"{p.constants.moon_revolutions.value} / {p.constants.moon_apogee_revolutions.value} / {p.constants.moon_node_revolutions.value}",
+            "Mandocca": f"{p.manda.sun_apogee_deg.value}°",
+            "Sun Epi E/O": f"{p.manda.sun_epicycle_even_deg.value:.2f}° / {p.manda.sun_epicycle_odd_deg.value:.2f}°",
+            "Moon Epi E/O": f"{p.manda.moon_epicycle_even_deg.value:.2f}° / {p.manda.moon_epicycle_odd_deg.value:.2f}°",
         })
     _save_table(pd.DataFrame(t1_rows), tables_dir, "table01_historical_profiles",
                 "Source-grounded classical astronomical profile parameters (per Mahayuga = 4,320,000 years; exposing both even- and odd-quadrant epicycles).",
                 "tab:hist_profiles")
 
-    # --- TABLE 2: Profile evidence coverage (F05: full status partition + primary documented fraction) ---
+    # --- TABLE 2: Profile evidence coverage (compact legible columns, VC1) ---
+    _ptype_short = {
+        "historical_candidate": "Hist. Cand.",
+        "historical_augmented": "Hist. Aug.",
+        "historical_extensibility": "Hist. Ext.",
+        "modern_reference": "Modern Ref.",
+        "software_baseline": "SW Base.",
+        "synthetic": "Synthetic",
+    }
+    t2_df = pd.DataFrame({
+        "Profile ID": comp_df["profile_id"],
+        "Type": comp_df["profile_type"].map(lambda x: _ptype_short.get(str(x), str(x))),
+        "Req": comp_df["required_fields_total"],
+        "Doc": comp_df["documented_count"],
+        "Inf": comp_df["inferred_count"],
+        "Disp": comp_df["disputed_count"],
+        "Exp": comp_df["experimental_assumption_count"],
+        "Unres": comp_df["unresolved_count"],
+        "Cov": comp_df["evidence_coverage_ratio"],
+        "Prim.Doc": comp_df["primary_documented_fraction"],
+    })
     _save_table(
-        comp_df[
-            [
-                "profile_id",
-                "profile_type",
-                "required_fields_total",
-                "documented_count",
-                "inferred_count",
-                "disputed_count",
-                "experimental_assumption_count",
-                "unresolved_count",
-                "evidence_coverage_ratio",
-                "primary_documented_fraction",
-            ]
-        ],
+        t2_df,
         tables_dir,
         "table02_profile_completeness",
-        "Profile evidence-status partition (Req. = Doc. + Inf. + Disp. + Exp. Assump. + Unres.) alongside resolved coverage ratio and primary-documented fraction.",
+        "Profile evidence-status partition (Req = Doc + Inf + Disp + Exp + Unres) with resolved coverage ratio (Cov) and primary-documented fraction (Prim.Doc, VC1).",
         "tab:profile_completeness",
     )
 
@@ -156,22 +168,24 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         "tab:engine_matrix",
     )
 
-    # --- TABLE 4: Benchmark dataset coverage (synced with manifests & P1 upgrades, N6) ---
+    # --- TABLE 4: Benchmark dataset coverage (synced with manifests & N-F fixes) ---
     ast_path = root / "results" / "processed" / "ast_mutation_report.json"
     ast_tot = json.loads(ast_path.read_text(encoding="utf-8")).get("total_mutants", 0) if ast_path.exists() else 0
+    e3_s = summary["E3"]
     e4_s = summary["E4"]
+    unseen_cnt = e3_s.get("out_of_sample_unseen_dates_fpr", {}).get("n_legit_pairs", 12)
     t4_rows = [
-        {"Partition": "A1: IMD 1948 SE Daily + 0h TT (5h-29m IST) Lon", "Window": "2026-03-22..2027-03-21", "Cases": summary["E1"]["imd_daily_count"], "Location": "Central Station (23°11'N, 82°30'E)"},
-        {"Partition": "A2: IMD Solar Rasi Transits", "Window": "2026-04-14..2027-04-14", "Cases": summary["E1"]["solar_transit_count"], "Location": "Geocentric Ecliptic (IMD Variable Aya.)"},
-        {"Partition": "B1: Cross-Engine Civil & 365d TT/UT Angular", "Window": "2026-03-22..2027-03-21", "Cases": summary["E2"]["n_days"], "Location": "Central Station + Geocentric 00:00 TT/UT"},
-        {"Partition": "B2: NASA JPL Horizons DE441 Parity", "Window": "2026-03-22..2027-03-21", "Cases": summary["E2"]["jpl_horizons_daily_validation"]["n_epochs"], "Location": "Geocentric 00:00 TT (256M/87P/22B EOP)"},
-        {"Partition": f"C1: Fault Injection + Legit (+{ast_tot} AST)", "Window": "5 Anchor + 12 Unseen Dates", "Cases": summary["E3"]["total_cases"], "Location": "Central Station"},
-        {"Partition": "C2: Attribution (48 Graph + 80 HO + 12 Reg.)", "Window": "12 Graph x 4 + 20 HO x 4 + 12", "Cases": e4_s["n_scenarios"] + e4_s["heldout_n_scenarios"] + e4_s.get("real_almanac_n_cases", 0), "Location": "Central + Delhi / Mumbai"},
-        {"Partition": "C3: Boundary Geometry + GUM/MC Sensitivity", "Window": "12 x 8 Strata + 3 x 5 Cities", "Cases": summary["E5"]["n_samples"] + len(summary["E5"]["gum_city_sensitivities"]), "Location": "5 Indian Cities + 64.5°N Stress"},
-        {"Partition": "C4: Subprocess Repeatability (N=10 x 3 Eng.)", "Window": "120 Civil Days x 2 Stations", "Cases": summary["E7"]["n_subprocesses"] * len(summary["E7"]["benchmarks"]), "Location": "Central + Delhi (Win32 + WSL Linux)"},
+        {"Partition": "A1: IMD 1948 Daily + 0h TT Lon", "Window": "2026-03-22..2027-03-21", "Cases": f"{summary['E1']['imd_daily_count']} days", "Location": "Central (23°11'N, 82°30'E)"},
+        {"Partition": "A2: IMD Solar Rasi Transits", "Window": "2026-04-14..2027-04-14", "Cases": f"{summary['E1']['solar_transit_count']} ingresses", "Location": "Geocentric IMD Aya."},
+        {"Partition": "B1: Cross-Engine Civil & 365d Lon", "Window": "2026-03-22..2027-03-21", "Cases": f"{summary['E2']['n_days']} + 365", "Location": "Central + 0h TT/UT"},
+        {"Partition": "B2: NASA JPL Horizons DE441 Parity", "Window": "2026-03-22..2027-03-21", "Cases": f"{summary['E2']['jpl_horizons_daily_validation']['n_epochs']} epochs", "Location": "0h TT (256M/87P/22B)"},
+        {"Partition": "C1: Fault Inject. + Unseen + AST", "Window": "5 Anchor + 12 Unseen", "Cases": f"{e3_s['total_cases']} + {unseen_cnt} + {ast_tot}", "Location": "Central Station"},
+        {"Partition": "C2: Discrepancy Attribution", "Window": "12x4 Gr. + 20x4 HO + 12 Reg.", "Cases": f"{e4_s['n_scenarios']} + {e4_s['heldout_n_scenarios']} + {e4_s.get('real_almanac_n_cases', 0)}", "Location": "Central + Delhi / Mumbai"},
+        {"Partition": "C3: Boundary Geom. + GUM/MC", "Window": "12x8 Strata + 3x5x2 + 64.5°N", "Cases": f"{summary['E5']['n_samples']} + {len(summary['E5']['gum_city_sensitivities'])} + 1", "Location": "5 Cities + 64.5°N"},
+        {"Partition": "C4: Subprocess Repeatability", "Window": "120 Days x 3 Eng. x 10", "Cases": f"{summary['E7']['n_subprocesses'] * len(summary['E7']['benchmarks'])} Win + 3 WSL", "Location": "Central + Delhi"},
     ]
     _save_table(pd.DataFrame(t4_rows), tables_dir, "table04_benchmark_coverage",
-                "Benchmark dataset partitions, windows, and sample counts.", "tab:benchmark_coverage")
+                "Benchmark dataset partitions, evaluation windows, decomposed sample counts, and spatial scopes.", "tab:benchmark_coverage")
 
     # --- TABLE 5: E1 Source conformance (N1, N2, N20: Events + Days, Sun Mean±SD, Exceed Bound) ---
     e1 = summary["E1"]
@@ -272,7 +286,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         {"Convention Regime": "Fully Aligned (47' Amanta IMD Var. Aya.)", "Vara": pa["vara"], "Tithi": pa["tithi"], "Nakshatra": pa["nakshatra"], "Yoga": pa["yoga"], "Karana": pa["karana"], "Lunar Month": pa["lunar_month"], "Any-Element": pa["overall_any_element"]},
     ]
     _save_table(pd.DataFrame(t6_rows), tables_dir, "table06_differential_e2",
-                "Experiment E2: Per-element categorical disagreement rate before vs. after convention alignment across N=120 civil days (DE440s vs Astronomy Engine VSOP87/ILE-1954; Krsna-paksa days=59/120=0.492, H2).", "tab:e2_diff")
+                "Experiment E2: Per-element categorical disagreement rate before vs. after convention alignment across N=120 civil days (DE440s vs Astronomy Engine VSOP87/ILE-1954; Krsna-paksa days=59/120=0.492, VC2).", "tab:e2_diff")
 
     # --- TABLE 7: E3 Fault injection + LOO ablations (F11) ---
     e3 = summary["E3"]
@@ -301,38 +315,81 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
             }
         )
     _save_table(pd.DataFrame(t7_rows), tables_dir, "table07_fault_injection_e3",
-                f"Experiment E3: Verifier performance & leave-one-component-out ablation over 25 detectable seeded defects (plus 1 explicit equivalent mutant: Saura+F09, A=0) and 12 legitimate variations (Wilson 95% CIs; exact two-sided McNemar p={e3['mcnemar_exact']['p_value_two_sided']:.4f} over 37 pooled non-equivalent instances with 9 discordant cases: 7 defects + 2 legit, H2).", "tab:e3_fault")
+                f"Experiment E3: Verifier performance & leave-one-component-out ablation over 25 detectable seeded defects (plus 1 explicit equivalent mutant: Saura+F09, A=0) and 12 legitimate variations (Wilson 95% CIs; exact two-sided McNemar p={e3['mcnemar_exact']['p_value_two_sided']:.4f} over 37 pooled non-equivalent instances with 9 discordant cases: 7 defects + 2 legit, VC2).", "tab:e3_fault")
 
-    # --- TABLE 8: E4 Attribution (Graph + Held-Out + Empirical Regional + B5 Shapley, F09) ---
+    # --- TABLE 8: E4 Attribution (Overall, Coverage, Selective Accuracy & HO/Reg Hybrid rates, N-A) ---
     e4 = summary["E4"]
     b4_ci = e4["b4_proposed_wilson_cluster_ci95"]
     ho_ci = e4["heldout_b4_wilson_cluster_ci95"]
     ho_n = e4["heldout_n_scenarios"]
     ho_c = e4["heldout_n_clusters"]
     ra_n = e4.get("real_almanac_n_cases", 0)
-    ho_col = f"Held-Out (n={ho_n})"
-    ra_col = f"Regional Conv. (n={ra_n})"
     o_ho = e4["outcomes_4way_heldout"]
-    t8_rows = [
-        {"Method": "B0: Raw Label Comparison", "Graph (n=48)": f"{e4['b0_raw_accuracy']:.3f}", ho_col: f"{e4['heldout_b0_accuracy']:.3f}", ra_col: f"{e4['real_almanac_outcomes_4way']['b0']['overall_accuracy']:.3f}" if ra_n else "—", "Abstain (HO)": f"{o_ho['b0']['abstain_rate']:.3f}", "False Hybrid": "0.000"},
-        {"Method": "B1: Config-Aligned Diff", "Graph (n=48)": f"{e4['b1_aligned_accuracy']:.3f}", ho_col: f"{e4['heldout_b1_accuracy']:.3f}", ra_col: f"{e4['real_almanac_outcomes_4way']['b1']['overall_accuracy']:.3f}" if ra_n else "—", "Abstain (HO)": f"{o_ho['b1']['abstain_rate']:.3f}", "False Hybrid": "0.000"},
-        {"Method": "B2: Unprovenanced OFAT", "Graph (n=48)": f"{e4['b2_ofat_accuracy']:.3f}", ho_col: f"{e4['heldout_b2_accuracy']:.3f}", ra_col: f"{e4['real_almanac_outcomes_4way']['b2']['overall_accuracy']:.3f}" if ra_n else "—", "Abstain (HO)": f"{o_ho['b2']['abstain_rate']:.3f}", "False Hybrid": "0.000"},
-        {"Method": "B3: Unconstrained Substitution", "Graph (n=48)": f"{e4['b3_unconstrained_accuracy']:.3f}", ho_col: f"{e4['heldout_b3_accuracy']:.3f}", ra_col: f"{e4['real_almanac_outcomes_4way']['b3']['overall_accuracy']:.3f}" if ra_n else "—", "Abstain (HO)": f"{o_ho['b3']['abstain_rate']:.3f}", "False Hybrid": f"{e4['b3_false_historical_hybrid_rate']:.3f}"},
-        {"Method": "B4: Compatibility + Bundle Factorial", "Graph (n=48)": f"{e4['b4_proposed_accuracy']:.3f} [{b4_ci[0]:.2f},{b4_ci[1]:.2f}]", ho_col: f"{e4['heldout_b4_accuracy']:.3f} [{ho_ci[0]:.2f},{ho_ci[1]:.2f}]", ra_col: f"{e4['real_almanac_b4_accuracy']:.3f}" if ra_n else "—", "Abstain (HO)": f"{o_ho['b4']['abstain_rate']:.3f}", "False Hybrid": "0.000"},
-        {"Method": "B5: Bundle-Safe Exact Shapley", "Graph (n=48)": f"{e4['b5_shapley_accuracy']:.3f}", ho_col: f"{e4['heldout_b5_accuracy']:.3f}", ra_col: f"{e4['real_almanac_b5_accuracy']:.3f}" if ra_n else "—", "Abstain (HO)": f"{o_ho['b5']['abstain_rate']:.3f}", "False Hybrid": "0.000"},
-    ]
+    o_ra = e4["real_almanac_outcomes_4way"]
+    _m_names = {
+        "b0": "B0: Raw Label Diff",
+        "b1": "B1: Config-Aligned",
+        "b2": "B2: Unprov. OFAT",
+        "b3": "B3: Unconstrained",
+        "b4": "B4: Compat. Fact.",
+        "b5": "B5: Bundle Shapley",
+    }
+    _gr_hyb = {"b0": 0.0, "b1": 0.0, "b2": 0.0, "b3": e4["b3_false_historical_hybrid_rate"], "b4": e4["b4_false_historical_hybrid_rate"], "b5": 0.0}
+    t8_rows = []
+    for m_key in ("b0", "b1", "b2", "b3", "b4", "b5"):
+        gr_acc = (
+            e4["b0_raw_accuracy"] if m_key == "b0" else
+            e4["b1_aligned_accuracy"] if m_key == "b1" else
+            e4["b2_ofat_accuracy"] if m_key == "b2" else
+            e4["b3_unconstrained_accuracy"] if m_key == "b3" else
+            e4["b4_proposed_accuracy"] if m_key == "b4" else
+            e4["b5_shapley_accuracy"]
+        )
+        gr_str = f"{gr_acc:.3f} [{b4_ci[0]:.2f},{b4_ci[1]:.2f}]" if m_key == "b4" else f"{gr_acc:.3f}"
+        ho_cls = (
+            e4["heldout_b0_accuracy"] if m_key == "b0" else
+            e4["heldout_b1_accuracy"] if m_key == "b1" else
+            e4["heldout_b2_accuracy"] if m_key == "b2" else
+            e4["heldout_b3_accuracy"] if m_key == "b3" else
+            e4["heldout_b4_accuracy"] if m_key == "b4" else
+            e4["heldout_b5_accuracy"]
+        )
+        ho_str = f"{ho_cls:.3f} [{ho_ci[0]:.2f},{ho_ci[1]:.2f}]" if m_key == "b4" else f"{ho_cls:.3f}"
+        ra_cls = (
+            o_ra[m_key]["overall_accuracy"] + (o_ra[m_key]["abstain_rate"] if m_key in ("b1", "b2", "b4", "b5") else 0.0)
+            if ra_n else 0.0
+        )
+        if ra_n:
+            ra_cls = e4["real_almanac_b4_accuracy"] if m_key == "b4" else (
+                e4["real_almanac_b5_accuracy"] if m_key == "b5" else (
+                    o_ra[m_key]["overall_accuracy"] + o_ra[m_key].get("correct_abstain", 0) / ra_n
+                )
+            )
+        ra_str = f"{ra_cls:.3f}" if ra_n else "—"
+        ra_cs = f"{o_ra[m_key]['coverage']:.2f} / {o_ra[m_key]['selective_accuracy']:.2f}" if ra_n else "—"
+        ra_hyb = o_ra[m_key]["invalid_hybrid_rate"] if ra_n else 0.0
+        t8_rows.append({
+            "Method": _m_names[m_key],
+            f"Graph (n={e4['n_scenarios']})": gr_str,
+            f"HO (n={ho_n})": ho_str,
+            "HO Cov / Sel": f"{o_ho[m_key]['coverage']:.2f} / {o_ho[m_key]['selective_accuracy']:.2f}",
+            f"Reg (n={ra_n})": ra_str,
+            "Reg Cov / Sel": ra_cs,
+            "Hyb (Gr/HO/Reg)": f"{_gr_hyb[m_key]:.2f} / {o_ho[m_key]['invalid_hybrid_rate']:.2f} / {ra_hyb:.2f}",
+        })
     _save_table(pd.DataFrame(t8_rows), tables_dir, "table08_attribution_e4",
-                f"Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters), author-constructed out-of-graph held-out scenarios (n={ho_n}, {ho_c} clusters), and empirical Saka 1948 regional-convention cases (n={ra_n}); selective abstention reported explicitly without inflating coverage (H3).", "tab:e4_attr")
+                f"Experiment E4: Discrepancy attribution across canonical graph scenarios (n={e4['n_scenarios']}, 12 clusters), author-constructed out-of-graph held-out scenarios (HO, n={ho_n}, {ho_c} clusters), and Saka 1948 regional-convention cases (Reg, n={ra_n}). Columns report classification accuracy incl. valid abstentions (Cov*Sel gives identifiable-only correct fraction), coverage (Cov = attempted/total), selective accuracy (Sel), and invalid-hybrid rates across Gr/HO/Reg (VC3).", "tab:e4_attr")
 
-    # --- TABLE 9: E5 Uncertainty & Sensitivity (F12: Wilson strata, 0.5'/1.0' GUM, High-lat stress, separated sunrise shift) ---
+    # --- TABLE 9: E5 Uncertainty & Sensitivity (compact legible columns, VC4) ---
     e5 = summary["E5"]
     sw = e5["strata_wilsons"]
     stress = e5["high_latitude_stress_test"]
     t9_rows = [
-        {"Uncertainty / Sensitivity Quantity": f"Sub-Minute Tithi Boundary (±60s, m≤0.017°, n={sw['sub_minute_0_017deg_60s']['n']})", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{sw['sub_minute_0_017deg_60s']['flip_fraction']:.3f}", "95% CI / Detail": f"[{sw['sub_minute_0_017deg_60s']['wilson_ci95'][0]:.2f}, {sw['sub_minute_0_017deg_60s']['wilson_ci95'][1]:.2f}]", "Unit": "fraction"},
-        {"Uncertainty / Sensitivity Quantity": f"Boundary-Proximal Tithi (±60s, m≤0.15°, n={sw['proximal_0_15deg_60s']['n']})", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{sw['proximal_0_15deg_60s']['flip_fraction']:.3f}", "95% CI / Detail": f"[{sw['proximal_0_15deg_60s']['wilson_ci95'][0]:.2f}, {sw['proximal_0_15deg_60s']['wilson_ci95'][1]:.2f}]", "Unit": "fraction"},
-        {"Uncertainty / Sensitivity Quantity": f"Boundary-Distant Tithi (±60s, m≥1.0°, n={sw['distant_1_0deg_60s']['n']})", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{sw['distant_1_0deg_60s']['flip_fraction']:.3f}", "95% CI / Detail": f"[{sw['distant_1_0deg_60s']['wilson_ci95'][0]:.2f}, {sw['distant_1_0deg_60s']['wilson_ci95'][1]:.2f}]", "Unit": "fraction"},
+        {"Quantity": f"Tithi ±60s Sub-min (m<=0.017°, n={sw['sub_minute_0_017deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['sub_minute_0_017deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['sub_minute_0_017deg_60s']['wilson_ci95'][0]:.2f}, {sw['sub_minute_0_017deg_60s']['wilson_ci95'][1]:.2f}] frac"},
+        {"Quantity": f"Tithi ±60s Proximal (m<=0.15°, n={sw['proximal_0_15deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['proximal_0_15deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['proximal_0_15deg_60s']['wilson_ci95'][0]:.2f}, {sw['proximal_0_15deg_60s']['wilson_ci95'][1]:.2f}] frac"},
+        {"Quantity": f"Tithi ±60s Distant (m>=1.0°, n={sw['distant_1_0deg_60s']['n']})", "Class": "Scenario", "Estimate": f"{sw['distant_1_0deg_60s']['flip_fraction']:.3f}", "Detail / 95% CI": f"[{sw['distant_1_0deg_60s']['wilson_ci95'][0]:.2f}, {sw['distant_1_0deg_60s']['wilson_ci95'][1]:.2f}] frac"},
     ]
+    _loc_short = {"IMD_Central_Station": "Central", "Chennai": "Chennai", "Delhi": "Delhi"}
     for g in e5["gum_city_sensitivities"]:
         if (
             g["date_iso"] in ("2026-03-22", "2026-06-21")
@@ -341,29 +398,30 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
             and (g.get("coord_box_arcmin") == 1.0 or g["case_id"].startswith("GUM-LOC-Delhi"))
         ):
             box = g["coord_box_arcmin"]
-            mc_txt = f"; MC(20k)={g['mc_sigma_seconds']:.3f}s" if g.get("mc_sigma_seconds") is not None else ""
+            raw_loc = g["case_id"].replace("GUM-LOC-", "").replace(f"-{g['date_iso']}", "").replace(f"_{g['date_iso']}", "")
+            loc_lbl = _loc_short.get(raw_loc, raw_loc)
+            mc_txt = f"; MC={g['mc_sigma_seconds']:.2f}s" if g.get("mc_sigma_seconds") is not None else ""
             t9_rows.append({
-                "Uncertainty / Sensitivity Quantity": f"Sunrise Time GUM ±{box}' ({g['case_id'].replace('GUM-LOC-', '')})",
-                "Epistemic Type": "probabilistic_gum",
-                "Estimate / Sigma": f"u_c={g['half_width_seconds']:.3f} s",
-                "95% CI / Detail": f"J=[{g['jacobian_lat_sec_per_arcmin']:+.2f}, {g['jacobian_lon_sec_per_arcmin']:+.2f}] s/'{mc_txt}",
-                "Unit": "seconds",
+                "Quantity": f"Sunrise GUM ±{box}' ({loc_lbl} {g['date_iso'][5:]})",
+                "Class": "GUM",
+                "Estimate": f"{g['half_width_seconds']:.3f} s",
+                "Detail / 95% CI": f"J=[{g['jacobian_lat_sec_per_arcmin']:+.2f}, {g['jacobian_lon_sec_per_arcmin']:+.2f}] s/'{mc_txt}",
             })
     t9_rows.append({
-        "Uncertainty / Sensitivity Quantity": "High-Lat Sunrise Stress (64.5°N ±30', 2026-06-21)",
-        "Epistemic Type": "probabilistic_gum",
-        "Estimate / Sigma": f"GUM={stress['half_width_seconds']:.1f}s vs MC={stress['mc_sigma_seconds']:.1f}s",
-        "95% CI / Detail": f"q2.5..97.5=[{stress['mc_q025_seconds']:.1f}, {stress['mc_q975_seconds']:.1f}] s",
-        "Unit": "seconds",
+        "Quantity": "High-Lat 64.5°N ±30' (06-21)",
+        "Class": "GUM/MC",
+        "Estimate": f"{stress['half_width_seconds']:.1f} vs {stress['mc_sigma_seconds']:.1f} s",
+        "Detail / 95% CI": f"q2.5..97.5=[{stress['mc_q025_seconds']:.1f}, {stress['mc_q975_seconds']:.1f}] s",
     })
     for h in e5["historical_discrete_variants"]:
         if abs(h["nominal_value"]) > 1e-6:
-            t9_rows.append({"Uncertainty / Sensitivity Quantity": f"Tithi Boundary Shift: {h['case_id'].replace('TEXT-VAR-', '')}", "Epistemic Type": "discrete_textual_variant", "Estimate / Sigma": f"{h['nominal_value']:.2f} s", "95% CI / Detail": "Distinct textual mandocca branch", "Unit": "seconds"})
+            h_lbl = "Saura Mandocca 77.28°" if "saura" in h["case_id"] else ("Ārdharātrika Mandocca 77.00°" if "ardharatrike" in h["case_id"] else h["case_id"].replace("TEXT-VAR-", ""))
+            t9_rows.append({"Quantity": f"Tithi Shift: {h_lbl}", "Class": "Discrete", "Estimate": f"{h['nominal_value']:.2f} s", "Detail / 95% CI": "Textual mandocca branch"})
     for sc in e5["sunrise_convention_shifts"]:
         if abs(sc["nominal_value"]) > 1e-6:
-            t9_rows.append({"Uncertainty / Sensitivity Quantity": f"Sunrise Time Shift: {sc['case_id']}", "Epistemic Type": "scenario_only", "Estimate / Sigma": f"{sc['nominal_value']:.2f} s", "95% CI / Detail": "Upper-limb 47' vs 50' branch", "Unit": "seconds"})
+            t9_rows.append({"Quantity": "Sunrise Shift: 47' vs 50' Limb", "Class": "Scenario", "Estimate": f"{sc['nominal_value']:.2f} s", "Detail / 95% CI": "Upper-limb depression branch"})
     _save_table(pd.DataFrame(t9_rows), tables_dir, "table09_uncertainty_e5",
-                "Experiment E5: Non-conflated uncertainty classes including Wilson boundary strata (n=96), ±0.5'/±1.0' Type-B GUM + JCGM 101 MC, 64.5°N nonlinear stress test, and separated Tithi vs. sunrise discrete branches (H4).", "tab:e5_uncertainty")
+                "Experiment E5: Non-conflated uncertainty classes including Wilson boundary strata (n=96), ±0.5'/±1.0' Type-B GUM + JCGM 101 MC, 64.5°N nonlinear stress test, and separated Tithi vs. sunrise discrete branches (VC4).", "tab:e5_uncertainty")
 
     # --- TABLE 10: Cross-experiment & attribution ablation summary (F11.4) ---
     ab_ho = e4["heldout_attribution_ablations"]
@@ -381,7 +439,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     # --- TABLE 11: E6 Extensibility ---
     e6 = summary["E6"]
     t11_df = pd.DataFrame([{
-        "Added Profile": e6["added_profile_id"],
+        "Added Profile": "Ārdharātrika-pakṣa",
         "YAML Lines": e6["declarative_yaml_lines"],
         "Python Edits": e6["core_python_lines_modified"],
         "Evidence Coverage": e6["evidence_coverage_ratio"],
@@ -389,18 +447,45 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         "Reused Suites": len(e6["reused_verification_suites"]),
     }])
     _save_table(t11_df, tables_dir, "table11_extensibility_e6",
-                "Experiment E6: Declarative profile extensibility measurement (H6).", "tab:e6_ext")
+                "Experiment E6: Declarative profile extensibility measurement for Ārdharātrika-pakṣa (profile identifier \\texttt{ardharatrike\\_paksa\\_v1}, VC6).", "tab:e6_ext")
 
-    # --- TABLE 12: E7 Reproducibility & Performance (N=10 subprocesses, strict+quantized, RSS MB, H5) ---
+    # --- TABLE 12: E7 Reproducibility & Performance (Windows N=10 + WSL2 Linux N=1, N-D) ---
     e7_df = pd.DataFrame(summary["E7"]["benchmarks"])
-    t12_df = e7_df[["engine_id", "days_evaluated", "n_subprocesses", "distinct_strict_hashes", "distinct_quantized_hashes", "median_day_ms", "p95_day_ms", "events_per_sec", "peak_memory_mb"]].copy()
-    t12_df = t12_df.rename(columns={"events_per_sec": "days_per_sec"})
-    t12_df["strict_hash_prefix"] = [str(x)[:12] for x in e7_df["canonical_output_sha256"]]
+    cross_os = summary["E7"].get("cross_os_wsl_linux_comparison", {})
+    lin_per_eng = cross_os.get("per_engine", {})
+    _eng_disp = {
+        "siddhanta_exact": "Siddhanta Exact",
+        "skyfield_de440s": "Skyfield DE440s",
+        "astronomy_engine_vsop": "AstroEngine VSOP",
+    }
+    t12_rows = []
+    for _, br in e7_df.iterrows():
+        eid = str(br["engine_id"])
+        t12_rows.append({
+            "Engine": _eng_disp.get(eid, eid),
+            "OS (N, Py)": f"Win32 ({int(br['n_subprocesses'])}, 3.12)",
+            "Med ms/d": f"{float(br['median_day_ms']):.2f}",
+            "Days/s": f"{float(br['events_per_sec']):.2f}",
+            "RSS MB": f"{float(br['peak_memory_mb']):.1f}",
+            "Strict SHA-256 (k)": f"{str(br['canonical_output_sha256'])[:10]} ({int(br['distinct_strict_hashes'])})",
+            "Quant SHA-256 (k)": f"{str(br['quantized_output_sha256'])[:10]} ({int(br['distinct_quantized_hashes'])})",
+        })
+        if eid in lin_per_eng:
+            lr = lin_per_eng[eid]
+            t12_rows.append({
+                "Engine": _eng_disp.get(eid, eid),
+                "OS (N, Py)": "WSL2 Linux (1, 3.13)",
+                "Med ms/d": f"{float(lr['linux_median_day_ms']):.2f}",
+                "Days/s": f"{float(lr['linux_days_per_sec']):.2f}",
+                "RSS MB": f"{float(lr['linux_peak_rss_mb']):.1f}",
+                "Strict SHA-256 (k)": f"{str(lr['linux_strict_sha256_prefix'])[:10]} (1)",
+                "Quant SHA-256 (k)": f"{str(lr['linux_quantized_sha256_prefix'])[:10]} (1)",
+            })
     _save_table(
-        t12_df,
+        pd.DataFrame(t12_rows),
         tables_dir,
         "table12_reproducibility_e7",
-        "Experiment E7: N=10 isolated OS subprocess strict/quantized SHA-256 repeatability, median/p95 latency, throughput (days/s), and peak process RSS (H5).",
+        "Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run WSL2 Fedora Linux (Python 3.13) strict/quantized SHA-256 repeatability (k = distinct hashes), median per-day civil-assignment latency (120 civil days across Central+Delhi inside pre-initialized subprocesses), throughput, and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).",
         "tab:e7_perf",
     )
 

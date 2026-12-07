@@ -624,34 +624,69 @@ def diagnose_daily_longitudes(
     sun_re_1as = np.asarray(de_s) - dA_1as
     moon_re_1as = np.asarray(de_m) - dA_1as
 
-    # Out-of-sample Saka 1947 (n=83) & Saka 1948 (n=285) against official 0.0001" IMD nirlon PDFs
+    # Out-of-sample Saka 1947 (n=83) & Saka 1948 (n=296) against official 0.0001" IMD nirlon PDFs
+    # Note: official IMD nlongitude.htm serves a rolling archive (2025-12-29 .. 2027-01-11; 69 late-Saka-1948 days unpublished).
     oos_summary: dict[str, Any] = {}
     oos_path = Path(root) / "data" / "golden_vectors" / "imd_1947_1948_out_of_sample.json"
     if oos_path.exists():
+        from skyfield.nutationlib import iau2000a_radians
+        from beyond_panchanga.coordinates.sidereal import iau_nutation_dpsi_deg
+
         oos = json.loads(oos_path.read_text(encoding="utf-8"))
         nirl = oos.get("nirlon_daily_0h_tt", [])
+        nref_14 = iau_nutation_dpsi_deg(IMD_REF_JD)
+        nref_2a = float(iau2000a_radians(de440.ts.tt_jd(IMD_REF_JD))[0]) * 180.0 / math.pi
         pre_s, pre_m, in_s, in_m = [], [], [], []
+        pre_s_2a, pre_m_2a, in_s_2a, in_m_2a = [], [], [], []
         for rec in nirl:
             y, m, d = map(int, rec["gregorian_date"].split("-"))
-            st = de440.compute_state(imd_prof, gregorian_to_jd(y, m, float(d)), scale="TT")
+            jd = gregorian_to_jd(y, m, float(d))
+            st = de440.compute_state(imd_prof, jd, scale="TT")
             rs = float(wrap_180(st.sun_sidereal_lon_deg - rec["sun_nirayana_deg"])) * 3600.0
             rm = float(wrap_180(st.moon_sidereal_lon_deg - rec["moon_nirayana_deg"])) * 3600.0
+            nut2a_deg = float(iau2000a_radians(de440.ts.tt_jd(jd))[0]) * 180.0 / math.pi
+            dn_diff_as = ((nut2a_deg - nref_2a) - (iau_nutation_dpsi_deg(jd) - nref_14)) * 3600.0
+            rs_2a = rs - dn_diff_as
+            rm_2a = rm - dn_diff_as
             if rec["saka_year"] == 1947:
                 pre_s.append(rs)
                 pre_m.append(rm)
+                pre_s_2a.append(rs_2a)
+                pre_m_2a.append(rm_2a)
             else:
                 in_s.append(rs)
                 in_m.append(rm)
+                in_s_2a.append(rs_2a)
+                in_m_2a.append(rm_2a)
         def _sub_stat(v: list[float]) -> dict[str, Any]:
             a = np.asarray(v, dtype=float)
-            return {"n": int(len(a)), "mean_arcsec": float(np.mean(a)), "sd_arcsec": float(np.std(a, ddof=1)), "mae_arcsec": float(np.mean(np.abs(a))), "max_abs_arcsec": float(np.max(np.abs(a)))}
+            sd = float(np.std(a, ddof=1)) if len(a) > 1 else 0.0
+            return {
+                "n": int(len(a)),
+                "mean_arcsec": float(np.mean(a)),
+                "se_arcsec": float(sd / math.sqrt(len(a))) if len(a) else 0.0,
+                "sd_arcsec": sd,
+                "mae_arcsec": float(np.mean(np.abs(a))),
+                "max_abs_arcsec": float(np.max(np.abs(a))),
+            }
         dA_nirl = float(np.mean(in_s)) if in_s else 0.0
+        st47_m14 = _sub_stat(pre_m)
+        st48_m14 = _sub_stat(in_m)
+        st47_m2a = _sub_stat(pre_m_2a)
+        st48_m2a = _sub_stat(in_m_2a)
         oos_summary = {
             "precision_arcsec": oos.get("nirlon_precision_arcsec", 0.0001),
+            "window_note": "Official IMD nlongitude.htm serves 2025-12-29..2027-01-11 (69 late-Saka-1948 days unpublished).",
             "pre_anchor_saka1947_sun": _sub_stat(pre_s),
-            "pre_anchor_saka1947_moon": _sub_stat(pre_m),
+            "pre_anchor_saka1947_moon": st47_m14,
             "in_sample_saka1948_sun": _sub_stat(in_s),
-            "in_sample_saka1948_moon": _sub_stat(in_m),
+            "in_sample_saka1948_moon": st48_m14,
+            "pre_anchor_saka1947_sun_iau2000a": _sub_stat(pre_s_2a),
+            "pre_anchor_saka1947_moon_iau2000a": st47_m2a,
+            "in_sample_saka1948_sun_iau2000a": _sub_stat(in_s_2a),
+            "in_sample_saka1948_moon_iau2000a": st48_m2a,
+            "moon_inter_year_shift_14term_arcsec": float(st48_m14["mean_arcsec"] - st47_m14["mean_arcsec"]),
+            "moon_inter_year_shift_iau2000a_arcsec": float(st48_m2a["mean_arcsec"] - st47_m2a["mean_arcsec"]),
             "sun_reanchor_delta_arcsec": dA_nirl,
             "moon_resid_after_sun_reanchor_arcsec": float(np.mean(np.asarray(in_m) - dA_nirl)) if in_m else 0.0,
         }
@@ -669,28 +704,85 @@ def diagnose_daily_longitudes(
     }
 
 
-def _fit_uniform_normal_nll(r: np.ndarray, half_width: float = 30.0) -> dict[str, Any]:
-    """Fit Uniform[-A, +A] + Normal(b, sigma) NLL & likelihood-ratio test for b != 0 (v3 Sec 2.1)."""
-    from scipy import optimize, stats
+def _fit_uniform_normal_nll(r: np.ndarray, half_width: float = 30.0, n_bootstrap: int = 2000) -> dict[str, Any]:
+    """Fit Uniform[-H, +H] + Normal(b, sigma) NLL, parametric bootstrap LRT, H-edge sensitivity, & binomial tail test."""
+    from scipy import optimize, special, stats
 
-    def _nll(theta: list[float] | np.ndarray) -> float:
-        b, log_s = float(theta[0]), float(theta[1])
-        s = math.exp(max(-10.0, min(6.0, log_s)))
-        p = (stats.norm.cdf((r - b + half_width) / s) - stats.norm.cdf((r - b - half_width) / s)) / (2.0 * half_width)
-        return float(-np.log(np.maximum(p, 1e-300)).sum())
+    ndtr = special.ndtr
 
-    res = optimize.minimize(_nll, [float(np.mean(r)), math.log(max(1.0, float(np.std(r)) * 0.25))], method="Nelder-Mead")
-    b_hat, s_hat = float(res.x[0]), float(math.exp(max(-10.0, min(6.0, float(res.x[1])))))
-    res0 = optimize.minimize(lambda t: _nll([0.0, float(t[0])]), [math.log(max(1.0, s_hat))], method="Nelder-Mead")
-    lr = max(0.0, 2.0 * (float(res0.fun) - float(res.fun)))
+    def _fit_single(arr: np.ndarray, hw: float) -> tuple[float, float, float, float, float]:
+        inv2h = 1.0 / (2.0 * hw)
+
+        def _nll(theta: list[float] | np.ndarray) -> float:
+            b, log_s = float(theta[0]), float(theta[1])
+            s = math.exp(max(-10.0, min(6.0, log_s)))
+            invs = 1.0 / s
+            p = (ndtr((arr - b + hw) * invs) - ndtr((arr - b - hw) * invs)) * inv2h
+            return float(-np.log(np.maximum(p, 1e-300)).sum())
+
+        res = optimize.minimize(_nll, [float(np.mean(arr)), math.log(max(1.0, float(np.std(arr)) * 0.25))], method="Nelder-Mead")
+        b_hat = float(res.x[0])
+        s_hat = float(math.exp(max(-10.0, min(6.0, float(res.x[1])))))
+        res0 = optimize.minimize(lambda t: _nll([0.0, float(t[0])]), [math.log(max(1.0, s_hat))], method="Nelder-Mead")
+        s0_hat = float(math.exp(max(-10.0, min(6.0, float(res0.x[0])))))
+        lr = max(0.0, 2.0 * (float(res0.fun) - float(res.fun)))
+        return b_hat, s_hat, s0_hat, lr, float(res.fun)
+
+    b_hat, s_hat, s0_hat, lr_obs, nll_mle = _fit_single(r, half_width)
+
+    # Parametric bootstrap under H0: Uniform[-H, +H] + Normal(0, s0_hat) to bypass sharp-edge/boundary regularity loss
+    rng = np.random.default_rng(20260401 + len(r))
+    boot_mat = rng.uniform(-half_width, half_width, size=(n_bootstrap, len(r))) + rng.normal(0.0, s0_hat, size=(n_bootstrap, len(r)))
+    inv2h = 1.0 / (2.0 * half_width)
+    log_s0 = math.log(max(1e-4, s0_hat))
+    ge_count = 0
+    for i in range(n_bootstrap):
+        ri = boot_mat[i]
+        def _nll_b(theta: list[float] | np.ndarray, _ri: np.ndarray = ri) -> float:
+            b, ls = float(theta[0]), float(theta[1])
+            s = math.exp(max(-10.0, min(6.0, ls)))
+            invs = 1.0 / s
+            p = (ndtr((_ri - b + half_width) * invs) - ndtr((_ri - b - half_width) * invs)) * inv2h
+            return float(-np.log(np.maximum(p, 1e-300)).sum())
+        r1 = optimize.minimize(_nll_b, [float(np.mean(ri)), log_s0], method="Nelder-Mead", options={"maxiter": 80})
+        r0 = optimize.minimize(lambda t, _fn=_nll_b: _fn([0.0, float(t[0])]), [log_s0], method="Nelder-Mead", options={"maxiter": 50})
+        if 2.0 * (float(r0.fun) - float(r1.fun)) >= lr_obs:
+            ge_count += 1
+    p_boot = float((1 + ge_count) / (1 + n_bootstrap))
+
+    # Box half-width sensitivity across H in {29.5, 30.0, 30.5}
+    hw_sens = {}
+    for hw in (29.5, 30.0, 30.5):
+        bh, sh, _, lrh, _ = _fit_single(r, hw)
+        hw_sens[f"H_{hw:.1f}"] = {
+            "shift_s": bh,
+            "jitter_sd_s": sh,
+            "lrt_chi2_1df": lrh,
+            "p_chi2": float(stats.chi2.sf(lrh, 1)),
+        }
+
+    # Model-free exact two-sided binomial sign test on residuals exceeding ±half_width
+    neg_gt = int(np.sum(r < -half_width))
+    pos_gt = int(np.sum(r > half_width))
+    tot_gt = neg_gt + pos_gt
+    binom_p = float(stats.binomtest(neg_gt, tot_gt, 0.5).pvalue) if tot_gt > 0 else 1.0
+
     return {
         "n": int(len(r)),
         "shift_s": b_hat,
         "jitter_sd_s": s_hat,
-        "lrt_chi2_1df": lr,
-        "p_shift": float(stats.chi2.sf(lr, 1)),
+        "null_jitter_sd_s": s0_hat,
+        "nll_mle": nll_mle,
+        "lrt_chi2_1df": lr_obs,
+        "p_shift": float(stats.chi2.sf(lr_obs, 1)),
+        "p_shift_boot": p_boot,
+        "n_bootstrap": int(n_bootstrap),
+        "half_width_sensitivity": hw_sens,
+        "neg_exceed_half_width": neg_gt,
+        "pos_exceed_half_width": pos_gt,
+        "binomial_tail_p": binom_p,
         "expected_exceedances_from_shift_alone": abs(float(np.mean(r))) / (2.0 * half_width) * len(r),
-        "observed_exceedances_gt_30s": int(np.sum(np.abs(r) > half_width)),
+        "observed_exceedances_gt_30s": tot_gt,
     }
 
 
@@ -808,14 +900,17 @@ def analyze_sunrise_hypotheses_and_metros(
                     a = np.asarray(esr, dtype=float)
                     metro_results[cname][f"sr_{int(dep_am)}am"] = {"mean_s": float(np.mean(a)), "sd_s": float(np.std(a, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(a) > 30.0))}
 
-    # SMRS PDF pre-anchor Saka 1947 (n=97) + Saka 1948 (n=285) validation at printed SMRS coordinates (50')
+    # SMRS PDF pre-anchor Saka 1947 + Saka 1948 validation at printed SMRS coordinates (50') + seasonal analysis
     smrs_oos: dict[str, Any] = {}
     oos_path = Path(root) / "data" / "golden_vectors" / "imd_1947_1948_out_of_sample.json"
     if oos_path.exists():
+        import datetime as _dt
+        from scipy import stats as _stats
+
         smrs_map = json.loads(oos_path.read_text(encoding="utf-8")).get("smrs_stations", {})
         for cname, cdata in smrs_map.items():
             tc = de440.earth + wgs84.latlon(float(cdata["printed_latitude_deg"]), float(cdata["printed_longitude_deg"]), elevation_m=0.0)
-            pre_e, in_e = [], []
+            pre_e, in_e, all_e, all_doy = [], [], [], []
             for row in cdata["rows"]:
                 y, m, d = map(int, row["gregorian_date"].split("-"))
                 jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
@@ -823,14 +918,30 @@ def analyze_sunrise_hypotheses_and_metros(
                 r_sr = float(brentq(lambda t: float(tc.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent().altaz()[0].degrees + 50.0 / 60.0), srp - 0.03, srp + 0.03, xtol=1e-9))
                 err = (r_sr - srp) * 86400.0
                 (pre_e if row["saka_year"] == 1947 else in_e).append(err)
-            apre, ain = np.asarray(pre_e), np.asarray(in_e)
+                all_e.append(err)
+                all_doy.append(_dt.date(y, m, d).timetuple().tm_yday)
+            apre, ain = np.asarray(pre_e, dtype=float), np.asarray(in_e, dtype=float)
+            aall, adoy = np.asarray(all_e, dtype=float), np.asarray(all_doy, dtype=float)
+            wz, wp = _stats.ttest_ind(apre, ain, equal_var=False)
+            th = 2.0 * math.pi * adoy / 365.25
+            X = np.column_stack([np.ones_like(th), np.cos(th), np.sin(th)])
+            beta, *_ = np.linalg.lstsq(X, aall, rcond=None)
+            pred = X @ beta
+            ss_tot = float(np.sum((aall - aall.mean()) ** 2))
+            r2 = float(1.0 - np.sum((aall - pred) ** 2) / ss_tot) if ss_tot > 0 else 0.0
             smrs_oos[cname] = {
                 "printed_lat_deg": cdata["printed_latitude_deg"],
                 "printed_lon_deg": cdata["printed_longitude_deg"],
-                "saka1947_n97_mean_s": float(np.mean(apre)),
-                "saka1947_n97_sd_s": float(np.std(apre, ddof=1)),
-                "saka1948_n285_mean_s": float(np.mean(ain)),
-                "saka1948_n285_sd_s": float(np.std(ain, ddof=1)),
+                "n_pre": int(len(apre)),
+                "n_in": int(len(ain)),
+                "pre_mean_s": float(np.mean(apre)),
+                "pre_sd_s": float(np.std(apre, ddof=1)),
+                "in_mean_s": float(np.mean(ain)),
+                "in_sd_s": float(np.std(ain, ddof=1)),
+                "pre_vs_in_welch_t": float(wz),
+                "pre_vs_in_welch_p": float(wp),
+                "annual_harmonic_amp_s": float(math.hypot(float(beta[1]), float(beta[2]))),
+                "annual_harmonic_r2": r2,
             }
 
     return {"central_hypotheses": hyps, "metro_4cities_sunrise": metro_results, "smrs_out_of_sample_50am": smrs_oos}
@@ -916,12 +1027,33 @@ def extract_lunar_outliers(
         sp_r = stats.spearmanr(d_arr, r_arr)
         sp_abs = stats.spearmanr(d_arr, np.abs(r_arr))
         q = np.digitize(d_arr, np.quantile(d_arr, [0.25, 0.5, 0.75]))
+
+        def _fisher_ci_and_tost(rho: float, n_obs: int, delta: float = 0.10) -> dict[str, Any]:
+            z = math.atanh(max(-0.9999, min(0.9999, rho)))
+            se = 1.0 / math.sqrt(max(1, n_obs - 3))
+            ci95 = [float(math.tanh(z - 1.959964 * se)), float(math.tanh(z + 1.959964 * se))]
+            ci90 = [float(math.tanh(z - 1.644854 * se)), float(math.tanh(z + 1.644854 * se))]
+            zd = math.atanh(delta)
+            p_lo = float(stats.norm.sf((z + zd) / se))
+            p_hi = float(stats.norm.cdf((z - zd) / se))
+            return {"ci95": ci95, "ci90": ci90, "tost_delta_0_10_p": max(p_lo, p_hi)}
+
+        f_signed = _fisher_ci_and_tost(float(sp_r.statistic), len(r_arr))
+        f_abs = _fisher_ci_and_tost(float(sp_abs.statistic), len(r_arr))
+        ols = stats.linregress(d_arr / 1.0e4, np.abs(r_arr))
         return {
             "n": int(len(r_arr)),
             "spearman_dist_vs_signed_r": float(sp_r.statistic),
             "spearman_dist_vs_signed_p": float(sp_r.pvalue),
+            "spearman_dist_vs_signed_ci95": f_signed["ci95"],
+            "spearman_dist_vs_signed_tost_0_10_p": f_signed["tost_delta_0_10_p"],
             "spearman_dist_vs_abs_r": float(sp_abs.statistic),
             "spearman_dist_vs_abs_p": float(sp_abs.pvalue),
+            "spearman_dist_vs_abs_ci95": f_abs["ci95"],
+            "spearman_dist_vs_abs_ci90": f_abs["ci90"],
+            "spearman_dist_vs_abs_tost_0_10_p": f_abs["tost_delta_0_10_p"],
+            "abs_slope_s_per_10k_km": float(ols.slope),
+            "abs_slope_se": float(ols.stderr),
             "quartile_gt30s_rates": [float((np.abs(r_arr[q == k]) > 30.0).mean()) for k in range(4)],
             "quartile_gt30s_counts": [int((np.abs(r_arr[q == k]) > 30.0).sum()) for k in range(4)],
         }
@@ -934,6 +1066,62 @@ def extract_lunar_outliers(
         "combined": _perigee_stats(np.concatenate([rt, rn]), np.concatenate([dt, dn])),
     }
 
+    # Test for shared time-scale shift delta_t across elements (profile LRT + Welch contrasts)
+    from scipy import optimize as _opt, special as _sp
+
+    def _profile_shared_b(series_list: list[np.ndarray], hw: float = 30.0) -> tuple[float, float]:
+        ndtr = _sp.ndtr
+        inv2h = 1.0 / (2.0 * hw)
+
+        def _series_min(b_val: float, arr: np.ndarray) -> float:
+            def _nll_s(ls: np.ndarray) -> float:
+                s = math.exp(max(-10.0, min(6.0, float(ls[0]))))
+                invs = 1.0 / s
+                p = (ndtr((arr - b_val + hw) * invs) - ndtr((arr - b_val - hw) * invs)) * inv2h
+                return float(-np.log(np.maximum(p, 1e-300)).sum())
+            r = _opt.minimize(_nll_s, [math.log(max(1.0, float(np.std(arr)) * 0.25))], method="Nelder-Mead")
+            return float(r.fun)
+
+        b_init = float(np.mean([float(np.mean(s)) for s in series_list]))
+        res_shared = _opt.minimize(lambda x: sum(_series_min(float(x[0]), s) for s in series_list), [b_init], method="Nelder-Mead")
+        return float(res_shared.x[0]), float(res_shared.fun)
+
+    shared_timescale: dict[str, Any] = {}
+    b_tn, nll_tn = _profile_shared_b([rt, rn])
+    lr_tn = max(0.0, 2.0 * (nll_tn - (nll_models["tithi"]["nll_mle"] + nll_models["nakshatra"]["nll_mle"])))
+    wt_tn = stats.ttest_ind(rt, rn, equal_var=False)
+    shared_timescale["tithi_vs_nak"] = {
+        "shared_shift_s": b_tn,
+        "lr_df1": lr_tn,
+        "p_chi2": float(stats.chi2.sf(lr_tn, 1)),
+        "welch_diff_s": float(np.mean(rt) - np.mean(rn)),
+        "welch_p": float(wt_tn.pvalue),
+    }
+    if y_errs_l:
+        ry = np.asarray(y_errs_l, dtype=float)
+        b_tny, nll_tny = _profile_shared_b([rt, rn, ry])
+        lr_tny = max(0.0, 2.0 * (nll_tny - (nll_models["tithi"]["nll_mle"] + nll_models["nakshatra"]["nll_mle"] + nll_models["yoga"]["nll_mle"])))
+        wt_yt = stats.ttest_ind(ry, rt, equal_var=False)
+        wt_yn = stats.ttest_ind(ry, rn, equal_var=False)
+        shared_timescale["tithi_nak_yoga"] = {
+            "shared_shift_s": b_tny,
+            "lr_df2": lr_tny,
+            "p_chi2": float(stats.chi2.sf(lr_tny, 2)),
+            "welch_yoga_minus_tithi_s": float(np.mean(ry) - np.mean(rt)),
+            "welch_yoga_vs_tithi_p": float(wt_yt.pvalue),
+            "welch_yoga_minus_nak_s": float(np.mean(ry) - np.mean(rn)),
+            "welch_yoga_vs_nak_p": float(wt_yn.pvalue),
+        }
+        if sunrise_errs_s:
+            rsr = np.asarray(sunrise_errs_s, dtype=float)
+            b_all, nll_all = _profile_shared_b([rt, rn, ry, rsr])
+            lr_all = max(0.0, 2.0 * (nll_all - (nll_models["tithi"]["nll_mle"] + nll_models["nakshatra"]["nll_mle"] + nll_models["yoga"]["nll_mle"] + nll_models["sunrise"]["nll_mle"])))
+            shared_timescale["tithi_nak_yoga_sunrise"] = {
+                "shared_shift_s": b_all,
+                "lr_df3": lr_all,
+                "p_chi2": float(stats.chi2.sf(lr_all, 3)),
+            }
+
     outliers.sort(key=lambda r: (r["element"], r["date"]))
     nak_dates = [r["date"] for r in outliers if r["element"] == "Nakshatra"]
     tithi_dates = [r["date"] for r in outliers if r["element"] == "Tithi"]
@@ -944,6 +1132,7 @@ def extract_lunar_outliers(
         "mean_moon_dist_all_km": float(np.mean(all_dist)) if len(all_dist) else 0.0,
         "mean_moon_dist_outliers_km": float(np.mean(out_dist)) if len(out_dist) else 0.0,
         "nll_shift_jitter_models": nll_models,
+        "shared_timescale_tests": shared_timescale,
         "perigee_spearman_tests": perigee_tests,
         "nakshatra_outlier_dates_14": nak_dates,
         "tithi_outlier_dates_12": tithi_dates,

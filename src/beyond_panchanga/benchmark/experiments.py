@@ -1278,7 +1278,7 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
             )
 
     df = pd.DataFrame(rows)
-    sub_min = df[df["angular_margin_deg"] <= 0.017]
+    near_cusp_2min = df[df["angular_margin_deg"] <= 0.017]
     prox_df = df[df["angular_margin_deg"] <= 0.15]
     dist_df = df[df["angular_margin_deg"] >= 1.0]
     prox = prox_df["instability_60s"].to_numpy()
@@ -1369,8 +1369,8 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
         "distant_instability_60s_mean": dist_mean,
         "distant_instability_60s_ci95": [dist_lo, dist_hi],
         "strata_wilsons": {
-            "sub_minute_0_017deg_60s": _stratum_wilson(sub_min, "flip_60s"),
-            "sub_minute_0_017deg_180s": _stratum_wilson(sub_min, "flip_180s"),
+            "near_cusp_2min_0_017deg_60s": _stratum_wilson(near_cusp_2min, "flip_60s"),
+            "near_cusp_2min_0_017deg_180s": _stratum_wilson(near_cusp_2min, "flip_180s"),
             "proximal_0_15deg_60s": _stratum_wilson(prox_df, "flip_60s"),
             "proximal_0_15deg_180s": _stratum_wilson(prox_df, "flip_180s"),
             "distant_1_0deg_60s": _stratum_wilson(dist_df, "flip_60s"),

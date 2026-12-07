@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E1-SOURCE-CONFORMANCE",
-  "created_at_utc": "2026-12-07T09:26:32.519851+00:00",
+  "created_at_utc": "2026-12-07T19:09:31.559725+00:00",
   "experiment_id": "E1_source_conformance",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "20872572a113c72cbcdfaf79c38bc5f1bf27665a",
+  "code_git_commit": "ebf4427393016c8f9f4b7a2ce7e8cff9d65d3859",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -187,9 +187,9 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "abe251c1b105fb1f83907735d009274c5095d8eae1e2bd0b33bc06752706ea38",
-  "content_addressed_id": "5e62b3694ec2d61f17f68929",
-  "ledger_chain_hash": "1c65dc39e4797d8eebad2397a81ec2c844e6a3566c9ecc649ad763eebf468e6f",
+  "canonical_output_sha256": "e5726cd837647ac364359cc5ccca53c336e75c92e827c298171c2fb040d11668",
+  "content_addressed_id": "81c5802b8b5878b223892fd0",
+  "ledger_chain_hash": "df589f83400c5fdcea9c9af01fd35616702584a5623610b090cd9a7452c514fd",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E1-SOURCE-CONFORMANCE/events.parquet",
@@ -201,10 +201,10 @@
     {
       "path": "results/raw/EXP-E1-SOURCE-CONFORMANCE/summary.json",
       "format": "json",
-      "sha256": "2f5e2c8fe97464674b23b5ac1d746d93d261c4f6bf16b4f5066ffaf1ea5e3ce0",
-      "size_bytes": 49977,
+      "sha256": "f1a6950c6f163e1cfb8428e27b75716b00df46f2a5f191e406b823c961bf851e",
+      "size_bytes": 51694,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "087592d515cb4679c14eb7a06c8439a82185eb7133e85915219d237c27b711a2"
+  "manifest_sha256": "51486fddb2f3c9945b7e6bb75efcf00be0c95071f82203fbbe3d67466ffdfca0"
 }

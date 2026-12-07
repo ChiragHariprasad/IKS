@@ -2,6 +2,7 @@
   "n_outliers": 26,
   "mean_moon_dist_all_km": 384212.1090074991,
   "mean_moon_dist_outliers_km": 383020.60219332506,
+  "exploratory_multiplicity_note": "Post-hoc diagnostic tests report unadjusted p-values with effect sizes/CIs and require exploratory interpretation.",
   "nll_shift_jitter_models": {
     "tithi": {
       "n": 354,
@@ -230,6 +231,11 @@
       "spearman_dist_vs_abs_tost_0_10_p": 0.09707485340096933,
       "abs_slope_s_per_10k_km": 0.18128712869906252,
       "abs_slope_se": 0.29887591107230566,
+      "perigee_apogee_50k_km_effect_s": 0.9064356434953126,
+      "perigee_apogee_50k_km_ci95_s": [
+        -2.02249448734929,
+        3.835365774339915
+      ],
       "quartile_gt30s_rates": [
         0.0449438202247191,
         0.03409090909090909,
@@ -265,6 +271,11 @@
       "spearman_dist_vs_abs_tost_0_10_p": 0.08291792716191859,
       "abs_slope_s_per_10k_km": -0.20818374215936788,
       "abs_slope_se": 0.31916296134647965,
+      "perigee_apogee_50k_km_effect_s": -1.0409187107968394,
+      "perigee_apogee_50k_km_ci95_s": [
+        -4.1686582826592975,
+        2.086820861065619
+      ],
       "quartile_gt30s_rates": [
         0.03409090909090909,
         0.06896551724137931,
@@ -300,6 +311,11 @@
       "spearman_dist_vs_abs_tost_0_10_p": 0.004189772544569358,
       "abs_slope_s_per_10k_km": -0.012327057621902273,
       "abs_slope_se": 0.21838502798533183,
+      "perigee_apogee_50k_km_effect_s": -0.06163528810951137,
+      "perigee_apogee_50k_km_ci95_s": [
+        -2.2017692530607262,
+        2.0784986768417033
+      ],
       "quartile_gt30s_rates": [
         0.03977272727272727,
         0.05113636363636364,

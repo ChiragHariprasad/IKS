@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E5-UNCERTAINTY",
-  "created_at_utc": "2026-12-07T09:32:12.728888+00:00",
+  "created_at_utc": "2026-12-07T19:25:03.106203+00:00",
   "experiment_id": "E5_boundary_sensitivity",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "siddhanta_exact": "0.1.0"
   },
-  "code_git_commit": "20872572a113c72cbcdfaf79c38bc5f1bf27665a",
+  "code_git_commit": "ebf4427393016c8f9f4b7a2ce7e8cff9d65d3859",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -192,7 +192,7 @@
   "status": "completed",
   "canonical_output_sha256": "df0858542c675e9eec75a41082d8b04322c70a18bf5d593972bcbf2f2e51816d",
   "content_addressed_id": "a9f7dba2734053a2f7aae9e2",
-  "ledger_chain_hash": "9d2e4ef7acbf226a0c1ee92c8f4c9bfdb508ab7dc580cc87aaaea4ae7e202790",
+  "ledger_chain_hash": "48954aebf99a242b916978ddb70f3ee94361fa67fc9baae69ae229306bcb6d08",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E5-UNCERTAINTY/events.parquet",
@@ -209,5 +209,5 @@
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "684f2a278f556028724db046a01e1eacc5e60bde659076a0886e9c6df4175f14"
+  "manifest_sha256": "6546af7c089f14ee0f8fdd7311c03b6fa10076e911a5a253f2cdd31376c9c1aa"
 }

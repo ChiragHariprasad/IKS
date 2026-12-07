@@ -1,11 +1,13 @@
 {
   "pyswisseph_version": 20230604,
+  "pyswisseph_ephemeris_flag": "FLG_MOSEPH_fallback_no_se1",
   "swisseph_se_sidm_lahiri": {
     "proxy_for": [
       "ext_vedicdatetime",
       "ext_drik_panchanga",
       "ext_jyotisha"
     ],
+    "ephemeris_backend": "FLG_MOSEPH_fallback_no_se1",
     "longitudes_0h_tt": {
       "ayanamsa_minus_imd_eq5_mean_arcsec": -8.58613504380925,
       "sun_1arcsec_signed_mean_arcsec": 8.820322940987726,
@@ -15,31 +17,32 @@
     },
     "tithi_events": {
       "n_events": 371,
-      "signed_mean_s": -1.505674550314798,
+      "signed_mean_s": -1.4396922085484405,
       "sd_s": 17.302972565863506,
-      "mae_s": 14.956310258882064,
-      "max_abs_s": 36.54778003692627,
+      "mae_s": 14.955065309037417,
+      "max_abs_s": 36.48179769515991,
       "n_exceed_30s": 17
     },
     "nakshatra_events": {
       "n_events": 361,
-      "signed_mean_s": -16.154678496132266,
-      "sd_s": 17.882378224512106,
-      "mae_s": 19.4407212643412,
-      "max_abs_s": 54.10499721765518,
+      "signed_mean_s": -16.088696265815038,
+      "sd_s": 17.882378305716152,
+      "mae_s": 19.40582620800367,
+      "max_abs_s": 54.039014875888824,
       "n_exceed_30s": 89
     },
     "yoga_events": {
       "n_events": 388,
-      "signed_mean_s": -33.37652063784525,
+      "signed_mean_s": -33.310538296078896,
       "sd_s": 18.683073848878433,
-      "mae_s": 33.678821839161756,
-      "max_abs_s": 73.39666485786438,
+      "mae_s": 33.616370473479485,
+      "max_abs_s": 73.33068251609802,
       "n_exceed_30s": 215
     }
   },
-  "swisseph_eq5_aligned_de431": {
-    "description": "Fair convention-aligned SwissEph DE431 using identical Eq.(5) variable ayanamsa and EOP \u0394T",
+  "swisseph_eq5_aligned": {
+    "description": "Fair convention-aligned SwissEph (FLG_MOSEPH_fallback_no_se1) using identical Eq.(5) variable ayanamsa and EOP \u0394T",
+    "ephemeris_backend": "FLG_MOSEPH_fallback_no_se1",
     "longitudes_0h_tt": {
       "ayanamsa_minus_imd_eq5_mean_arcsec": 0.0,
       "sun_1arcsec_signed_mean_arcsec": 0.23418789717521726,
@@ -49,27 +52,27 @@
     },
     "tithi_events": {
       "n_events": 371,
-      "signed_mean_s": -1.505674550314798,
+      "signed_mean_s": -1.4396922085484405,
       "sd_s": 17.302972565863506,
-      "mae_s": 14.956310258882064,
-      "max_abs_s": 36.54778003692627,
+      "mae_s": 14.955065309037417,
+      "max_abs_s": 36.48179769515991,
       "n_exceed_30s": 17
     },
     "nakshatra_events": {
       "n_events": 361,
-      "signed_mean_s": -0.5138694166806926,
-      "sd_s": 17.749731237305408,
-      "mae_s": 15.107871051310171,
-      "max_abs_s": 35.61537712812424,
-      "n_exceed_30s": 19
+      "signed_mean_s": -0.44788718636346325,
+      "sd_s": 17.749731318172532,
+      "mae_s": 15.107532134511795,
+      "max_abs_s": 35.54939478635788,
+      "n_exceed_30s": 20
     },
     "yoga_events": {
       "n_events": 388,
-      "signed_mean_s": -4.282718009709083,
-      "sd_s": 17.48058062604225,
-      "mae_s": 15.321841478808638,
-      "max_abs_s": 34.47142839431763,
-      "n_exceed_30s": 28
+      "signed_mean_s": -4.216735771636373,
+      "sd_s": 17.480580598701255,
+      "mae_s": 15.3126582656939,
+      "max_abs_s": 34.40544605255127,
+      "n_exceed_30s": 27
     }
   },
   "swisseph_se_sidm_true_citra": {

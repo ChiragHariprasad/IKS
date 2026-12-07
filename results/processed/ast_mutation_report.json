@@ -18,19 +18,20 @@
     "civil_adhika": 6,
     "golden_lon_sun": 4,
     "civil_purnimanta": 3,
-    "runtime_error": 1
+    "runtime_error": 1,
+    "timeout": 1
   },
   "total_mutants": 294,
-  "killed_count": 261,
-  "survived_count": 33,
+  "killed_count": 262,
+  "survived_count": 32,
   "equivalent_or_dead_count": 21,
   "survivor_triage_counts": {
     "equivalent_or_boundary_tie": 7,
     "unexercised_branch_or_defensive_guard": 14,
-    "test_or_oracle_gap": 12
+    "test_or_oracle_gap": 11
   },
-  "raw_mutation_score": 0.8877551020408163,
-  "adjusted_non_equivalent_score": 0.9094076655052264,
+  "raw_mutation_score": 0.891156462585034,
+  "adjusted_non_equivalent_score": 0.9128919860627178,
   "by_file": {
     "src/beyond_panchanga/calendar/assignment.py": {
       "total": 61,
@@ -44,13 +45,65 @@
     },
     "src/beyond_panchanga/events/solver.py": {
       "total": 93,
-      "killed": 75,
-      "score": 0.8064516129032258
+      "killed": 76,
+      "score": 0.8172043010752689
     },
     "src/beyond_panchanga/astronomy/siddhanta.py": {
       "total": 63,
       "killed": 51,
       "score": 0.8095238095238095
+    }
+  },
+  "pre_hardening_baseline_timeout60": {
+    "timeout_s": 60,
+    "note": "Exact pre-hardening suite (omitting test_mutation_hardening.py) run at 60s timeout to eliminate 20s timeout artifacts.",
+    "total_mutants": 294,
+    "killed_count": 122,
+    "raw_mutation_score": 0.41496598639455784,
+    "by_file": {
+      "src/beyond_panchanga/calendar/assignment.py": {
+        "total": 61,
+        "killed": 29,
+        "score": 0.47540983606557374
+      },
+      "src/beyond_panchanga/coordinates/sidereal.py": {
+        "total": 77,
+        "killed": 29,
+        "score": 0.37662337662337664
+      },
+      "src/beyond_panchanga/events/solver.py": {
+        "total": 93,
+        "killed": 39,
+        "score": 0.41935483870967744
+      },
+      "src/beyond_panchanga/astronomy/siddhanta.py": {
+        "total": 63,
+        "killed": 25,
+        "score": 0.3968253968253968
+      }
+    }
+  },
+  "held_out_unseen_modules": {
+    "target_files": [
+      "src/beyond_panchanga/time/scales.py",
+      "src/beyond_panchanga/attribution/graph.py"
+    ],
+    "note": "Fresh held-out untouched modules evaluated zero-shot against frozen tests (no survivor-guided hardening).",
+    "total_mutants": 126,
+    "killed_count": 55,
+    "survived_count": 71,
+    "raw_mutation_score": 0.4365079365079365,
+    "by_file": {
+      "src/beyond_panchanga/time/scales.py": {
+        "total": 38,
+        "killed": 24,
+        "score": 0.631578947368421
+      },
+      "src/beyond_panchanga/attribution/graph.py": {
+        "total": 88,
+        "killed": 31,
+        "score": 0.3522727272727273
+      }
     }
   },
   "survivors": [
@@ -274,19 +327,6 @@
       "status": "survived",
       "killed_by": null,
       "triage_category": "equivalent_or_boundary_tie"
-    },
-    {
-      "id": "solver__M013",
-      "file": "src/beyond_panchanga/events/solver.py",
-      "func": "_find_angular_crossings",
-      "lineno": 102,
-      "op_kind": "binop",
-      "orig": "Div",
-      "mut": "Mult",
-      "index_in_ast": 13,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
     },
     {
       "id": "solver__M021",
@@ -3079,9 +3119,8 @@
       "orig": "Div",
       "mut": "Mult",
       "index_in_ast": 13,
-      "status": "survived",
-      "killed_by": null,
-      "triage_category": "test_or_oracle_gap"
+      "status": "killed",
+      "killed_by": "timeout"
     },
     {
       "id": "solver__M014",

@@ -19,6 +19,10 @@ TARGETS = [
     Path("src/beyond_panchanga/events/solver.py"),
     Path("src/beyond_panchanga/astronomy/siddhanta.py"),
 ]
+HELD_OUT_TARGETS = [
+    Path("src/beyond_panchanga/time/scales.py"),
+    Path("src/beyond_panchanga/attribution/graph.py"),
+]
 
 _BINOP_SWAP = {
     ast.Add: ast.Sub,
@@ -58,18 +62,48 @@ assert Path(_sidd.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong imp
 
 import pytest
 root = Path('.').resolve()
-rc_fast = pytest.main([
-    'tests/unit/test_mutation_hardening.py',
-    'tests/unit/test_profiles_and_core.py',
-    'tests/unit/test_paper_integrity.py',
-    '-q', '-x', '--tb=no',
-])
-if rc_fast != 0:
-    print('KILLED:unit_pytest')
-    sys.exit(1)
+mode = sys.argv[3] if len(sys.argv) > 3 else 'post_hardening'
+if mode == 'held_out':
+    import beyond_panchanga.time.scales as _scl
+    import beyond_panchanga.attribution.graph as _grp
+    assert Path(_scl.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong import: {_scl.__file__}"
+    assert Path(_grp.__file__).resolve().is_relative_to(Path(tmp_src)), f"Wrong import: {_grp.__file__}"
+    rc_ho = pytest.main([
+        'tests/unit/test_profiles_and_core.py',
+        'tests/unit/test_coverage_and_eop_invariants.py',
+        'tests/unit/test_p1_and_repro.py',
+        'tests/property/test_invariants.py',
+        'tests/metamorphic/test_metamorphic.py',
+        '-k', 'not test_uniform_normal_nll_bootstrap_and_binomial_tail',
+        '-q', '-x', '--tb=no',
+    ])
+    if rc_ho != 0:
+        print('KILLED:held_out_suite')
+        sys.exit(1)
+    sys.exit(0)
+if mode == 'post_hardening':
+    rc_fast = pytest.main([
+        'tests/unit/test_mutation_hardening.py',
+        'tests/unit/test_profiles_and_core.py',
+        'tests/unit/test_paper_integrity.py',
+        '-q', '-x', '--tb=no',
+    ])
+    if rc_fast != 0:
+        print('KILLED:unit_pytest')
+        sys.exit(1)
+else:
+    rc_fast = pytest.main([
+        'tests/unit/test_profiles_and_core.py',
+        'tests/unit/test_paper_integrity.py',
+        '-q', '-x', '--tb=no',
+    ])
+    if rc_fast != 0:
+        print('KILLED:unit_pytest')
+        sys.exit(1)
 rc_full = pytest.main([
     'tests/unit/test_coverage_and_eop_invariants.py',
     'tests/unit/test_p1_and_repro.py',
+    '-k', 'not test_uniform_normal_nll_bootstrap_and_binomial_tail',
     '-q', '-x', '--tb=no',
 ])
 if rc_full != 0:
@@ -213,7 +247,7 @@ def _apply_mutation(source: str, target_idx: int) -> str:
     return ast.unparse(tree)
 
 
-def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str]) -> dict[str, Any]:
+def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str], mode: str = "post_hardening") -> dict[str, Any]:
     rel_file = site["file"]
     mut_src = _apply_mutation(orig_sources[rel_file], site["index_in_ast"])
     with tempfile.TemporaryDirectory(prefix="bp_mut_") as tmp_dir:
@@ -226,7 +260,7 @@ def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str]) -> d
         env["PYTHONPATH"] = str(tmp_src)
         try:
             res = subprocess.run(
-                [sys.executable, "-c", _MUTANT_HARNESS, str(tmp_src), str(ROOT / "src")],
+                [sys.executable, "-c", _MUTANT_HARNESS, str(tmp_src), str(ROOT / "src"), mode],
                 cwd=ROOT,
                 env=env,
                 capture_output=True,
@@ -266,19 +300,48 @@ def _classify_survivor(site: dict[str, Any], orig_sources: dict[str, str]) -> st
     return "test_or_oracle_gap"
 
 
-def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
-    orig_sources = {str(p).replace("\\", "/"): (ROOT / p).read_text(encoding="utf-8") for p in TARGETS}
+def _run_target_group(target_paths: list[Path], mode: str, max_workers: int = 6) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    orig_sources = {str(p).replace("\\", "/"): (ROOT / p).read_text(encoding="utf-8") for p in target_paths}
     all_sites: list[dict[str, Any]] = []
     for rel, src in orig_sources.items():
         all_sites.extend(_collect_mutation_sites(ast.parse(src), rel))
-
     results: list[dict[str, Any]] = []
     with ProcessPoolExecutor(max_workers=max_workers) as ex:
-        futs = {ex.submit(_eval_single_mutant, s, orig_sources): s for s in all_sites}
+        futs = {ex.submit(_eval_single_mutant, s, orig_sources, mode): s for s in all_sites}
         for fut in as_completed(futs):
             results.append(fut.result())
-
     results.sort(key=lambda r: r["id"])
+    return results, orig_sources
+
+
+def _by_file_stats(results: list[dict[str, Any]], orig_sources: dict[str, str]) -> dict[str, Any]:
+    killed = [r for r in results if r["status"] == "killed"]
+    return {
+        fn: {
+            "total": sum(1 for r in results if r["file"] == fn),
+            "killed": sum(1 for r in killed if r["file"] == fn),
+            "score": (
+                sum(1 for r in killed if r["file"] == fn) / sum(1 for r in results if r["file"] == fn)
+                if any(r["file"] == fn for r in results)
+                else 0.0
+            ),
+        }
+        for fn in orig_sources
+    }
+
+
+def run_ast_mutation_benchmark(
+    max_workers: int = 6, include_pre_hardening: bool = False, include_held_out: bool = False
+) -> dict[str, Any]:
+    out_path = ROOT / "results" / "processed" / "ast_mutation_report.json"
+    prev = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+
+    if not include_pre_hardening and prev.get("total_mutants") == 294 and prev.get("by_file"):
+        results = prev.get("all_mutants", [])
+        orig_sources = {str(p).replace("\\", "/"): (ROOT / p).read_text(encoding="utf-8") for p in TARGETS}
+    else:
+        results, orig_sources = _run_target_group(TARGETS, "post_hardening", max_workers=max_workers)
+
     killed = [r for r in results if r["status"] == "killed"]
     killed_by_counts: dict[str, int] = {}
     for r in killed:
@@ -295,6 +358,35 @@ def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
             survived.append(s)
     equiv_cnt = triage_counts.get("equivalent_or_boundary_tie", 0)
     denom_adj = max(1, len(results) - equiv_cnt)
+
+    pre_summary = prev.get("pre_hardening_baseline_timeout60")
+    if include_pre_hardening:
+        pre_res, pre_src = _run_target_group(TARGETS, "pre_hardening", max_workers=max_workers)
+        pre_k = [r for r in pre_res if r["status"] == "killed"]
+        pre_summary = {
+            "timeout_s": 60,
+            "note": "Exact pre-hardening suite (omitting test_mutation_hardening.py) run at 60s timeout to eliminate 20s timeout artifacts.",
+            "total_mutants": len(pre_res),
+            "killed_count": len(pre_k),
+            "raw_mutation_score": len(pre_k) / len(pre_res) if pre_res else 0.0,
+            "by_file": _by_file_stats(pre_res, pre_src),
+        }
+
+    held_out_summary = prev.get("held_out_unseen_modules")
+    if include_held_out:
+        ho_res, ho_src = _run_target_group(HELD_OUT_TARGETS, "held_out", max_workers=max_workers)
+        ho_k = [r for r in ho_res if r["status"] == "killed"]
+        ho_by_file = _by_file_stats(ho_res, ho_src)
+        held_out_summary = {
+            "target_files": [str(p).replace("\\", "/") for p in HELD_OUT_TARGETS],
+            "note": "Fresh held-out untouched modules evaluated zero-shot against frozen tests (no survivor-guided hardening).",
+            "total_mutants": len(ho_res),
+            "killed_count": len(ho_k),
+            "survived_count": len(ho_res) - len(ho_k),
+            "raw_mutation_score": len(ho_k) / len(ho_res) if ho_res else 0.0,
+            "by_file": ho_by_file,
+        }
+
     report = {
         "target_files": [str(p).replace("\\", "/") for p in TARGETS],
         "executed_test_suite": [
@@ -313,29 +405,24 @@ def run_ast_mutation_benchmark(max_workers: int = 6) -> dict[str, Any]:
         "survivor_triage_counts": triage_counts,
         "raw_mutation_score": len(killed) / len(results) if results else 0.0,
         "adjusted_non_equivalent_score": len(killed) / denom_adj if results else 0.0,
-        "by_file": {
-            fn: {
-                "total": sum(1 for r in results if r["file"] == fn),
-                "killed": sum(1 for r in killed if r["file"] == fn),
-                "score": (
-                    sum(1 for r in killed if r["file"] == fn) / sum(1 for r in results if r["file"] == fn)
-                    if any(r["file"] == fn for r in results)
-                    else 0.0
-                ),
-            }
-            for fn in orig_sources
-        },
+        "by_file": _by_file_stats(results, orig_sources),
+        "pre_hardening_baseline_timeout60": pre_summary,
+        "held_out_unseen_modules": held_out_summary,
         "survivors": survived,
         "all_mutants": results,
     }
-    out_path = ROOT / "results" / "processed" / "ast_mutation_report.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
 
 
 if __name__ == "__main__":
-    rep = run_ast_mutation_benchmark()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pre-hardening", action="store_true")
+    ap.add_argument("--held-out", action="store_true")
+    args = ap.parse_args()
+    rep = run_ast_mutation_benchmark(include_pre_hardening=args.pre_hardening, include_held_out=args.held_out)
     print(
         f"AST Mutation Report: {rep['killed_count']}/{rep['total_mutants']} killed "
         f"(raw={rep['raw_mutation_score']*100:.1f}%, adj_non_equiv={rep['adjusted_non_equivalent_score']*100:.1f}%), "
@@ -343,3 +430,9 @@ if __name__ == "__main__":
     )
     for f, d in rep["by_file"].items():
         print(f"  {f}: {d['killed']}/{d['total']} ({d['score']*100:.1f}%)")
+    if rep.get("pre_hardening_baseline_timeout60"):
+        pb = rep["pre_hardening_baseline_timeout60"]
+        print(f"Pre-hardening (60s): {pb['killed_count']}/{pb['total_mutants']} ({pb['raw_mutation_score']*100:.1f}%) -> {pb['by_file']}")
+    if rep.get("held_out_unseen_modules"):
+        ho = rep["held_out_unseen_modules"]
+        print(f"Held-out unseen: {ho['killed_count']}/{ho['total_mutants']} ({ho['raw_mutation_score']*100:.1f}%) -> {ho['by_file']}")

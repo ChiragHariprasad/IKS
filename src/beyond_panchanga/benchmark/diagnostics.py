@@ -567,6 +567,7 @@ def diagnose_yoga_residuals(
         "true_24_13_30_plus_dP_no_nut": _alt_yoga(lambda t: IMD_REF_AYANAMSA_DEG + (lieske1977_general_precession_deg(t + 69.184 / 86400.0) - p_ref)),
         "fixed_24_13_30": _alt_yoga(lambda t: IMD_REF_AYANAMSA_DEG),
         "fixed_24_13_24": _alt_yoga(lambda t: IMD_MEAN_REF_AYANAMSA_DEG),
+        "eq5_plus_1_10arcsec": _alt_yoga(lambda t: ayanamsa_deg(imd_prof, t, scale="UT") + 1.10 / 3600.0),
     }
     return {
         "imd_1arcsec_spline_vs_printed_yoga": {"n": int(len(arr_sp)), "mean_s": float(np.mean(arr_sp)), "se_s": se_sp, "sd_s": float(np.std(arr_sp, ddof=1)), "n_exceed_30s": int(np.sum(np.abs(arr_sp) > 30.0))},
@@ -909,23 +910,29 @@ def analyze_sunrise_hypotheses_and_metros(
 
         smrs_map = json.loads(oos_path.read_text(encoding="utf-8")).get("smrs_stations", {})
         for cname, cdata in smrs_map.items():
-            tc = de440.earth + wgs84.latlon(float(cdata["printed_latitude_deg"]), float(cdata["printed_longitude_deg"]), elevation_m=0.0)
-            pre_e, in_e, all_e, all_doy = [], [], [], []
+            lat0, lon0 = float(cdata["printed_latitude_deg"]), float(cdata["printed_longitude_deg"])
+            tc = de440.earth + wgs84.latlon(lat0, lon0, elevation_m=0.0)
+            tc_p = de440.earth + wgs84.latlon(lat0 + 0.03, lon0 + 0.03, elevation_m=0.0)
+            pre_e, in_e, all_e, all_doy, coord_e = [], [], [], [], []
             for row in cdata["rows"]:
                 y, m, d = map(int, row["gregorian_date"].split("-"))
                 jd0 = gregorian_to_jd(y, m, float(d)) - 5.5 / 24.0
                 srp = jd0 + row["sunrise_ist_hours"] / 24.0
                 r_sr = float(brentq(lambda t: float(tc.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent().altaz()[0].degrees + 50.0 / 60.0), srp - 0.03, srp + 0.03, xtol=1e-9))
+                r_p = float(brentq(lambda t: float(tc_p.at(de440.ts.from_datetime(jd_to_datetime_utc(t))).observe(de440.sun).apparent().altaz()[0].degrees + 50.0 / 60.0), srp - 0.03, srp + 0.03, xtol=1e-9))
                 err = (r_sr - srp) * 86400.0
                 (pre_e if row["saka_year"] == 1947 else in_e).append(err)
                 all_e.append(err)
+                coord_e.append((r_p - r_sr) * 86400.0)
                 all_doy.append(_dt.date(y, m, d).timetuple().tm_yday)
             apre, ain = np.asarray(pre_e, dtype=float), np.asarray(in_e, dtype=float)
             aall, adoy = np.asarray(all_e, dtype=float), np.asarray(all_doy, dtype=float)
+            acrd = np.asarray(coord_e, dtype=float)
             wz, wp = _stats.ttest_ind(apre, ain, equal_var=False)
             th = 2.0 * math.pi * adoy / 365.25
             X = np.column_stack([np.ones_like(th), np.cos(th), np.sin(th)])
             beta, *_ = np.linalg.lstsq(X, aall, rcond=None)
+            beta_crd, *_ = np.linalg.lstsq(X, acrd, rcond=None)
             pred = X @ beta
             ss_tot = float(np.sum((aall - aall.mean()) ** 2))
             r2 = float(1.0 - np.sum((aall - pred) ** 2) / ss_tot) if ss_tot > 0 else 0.0
@@ -942,6 +949,8 @@ def analyze_sunrise_hypotheses_and_metros(
                 "pre_vs_in_welch_p": float(wp),
                 "annual_harmonic_amp_s": float(math.hypot(float(beta[1]), float(beta[2]))),
                 "annual_harmonic_r2": r2,
+                "coord_pert_0_03deg_mean_s": float(np.mean(acrd)),
+                "coord_pert_0_03deg_seasonal_amp_s": float(math.hypot(float(beta_crd[1]), float(beta_crd[2]))),
             }
 
     return {"central_hypotheses": hyps, "metro_4cities_sunrise": metro_results, "smrs_out_of_sample_50am": smrs_oos}
@@ -1041,6 +1050,8 @@ def extract_lunar_outliers(
         f_signed = _fisher_ci_and_tost(float(sp_r.statistic), len(r_arr))
         f_abs = _fisher_ci_and_tost(float(sp_abs.statistic), len(r_arr))
         ols = stats.linregress(d_arr / 1.0e4, np.abs(r_arr))
+        span_50k = float(ols.slope * 5.0)
+        span_ci95 = [float((ols.slope - 1.959964 * ols.stderr) * 5.0), float((ols.slope + 1.959964 * ols.stderr) * 5.0)]
         return {
             "n": int(len(r_arr)),
             "spearman_dist_vs_signed_r": float(sp_r.statistic),
@@ -1054,6 +1065,8 @@ def extract_lunar_outliers(
             "spearman_dist_vs_abs_tost_0_10_p": f_abs["tost_delta_0_10_p"],
             "abs_slope_s_per_10k_km": float(ols.slope),
             "abs_slope_se": float(ols.stderr),
+            "perigee_apogee_50k_km_effect_s": span_50k,
+            "perigee_apogee_50k_km_ci95_s": span_ci95,
             "quartile_gt30s_rates": [float((np.abs(r_arr[q == k]) > 30.0).mean()) for k in range(4)],
             "quartile_gt30s_counts": [int((np.abs(r_arr[q == k]) > 30.0).sum()) for k in range(4)],
         }
@@ -1131,6 +1144,7 @@ def extract_lunar_outliers(
         "n_outliers": len(outliers),
         "mean_moon_dist_all_km": float(np.mean(all_dist)) if len(all_dist) else 0.0,
         "mean_moon_dist_outliers_km": float(np.mean(out_dist)) if len(out_dist) else 0.0,
+        "exploratory_multiplicity_note": "Post-hoc diagnostic tests report unadjusted p-values with effect sizes/CIs and require exploratory interpretation.",
         "nll_shift_jitter_models": nll_models,
         "shared_timescale_tests": shared_timescale,
         "perigee_spearman_tests": perigee_tests,

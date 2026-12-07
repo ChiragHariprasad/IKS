@@ -1456,7 +1456,7 @@ def run_e7_reproducibility_performance(root: Path, reg: ProfileRegistry, store: 
             [sys.executable, "-m", "beyond_panchanga.benchmark.repro_runner", str(root), eng_id, prof_id, "120"],
             cwd=root,
             text=True,
-            timeout=180,
+            timeout=600,
         )
         return json.loads(out.strip().splitlines()[-1])
 

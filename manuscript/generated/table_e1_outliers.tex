@@ -1,19 +1,18 @@
 \begin{table}[t]
 \centering
-\caption{Audit of All 26 Non-Yoga Lunar Threshold Outliers ($|\Delta t|>30$ s) and Source HTML Tithi Label Typos.}
+\caption{Uniform+$\mathcal{N}(b,\sigma_j^2)$ Quantization NLL Audit, Full-Sample Earth--Moon Distance Spearman Tests, and All 14 Nak\d{s}atra Outliers ($|\Delta t|>30$ s).}
 \label{tab:e1_outliers}
 \scriptsize
 \resizebox{\columnwidth}{!}{
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrr}
 \toprule
-Cohort & $n$ & Neg./Tot. & Extreme & Mean $d_{\text{Moon}}$ (km) \\
+Cohort & $>30$ s Count & NLL Shift $b$ / $\sigma_j$ & Spearman $|\Delta t|$ vs.\ $d_{\text{Moon}}$ \\
 \midrule
-Tithi ($>30$ s outliers) & 12 & 12/12 & -35.77 s & 383{,}858 \\
-Nak\d{s}atra ($>30$ s outliers) & 14 & 13/14 & -35.71 s & 382{,}303 \\
-Combined lunar outliers & 26 & 25/26 & -35.77 s & 383{,}021 \\
-Full lunar mean distance (all 365 d) & --- & --- & --- & 384{,}212 \\
+Tithi ($n=354$) & 12 (12 neg.) & -1.73 s / 2.25 s & $p=0.561$ \\
+Nak\d{s}atra ($n=350$) & 14 (13 neg.) & -1.35 s / 2.35 s & $p=0.629$ \\
+Combined lunar ($n=704$) & 26 (25 neg.) & $b<0$ explains neg.\ skew & $r=+0.0008,\ p=0.984$ \\
 \bottomrule
 \end{tabular}
 }
-\\[2pt]\raggedright\scriptsize\textbf{Largest outliers:} 2026-08-15 (Tithi{,} -35.77 s{,} 379{,}751 km); 2027-01-25 (Nakshatra{,} -35.71 s{,} 370{,}682 km); 2026-05-23 (Nakshatra{,} -34.46 s{,} 383{,}182 km); 2026-10-30 (Tithi{,} -34.08 s{,} 366{,}323 km). \textbf{HTML string omissions:} \texttt{2026-04-17}: \texttt{(Chaitra Krishna)avasya h. 17-22}; \texttt{2026-05-16}: \texttt{(Vaisakha Krishna)avasya h. 25-31}.
+\\[2pt]\raggedright\scriptsize\textbf{All 14 Nak\d{s}atra $>30$ s dates:} 2026-05-01, 2026-05-23, 2026-07-16, 2026-09-12, 2026-10-05, 2026-11-10, 2026-11-28, 2026-12-08, 2026-12-14, 2027-01-19, 2027-01-25, 2027-02-09, 2027-02-23, 2027-03-15. \textbf{HTML string omissions:} \texttt{2026-04-17}: \texttt{(Chaitra Krishna)avasya h. 17-22}; \texttt{2026-05-16}: \texttt{(Vaisakha Krishna)avasya h. 25-31}.
 \end{table}

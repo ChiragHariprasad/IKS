@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison Against External Panchanga Backends Over Saka 1948 ({\normalfont\ttfamily pyswisseph} 2.10 as Proxy for {\normalfont\itshape VedicDateTime}/{\normalfont\ttfamily drik-panchanga}/{\normalfont\ttfamily jyotisha}; {\normalfont\ttfamily astronomy-engine} for {\normalfont\ttfamily surendrajat/panchang}).}
+\label{tab:external_baselines}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lrrrrrr}
+\toprule
+Backend / Baseline & $\Delta A$ vs.\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE & Nak\d{s}atra MAE & Yoga MAE ($>30$ s) \\
+\midrule
+Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & 0.30'' & 0.25'' & 15.05 s & 14.84 s & 15.19 s (25) \\
+SwissEph (\texttt{SE\_SIDM\_LAHIRI}) & $-8.59''$ & 8.82'' & 8.62'' & 14.96 s & 19.44 s & 33.68 s (215) \\
+SwissEph (\texttt{SE\_SIDM\_TRUE\_CITRA}) & $-66.38''$ & 66.61'' & 66.41'' & --- & --- & --- \\
+Astronomy Engine (Aligned VSOP/ILE54) & $0.00''$ & 0.74'' & 0.73'' & 16.20 s & 15.50 s & 16.19 s (53) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

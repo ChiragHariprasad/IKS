@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E7-REPRODUCIBILITY",
-  "created_at_utc": "2026-12-07T08:12:50.774485+00:00",
+  "created_at_utc": "2026-12-07T09:37:58.955732+00:00",
   "experiment_id": "E7_reproducibility_performance",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "b751ff6423a24152cec3cb99c2a4d760b47736fb",
+  "code_git_commit": "20872572a113c72cbcdfaf79c38bc5f1bf27665a",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -192,24 +192,24 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "ed5c65906521a255456ddd2456b04b0c2aee3b2001a943d0655838145167cdeb",
-  "content_addressed_id": "8e0e6df078001fa6bd7c8ec2",
-  "ledger_chain_hash": "14df75e573fc40f06196b4a0ed024f45ae83c729ed71791cbba3886043cab2b6",
+  "canonical_output_sha256": "006cf9e540c3c7c7602f7ee474fbbe5c7683d211a6d34d6bcf258f63420eb2b7",
+  "content_addressed_id": "92591b503e56b5e9c4551922",
+  "ledger_chain_hash": "79428bd3fec9a9e2999e9c929720f765aa21ada4aeecc4b28b846b2e03379a12",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E7-REPRODUCIBILITY/events.parquet",
       "format": "parquet",
-      "sha256": "93ff12d98fc77b0f32f2c5e25349f919d058681702db713d228c99f0f1895727",
-      "size_bytes": 11179,
+      "sha256": "eb8b1fae0b54a42a84c9e65278203b34cb41af2e22eca513af8ec7c9b6961d28",
+      "size_bytes": 11177,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E7-REPRODUCIBILITY/summary.json",
       "format": "json",
-      "sha256": "94a08b9fdf262621151829e5fb3e0980994d70cbf3671fe5873ecd43991161fa",
-      "size_bytes": 4465,
+      "sha256": "63f211ab4abfce20c3b2d22b700d1524e00ca43cdd14b8bc297eec1d5721663b",
+      "size_bytes": 4449,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "0fecd7a0572fd4586c5caf27fd65f5d3c60805c6c6091597040cf3a0fad8d9f2"
+  "manifest_sha256": "6d8b783ff508ac16e40391d7f3590bf8ab68d52e52c9d7d2ad02694c6f6d68de"
 }

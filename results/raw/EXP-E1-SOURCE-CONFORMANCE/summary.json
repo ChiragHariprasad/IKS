@@ -659,9 +659,11 @@
     "reanchor_1arcsec_moon_resid_mae": 0.32045004620357315,
     "nirlon_0_0001arcsec_saka1947_1948": {
       "precision_arcsec": 0.0001,
+      "window_note": "Official IMD nlongitude.htm serves 2025-12-29..2027-01-11 (69 late-Saka-1948 days unpublished).",
       "pre_anchor_saka1947_sun": {
         "n": 83,
         "mean_arcsec": 0.23389386741756832,
+        "se_arcsec": 0.0011711517148215546,
         "sd_arcsec": 0.01066969990898272,
         "mae_arcsec": 0.23389386741756832,
         "max_abs_arcsec": 0.25973692613661115
@@ -669,26 +671,63 @@
       "pre_anchor_saka1947_moon": {
         "n": 83,
         "mean_arcsec": 0.01968234903484064,
+        "se_arcsec": 0.002169743540108781,
         "sd_arcsec": 0.019767304405938466,
         "mae_arcsec": 0.022514671515872612,
         "max_abs_arcsec": 0.05802945124742109
       },
       "in_sample_saka1948_sun": {
-        "n": 285,
-        "mean_arcsec": 0.2411508069389799,
-        "sd_arcsec": 0.016296028258219197,
-        "mae_arcsec": 0.2411508069389799,
+        "n": 296,
+        "mean_arcsec": 0.24086037774891123,
+        "se_arcsec": 0.000939168733391319,
+        "sd_arcsec": 0.016158069850537127,
+        "mae_arcsec": 0.24086037774891123,
         "max_abs_arcsec": 0.28292560501768094
       },
       "in_sample_saka1948_moon": {
-        "n": 285,
-        "mean_arcsec": 0.0014160725359751698,
-        "sd_arcsec": 0.019658648508557343,
-        "mae_arcsec": 0.015548823720397004,
+        "n": 296,
+        "mean_arcsec": 0.0022611557865444237,
+        "se_arcsec": 0.0011572282250619267,
+        "sd_arcsec": 0.01990970720037021,
+        "mae_arcsec": 0.015868703379653282,
         "max_abs_arcsec": 0.04402545988568818
       },
-      "sun_reanchor_delta_arcsec": 0.2411508069389799,
-      "moon_resid_after_sun_reanchor_arcsec": -0.23973473440300472
+      "pre_anchor_saka1947_sun_iau2000a": {
+        "n": 83,
+        "mean_arcsec": 0.2149404893486699,
+        "se_arcsec": 0.0005769974892144468,
+        "sd_arcsec": 0.005256697300821247,
+        "mae_arcsec": 0.2149404893486699,
+        "max_abs_arcsec": 0.2433688920563698
+      },
+      "pre_anchor_saka1947_moon_iau2000a": {
+        "n": 83,
+        "mean_arcsec": 0.0007289709659422054,
+        "se_arcsec": 0.0016091018590731465,
+        "sd_arcsec": 0.014659615609163512,
+        "mae_arcsec": 0.011864737382382634,
+        "max_abs_arcsec": 0.030827029919937993
+      },
+      "in_sample_saka1948_sun_iau2000a": {
+        "n": 296,
+        "mean_arcsec": 0.23378070992484468,
+        "se_arcsec": 0.0006414511262433254,
+        "sd_arcsec": 0.011035942461711815,
+        "mae_arcsec": 0.23378070992484468,
+        "max_abs_arcsec": 0.25408930268627367
+      },
+      "in_sample_saka1948_moon_iau2000a": {
+        "n": 296,
+        "mean_arcsec": -0.004818512037522125,
+        "se_arcsec": 0.0009133944239001607,
+        "sd_arcsec": 0.015714631862984392,
+        "mae_arcsec": 0.013187064543833968,
+        "max_abs_arcsec": 0.05318986194882431
+      },
+      "moon_inter_year_shift_14term_arcsec": -0.017421193248296215,
+      "moon_inter_year_shift_iau2000a_arcsec": -0.00554748300346433,
+      "sun_reanchor_delta_arcsec": 0.24086037774891123,
+      "moon_resid_after_sun_reanchor_arcsec": -0.23859922196236685
     }
   },
   "sunrise_hypotheses_and_metros": {
@@ -826,42 +865,72 @@
       "Chennai": {
         "printed_lat_deg": 13.0,
         "printed_lon_deg": 80.18,
-        "saka1947_n97_mean_s": 10.668575671530261,
-        "saka1947_n97_sd_s": 16.67201398820658,
-        "saka1948_n285_mean_s": -1.389360553339908,
-        "saka1948_n285_sd_s": 20.24329630322697
+        "n_pre": 97,
+        "n_in": 303,
+        "pre_mean_s": 10.668575671530261,
+        "pre_sd_s": 16.67201398820658,
+        "in_mean_s": -0.47521427421286555,
+        "in_sd_s": 20.470494076294713,
+        "pre_vs_in_welch_t": 5.406486091072496,
+        "pre_vs_in_welch_p": 1.852248483400417e-07,
+        "annual_harmonic_amp_s": 12.092104202747937,
+        "annual_harmonic_r2": 0.18992839788041993
       },
       "Delhi": {
         "printed_lat_deg": 28.58,
         "printed_lon_deg": 77.2,
-        "saka1947_n97_mean_s": 1.8695425434210866,
-        "saka1947_n97_sd_s": 20.11879824388871,
-        "saka1948_n285_mean_s": -3.8330877297802974,
-        "saka1948_n285_sd_s": 21.101052643765225
+        "n_pre": 97,
+        "n_in": 303,
+        "pre_mean_s": 1.8695425434210866,
+        "pre_sd_s": 20.11879824388871,
+        "in_mean_s": -3.7936837661384355,
+        "in_sd_s": 20.724424295658718,
+        "pre_vs_in_welch_t": 2.395215950157489,
+        "pre_vs_in_welch_p": 0.017722548965094818,
+        "annual_harmonic_amp_s": 7.661704893493756,
+        "annual_harmonic_r2": 0.07253632693808121
       },
       "Kolkata": {
         "printed_lat_deg": 22.53,
         "printed_lon_deg": 88.33,
-        "saka1947_n97_mean_s": 6.930601351039925,
-        "saka1947_n97_sd_s": 19.31043610868097,
-        "saka1948_n285_mean_s": -6.282651957712676,
-        "saka1948_n285_sd_s": 19.672178005126426
+        "n_pre": 97,
+        "n_in": 303,
+        "pre_mean_s": 6.930601351039925,
+        "pre_sd_s": 19.31043610868097,
+        "in_mean_s": -5.450064283196289,
+        "in_sd_s": 19.842747430197363,
+        "pre_vs_in_welch_t": 5.458907056296598,
+        "pre_vs_in_welch_p": 1.7206658971880737e-07,
+        "annual_harmonic_amp_s": 6.7177236233124455,
+        "annual_harmonic_r2": 0.053687388082715226
       },
       "Mumbai": {
         "printed_lat_deg": 18.9,
         "printed_lon_deg": 72.82,
-        "saka1947_n97_mean_s": -7.327517821002252,
-        "saka1947_n97_sd_s": 18.330828082924018,
-        "saka1948_n285_mean_s": 8.2763230957483,
-        "saka1948_n285_sd_s": 18.747606691534745
+        "n_pre": 97,
+        "n_in": 303,
+        "pre_mean_s": -7.327517821002252,
+        "pre_sd_s": 18.330828082924018,
+        "in_mean_s": 6.985658289182304,
+        "in_sd_s": 19.31056175755304,
+        "pre_vs_in_welch_t": -6.605829818013694,
+        "pre_vs_in_welch_p": 4.89698803767705e-10,
+        "annual_harmonic_amp_s": 9.621630493207153,
+        "annual_harmonic_r2": 0.11487529691828435
       },
       "Ujjain": {
         "printed_lat_deg": 23.18,
         "printed_lon_deg": 75.78,
-        "saka1947_n97_mean_s": -0.19308130458458184,
-        "saka1947_n97_sd_s": 17.168107509625376,
-        "saka1948_n285_mean_s": -0.7718989566752785,
-        "saka1948_n285_sd_s": 20.914126522278607
+        "n_pre": 97,
+        "n_in": 303,
+        "pre_mean_s": -0.19308130458458184,
+        "pre_sd_s": 17.168107509625376,
+        "in_mean_s": -0.6877942102970463,
+        "in_sd_s": 20.805268649278812,
+        "pre_vs_in_welch_t": 0.23406514260215458,
+        "pre_vs_in_welch_p": 0.8151814029511973,
+        "annual_harmonic_amp_s": 6.5123653606762355,
+        "annual_harmonic_r2": 0.05380712747236116
       }
     }
   },
@@ -874,8 +943,35 @@
         "n": 354,
         "shift_s": -1.7252363900855998,
         "jitter_sd_s": 2.247051194444724,
+        "null_jitter_sd_s": 2.992379400827986,
+        "nll_mle": 1473.9811024888209,
         "lrt_chi2_1df": 10.987840326280548,
         "p_shift": 0.0009171161951155253,
+        "p_shift_boot": 0.001999000499750125,
+        "n_bootstrap": 2000,
+        "half_width_sensitivity": {
+          "H_29.5": {
+            "shift_s": -1.651511735350868,
+            "jitter_sd_s": 2.5989055012978683,
+            "lrt_chi2_1df": 9.905769876342674,
+            "p_chi2": 0.001647613893471863
+          },
+          "H_30.0": {
+            "shift_s": -1.7252363900855998,
+            "jitter_sd_s": 2.247051194444724,
+            "lrt_chi2_1df": 10.987840326280548,
+            "p_chi2": 0.0009171161951155253
+          },
+          "H_30.5": {
+            "shift_s": -1.8058597698197287,
+            "jitter_sd_s": 1.9059686456069387,
+            "lrt_chi2_1df": 12.005568718892391,
+            "p_chi2": 0.0005304182270601203
+          }
+        },
+        "neg_exceed_half_width": 12,
+        "pos_exceed_half_width": 0,
+        "binomial_tail_p": 0.00048828125,
         "expected_exceedances_from_shift_alone": 6.710353195667266,
         "observed_exceedances_gt_30s": 12
       },
@@ -883,8 +979,35 @@
         "n": 350,
         "shift_s": -1.3506710923757166,
         "jitter_sd_s": 2.353429361175387,
-        "lrt_chi2_1df": 7.67867165321104,
-        "p_shift": 0.005587728427888228,
+        "null_jitter_sd_s": 2.8627662445197886,
+        "nll_mle": 1461.4325192832557,
+        "lrt_chi2_1df": 7.678671653211495,
+        "p_shift": 0.005587728427886818,
+        "p_shift_boot": 0.005497251374312844,
+        "n_bootstrap": 2000,
+        "half_width_sensitivity": {
+          "H_29.5": {
+            "shift_s": -1.2902139358005553,
+            "jitter_sd_s": 2.7353017570065217,
+            "lrt_chi2_1df": 6.756994794887305,
+            "p_chi2": 0.009338089445127618
+          },
+          "H_30.0": {
+            "shift_s": -1.3506710923757166,
+            "jitter_sd_s": 2.353429361175387,
+            "lrt_chi2_1df": 7.678671653211495,
+            "p_chi2": 0.005587728427886818
+          },
+          "H_30.5": {
+            "shift_s": -1.4263758215016848,
+            "jitter_sd_s": 1.9938310689999705,
+            "lrt_chi2_1df": 8.677237324803627,
+            "p_chi2": 0.0032220905034120186
+          }
+        },
+        "neg_exceed_half_width": 13,
+        "pos_exceed_half_width": 1,
+        "binomial_tail_p": 0.0018310546875,
         "expected_exceedances_from_shift_alone": 1.7284604161977766,
         "observed_exceedances_gt_30s": 14
       },
@@ -892,8 +1015,35 @@
         "n": 362,
         "shift_s": -3.044466657279975,
         "jitter_sd_s": 2.646623188392717,
-        "lrt_chi2_1df": 34.29129962183288,
-        "p_shift": 4.744982947967813e-09,
+        "null_jitter_sd_s": 3.798322124336279,
+        "nll_mle": 1510.063225097693,
+        "lrt_chi2_1df": 34.29129962183242,
+        "p_shift": 4.744982947968937e-09,
+        "p_shift_boot": 0.0004997501249375312,
+        "n_bootstrap": 2000,
+        "half_width_sensitivity": {
+          "H_29.5": {
+            "shift_s": -3.1881647164601414,
+            "jitter_sd_s": 2.9407591559684216,
+            "lrt_chi2_1df": 35.604698536634714,
+            "p_chi2": 2.417038522158407e-09
+          },
+          "H_30.0": {
+            "shift_s": -3.044466657279975,
+            "jitter_sd_s": 2.646623188392717,
+            "lrt_chi2_1df": 34.29129962183242,
+            "p_chi2": 4.744982947968937e-09
+          },
+          "H_30.5": {
+            "shift_s": -2.8836183014917482,
+            "jitter_sd_s": 2.3805310422442383,
+            "lrt_chi2_1df": 32.20020338212089,
+            "p_chi2": 1.3907619661811087e-08
+          }
+        },
+        "neg_exceed_half_width": 22,
+        "pos_exceed_half_width": 3,
+        "binomial_tail_p": 0.00015652179718017578,
         "expected_exceedances_from_shift_alone": 24.294238239526752,
         "observed_exceedances_gt_30s": 25
       },
@@ -901,8 +1051,35 @@
         "n": 365,
         "shift_s": -1.8271681119292287,
         "jitter_sd_s": 8.090551602160486,
+        "null_jitter_sd_s": 8.071989673296958,
+        "nll_mle": 1581.7516256153353,
         "lrt_chi2_1df": 4.474489113748859,
         "p_shift": 0.03440448666622788,
+        "p_shift_boot": 0.04047976011994003,
+        "n_bootstrap": 2000,
+        "half_width_sensitivity": {
+          "H_29.5": {
+            "shift_s": -1.8986093446707386,
+            "jitter_sd_s": 8.36133502101935,
+            "lrt_chi2_1df": 4.836278170575497,
+            "p_chi2": 0.02786697626863238
+          },
+          "H_30.0": {
+            "shift_s": -1.8271681119292287,
+            "jitter_sd_s": 8.090551602160486,
+            "lrt_chi2_1df": 4.474489113748859,
+            "p_chi2": 0.03440448666622788
+          },
+          "H_30.5": {
+            "shift_s": -1.751924817753922,
+            "jitter_sd_s": 7.8231070728102905,
+            "lrt_chi2_1df": 4.103583288513164,
+            "p_chi2": 0.042792428881617
+          }
+        },
+        "neg_exceed_half_width": 26,
+        "pos_exceed_half_width": 19,
+        "binomial_tail_p": 0.3712980344710104,
         "expected_exceedances_from_shift_alone": 17.641860455274774,
         "observed_exceedances_gt_30s": 45
       },
@@ -910,10 +1087,60 @@
         "n": 365,
         "shift_s": -0.11803232958045026,
         "jitter_sd_s": 8.627500152009029,
+        "null_jitter_sd_s": 8.6256847304597,
+        "nll_mle": 1602.3029554596073,
         "lrt_chi2_1df": 0.019856448549944616,
         "p_shift": 0.8879387422424021,
+        "p_shift_boot": 0.8865567216391804,
+        "n_bootstrap": 2000,
+        "half_width_sensitivity": {
+          "H_29.5": {
+            "shift_s": -0.1329161631588386,
+            "jitter_sd_s": 9.00302408834346,
+            "lrt_chi2_1df": 0.024615687993900792,
+            "p_chi2": 0.875328487165344
+          },
+          "H_30.0": {
+            "shift_s": -0.11803232958045026,
+            "jitter_sd_s": 8.627500152009029,
+            "lrt_chi2_1df": 0.019856448549944616,
+            "p_chi2": 0.8879387422424021
+          },
+          "H_30.5": {
+            "shift_s": -0.10203383238980979,
+            "jitter_sd_s": 8.258172248310537,
+            "lrt_chi2_1df": 0.015155727473029401,
+            "p_chi2": 0.9020211010170813
+          }
+        },
+        "neg_exceed_half_width": 27,
+        "pos_exceed_half_width": 28,
+        "binomial_tail_p": 1.0,
         "expected_exceedances_from_shift_alone": 1.7624003291122448,
         "observed_exceedances_gt_30s": 55
+      }
+    },
+    "shared_timescale_tests": {
+      "tithi_vs_nak": {
+        "shared_shift_s": -1.5289991900978706,
+        "lr_df1": 0.3396422481155241,
+        "p_chi2": 0.5600357958934503,
+        "welch_diff_s": -0.8410404993460194,
+        "welch_p": 0.5218277583784878
+      },
+      "tithi_nak_yoga": {
+        "shared_shift_s": -1.9851444583161375,
+        "lr_df2": 6.961082380759763,
+        "p_chi2": 0.030790742869002866,
+        "welch_yoga_minus_tithi_s": -2.8893213222028837,
+        "welch_yoga_vs_tithi_p": 0.0261920425782919,
+        "welch_yoga_minus_nak_s": -3.7303618215489034,
+        "welch_yoga_vs_nak_p": 0.004402801494176036
+      },
+      "tithi_nak_yoga_sunrise": {
+        "shared_shift_s": -1.9715521295336769,
+        "lr_df3": 6.9908658585354715,
+        "p_chi2": 0.07218947919344287
       }
     },
     "perigee_spearman_tests": {
@@ -921,8 +1148,24 @@
         "n": 354,
         "spearman_dist_vs_signed_r": -0.00795784453685188,
         "spearman_dist_vs_signed_p": 0.8813967987615032,
+        "spearman_dist_vs_signed_ci95": [
+          -0.11210001390408264,
+          0.09635723744333907
+        ],
+        "spearman_dist_vs_signed_tost_0_10_p": 0.04175364013819284,
         "spearman_dist_vs_abs_r": 0.031021892627189657,
         "spearman_dist_vs_abs_p": 0.5607356863973889,
+        "spearman_dist_vs_abs_ci95": [
+          -0.07345077060122507,
+          0.134821093831592
+        ],
+        "spearman_dist_vs_abs_ci90": [
+          -0.05670307286183944,
+          0.11827151936853308
+        ],
+        "spearman_dist_vs_abs_tost_0_10_p": 0.09707485340096933,
+        "abs_slope_s_per_10k_km": 0.18128712869906252,
+        "abs_slope_se": 0.29887591107230566,
         "quartile_gt30s_rates": [
           0.0449438202247191,
           0.03409090909090909,
@@ -940,8 +1183,24 @@
         "n": 350,
         "spearman_dist_vs_signed_r": -0.007108116334477366,
         "spearman_dist_vs_signed_p": 0.8945835709389922,
+        "spearman_dist_vs_signed_ci95": [
+          -0.11185459517269974,
+          0.09779458103637424
+        ],
+        "spearman_dist_vs_signed_tost_0_10_p": 0.04122636772730674,
         "spearman_dist_vs_abs_r": -0.025940783190066857,
         "spearman_dist_vs_abs_p": 0.6286322117796519,
+        "spearman_dist_vs_abs_ci95": [
+          -0.13041596068824532,
+          0.07910415656845488
+        ],
+        "spearman_dist_vs_abs_ci90": [
+          -0.11375251010992017,
+          0.06227310003648472
+        ],
+        "spearman_dist_vs_abs_tost_0_10_p": 0.08291792716191859,
+        "abs_slope_s_per_10k_km": -0.20818374215936788,
+        "abs_slope_se": 0.31916296134647965,
         "quartile_gt30s_rates": [
           0.03409090909090909,
           0.06896551724137931,
@@ -959,8 +1218,24 @@
         "n": 704,
         "spearman_dist_vs_signed_r": -0.00938338317957579,
         "spearman_dist_vs_signed_p": 0.8037225525990225,
+        "spearman_dist_vs_signed_ci95": [
+          -0.08321757655733052,
+          0.0645532679915688
+        ],
+        "spearman_dist_vs_signed_tost_0_10_p": 0.008018471181123888,
         "spearman_dist_vs_abs_r": 0.0007605908361787422,
         "spearman_dist_vs_abs_p": 0.9839277850317145,
+        "spearman_dist_vs_abs_ci95": [
+          -0.07313541226252895,
+          0.07464828826975589
+        ],
+        "spearman_dist_vs_abs_ci90": [
+          -0.06128777756386996,
+          0.06280310323609843
+        ],
+        "spearman_dist_vs_abs_tost_0_10_p": 0.004189772544569358,
+        "abs_slope_s_per_10k_km": -0.012327057621902273,
+        "abs_slope_se": 0.21838502798533183,
         "quartile_gt30s_rates": [
           0.03977272727272727,
           0.05113636363636364,
@@ -1046,6 +1321,40 @@
         "n_exceed_30s": 215
       }
     },
+    "swisseph_eq5_aligned_de431": {
+      "description": "Fair convention-aligned SwissEph DE431 using identical Eq.(5) variable ayanamsa and EOP \u0394T",
+      "longitudes_0h_tt": {
+        "ayanamsa_minus_imd_eq5_mean_arcsec": 0.0,
+        "sun_1arcsec_signed_mean_arcsec": 0.23418789717521726,
+        "sun_1arcsec_mae_arcsec": 0.2986620064998595,
+        "moon_1arcsec_signed_mean_arcsec": 0.031554903268617436,
+        "moon_1arcsec_mae_arcsec": 0.5842251831806718
+      },
+      "tithi_events": {
+        "n_events": 371,
+        "signed_mean_s": -1.505674550314798,
+        "sd_s": 17.302972565863506,
+        "mae_s": 14.956310258882064,
+        "max_abs_s": 36.54778003692627,
+        "n_exceed_30s": 17
+      },
+      "nakshatra_events": {
+        "n_events": 361,
+        "signed_mean_s": -0.5138694166806926,
+        "sd_s": 17.749731237305408,
+        "mae_s": 15.107871051310171,
+        "max_abs_s": 35.61537712812424,
+        "n_exceed_30s": 19
+      },
+      "yoga_events": {
+        "n_events": 388,
+        "signed_mean_s": -4.282718009709083,
+        "sd_s": 17.48058062604225,
+        "mae_s": 15.321841478808638,
+        "max_abs_s": 34.47142839431763,
+        "n_exceed_30s": 28
+      }
+    },
     "swisseph_se_sidm_true_citra": {
       "longitudes_0h_tt": {
         "ayanamsa_minus_imd_eq5_mean_arcsec": -66.37967370727645,
@@ -1082,6 +1391,84 @@
         "mae_s": 16.194458881911544,
         "max_abs_s": 39.833539724349976,
         "n_exceed_30s": 53
+      }
+    },
+    "surendrajat_panchang_actual": {
+      "repo": "surendrajat/panchang",
+      "commit": "3945f838",
+      "runtime": "Node v22.22.2 + astronomy-engine@2.1.19 (IAU-2006 mean Lahiri without nutation; -50 arcmin sunrise)",
+      "unmodified_run_ok": true,
+      "sunrise_events_50arcmin_vs_47": {
+        "n_events": 365,
+        "signed_mean_s": -16.682731358155813,
+        "sd_s": 19.163486117336717,
+        "mae_s": 21.014479590605383,
+        "max_abs_s": 54.446013271808624,
+        "n_exceed_30s": 105
+      },
+      "tithi_events": {
+        "n_events": 354,
+        "signed_mean_s": -8.237696249606246,
+        "sd_s": 17.404983534650118,
+        "mae_s": 16.027029439554376,
+        "max_abs_s": 42.24201589822769,
+        "n_exceed_30s": 46
+      },
+      "nakshatra_events": {
+        "n_events": 350,
+        "signed_mean_s": -21.439218827656337,
+        "sd_s": 17.57416566878012,
+        "mae_s": 22.62527303184782,
+        "max_abs_s": 61.34301871061325,
+        "n_exceed_30s": 116
+      },
+      "yoga_events": {
+        "n_events": 362,
+        "signed_mean_s": -37.28210999738445,
+        "sd_s": 18.89559747461231,
+        "mae_s": 37.464463015122966,
+        "max_abs_s": 79.62101250886917,
+        "n_exceed_30s": 225
+      }
+    },
+    "webresh_drik_panchanga_actual": {
+      "repo": "webresh/drik-panchanga",
+      "commit": "325c7f37",
+      "runtime": "Python 3.12 + pyswisseph 20230604",
+      "unmodified_run_ok": false,
+      "unmodified_failure": "TypeError: 'float' object cannot be interpreted as an integer",
+      "shimmed_api_notes": "Thin wrapper restoring legacy swe.rise_trans/calc_ut signatures; unmodified code also fails on swe.calc_ut(flag=...) kwarg and 6-tuple indexing.",
+      "sunrise_events_bit_disc_center_vs_47": {
+        "n_events": 365,
+        "signed_mean_s": 44.0410958904109,
+        "sd_s": 18.81053477644763,
+        "mae_s": 44.0410958904109,
+        "max_abs_s": 86.00000000000065,
+        "n_exceed_30s": 277
+      },
+      "tithi_events": {
+        "n_events": 354,
+        "signed_mean_s": -0.8559338117049913,
+        "sd_s": 17.27036006943524,
+        "mae_s": 14.86158302779925,
+        "max_abs_s": 36.00000590085983,
+        "n_exceed_30s": 13
+      },
+      "nakshatra_events": {
+        "n_events": 350,
+        "signed_mean_s": -15.842858689171928,
+        "sd_s": 17.669066411454228,
+        "mae_s": 19.117144116333552,
+        "max_abs_s": 54.00002896785736,
+        "n_exceed_30s": 81
+      },
+      "yoga_events": {
+        "n_events": 362,
+        "signed_mean_s": -33.23756827257615,
+        "sd_s": 18.719948131507966,
+        "mae_s": 33.56353513361341,
+        "max_abs_s": 73.00000637769699,
+        "n_exceed_30s": 198
       }
     }
   },

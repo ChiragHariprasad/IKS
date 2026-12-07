@@ -15,7 +15,7 @@
     0.0
   ],
   "strata_wilsons": {
-    "sub_minute_0_017deg_60s": {
+    "near_cusp_2min_0_017deg_60s": {
       "n": 36,
       "flips": 24,
       "flip_fraction": 0.6666666666666666,
@@ -24,7 +24,7 @@
         0.7978557522541395
       ]
     },
-    "sub_minute_0_017deg_180s": {
+    "near_cusp_2min_0_017deg_180s": {
       "n": 36,
       "flips": 36,
       "flip_fraction": 1.0,

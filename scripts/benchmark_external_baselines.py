@@ -22,7 +22,7 @@ from beyond_panchanga.astronomy import get_engine
 from beyond_panchanga.coordinates.sidereal import ayanamsa_deg
 from beyond_panchanga.events import find_nakshatra_boundaries, find_tithi_boundaries, find_yoga_boundaries
 from beyond_panchanga.profiles import ProfileRegistry
-from beyond_panchanga.time import gregorian_to_jd, wrap_180, wrap_360
+from beyond_panchanga.time import gregorian_to_jd, jd_to_datetime_utc, wrap_180, wrap_360
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PATH = ROOT / "results" / "processed" / "external_baselines_summary.json"
@@ -177,7 +177,8 @@ def main() -> None:
         grid = np.linspace(t0_jd, t1_jd, 368 * 16 + 1)
 
         def val(jd_ut: float) -> float:
-            jd_tt = jd_ut + 69.25 / 86400.0
+            # Map UT/UTC benchmark coordinate cleanly via pinned EOP ΔT in Skyfield timescale
+            jd_tt = float(de440.ts.from_datetime(jd_to_datetime_utc(jd_ut)).tt)
             st = swe.calc(jd_tt, swe.SUN, swe.FLG_SWIEPH)[0][0]
             mt = swe.calc(jd_tt, swe.MOON, swe.FLG_SWIEPH)[0][0]
             aya = ayanamsa_deg(imd_prof, jd_tt, scale="TT") if sid_mode is None else swe.get_ayanamsa(jd_tt)
@@ -196,7 +197,7 @@ def main() -> None:
             idx = np.where((diff[:-1] <= 0) & (diff[1:] > 0))[0]
             if len(idx):
                 i = int(idx[0])
-                roots.append(float(brentq(lambda t: wrap_180(val(t) - (tgt % 360.0)), float(grid[i]), float(grid[i + 1]), xtol=1e-9)))
+                roots.append(float(brentq(lambda t, _tgt=tgt: wrap_180(val(t) - (_tgt % 360.0)), float(grid[i]), float(grid[i + 1]), xtol=1e-9)))
         return sorted(roots)
 
     def _lon_stats(sid_mode: int | None) -> dict[str, Any]:
@@ -225,18 +226,24 @@ def main() -> None:
     ae_n = sorted(e.jd_ut for e in find_nakshatra_boundaries(ae, imd_prof, t0_jd, t1_jd))
     ae_y = sorted(e.jd_ut for e in find_yoga_boundaries(ae, imd_prof, t0_jd, t1_jd))
 
+    _, _rf = swe.calc(t0_jd, swe.MOON, swe.FLG_SWIEPH)
+    ephem_flag = "FLG_MOSEPH_fallback_no_se1" if (_rf & swe.FLG_MOSEPH) else "FLG_SWIEPH_se1"
+
     prev = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {}
     summary: dict[str, Any] = {
         "pyswisseph_version": getattr(swe, "__version__", "2.10.3.2"),
+        "pyswisseph_ephemeris_flag": ephem_flag,
         "swisseph_se_sidm_lahiri": {
             "proxy_for": ["ext_vedicdatetime", "ext_drik_panchanga", "ext_jyotisha"],
+            "ephemeris_backend": ephem_flag,
             "longitudes_0h_tt": _lon_stats(swe.SIDM_LAHIRI),
             "tithi_events": _eval_event_metrics(_swe_roots(swe.SIDM_LAHIRI, "tithi"), daily_golden, "tithi_raw"),
             "nakshatra_events": _eval_event_metrics(_swe_roots(swe.SIDM_LAHIRI, "nak"), daily_golden, "nakshatra_raw"),
             "yoga_events": _eval_event_metrics(_swe_roots(swe.SIDM_LAHIRI, "yoga"), daily_golden, "yoga_raw"),
         },
-        "swisseph_eq5_aligned_de431": {
-            "description": "Fair convention-aligned SwissEph DE431 using identical Eq.(5) variable ayanamsa and EOP ΔT",
+        "swisseph_eq5_aligned": {
+            "description": f"Fair convention-aligned SwissEph ({ephem_flag}) using identical Eq.(5) variable ayanamsa and EOP ΔT",
+            "ephemeris_backend": ephem_flag,
             "longitudes_0h_tt": _lon_stats(None),
             "tithi_events": _eval_event_metrics(_swe_roots(None, "tithi"), daily_golden, "tithi_raw"),
             "nakshatra_events": _eval_event_metrics(_swe_roots(None, "nak"), daily_golden, "nakshatra_raw"),

@@ -28,8 +28,8 @@ def tolerance_for(engine_a_id: str, engine_b_id: str, scale: str = "UT") -> floa
 
     - Same engine: 0.36 arcsec (1e-4 deg) deterministic roundoff guard.
     - Cross-ephemeris TT: 4.0 arcsec (~4.5x RMS of modern VSOP87/ILE-1954 truncation scatter ~0.85").
-    - Cross-ephemeris UT: 6.0 arcsec = ceil(sqrt(4.0^2 + (6.4s * 0.61"/s)^2)), propagating the ~6.4 s
-      Espenak-Meeus vs IERS DeltaT spline offset across maximum lunar speed.
+    - Cross-ephemeris UT: 6.0 arcsec = ceil(sqrt(4.0^2 + (6.4s * 0.64"/s)^2)), propagating the ~6.4 s
+      Espenak-Meeus vs IERS DeltaT spline offset across maximum perigee lunar speed (~0.64"/s).
     """
     if engine_a_id == engine_b_id:
         return 0.0001  # 0.36 arcsec same-engine deterministic roundoff guard

@@ -154,7 +154,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         t2_df,
         tables_dir,
         "table02_profile_completeness",
-        "Profile evidence-status partition (Req = Doc + Inf + Disp + Exp + Unres) with resolved coverage ratio (Cov) and primary-documented fraction (Prim.Doc, VC1).",
+        "Profile evidence-status partition (Req = Doc + Inf + Disp + Exp + Unres + Miss, with Miss = 0 across all 12 profiles) alongside resolved coverage ratio (Cov) and primary-documented fraction (Prim.Doc).",
         "tab:profile_completeness",
     )
 
@@ -170,7 +170,9 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
 
     # --- TABLE 4: Benchmark dataset coverage (synced with manifests & N-F fixes) ---
     ast_path = root / "results" / "processed" / "ast_mutation_report.json"
-    ast_tot = json.loads(ast_path.read_text(encoding="utf-8")).get("total_mutants", 0) if ast_path.exists() else 0
+    ast_data = json.loads(ast_path.read_text(encoding="utf-8")) if ast_path.exists() else {}
+    ast_tot = ast_data.get("total_mutants", 0)
+    ast_ho_tot = ast_data.get("held_out_unseen_modules", {}).get("total_mutants", 0)
     e3_s = summary["E3"]
     e4_s = summary["E4"]
     unseen_cnt = e3_s.get("out_of_sample_unseen_dates_fpr", {}).get("n_legit_pairs", 12)
@@ -179,7 +181,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         {"Partition": "A2: IMD Solar Rasi Transits", "Window": "2026-04-14..2027-04-14", "Cases": f"{summary['E1']['solar_transit_count']} ingresses", "Location": "Geocentric IMD Aya."},
         {"Partition": "B1: Cross-Engine Civil & 365d Lon", "Window": "2026-03-22..2027-03-21", "Cases": f"{summary['E2']['n_days']} + 365", "Location": "Central + 0h TT/UT"},
         {"Partition": "B2: NASA JPL Horizons DE441 Parity", "Window": "2026-03-22..2027-03-21", "Cases": f"{summary['E2']['jpl_horizons_daily_validation']['n_epochs']} epochs", "Location": "0h TT (256M/87P/22B)"},
-        {"Partition": "C1: Fault Inject. + Unseen + AST", "Window": "5 Anchor + 12 Unseen", "Cases": f"{e3_s['total_cases']} + {unseen_cnt} + {ast_tot}", "Location": "Central Station"},
+        {"Partition": "C1: Fault Inject. + Unseen + AST", "Window": "5 Anchor + 12 Unseen", "Cases": f"{e3_s['total_cases']} + {unseen_cnt} + {ast_tot} + {ast_ho_tot}", "Location": "Central Station"},
         {"Partition": "C2: Discrepancy Attribution", "Window": "12x4 Gr. + 20x4 HO + 12 Reg.", "Cases": f"{e4_s['n_scenarios']} + {e4_s['heldout_n_scenarios']} + {e4_s.get('real_almanac_n_cases', 0)}", "Location": "Central + Delhi / Mumbai"},
         {"Partition": "C3: Boundary Geom. + GUM/MC", "Window": "12x8 Strata + 3x5x2 + 64.5°N", "Cases": f"{summary['E5']['n_samples']} + {len(summary['E5']['gum_city_sensitivities'])} + 1", "Location": "5 Cities + 64.5°N"},
         {"Partition": "C4: Subprocess Repeatability", "Window": "120 Days x 3 Eng. x 10", "Cases": f"{summary['E7']['n_subprocesses'] * len(summary['E7']['benchmarks'])} Win + 3 WSL", "Location": "Central + Delhi"},
@@ -485,7 +487,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         pd.DataFrame(t12_rows),
         tables_dir,
         "table12_reproducibility_e7",
-        "Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run N=1 WSL2 Fedora Linux (Python 3.13; macOS unbenchmarked) strict/quantized SHA-256 repeatability (k = distinct hashes), median per-day civil-assignment latency (120 civil days across Central+Delhi inside pre-initialized subprocesses), throughput, and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).",
+        "Experiment E7: Same-host N=10 Windows (Python 3.12) vs. single-run N=1 WSL2 Fedora Linux (Python 3.13; macOS unbenchmarked) strict/quantized SHA-256 repeatability (k = distinct hashes), relative engine ordering (absolute ms/day varies 3.5--4x on identical code under host CPU power scaling), and peak RSS; quantization rounds JD fields to 1e-9 d (~0.09 ms) and scalar floats to 1e-8 (VC5).",
         "tab:e7_perf",
     )
 

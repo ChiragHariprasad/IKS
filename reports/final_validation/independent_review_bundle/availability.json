@@ -1,0 +1,17 @@
+{
+  "explicit": 38,
+  "missing": [],
+  "closure": 33,
+  "supplemental": [
+    "verification/prospective/second_cohort_summary.json",
+    "verification/prospective/second_cohort_results.csv",
+    "verification/prospective/layer_results.csv",
+    "verification/prospective/original_program_results.csv",
+    "verification/prospective/external_defects.csv",
+    "verification/prospective/freeze_manifest.json",
+    "attribution/near_miss/base_scenarios.csv",
+    "attribution/near_miss/perturbation_manifest.json",
+    "uncertainty/physical_budget/contributions.csv",
+    "mutation/fresh_holdout_mutants_uncertainty.csv"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "native": {
+  "all": {
+   "n": 2000000,
+   "observed": 127,
+   "expected": 176.34685,
+   "observed_rate": 6.35e-05,
+   "mean_probability": 8.8173425e-05,
+   "brier": 1.550871643875e-05
+  },
+  "risky": {
+   "n": 304,
+   "observed": 127,
+   "expected": 176.34685000000002,
+   "observed_rate": 0.41776315789473684,
+   "mean_probability": 0.5800883223684211,
+   "brier": 0.10203102920230263
+  },
+  "true_positives": 127,
+  "false_positive_risk_assignments": 177,
+  "false_negatives": 0,
+  "precision": 0.41776315789473684,
+  "recall": 1.0
+ },
+ "matched_tt": {
+  "all": {
+   "n": 2000000,
+   "observed": 31,
+   "expected": 44.37495,
+   "observed_rate": 1.55e-05,
+   "mean_probability": 2.2187475e-05,
+   "brier": 1.341309464375e-05
+  },
+  "risky": {
+   "n": 229,
+   "observed": 31,
+   "expected": 44.37495,
+   "observed_rate": 0.13537117903930132,
+   "mean_probability": 0.19377707423580787,
+   "brier": 0.11714493138646288
+  },
+  "true_positives": 31,
+  "false_positive_risk_assignments": 198,
+  "false_negatives": 0,
+  "precision": 0.13537117903930132,
+  "recall": 1.0
+ }
+}

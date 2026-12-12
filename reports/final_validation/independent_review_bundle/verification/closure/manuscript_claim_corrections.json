@@ -1,0 +1,97 @@
+{
+  "seed": 20261212,
+  "greedy_success": 0.9328358208955224,
+  "covering_n": 2000,
+  "year": "Saka 1946",
+  "denominator": 13,
+  "unique": "Exactly one selected layer hits, per date or across entire year per defect. Omitted lists all removed layers.",
+  "random historical corrected golden+property+metamorphic+differential+structural": {
+    "expected": 7.5541965685330394,
+    "reliable": 6,
+    "never": 5
+  },
+  "random historical corrected golden+property+metamorphic+differential": {
+    "expected": 7.417451075724611,
+    "reliable": 5,
+    "never": 5
+  },
+  "random historical corrected property": {
+    "expected": 0.0,
+    "reliable": 0,
+    "never": 13
+  },
+  "random historical corrected structural": {
+    "expected": 4.589100396881904,
+    "reliable": 3,
+    "never": 7
+  },
+  "random development golden+property_strengthened+metamorphic+differential+structural": {
+    "expected": 7.5541965685330394,
+    "reliable": 6,
+    "never": 5
+  },
+  "random development golden+property_strengthened+metamorphic+differential": {
+    "expected": 7.55419653666621,
+    "reliable": 6,
+    "never": 5
+  },
+  "random development property_strengthened": {
+    "expected": 3.7810839018878535,
+    "reliable": 3,
+    "never": 8
+  },
+  "random development structural": {
+    "expected": 4.589100396881904,
+    "reliable": 3,
+    "never": 7
+  },
+  "covering historical corrected golden+property+metamorphic+differential+structural": {
+    "expected": 8.0,
+    "reliable": 8,
+    "never": 5
+  },
+  "covering historical corrected golden+property+metamorphic+differential": {
+    "expected": 8.0,
+    "reliable": 8,
+    "never": 5
+  },
+  "covering historical corrected property": {
+    "expected": 0.0,
+    "reliable": 0,
+    "never": 13
+  },
+  "covering historical corrected structural": {
+    "expected": 5.111,
+    "reliable": 5,
+    "never": 7
+  },
+  "covering development golden+property_strengthened+metamorphic+differential+structural": {
+    "expected": 8.0,
+    "reliable": 8,
+    "never": 5
+  },
+  "covering development golden+property_strengthened+metamorphic+differential": {
+    "expected": 8.0,
+    "reliable": 8,
+    "never": 5
+  },
+  "covering development property_strengthened": {
+    "expected": 4.077,
+    "reliable": 4,
+    "never": 8
+  },
+  "covering development structural": {
+    "expected": 5.111,
+    "reliable": 5,
+    "never": 7
+  },
+  "original_claim": [
+    5,
+    9
+  ],
+  "corrected": [
+    5,
+    8
+  ],
+  "valid": false
+}

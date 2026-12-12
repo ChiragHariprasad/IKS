@@ -1,0 +1,30 @@
+{
+ "profile_working": {
+  "sines": "continuous",
+  "correction": "inverse sine",
+  "rounding": "nearest",
+  "equal": 11,
+  "of": 12,
+  "mismatches": [
+   "moon 60: 256.606 printed 256"
+  ]
+ },
+ "complete_matches": [
+  {
+   "sines": "continuous",
+   "correction": "linear",
+   "rounding": "nearest",
+   "equal": 12,
+   "of": 12,
+   "mismatches": []
+  },
+  {
+   "sines": "R = 3438, 24 sines",
+   "correction": "linear",
+   "rounding": "nearest",
+   "equal": 12,
+   "of": 12,
+   "mismatches": []
+  }
+ ]
+}

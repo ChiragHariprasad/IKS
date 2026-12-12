@@ -1,0 +1,1579 @@
+{
+ "0/1": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  }
+ ],
+ "0/3": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  }
+ ],
+ "0/10": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  }
+ ],
+ "0/30": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  }
+ ],
+ "1/1": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  }
+ ],
+ "1/3": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  }
+ ],
+ "1/10": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  }
+ ],
+ "1/30": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  }
+ ],
+ "2/1": [
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-47'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-50'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Raman mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  }
+ ],
+ "2/3": [],
+ "2/10": [],
+ "2/30": [],
+ "3/1": [
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "purnimanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "midnight",
+   "month naming": "purnimanta"
+  }
+ ],
+ "3/3": [
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  }
+ ],
+ "3/10": [
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  }
+ ],
+ "3/30": [
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri true",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  },
+  {
+   "solar altitude at sunrise": "-34'",
+   "station": "ujjain",
+   "solar position instant": "event + 5.5 h",
+   "time scale": "TT",
+   "ayanamsa": "Lahiri mean",
+   "critical instant": "sunrise",
+   "month naming": "amanta"
+  }
+ ]
+}

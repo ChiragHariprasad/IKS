@@ -27,3 +27,10 @@
 - `common.py` fingerprints test and JavaScript experiment source and records the current execution command. `run.py` and `summarize.py` provide the package entry point, numerical summary, task ledger and artifact index.
 
 The starting working tree already carried tracked and untracked changes. The only additional tracked edit is the mean-only Saura metadata, with two lines replaced. The early integration runs also changed SQLite file bytes in the ignored run registry during their synthetic insert/delete smoke test. The test runner now isolates these writes. Compare [the starting state](baseline/repository_state.txt) and [the final status](reproducibility/final_git_status.txt) to distinguish inherited changes from the final validation files.
+
+
+## Closure review, 13 December 2026
+
+The scripts under scripts/final_validation/closure_*.py add evidence extraction, retrospective adapter windows, independent checks and packaging. They leave the production engines, strict estimator, manuscript, profiles and frozen mutation counts unchanged. The historical logs and earlier ledger remain in place.
+
+Run with the project Python 3.12 environment and compatible pyswisseph on PYTHONPATH. The script order is closure_long, closure_metrics, closure_attribute, closure_stats, closure_timeout, closure_pairs, closure_uncertainty, closure_audit and closure_freeze. The adapter is imported. The long run reuses per-case checkpoints under tmp/final_validation_cache/closure for this snapshot only. Use a fresh cache if source inputs change. The full test command is recorded in the manifest.

@@ -1,0 +1,15 @@
+{
+ "utc": "2026-12-12T19:00:27.557386+00:00",
+ "eligibility": "Unexamined upstream fix commits changing panchanga.py, after last observed upstream HEAD, addressing a daily field with an executable parent and child. Exclude prior transcriptions, inspections, forks of inspected fixes, previous cohorts and targeted fixtures. Fixed default populations in upstream.py plus listed polar windows. Require pre-only flags and a field change. No new reference calibration.",
+ "cutoff": "3d12545d56266ebd4a0a6b008a55097e972a6300",
+ "files": {
+  "src/beyond_panchanga/verification/contracts.py": "74805d4bd9ae1ebad050cc9c2f17bfab5f6912749375f313783c0df519cfc214",
+  "scripts/run_fault_study.py": "eac3bdf6b96afa9405dc6e6c8b4512aec13571a32a9766dd958688e30eac84eb",
+  "scripts/final_validation/faultlib.py": "b3f2dbf4c088786c9577424855ed2c35477422c16de7462ccce9f610a0ca9cd4",
+  "scripts/final_validation/upstream.py": "0c0443f12d0714981eeaf2225aab79e36125df93a0c838250090ab12ad6a12ac",
+  "scripts/final_validation/upstream_runner.py": "c5dff5fdc6ab8f5a08ab28d1ceaba2404576c53f0d66ce41d4bc30104fef7684",
+  "scripts/final_validation/prospective.py": "1e1635042bf58961356731b6ff185643055a542d9ac5da0560e90744a6779841",
+  "scripts/final_validation/closure_adapter.py": "d436cd0b875b9978c973adbdb3f9964bc5c326e80874fc96fbc794fe98cdefce"
+ },
+ "limits": "Property, structural and east-shift metamorphic checks on four-day windows. No golden or independently calibrated differential oracle at new sites. Boundary fixtures retrospective only."
+}

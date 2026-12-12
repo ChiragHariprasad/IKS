@@ -1,0 +1,121 @@
+{
+ "same_status_and_size_as_stored": 1200,
+ "compared": 1200,
+ "outside_rejected": {
+  "1": 91,
+  "3": 100,
+  "10": 100,
+  "30": 100
+ },
+ "stored_outside": {
+  "n_cases": 100,
+  "kinds": [
+   "Fagan-Bradley true",
+   "Surya-siddhanta true",
+   "Yukteshwar true",
+   "station 0.5-2 deg off",
+   "clock 3-10 min off"
+  ],
+  "1": {
+   "empty": 91,
+   "confident_full_explanation": 0
+  },
+  "3": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  },
+  "10": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  },
+  "30": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  }
+ },
+ "true_configuration_margins": {
+  "tithi_abs_residual_s": {
+   "n": 9000,
+   "max_s": 32.943736016750336,
+   "p99_s": 30.505907356739048,
+   "bound_s": 40.0
+  },
+  "nakshatra_abs_residual_s": {
+   "n": 9000,
+   "max_s": 34.044232964515686,
+   "p99_s": 30.6880109757185,
+   "bound_s": 40.0
+  },
+  "yoga_abs_residual_s": {
+   "n": 9000,
+   "max_s": 34.12654995918274,
+   "p99_s": 30.728495568037033,
+   "bound_s": 40.0
+  },
+  "sunrise_abs_residual_s": {
+   "n": 9000,
+   "max_s": 34.1381773352623,
+   "p99_s": 31.213606193661693,
+   "bound_s": 36.0
+  }
+ },
+ "margin_by_ayanamsa_max_s": {
+  "nakshatra_abs_residual_s": {
+   "KP mean": 31.972669064998627,
+   "KP true": 32.959869503974915,
+   "Lahiri mean": 31.684358417987823,
+   "Lahiri true": 31.630808115005493,
+   "Raman mean": 32.03430622816086,
+   "Raman true": 32.34446346759796,
+   "True Citra": 34.044232964515686,
+   "tropical": 31.80529922246933
+  },
+  "yoga_abs_residual_s": {
+   "KP mean": 33.03667455911636,
+   "KP true": 31.714895367622375,
+   "Lahiri mean": 32.278481125831604,
+   "Lahiri true": 32.02432841062546,
+   "Raman mean": 32.14201033115387,
+   "Raman true": 32.07349330186844,
+   "True Citra": 34.12654995918274,
+   "tropical": 31.568044424057007
+  }
+ },
+ "labels": {
+  "used": 8929,
+  "used_and_equal": 8929,
+  "skipped_near_boundary": 71,
+  "skipped_and_unequal": 0
+ },
+ "prefix": {
+  "prefixes_where_the_set_grew": 0,
+  "prefixes_where_a_reported_factor_was_withdrawn": 0
+ },
+ "outcomes_original_300": {
+  "1": {
+   "ambiguous": 300
+  },
+  "3": {
+   "ambiguous": 292,
+   "complete identification": 8
+  },
+  "10": {
+   "ambiguous": 236,
+   "complete identification": 64
+  },
+  "30": {
+   "complete identification": 183,
+   "ambiguous": 117
+  }
+ },
+ "library_against_production": {
+  "n_instants": 4000,
+  "max_sun_arcsec": 5.893525667488575e-08,
+  "max_moon_arcsec": 0.0001462642103433609,
+  "max_delta_t_s": 6.906815018040136e-05,
+  "n_tithi_endings": 611,
+  "max_tithi_ending_gap_s": 0.586920976638794,
+  "mean_tithi_ending_gap_s": 0.22870634366954798,
+  "note": "Production endings use UTC-based input; the library uses UT1, so up to 0.9 s of UT1-UTC enters."
+ }
+}

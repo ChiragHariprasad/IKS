@@ -1,0 +1,15 @@
+{
+  "rows": 35200,
+  "rejected": {
+    "1": 1704,
+    "3": 2674,
+    "10": 3497,
+    "30": 4031
+  },
+  "matched": 15488,
+  "notes": "First 12 reused verbatim for shared metrics; base_retained unavailable there. Remaining windows append without replacement seed SEED+id+1. Overlap = any survivor. Errors are mean counts including any reported off-grid factor. Clock has no factor. Complete and partial describe reported factors regardless of correctness.",
+  "bounds_s": [
+    40,
+    36
+  ]
+}

@@ -1,0 +1,13 @@
+sines,correction,rounding,equal,of,mismatches
+continuous,inverse sine,nearest,11,12,"[""moon 60: 256.606 printed 256""]"
+continuous,inverse sine,truncated,6,12,"[""sun 15: 34.602 printed 35"", ""sun 30: 66.849 printed 67"", ""sun 45: 94.545 printed 95"", ""sun 60: 115.801 printed 116"", ""sun 90: 133.724 printed 134"", ""moon 15: 76.624 printed 77""]"
+continuous,linear,nearest,12,12,[]
+continuous,linear,truncated,5,12,"[""sun 15: 34.602 printed 35"", ""sun 30: 66.845 printed 67"", ""sun 45: 94.533 printed 95"", ""sun 60: 115.779 printed 116"", ""sun 90: 133.690 printed 134"", ""moon 15: 76.618 printed 77"", ""moon 75: 285.941 printed 286""]"
+"R = 3438, 24 sines",inverse sine,nearest,11,12,"[""moon 60: 256.658 printed 256""]"
+"R = 3438, 24 sines",inverse sine,truncated,6,12,"[""sun 15: 34.609 printed 35"", ""sun 30: 66.849 printed 67"", ""sun 45: 94.544 printed 95"", ""sun 60: 115.824 printed 116"", ""sun 90: 133.724 printed 134"", ""moon 15: 76.640 printed 77""]"
+"R = 3438, 24 sines",linear,nearest,12,12,[]
+"R = 3438, 24 sines",linear,truncated,5,12,"[""sun 15: 34.609 printed 35"", ""sun 30: 66.845 printed 67"", ""sun 45: 94.532 printed 95"", ""sun 60: 115.803 printed 116"", ""sun 90: 133.690 printed 134"", ""moon 15: 76.633 printed 77"", ""moon 75: 285.954 printed 286""]"
+"R = 150, 6 sines",inverse sine,nearest,10,12,"[""sun 45: 94.486 printed 95"", ""moon 60: 256.797 printed 256""]"
+"R = 150, 6 sines",inverse sine,truncated,6,12,"[""sun 15: 34.760 printed 35"", ""sun 30: 66.849 printed 67"", ""sun 45: 94.486 printed 95"", ""sun 60: 115.887 printed 116"", ""sun 90: 133.724 printed 134"", ""moon 15: 76.974 printed 77""]"
+"R = 150, 6 sines",linear,nearest,10,12,"[""sun 45: 94.474 printed 95"", ""moon 60: 256.558 printed 256""]"
+"R = 150, 6 sines",linear,truncated,6,12,"[""sun 15: 34.759 printed 35"", ""sun 30: 66.845 printed 67"", ""sun 45: 94.474 printed 95"", ""sun 60: 115.865 printed 116"", ""sun 90: 133.690 printed 134"", ""moon 15: 76.967 printed 77""]"

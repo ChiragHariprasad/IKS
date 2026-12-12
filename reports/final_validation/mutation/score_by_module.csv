@@ -1,0 +1,10 @@
+cohort,module,killed,survived,timeout,mutants,score_killed_over_killed_plus_survived
+"B development, historical operators",src/beyond_panchanga/uncertainty/analysis.py,94,18,1,113,0.8392857142857143
+C fresh,src/beyond_panchanga/astronomy/astro_engine.py,7,16,,23,0.30434782608695654
+C fresh,src/beyond_panchanga/astronomy/factory.py,6,,,6,1.0
+C fresh,src/beyond_panchanga/attribution/identified_set.py,13,3,,16,0.8125
+C fresh,src/beyond_panchanga/benchmark/repro_runner.py,18,56,2,76,0.24324324324324326
+C fresh,src/beyond_panchanga/provenance/models.py,8,64,,72,0.1111111111111111
+C fresh,src/beyond_panchanga/provenance/store.py,16,29,,45,0.35555555555555557
+C fresh,src/beyond_panchanga/uncertainty/analysis.py,70,69,1,140,0.5035971223021583
+C fresh,src/beyond_panchanga/verification/metamorphic.py,21,30,,51,0.4117647058823529

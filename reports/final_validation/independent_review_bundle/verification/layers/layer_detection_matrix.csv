@@ -1,0 +1,79 @@
+defect,layer,testable_dates,triggering_dates,detecting_dates,false_detections_unmutated,p_detect_12_days,p_monte_carlo,unique_dates,overlapping_dates,reason
+vara_offset,golden,365,52,52,1,0.84665608181462,0.8482,0,52,detected
+vara_offset,property,365,52,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+vara_offset,metamorphic,365,52,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+vara_offset,differential,365,52,52,0,0.84665608181462,0.8482,0,52,detected
+vara_offset,structural,365,52,104,0,0.983401507275625,0.98325,52,52,detected
+vara_offset,property_strengthened,365,52,104,0,0.983401507275625,0.98325,0,104,detected
+month_modulo,golden,365,40,40,1,0.7572273969409422,0.75845,0,40,detected
+month_modulo,property,365,40,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+month_modulo,metamorphic,365,40,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+month_modulo,differential,365,40,40,0,0.7572273969409422,0.75845,0,40,detected
+month_modulo,structural,365,40,40,0,0.7572273969409422,0.75845,0,40,detected
+month_modulo,property_strengthened,365,40,40,0,0.7572273969409422,0.75845,0,40,detected
+sunrise_from_0h_ut,golden,365,96,95,1,0.9748511722992891,0.97615,0,95,detected
+sunrise_from_0h_ut,property,365,96,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+sunrise_from_0h_ut,metamorphic,365,96,80,0,0.951242912926487,0.9517,79,1,detected
+sunrise_from_0h_ut,differential,365,96,96,0,0.9759688979748762,0.9772,0,96,detected
+sunrise_from_0h_ut,structural,365,96,95,0,0.9748511722992891,0.97605,0,95,detected
+sunrise_from_0h_ut,property_strengthened,365,96,96,0,0.9759688979748762,0.9772,0,96,detected
+skipped_limb_missed,golden,365,47,47,1,0.8139045298875893,0.81435,0,47,detected
+skipped_limb_missed,property,365,47,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+skipped_limb_missed,metamorphic,365,47,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+skipped_limb_missed,differential,365,47,47,0,0.8139045298875893,0.81435,0,47,detected
+skipped_limb_missed,structural,365,47,47,0,0.8139045298875893,0.81435,0,47,detected
+skipped_limb_missed,property_strengthened,365,47,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+karana_local_clock,golden,365,234,178,1,0.9997262020598002,0.99995,0,178,detected
+karana_local_clock,property,365,234,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+karana_local_clock,metamorphic,365,234,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+karana_local_clock,differential,365,234,234,0,0.9999967370877086,1.0,56,178,detected
+karana_local_clock,structural,365,234,87,0,0.9640388646645466,0.96565,0,87,detected
+karana_local_clock,property_strengthened,365,234,178,0,0.9997262020598002,0.9998,0,178,detected
+skip_judged_24h_later,golden,365,0,0,1,0.0,0.0,0,0,defect not triggered on these dates
+skip_judged_24h_later,property,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+skip_judged_24h_later,metamorphic,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+skip_judged_24h_later,differential,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+skip_judged_24h_later,structural,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+skip_judged_24h_later,property_strengthened,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+zero_elongation_index,golden,365,0,0,1,0.0,0.0,0,0,defect not triggered on these dates
+zero_elongation_index,property,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+zero_elongation_index,metamorphic,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+zero_elongation_index,differential,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+zero_elongation_index,structural,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+zero_elongation_index,property_strengthened,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+truncated_kali_day,golden,365,0,0,1,0.0,0.0,0,0,defect not triggered on these dates
+truncated_kali_day,property,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+truncated_kali_day,metamorphic,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+truncated_kali_day,differential,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+truncated_kali_day,structural,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+truncated_kali_day,property_strengthened,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+no_solar_aberration,golden,365,365,264,1,0.9999998774014603,1.0,0,264,detected
+no_solar_aberration,property,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+no_solar_aberration,metamorphic,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+no_solar_aberration,differential,365,365,365,0,1.0,1.0,101,264,detected
+no_solar_aberration,structural,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+no_solar_aberration,property_strengthened,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+ayanamsa_base_low,golden,365,365,364,1,1.0,1.0,0,364,detected
+ayanamsa_base_low,property,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+ayanamsa_base_low,metamorphic,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+ayanamsa_base_low,differential,365,365,365,0,1.0,1.0,1,364,detected
+ayanamsa_base_low,structural,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+ayanamsa_base_low,property_strengthened,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+leap_second_frozen,golden,365,0,0,1,0.0,0.0,0,0,defect not triggered on these dates
+leap_second_frozen,property,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+leap_second_frozen,metamorphic,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+leap_second_frozen,differential,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+leap_second_frozen,structural,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+leap_second_frozen,property_strengthened,365,0,0,0,0.0,0.0,0,0,defect not triggered on these dates
+root_rtol_scaled,golden,365,365,0,1,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+root_rtol_scaled,property,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+root_rtol_scaled,metamorphic,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+root_rtol_scaled,differential,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+root_rtol_scaled,structural,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+root_rtol_scaled,property_strengthened,365,365,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+purnimanta_by_full_moon,golden,0,256,0,0,,,0,0,no reference output for this convention
+purnimanta_by_full_moon,property,365,256,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+purnimanta_by_full_moon,metamorphic,365,256,0,0,0.0,0.0,0,0,change is below the layer's tolerance or outside what it reads
+purnimanta_by_full_moon,differential,365,256,256,0,0.9999996777179447,1.0,255,1,detected
+purnimanta_by_full_moon,structural,365,256,3,0,0.09567692581391207,0.09665,2,1,detected
+purnimanta_by_full_moon,property_strengthened,365,256,2,0,0.06475989763660994,0.06525,0,2,detected

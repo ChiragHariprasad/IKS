@@ -1,0 +1,663 @@
+{
+ "regression": {
+  "name": "pytest",
+  "errors": "0",
+  "failures": "0",
+  "skipped": "0",
+  "tests": "84",
+  "time": "38.202",
+  "timestamp": "2026-12-13T00:32:39.254528+05:30",
+  "hostname": "Monster"
+ },
+ "previous_partial": {
+  "Completed within declared scope": 5,
+  "Blocked": 4,
+  "External source dependency": 4,
+  "Unresolved scientific discrepancy": 4,
+  "Optional extension deferred": 3,
+  "Technically completed": 1
+ },
+ "bundle": {
+  "files": 82,
+  "sha256": "9713dca36fb6cc9f57b9bef51dad333625c963066602da50a15c81ef5c9e8d2b",
+  "missing": []
+ },
+ "historical_checked": 121,
+ "index_exceptions": [
+  "classical/imd_mean_elements/findings.md"
+ ],
+ "verification": {
+  "seed": 20261212,
+  "greedy_success": 0.9328358208955224,
+  "covering_n": 2000,
+  "year": "Saka 1946",
+  "denominator": 13,
+  "unique": "Exactly one selected layer hits, per date or across entire year per defect. Omitted lists all removed layers.",
+  "random historical corrected golden+property+metamorphic+differential+structural": {
+   "expected": 7.5541965685330394,
+   "reliable": 6,
+   "never": 5
+  },
+  "random historical corrected golden+property+metamorphic+differential": {
+   "expected": 7.417451075724611,
+   "reliable": 5,
+   "never": 5
+  },
+  "random historical corrected property": {
+   "expected": 0.0,
+   "reliable": 0,
+   "never": 13
+  },
+  "random historical corrected structural": {
+   "expected": 4.589100396881904,
+   "reliable": 3,
+   "never": 7
+  },
+  "random development golden+property_strengthened+metamorphic+differential+structural": {
+   "expected": 7.5541965685330394,
+   "reliable": 6,
+   "never": 5
+  },
+  "random development golden+property_strengthened+metamorphic+differential": {
+   "expected": 7.55419653666621,
+   "reliable": 6,
+   "never": 5
+  },
+  "random development property_strengthened": {
+   "expected": 3.7810839018878535,
+   "reliable": 3,
+   "never": 8
+  },
+  "random development structural": {
+   "expected": 4.589100396881904,
+   "reliable": 3,
+   "never": 7
+  },
+  "covering historical corrected golden+property+metamorphic+differential+structural": {
+   "expected": 8.0,
+   "reliable": 8,
+   "never": 5
+  },
+  "covering historical corrected golden+property+metamorphic+differential": {
+   "expected": 8.0,
+   "reliable": 8,
+   "never": 5
+  },
+  "covering historical corrected property": {
+   "expected": 0.0,
+   "reliable": 0,
+   "never": 13
+  },
+  "covering historical corrected structural": {
+   "expected": 5.111,
+   "reliable": 5,
+   "never": 7
+  },
+  "covering development golden+property_strengthened+metamorphic+differential+structural": {
+   "expected": 8.0,
+   "reliable": 8,
+   "never": 5
+  },
+  "covering development golden+property_strengthened+metamorphic+differential": {
+   "expected": 8.0,
+   "reliable": 8,
+   "never": 5
+  },
+  "covering development property_strengthened": {
+   "expected": 4.077,
+   "reliable": 4,
+   "never": 8
+  },
+  "covering development structural": {
+   "expected": 5.111,
+   "reliable": 5,
+   "never": 7
+  },
+  "original_claim": [
+   5,
+   9
+  ],
+  "corrected": [
+   5,
+   8
+  ],
+  "valid": false
+ },
+ "prospective": {
+  "archived_pairs": 30,
+  "archived_consequences": 15,
+  "named_pre_only_tests_pairs": 13,
+  "caveat": "test_panchanga module-level failures alone do not prove fault reproduction. Exact triggers are pinned post-fix test bodies with module globals and setup at cited commits. Scope refers to the selected output, not every change in bundled fixes. Daily execution success excludes upstream test failures.",
+  "frozen_changed_pairs": 0,
+  "conditional_recall": null,
+  "end_to_end": "0/30 pre-only flags, not a recall estimate",
+  "post_flag_pair_count": 17,
+  "false_positive_rate": null,
+  "development": "Retrospective only. Boundary inputs from upstream tests are controlled fixtures, other fields from daily calls. Pre-only flag does not establish causal detection. No transferable calibrated reference outside frozen populations.",
+  "development_windows": 29,
+  "changed_windows": 21,
+  "pre_only_windows": 9,
+  "new": {
+   "n": 0,
+   "reachability": null,
+   "observability": null,
+   "conditional_recall": null,
+   "end_to_end": null,
+   "false_positive_rate": null,
+   "blocker": "No later pairs in local snapshot. Node three-pair second cohort already executed, including targeted cases. Previously inspected histories cannot establish independence."
+  },
+  "remote_head_checked": "git ls-remote origin HEAD returned 3d12545d56266ebd4a0a6b008a55097e972a6300",
+  "import_failures": {
+   "bd7197f": "mean_longitude",
+   "4a38174": "moonset_jd"
+  },
+  "dev_counts": {
+   "Observable and detected": 9,
+   "Observable and undetected": 9,
+   "In scope but unreachable under selected inputs": 8,
+   "Reachable but not observable": 3
+  },
+  "development_changed_pairs": 10,
+  "development_pre_only_pairs": 5,
+  "scope_note": "Classification is frozen-population evidence, separate development columns use targeted windows. Observable uses frozen differ at 1 s. Pre-only flags are window-level. Corrected-output flags may reflect other defects or assumptions, no truth labels for specificity."
+ },
+ "production": {
+  "predictions": 564,
+  "prefixes": 120,
+  "max_error": 0,
+  "excluded": 7660,
+  "bounds_seconds": [
+   40,
+   36
+  ],
+  "guard_counts": {
+   "month_guard": 416,
+   "full_guard": 64,
+   "tithi_guard": 0
+  },
+  "checks": "exact equality including warm cache, reversed axes, prefix nesting, all first exclusions witnessed, abstention, masks unchanged after prefixes and reversed intersection. Month optional, tithi_index required by consistency (KeyError), normalize drops missing tithi. Incorrect labels exclude except guarded. Tithi cusp 0.05 deg, full moon 8 deg. Month guard is min of days and scaled sign distance (degrees), threshold 0.35, not dimensionally pure. Shared spline model, no independent ephemeris claim.",
+  "cusp_control": {
+   "observation": {
+    "jd0": 2461049.5,
+    "sunrise": 2461049.569595578,
+    "tithi_index": -99
+   },
+   "candidate": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "angle_deg": 252.03458580968436,
+   "wrong_label_ignored": true
+  }
+ },
+ "near_miss": {
+  "rows": 35200,
+  "rejected": {
+   "1": 1704,
+   "3": 2674,
+   "10": 3497,
+   "30": 4031
+  },
+  "matched": 15488,
+  "notes": "First 12 reused verbatim for shared metrics; base_retained unavailable there. Remaining windows append without replacement seed SEED+id+1. Overlap = any survivor. Errors are mean counts including any reported off-grid factor. Clock has no factor. Complete and partial describe reported factors regardless of correctness.",
+  "bounds_s": [
+   40,
+   36
+  ]
+ },
+ "external": {
+  "groups": [
+   {
+    "observable_id": 0,
+    "repo": "surendrajat/panchang",
+    "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+    "variant": "application default",
+    "directly_mapped_factors": {
+     "station": "ujjain",
+     "month naming": "purnimanta",
+     "critical instant": "sunrise"
+    },
+    "ayanamsa_family": "lahiri",
+    "rise_convention": "Astronomy Engine SearchRiseSet",
+    "unsupported_or_undetermined": [
+     "exact mapping to fixed sunrise altitude",
+     "exact ayanamsa normalization",
+     "exact TT conversion"
+    ],
+    "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts",
+    "runtime": {
+     "station": "ujjain",
+     "month naming": "purnimanta",
+     "critical instant": "sunrise",
+     "solar position instant": "event",
+     "station_coordinates": [
+      23.183333333333334,
+      75.76833333333333
+     ],
+     "family": "lahiri",
+     "timezone": "Asia/Kolkata",
+     "time scale": "Astronomy Engine native",
+     "solar altitude at sunrise": "Astronomy Engine SearchRiseSet",
+     "ayanamsa": "lahiri"
+    },
+    "exact": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    },
+    "exact_configuration": false,
+    "selector_matches": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    }
+   },
+   {
+    "observable_id": 1,
+    "repo": "surendrajat/panchang",
+    "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+    "variant": "engine default",
+    "directly_mapped_factors": {
+     "station": "ujjain",
+     "month naming": "amanta",
+     "critical instant": "sunrise"
+    },
+    "ayanamsa_family": "lahiri",
+    "rise_convention": "Astronomy Engine SearchRiseSet",
+    "unsupported_or_undetermined": [
+     "exact mapping to fixed sunrise altitude",
+     "exact ayanamsa normalization",
+     "exact TT conversion"
+    ],
+    "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts",
+    "runtime": {
+     "station": "ujjain",
+     "month naming": "amanta",
+     "critical instant": "sunrise",
+     "solar position instant": "event",
+     "station_coordinates": [
+      23.183333333333334,
+      75.76833333333333
+     ],
+     "family": "lahiri",
+     "timezone": "Asia/Kolkata",
+     "time scale": "Astronomy Engine native",
+     "solar altitude at sunrise": "Astronomy Engine SearchRiseSet",
+     "ayanamsa": "lahiri"
+    },
+    "exact": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    },
+    "exact_configuration": false,
+    "selector_matches": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    }
+   },
+   {
+    "observable_id": 2,
+    "repo": "surendrajat/panchang",
+    "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+    "variant": "documented variant",
+    "directly_mapped_factors": {
+     "station": "ujjain",
+     "month naming": "purnimanta",
+     "critical instant": "sunrise"
+    },
+    "ayanamsa_family": "raman",
+    "rise_convention": "Astronomy Engine SearchRiseSet",
+    "unsupported_or_undetermined": [
+     "exact mapping to fixed sunrise altitude",
+     "exact ayanamsa normalization",
+     "exact TT conversion"
+    ],
+    "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts",
+    "runtime": {
+     "station": "ujjain",
+     "month naming": "purnimanta",
+     "critical instant": "sunrise",
+     "solar position instant": "event",
+     "station_coordinates": [
+      23.183333333333334,
+      75.76833333333333
+     ],
+     "family": "raman",
+     "timezone": "Asia/Kolkata",
+     "time scale": "Astronomy Engine native",
+     "solar altitude at sunrise": "Astronomy Engine SearchRiseSet",
+     "ayanamsa": "raman"
+    },
+    "exact": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    },
+    "exact_configuration": false,
+    "selector_matches": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    }
+   },
+   {
+    "observable_id": 3,
+    "repo": "webresh/drik-panchanga",
+    "version": "325c7f37c01131d1a159d9db1cc3a2e70822ee13",
+    "variant": "built-in conventions",
+    "directly_mapped_factors": {
+     "station": "ujjain",
+     "month naming": "amanta",
+     "critical instant": "sunrise"
+    },
+    "ayanamsa_family": "lahiri",
+    "rise_convention": "Swiss BIT_DISC_CENTER",
+    "unsupported_or_undetermined": [
+     "exact mapping to fixed sunrise altitude",
+     "exact ayanamsa normalization",
+     "exact TT conversion"
+    ],
+    "reference_code": "panchanga.py: sunrise, nakshatra, yoga, masa",
+    "runtime": {
+     "station": "ujjain",
+     "month naming": "amanta",
+     "critical instant": "sunrise",
+     "solar position instant": "event",
+     "station_coordinates": [
+      23.183333333333334,
+      75.76833333333333
+     ],
+     "family": "lahiri",
+     "timezone": "+05:30",
+     "time scale": "Swiss calc_ut",
+     "solar altitude at sunrise": "Swiss BIT_DISC_CENTER",
+     "ayanamsa": "lahiri"
+    },
+    "exact": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    },
+    "exact_configuration": false,
+    "selector_matches": {
+     "solar altitude at sunrise": false,
+     "station": true,
+     "solar position instant": true,
+     "time scale": false,
+     "ayanamsa": false,
+     "critical instant": true,
+     "month naming": false
+    }
+   }
+  ],
+  "raman": "Both anchor 22.410791 deg J2000. External astro/ayanamsa.ts uses (5028.796195 T + 1.1054348 T²)/3600, no explicit longitude nutation. Internal mean uses true precession minus ERFA nut06a, true retains nutation, evaluated on selected time scale. Astronomy Engine and DE440s apparent positions and horizon models differ. No exact grid match. A failed bound is not causal evidence against the Raman constant.",
+  "mapping": "Event means contemporaneous solar evaluation. Native TT conversion and varying rise thresholds are not verified exact. Swiss BIT_DISC_CENTER uses atmospheric refraction. No complete truth candidate.",
+  "elimination": "Observation 2, JD 2461235.5, is adhika. The application keeps zero-based 3 under Purnimanta, the grid shifts to 4 and loses all 16 Purnimanta candidates. Observation 3, JD 2461263.5, is regular. The application shifts to 4, all 16 remaining Amanta candidates predict 3. Eight also fail tithi. See src/lib/panchanga/masa.ts computeMasa at pinned commit. This is a discrete rule difference. No timing correction justified.",
+  "exactness": "Family names alone do not ensure identical algorithms. Purnimanta is a matched selector only, not an exact mathematical rule. Amanta uses start sign externally vs end-sign adjustment internally, differing for double ingress. Internal label evaluation uses guarded TT at JD0+0.02. Swiss application uses SIDM_LAHIRI, BIT_DISC_CENTER and native time handling."
+ },
+ "inference": {
+  "status": "withdraw confirmatory LR inference",
+  "nominal": null,
+  "adjusted": null,
+  "reason": "Archived procedure translates already censored series to a fitted common center. This changes the possible minute lattice conditional on calculated timestamps. Serial joint latent errors and phase dependence are unidentified. Synthetic common-shock scenarios do not establish size under actual irregular dates, missing events or the joint nuisance distribution. Combined comparison also allows year differences. No validated confirmatory null.",
+  "retain": "statistics/dependence/block_bootstrap_results.csv (28-day effect intervals including simultaneous bounds) and block_length_sensitivity.csv",
+  "effects": [
+   {
+    "saka": 1946,
+    "estimand": "tithi",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -1.760823605833827,
+    "lo_95_s": -3.753780872938601,
+    "hi_95_s": -0.04139672236648312,
+    "lo_bonferroni_8_s": -4.535222777954641,
+    "hi_bonferroni_8_s": 0.5994776755401099,
+    "max_endpoint_change_2000_to_4000_s": 0.007001523422978551
+   },
+   {
+    "saka": 1946,
+    "estimand": "karana",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -2.492202306921418,
+    "lo_95_s": -3.7428066134176246,
+    "hi_95_s": -1.30245662642488,
+    "lo_bonferroni_8_s": -4.277088218907731,
+    "hi_bonferroni_8_s": -0.8230779591700007,
+    "max_endpoint_change_2000_to_4000_s": 0.025948354061845258
+   },
+   {
+    "saka": 1946,
+    "estimand": "nakshatra",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -2.282692864537239,
+    "lo_95_s": -3.8133331702975686,
+    "hi_95_s": -0.8240830891163033,
+    "lo_bonferroni_8_s": -4.353627112344839,
+    "hi_bonferroni_8_s": -0.30394257382392276,
+    "max_endpoint_change_2000_to_4000_s": 0.0065207151317171475
+   },
+   {
+    "saka": 1946,
+    "estimand": "yoga",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -4.343005391054375,
+    "lo_95_s": -6.218454457015029,
+    "hi_95_s": -2.4380387283814837,
+    "lo_bonferroni_8_s": -6.91607681573035,
+    "hi_bonferroni_8_s": -1.5843725609298653,
+    "max_endpoint_change_2000_to_4000_s": 0.08090674920373875
+   },
+   {
+    "saka": 1946,
+    "estimand": "sunrise",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -3.755802083505343,
+    "lo_95_s": -5.232461834709122,
+    "hi_95_s": -2.2719874644320304,
+    "lo_bonferroni_8_s": -5.7520752407431806,
+    "hi_bonferroni_8_s": -1.7156804969713022,
+    "max_endpoint_change_2000_to_4000_s": 0.060070468342467986
+   },
+   {
+    "saka": 1946,
+    "estimand": "sunset",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -3.476712650632205,
+    "lo_95_s": -5.3899071989198255,
+    "hi_95_s": -1.8152712830533717,
+    "lo_bonferroni_8_s": -6.456761754283758,
+    "hi_bonferroni_8_s": -1.3518262334703919,
+    "max_endpoint_change_2000_to_4000_s": 0.016948423156999404
+   },
+   {
+    "saka": 1946,
+    "estimand": "shared_event",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -2.6915707909810522,
+    "lo_95_s": -3.827758999820782,
+    "hi_95_s": -1.676818891327898,
+    "lo_bonferroni_8_s": -4.1991196953554635,
+    "hi_bonferroni_8_s": -1.324318445238345,
+    "max_endpoint_change_2000_to_4000_s": 0.029823783761289135
+   },
+   {
+    "saka": 1946,
+    "estimand": "yoga_minus_tithi",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -2.5821817852205484,
+    "lo_95_s": -5.005806515842489,
+    "hi_95_s": -0.11266141392545082,
+    "lo_bonferroni_8_s": -5.875384048863468,
+    "hi_bonferroni_8_s": 1.1069149821864313,
+    "max_endpoint_change_2000_to_4000_s": 0.08261161133662236
+   },
+   {
+    "saka": 1948,
+    "estimand": "tithi",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -1.3346352506519328,
+    "lo_95_s": -3.124944305739045,
+    "hi_95_s": 0.4698933970447771,
+    "lo_bonferroni_8_s": -3.8630147375971884,
+    "hi_bonferroni_8_s": 1.238328977357238,
+    "max_endpoint_change_2000_to_4000_s": 0.08439982788795675
+   },
+   {
+    "saka": 1948,
+    "estimand": "karana",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -1.4273345088862344,
+    "lo_95_s": -2.6225073774140286,
+    "hi_95_s": -0.10390279940305752,
+    "lo_bonferroni_8_s": -3.0881526642724753,
+    "hi_bonferroni_8_s": 0.40342108757006806,
+    "max_endpoint_change_2000_to_4000_s": 0.012308519438732735
+   },
+   {
+    "saka": 1948,
+    "estimand": "nakshatra",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -0.3503140320077827,
+    "lo_95_s": -2.2847314292555843,
+    "hi_95_s": 1.3360359543942517,
+    "lo_bonferroni_8_s": -3.0782291984702566,
+    "hi_bonferroni_8_s": 1.9859705798049219,
+    "max_endpoint_change_2000_to_4000_s": 0.046009827476756415
+   },
+   {
+    "saka": 1948,
+    "estimand": "yoga",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -4.125218247015452,
+    "lo_95_s": -5.548653952124053,
+    "hi_95_s": -2.727445883953351,
+    "lo_bonferroni_8_s": -6.17157083365575,
+    "hi_bonferroni_8_s": -2.23743785172701,
+    "max_endpoint_change_2000_to_4000_s": 0.027038092904307476
+   },
+   {
+    "saka": 1948,
+    "estimand": "sunrise",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -3.5610597100976396,
+    "lo_95_s": -5.003390056425578,
+    "hi_95_s": -2.130838504086618,
+    "lo_bonferroni_8_s": -5.705673704867902,
+    "hi_bonferroni_8_s": -1.5346878598737603,
+    "max_endpoint_change_2000_to_4000_s": 0.010687282028262857
+   },
+   {
+    "saka": 1948,
+    "estimand": "sunset",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": 0.3790186202689393,
+    "lo_95_s": -2.2849521458353084,
+    "hi_95_s": 3.562480805059002,
+    "lo_bonferroni_8_s": -2.9787130783477873,
+    "hi_bonferroni_8_s": 5.168603691565841,
+    "max_endpoint_change_2000_to_4000_s": 0.06972433749127083
+   },
+   {
+    "saka": 1948,
+    "estimand": "shared_event",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -1.7622341186800525,
+    "lo_95_s": -2.578015496864465,
+    "hi_95_s": -0.9399225882173585,
+    "lo_bonferroni_8_s": -2.8888957079287527,
+    "hi_bonferroni_8_s": -0.6369540230313717,
+    "max_endpoint_change_2000_to_4000_s": 0.007119849443109061
+   },
+   {
+    "saka": 1948,
+    "estimand": "yoga_minus_tithi",
+    "block_days": 28,
+    "draws": 4000,
+    "estimate_s": -2.7905829963635194,
+    "lo_95_s": -5.102694248433105,
+    "hi_95_s": -0.4047011894246243,
+    "lo_bonferroni_8_s": -5.920737767476622,
+    "hi_bonferroni_8_s": 0.5151575471313367,
+    "max_endpoint_change_2000_to_4000_s": 0.018650740821299472
+   }
+  ]
+ },
+ "mutation": {
+  "killed": 70,
+  "survived": 69,
+  "timeout": 1,
+  "mutants": 140,
+  "score_killed_over_killed_plus_survived": 0.5035971223021583
+ },
+ "timeout": {
+  "original_limit": 180,
+  "replay_limit": 1200,
+  "replay": {
+   "id": "analysis__new042",
+   "module": "src/beyond_panchanga/uncertainty/analysis.py",
+   "function": "sunrise_coordinate_gum_sensitivity",
+   "line": 236,
+   "operator": "negate_condition",
+   "original": "engine.engine_id == 'skyfield_de440s'",
+   "mutated": "not engine.engine_id == 'skyfield_de440s'",
+   "status": "killed",
+   "killing_test": "tests/unit/test_uncertainty_reference.py::test_independent_inputs_are_not_treated_as_correlated|call",
+   "seconds": 377.4
+  },
+  "selection": [
+   "tests/unit/test_uncertainty.py",
+   "tests/unit/test_uncertainty_reference.py"
+  ],
+  "interpretation": "Inverted engine dispatch sends Skyfield to a finite loop over range(mc_samples) with full horizon solves instead of vectorized calculation. No unbounded loop introduced. Replay terminated. Runtime sensitivity, original resource contention not measured.",
+  "aggregate": "unchanged"
+ }
+}

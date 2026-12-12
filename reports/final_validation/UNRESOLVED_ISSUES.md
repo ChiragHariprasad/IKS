@@ -32,3 +32,10 @@
 - **8.8 Configuration-level uncertainty**. Exact configuration intervals and fresh cluster intervals computed. Historical per-configuration factor masks are missing for cluster bootstrap. Evidence `attribution/configuration_intervals/binomial_intervals.csv`.
 - **10.2 Machine-readable experiment manifests**. Some inherited attempts have incomplete command, source or output provenance. These manifests are preserved. Evidence `manifests`.
 - **10.4 Reproduction entry point**. Isolated replays can resume at experiment boundaries. Per-mutant resume and all originally requested plot generators are incomplete. Evidence `REPRODUCE.md`.
+
+
+## Closure review, 13 December 2026
+
+The preceding list records the inherited validation phase. [Current dispositions](CLOSURE_STATUS.csv) supersede it. The cache comparison, prefix extension, physical budget checks and timeout replay are complete within the recorded limits. The Raman rejection follows different intercalary month treatment. No exact application truth candidate exists.
+
+No independent new prospective pair qualified. The archived 15 consequences include two import failures. Historical commands, some exact fault triggers and source provenance remain unavailable. Confirmatory likelihood-ratio significance is withdrawn. The Saura residual, Khandakhadyaka mismatch, source labels and clock ambiguity remain open. See [technical closure](TECHNICAL_CLOSURE_REPORT.md).

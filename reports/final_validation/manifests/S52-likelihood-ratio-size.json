@@ -1,0 +1,79 @@
+{
+ "experiment_id": "S52-likelihood-ratio-size",
+ "task": "5.2",
+ "research_question": "How often does the block-calibrated test reject when one shared offset is true, and how often when the observed differences are true?",
+ "started_utc": "2026-12-12T19:03:23+00:00",
+ "code_revision": "51fcbf1aba9e50a9a5082bd893c8c11ba2cb6e66",
+ "working_tree_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "source_sha256": "28d0f1e838b7c79f392fcfa88586ba83bed04d2deedfa42a2a7bc51f40eec8a7",
+ "datasets": {
+  "reports/final_validation/modern/residuals/all_events.parquet": "fc2701988bbf9a32a9318d6917086dc2e0b20e780378383b919d1a45c97c1ed6"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612131,
+ "frozen_parameters": {
+  "simulated_almanacs_per_cell": 200,
+  "draws": 500,
+  "block_days": 28,
+  "level": 0.05,
+  "noise": {
+   "independent, sd 4 s": [
+    0.0,
+    4.0
+   ],
+   "shared AR(1) 0.8, sd 4 s, plus independent sd 1 s": [
+    4.0,
+    1.0
+   ],
+   "shared AR(1) 0.8, sd 8 s, plus independent sd 1 s": [
+    8.0,
+    1.0
+   ]
+  },
+  "offsets": {
+   "null: -2.3 s for all": [
+    -2.3,
+    -2.3,
+    -2.3
+   ],
+   "observed 1948 size: -1.3, -0.4, -4.1 s": [
+    -1.3,
+    -0.4,
+    -4.1
+   ]
+  }
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/lr_size.py"
+ ],
+ "outputs": [],
+ "known_limitations": [
+  "The noise laws are assumed. The true dependence of IMD's errors is unknown."
+ ],
+ "exit_status": "running"
+}

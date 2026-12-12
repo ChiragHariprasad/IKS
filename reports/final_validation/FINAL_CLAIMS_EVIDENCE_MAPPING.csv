@@ -1,0 +1,46 @@
+claim_id,claim,original_result,new_result,evidence_file,experiment_id,dataset_role,verification_status
+FV-01,Negative-epoch Saka 1946 structural P12,1,0,verification/negative_epoch/findings.md,V11-negative-epoch,corrected retrospective replay,Corrected
+FV-02,Property layer defects detected,0/13,5/13,verification/property/before_after_comparison.json,V12-property,development,Reproduced
+FV-03,Full verifier expected detections out of 13,8.55419656853304,7.5541965685330394,verification/layers/summary.json,V14-layers,corrected retrospective replay,Corrected
+FV-04,Structural layer expected detections out of 13,5.589100396881904,4.589100396881904,verification/layers/table_xi_original_vs_corrected.csv,V14-layers,corrected retrospective replay,Corrected
+FV-05,Unaligned false alarm P12,1,1.0,alignment/summary.json,A71-alignment,reproduction,Reproduced
+FV-06,Aligned false alarm P12 (independent ephemerides),0.011,0.01100918259822369,alignment/summary.json,A71-alignment,"reproduction, shared calendrical pipeline",Reproduced
+FV-07,Full pytest passing,57,84,reproducibility/test_results.json,,regression,Partially supported
+FV-08,Uncertainty statement coverage,86.66666666666667,100.0,mutation/uncertainty_coverage.json,,working-tree coverage,Partially supported
+FV-09,Uncertainty branch coverage,35.0,100.0,mutation/uncertainty_coverage.json,,working-tree coverage,Partially supported
+FV-10,Historical fresh total mutations killed,28/172,28/172,mutation/historical/summary.json,,cached historical replay,Reproduced
+FV-11,Historical uncertainty mutations killed,0/130,0/130,mutation/historical/summary.json,,cached historical replay,Reproduced
+FV-12,"Exact historical uncertainty sites, compatible subset",0/130,"{""survived"": 21, ""killed"": 108, ""timeout"": 1, ""mutants"": 130, ""score_killed_over_killed_plus_survived"": 0.8372093023255814}",mutation/exact_historical_development_summary_compatible_subset.json,,development; incompatible test excluded after the unmutated control failed,Partially supported
+FV-13,"Current uncertainty mutation score, historical operators",,"{""existing_uncertainty_tests_only"": {""killed"": 78, ""survived"": 34, ""timeout"": 1, ""mutants"": 113, ""score_killed_over_killed_plus_survived"": 0.6964285714285714}, ""strengthened"": {""killed"": 94, ""survived"": 18, ""timeout"": 1, ""mutants"": 113, ""score_killed_over_killed_plus_survived"": 0.8392857142857143}}",mutation/development_summary.json,M2B-development,development sites on current source,Partially supported
+FV-14,Fresh uncertainty mutation score,,"{""killed"": 70, ""survived"": 69, ""timeout"": 1, ""mutants"": 140, ""score_killed_over_killed_plus_survived"": 0.5035971223021583}",mutation/fresh_summary_uncertainty.json,M2C-fresh_uncertainty,"frozen suite, new operators",Partially supported
+FV-15,Saura mean Moon signed residual (arcsec),8.61,8.610295144649172,classical/imd_mean_elements/residuals_before_after.csv,C31-mean-elements,published table replay,Reproduced
+FV-16,Khandakhadyaka Moon 60° residual (arcmin),0.6,0.6061580158044535,classical/khandakhadyaka/mismatch_trace.json,C32-corrections,published table transcription replay,Reproduced
+FV-17,Calendrica same-formula maximum lunar residual (arcsec),,4.092726157978177e-10,classical/dershowitz_reingold/reference_manifest.json,,original published executable comparison,Partially supported
+FV-18,Vararuci source-fixed RMS (arcmin),0.45,0.45454080335728186,classical/vararuci/metrics.json,C33-vakyas,source-fixed,Reproduced
+FV-19,Vararuci fitted RMS (arcmin),,0.41502873409129615,classical/vararuci/metrics.json,C33-vakyas,same observations used for calibration,Exploratory
+FV-20,Saka 1946 Yoga minus Tithi mean (seconds),,-2.5821817852205484,reproducibility/replays/heldout/attempt-01/e1_saka1946_heldout.json,R-heldout-01,retrospective,Reproduced
+FV-21,Saka 1948 common angular-event clock offset (seconds),-2.2,-2.1430299253452647,modern/clock_offset/hypothesis_results.csv,,development fitted and evaluated on earlier edition,Partially supported
+FV-22,Saka 1946 Yoga minus Tithi with combined perturbation (seconds),,-1.526621400262517,modern/yoga/offset_decomposition.json,,retrospective time perturbation sensitivity,Exploratory
+FV-23,Native-clock label flips observed / expected,127 / 176.35,127 / 176.34685,uncertainty/label_flip/calibration_metrics.json,U91-label-risk,retrospective rerun,Partially supported
+FV-24,Matched-TT label flips observed / expected,,31 / 44.37495,uncertainty/label_flip/calibration_metrics.json,U91-label-risk,time-scale sensitivity,Exploratory
+FV-25,30-day identified-set reported factor errors,0/1972,0/1982,attribution/hidden_program/table_xiv_compatible_fresh.csv,,historical and freshly sampled 300-configuration cohorts,Reproduced
+FV-26,30-day full configuration recovery,183/300,192/300,attribution/hidden_program/table_xiv_compatible_fresh.csv,,fresh Swiss Ephemeris configurations with historical combinations excluded,Reproduced
+FV-27,30-day best fit at identical factor coverage,,15/1982,attribution/baselines/matched_coverage_results.csv,,fresh matched-coverage factor comparison,Partially supported
+FV-28,30-day erroneous-configuration one-sided upper 95% bound,,0.00993608194445772,attribution/configuration_intervals/binomial_intervals.csv,A88-config-intervals,configuration-level exact interval from historical zero errors,Partially supported
+FV-29,Saka 1946 ingress MAE (s) — imd_pac_variable_ayanamsa_de440_v1,,15.19557237625122,modern/ingresses/metrics_by_year.json,M61-solar-ingress,frozen profile; retrospective,Partially supported
+FV-30,Saka 1946 ingress MAE (s) — modern_iau2006_consistent_v1,,15.157397836446762,modern/ingresses/metrics_by_year.json,M61-solar-ingress,frozen profile; retrospective,Partially supported
+FV-31,Saka 1948 ingress MAE (s) — imd_pac_variable_ayanamsa_de440_v1,11.75,11.747753620147705,modern/ingresses/metrics_by_year.json,M61-solar-ingress,frozen profile; retrospective,Partially supported
+FV-32,Saka 1948 ingress MAE (s) — modern_iau2006_consistent_v1,,11.769628066283007,modern/ingresses/metrics_by_year.json,M61-solar-ingress,frozen profile; retrospective,Partially supported
+CL-01,"Random 12 reliable, full",7,6,verification/closure/corrected_random_suite_metrics.csv,closure-1,corrected historical,corrected historical
+CL-02,"Covering 12 reliable, full",9,8,verification/closure/corrected_covering_suite_metrics.csv,closure-2,corrected historical,corrected historical
+CL-03,Random plain to covering full,5 to 9,5 to 8,verification/closure/manuscript_claim_corrections.json,closure-3,corrected historical,corrected historical
+CL-04,Covering plain reliable,8,8,verification/closure/corrected_covering_suite_metrics.csv,closure-4,corrected historical,corrected historical
+CL-05,Conditional prospective recall,empty denominator,undefined,verification/closure/prospective_summary.json,closure-5,blocked,blocked
+CL-06,Adapter changed and pre-only windows,,"21 changed, 9 pre-only of 29",verification/closure/adapter_development_results.csv,closure-6,retrospective development,retrospective development
+CL-07,Direct and cached predictions,,564 identical,attribution/closure/production_proposition_results.json,closure-7,implementation check,implementation check
+CL-08,Long-prefix configurations,12,100,attribution/closure/near_miss_rejection_curves.csv,closure-8,sensitivity,sensitivity
+CL-09,Raman surviving at 3 observations,0,"0, month rule mismatch",attribution/closure/raman_elimination_trace.csv,closure-9,out of space,out of space
+CL-10,LR significance,archived estimates,withdrawn,statistics/closure/inference_disposition.json,closure-10,not confirmatory,not confirmatory
+CL-11,Uncertainty reference comparisons,,36 passed,mutation/closure/additional_reference_tests.csv,closure-11,physical budget,physical budget
+CL-12,Mutant 042,timeout,"killed after 377.4 s, aggregate unchanged",mutation/closure/timeout_investigation.json,closure-12,isolated diagnostic,isolated diagnostic
+CL-13,Regression,57 baseline tests,84 passed,closure_regression.xml,closure-13,current working tree,current working tree

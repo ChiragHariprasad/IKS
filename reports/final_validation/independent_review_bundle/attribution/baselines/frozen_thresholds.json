@@ -1,0 +1,22 @@
+[
+ {
+  "days": 1,
+  "threshold": 1.172051737486801,
+  "rule": "largest development coverage among candidate thresholds with zero development errors"
+ },
+ {
+  "days": 3,
+  "threshold": 0.5686659496923909,
+  "rule": "largest development coverage among candidate thresholds with zero development errors"
+ },
+ {
+  "days": 10,
+  "threshold": 0.11819615113405903,
+  "rule": "largest development coverage among candidate thresholds with zero development errors"
+ },
+ {
+  "days": 30,
+  "threshold": 0.05354186799006745,
+  "rule": "largest development coverage among candidate thresholds with zero development errors"
+ }
+]

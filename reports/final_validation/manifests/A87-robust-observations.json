@@ -1,0 +1,76 @@
+{
+ "experiment_id": "A87-robust-observations",
+ "task": "8.7",
+ "research_question": "What does allowing m wrong observations or days gain on corrupted programs, and what does it cost in accepted foreign ones?",
+ "started_utc": "2026-12-12T19:12:06+00:00",
+ "code_revision": "51fcbf1aba9e50a9a5082bd893c8c11ba2cb6e66",
+ "working_tree_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "source_sha256": "3361c5e15229ff14b0a32a9d017e62ebb4655b18ba3ba302f813444c972484df",
+ "datasets": {
+  "reports/final_validation/attribution/hidden_program/raw_observations.parquet": "db2c8fbaf9e82c50b4f60049b6c0c1bd65d3c3bfc6f9183b9cd14a7fdc259713",
+  "reports/final_validation/attribution/hidden_program/per_configuration_results.csv": "30588340396991278d5dec21cbebdf3951f03452002208a512ac83e4acfd93c3"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612144,
+ "frozen_parameters": {
+  "m": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "levels": [
+   "observation",
+   "day"
+  ],
+  "prefixes": [
+   1,
+   3,
+   10,
+   30
+  ],
+  "inside_sample": 60,
+  "foreign": "the 100 outside cases of the original benchmark"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "C:\\Users\\chira\\AppData\\Local\\uv\\cache\\builds-v0\\.tmpZG2fUM\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/attribution_gaps.py"
+ ],
+ "outputs": [
+  "attribution/hidden_program/legacy_replay_summary.json",
+  "attribution/outliers/foreign_acceptance_tradeoff.csv",
+  "attribution/outliers/robust_observation_results.csv",
+  "mutation/fresh_holdout_mutants_unseen_modules.csv",
+  "mutation/fresh_summary_unseen_modules.json"
+ ],
+ "known_limitations": [
+  "Optional variant. Strict attribution is unchanged and reported separately.",
+  "Corruptions are synthetic."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 144.87
+}

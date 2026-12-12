@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\IKS\tmp\final_validation_cache\test_replays\test-6igftovp\checkout
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.27
+collected 86 items
+
+tests\differential\test_differential.py .                                [  1%]
+tests\golden\test_burgess_solar_apsis.py ..                              [  3%]
+tests\golden\test_imd_golden.py .                                        [  4%]
+tests\golden\test_independent_references.py ........                     [ 13%]
+tests\integration\test_api.py .                                          [ 15%]
+tests\metamorphic\test_metamorphic.py .                                  [ 16%]
+tests\mutation\test_fault_injection.py .                                 [ 17%]
+tests\property\test_invariants.py .                                      [ 18%]
+tests\unit\test_coverage_and_eop_invariants.py ....                      [ 23%]
+tests\unit\test_e1_block_sensitivity.py ...                              [ 26%]
+tests\unit\test_e3_strata.py .                                           [ 27%]
+tests\unit\test_identified_set.py ..                                     [ 30%]
+tests\unit\test_identified_set_status.py ..                              [ 32%]
+tests\unit\test_mutation_hardening.py ....                               [ 37%]
+tests\unit\test_output_contracts.py ............                         [ 51%]
+tests\unit\test_p1_and_repro.py .........                                [ 61%]
+tests\unit\test_paper_integrity.py ......                                [ 68%]
+tests\unit\test_profiles_and_core.py ........                            [ 77%]
+tests\unit\test_run_archive.py .                                         [ 79%]
+tests\unit\test_uncertainty.py ...                                       [ 82%]
+tests\unit\test_uncertainty_reference.py ...............                 [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\IKS\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: E:\IKS\tmp\final_validation_cache\test_replays\test-6igftovp\junit.xml -
+================== 86 passed, 1 warning in 131.06s (0:02:11) ==================

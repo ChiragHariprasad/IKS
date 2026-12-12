@@ -1,0 +1,133 @@
+f7aa082b698d2f089d64a16009186e2318d15b4c
+
+ M reports/final_validation/manifests/S52-likelihood-ratio-size.json
+?? reports/final_validation/SUPPLEMENT_REPORT.md
+?? reports/final_validation/SUPPLEMENT_STATUS.csv
+?? reports/final_validation/plots/INDEX.csv
+?? reports/final_validation/raw/INDEX.csv
+?? reports/final_validation/reproducibility/test_supplement/execution.json
+?? reports/final_validation/reproducibility/test_supplement/junit.xml
+?? reports/final_validation/reproducibility/test_supplement/stderr.log
+?? reports/final_validation/reproducibility/test_supplement/stdout.log
+?? reports/final_validation/statistics/dependence/likelihood_ratio_size.json
+?? scripts/final_validation/supplement.py
+
+ data/benchmark/e4_heldout_scenarios.json           |     6 +-
+ .../imd_1946_sanskrit_manifest.json                |    10 +
+ data/golden_vectors/imd_1946_heldout.json          | 12426 +++++++++++++++++++
+ data/golden_vectors/jpl_horizons_icrf_vectors.json |     1 +
+ data/profiles/compatibility_graph.yaml             |    17 +-
+ data/profiles/modern_iau2006_consistent_v1.yaml    |    72 +
+ data/profiles/saura_paksa_burgess_v1.yaml          |     7 +-
+ data/profiles/saura_paksa_mean_only_v1.yaml        |     4 +-
+ data/profiles/saura_paksa_midnight_assign_v1.yaml  |     2 +-
+ data/profiles/saura_paksa_rsine_midnight_v1.yaml   |     2 +-
+ data/profiles/saura_paksa_rsine_v1.yaml            |     2 +-
+ scripts/analyze_e1_dependence.py                   |    63 +
+ scripts/analyze_e3_strata.py                       |    49 +
+ scripts/analyze_residual_mechanisms.py             |   171 +
+ scripts/analyze_uncertainty_budget.py              |    97 +
+ scripts/audit_solar_residual.py                    |    48 +
+ scripts/build_paper_numbers.py                     |    33 +-
+ scripts/build_review_packet.py                     |    46 +
+ scripts/check_lahiri_definition.py                 |    26 +
+ scripts/compare_horizons_frames.py                 |    69 +
+ scripts/compare_pancanga.py                        |   112 +
+ scripts/compare_platform_records.py                |    54 +
+ scripts/evaluate_saka1946_heldout.py               |   213 +
+ scripts/final_validation/alignment.py              |    72 +
+ scripts/final_validation/anchor.py                 |   128 +
+ scripts/final_validation/attribution_audit.py      |    92 +
+ scripts/final_validation/attribution_gaps.py       |   210 +
+ scripts/final_validation/baseline.py               |    41 +
+ scripts/final_validation/calendrica.py             |   100 +
+ scripts/final_validation/calendrica_adapter.lisp   |    30 +
+ scripts/final_validation/classical.py              |   190 +
+ scripts/final_validation/clock_models.py           |    62 +
+ scripts/final_validation/closure_adapter.py        |    33 +
+ scripts/final_validation/closure_attribute.py      |   105 +
+ scripts/final_validation/closure_audit.py          |    79 +
+ scripts/final_validation/closure_freeze.py         |   184 +
+ scripts/final_validation/closure_long.py           |    73 +
+ scripts/final_validation/closure_metrics.py        |    45 +
+ scripts/final_validation/closure_pairs.py          |    55 +
+ scripts/final_validation/closure_stats.py          |    25 +
+ scripts/final_validation/closure_timeout.py        |     8 +
+ scripts/final_validation/closure_uncertainty.py    |    45 +
+ scripts/final_validation/common.py                 |   120 +
+ scripts/final_validation/defects.py                |   189 +
+ scripts/final_validation/exceptional_months.py     |    37 +
+ scripts/final_validation/external_attribution.py   |   115 +
+ scripts/final_validation/faultlib.py               |   131 +
+ scripts/final_validation/hidden_program.py         |   159 +
+ .../historical_uncertainty_mutants.py              |    67 +
+ scripts/final_validation/inference.py              |   145 +
+ scripts/final_validation/ingresses.py              |    98 +
+ scripts/final_validation/interpolation.py          |   168 +
+ .../final_validation/khandakhadyaka_variants.py    |    31 +
+ scripts/final_validation/label_flip.py             |    94 +
+ scripts/final_validation/longitude_dependence.py   |    83 +
+ scripts/final_validation/lr_size.py                |    62 +
+ scripts/final_validation/mean_moon.py              |    60 +
+ scripts/final_validation/months.py                 |    97 +
+ scripts/final_validation/mutation.py               |   235 +
+ scripts/final_validation/mutation_rerun.py         |    37 +
+ scripts/final_validation/mutation_tables.py        |    58 +
+ scripts/final_validation/near_miss.py              |   120 +
+ scripts/final_validation/outliers.py               |   124 +
+ scripts/final_validation/physical_budget.py        |    93 +
+ scripts/final_validation/platform_replay.py        |    72 +
+ scripts/final_validation/plots.py                  |    62 +
+ scripts/final_validation/profile_audit.py          |    60 +
+ scripts/final_validation/prospective.py            |   185 +
+ scripts/final_validation/prospective_second.py     |    59 +
+ scripts/final_validation/replays.py                |    91 +
+ scripts/final_validation/residuals.py              |   139 +
+ scripts/final_validation/run.py                    |   160 +
+ scripts/final_validation/scalability.py            |    85 +
+ scripts/final_validation/spot_checks.py            |    56 +
+ scripts/final_validation/statistics_gaps.py        |   165 +
+ scripts/final_validation/summarize.py              |   382 +
+ scripts/final_validation/unify_residuals.py        |    82 +
+ scripts/final_validation/upstream.py               |   105 +
+ scripts/final_validation/upstream_runner.mjs       |    37 +
+ scripts/final_validation/upstream_runner.py        |    65 +
+ scripts/final_validation/verification.py           |   236 +
+ scripts/pancanga_driver.pl                         |    20 +
+ scripts/paper_revision_tables.py                   |   363 +
+ scripts/parse_imd_1946.py                          |   154 +
+ scripts/profile_workload.py                        |    64 +
+ scripts/reproduce_city_tables.py                   |   186 +
+ scripts/run_ast_mutation.py                        |    55 +-
+ scripts/run_blackbox_attribution.py                |   384 +
+ scripts/run_fault_study.py                         |   375 +
+ scripts/validate_arya_external.py                  |    92 +
+ scripts/validate_classical_engine.py               |   197 +
+ src/beyond_panchanga/attribution/graph.py          |    39 +-
+ src/beyond_panchanga/attribution/identified_set.py |    48 +
+ src/beyond_panchanga/benchmark/experiments.py      |    21 +-
+ src/beyond_panchanga/benchmark/repro_runner.py     |    45 +-
+ src/beyond_panchanga/coordinates/sidereal.py       |    21 +-
+ src/beyond_panchanga/events/solver.py              |     6 +-
+ src/beyond_panchanga/profiles/models.py            |    21 +-
+ src/beyond_panchanga/provenance/models.py          |     5 +-
+ src/beyond_panchanga/provenance/store.py           |    50 +-
+ .../reporting/tables_and_figures.py                |    36 +-
+ src/beyond_panchanga/uncertainty/analysis.py       |     4 +
+ src/beyond_panchanga/verification/contracts.py     |   115 +
+ tests/golden/test_burgess_solar_apsis.py           |    38 +
+ tests/golden/test_independent_references.py        |   119 +
+ tests/integration/test_api.py                      |     2 +-
+ tests/unit/test_coverage_and_eop_invariants.py     |    10 +-
+ tests/unit/test_e1_block_sensitivity.py            |    24 +
+ tests/unit/test_e3_strata.py                       |    16 +
+ tests/unit/test_identified_set.py                  |    34 +
+ tests/unit/test_identified_set_status.py           |    30 +
+ tests/unit/test_output_contracts.py                |    51 +
+ tests/unit/test_p1_and_repro.py                    |    49 +
+ tests/unit/test_paper_integrity.py                 |    25 +-
+ tests/unit/test_profiles_and_core.py               |    22 +
+ tests/unit/test_run_archive.py                     |    19 +
+ tests/unit/test_uncertainty.py                     |    72 +
+ tests/unit/test_uncertainty_reference.py           |   203 +
+ 118 files changed, 22378 insertions(+), 108 deletions(-)

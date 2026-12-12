@@ -1,0 +1,48 @@
+Task ID,Description,Status,Status before the supplement,Code changed,Experiment executed,Evidence path,Added,Blocker or open point
+0.1,Repository and environment capture,Completed,Completed,False,True,baseline/environment.json,,
+0.2,Baseline tests and research replays,Completed,Partial,False,True,baseline/test_execution.log,The capture command is recorded in SUPPLEMENT_REPORT.md.,Standard error was not stored separately.
+0.3,Preservation and manuscript evidence mapping,Completed,Completed,False,True,baseline/manuscript_result_mapping.csv,,
+1.1,Negative-epoch detection audit,Completed,Completed,True,True,verification/negative_epoch/findings.md,,
+1.2,Output contract and original property comparison,Completed,Completed,True,True,verification/property/before_after_comparison.json,,
+1.3,Original logic and all 13 transcriptions,Completed,Partial,True,True,verification/defect_corpus/transcription_fidelity.json,All 13 original programs or their parents ran against the transcriptions.,Two declared faults were never implemented in the corpus. The original Nakshatra code does not run under Python 3.
+1.4,"Layer detection, ablations and Monte Carlo",Completed,Completed,True,True,verification/layers/summary.json,,
+1.5,Frozen prospective defect validation,Partial,Partial,True,True,verification/prospective/second_cohort_summary.json,A second cohort of three unseen commits ran. One of two triggered faults was genuinely detected.,Recall on ordinary daily output stays undefined: 0 of 33 commits changed the default daily output.
+2.1,"Uncertainty statement, branch and function coverage",Completed,Completed,False,True,mutation/uncertainty_coverage.json,,
+2.2,Independent uncertainty tests,Partial,Partial,True,True,mutation/uncertainty_reference_tests.csv,36 physical references and 15 closed-form tests pass.,The production code has no correlated-input propagation.
+2.3,"Historical, development and fresh mutations",Partial,Partial,True,True,mutation/summary.json,289 mutants of seven unseen modules ran. Survivors are classified.,Survivors on executed lines were not each proven non-equivalent.
+3.1,Mean Moon discrepancy and printed source,Completed,Partial,True,True,classical/imd_mean_elements/extended_summary.json,"Digit loss, other integer constants and civil-day counts were tested.",The +8.61 arcsec Moon residual is unexplained.
+3.2,Khandakhadyaka corrections,Partial,Partial,True,True,classical/khandakhadyaka/working_variants.csv,Twelve workings were compared. A linear correction gives all 12 printed integers.,No source page was available to show which working was used.
+3.3,Vararuci source-fixed and fitted results,Completed,Completed,True,True,classical/vararuci/metrics.json,,
+3.4,Execute original Dershowitz–Reingold algorithms,Completed,Completed,True,True,classical/dershowitz_reingold/reference_manifest.json,,
+3.5,Historical worked examples,Partial,Partial,True,True,classical/worked_examples.csv,,Numerical checks use existing source transcriptions. Full source-page re-extraction and procedural reconstruction were not executed.
+3.6,Historical metadata and mandocca propagation,Completed,Completed,True,True,classical/profile_audit/profile_partition_counts.csv,,
+4.1,Observation-level residual dataset,Partial,Partial,True,True,modern/residuals/all_events.parquet,,Saka 1947 contributed station clocks and longitudes. Daily angular-event endings for that edition were absent. Kshaya boundaries are retained in their dedicated trace.
+4.2,Common event-clock offset,Partial,Partial,True,True,modern/clock_offset/hypothesis_results.csv,,Development and evaluation models executed. The IMD production time chain and rounding threshold remain unobserved separately.
+4.3,High-resolution event reconstructions,Completed,Completed,True,True,modern/nirlon/interpolation_error_summary.json,,
+4.4,Event interpolation mechanisms,Completed,Completed,True,True,modern/interpolation/heldout_results.csv,,
+4.5,Anchor rounding and Yoga contrast,Completed,Completed,True,True,modern/yoga/offset_decomposition.json,,
+4.6,Lunar residual and speed relationship,Partial,Partial,True,True,modern/nirlon/lunar_residual_models.csv,"Constant, time-shift and speed models with 14, 28 and 56-day blocks, with and without the anchor, and held-out blocks.",A monthly structure remains after the speed term. No lunar-phase term and no second profile were fitted.
+4.7,Separate anchor development and evaluation,Completed,Completed,True,True,modern/anchor/exclusion_sensitivity.csv,,
+5.1,Stable minute-interval likelihood,Completed,Completed,True,True,statistics/likelihood,,
+5.2,Dependence-sensitive statistical inference,Completed,Partial,True,True,statistics/dependence/likelihood_ratio_size.json,The null was calibrated by blocks and its false-alarm rate measured.,"The noise laws in the size check are assumed, so the p-values are exploratory."
+5.3,Residuals beyond minute rounding,Completed,Partial,True,True,modern/residuals/endings_outside_rounding.csv,"One row per ending outside the printed minute, with three adjustments.",Endings that stay outside are listed as unexplained.
+6.1,Solar Rasi ingresses in both editions,Completed,Completed,True,True,modern/ingresses/metrics_by_year.json,,
+6.2,Lunar month and exceptional-event regressions,Completed,Completed,True,True,modern/months/summary.json,,
+6.3,December 8 month label,Partial,Partial,True,True,modern/months/december_2026_source_check.json,,Original archived website checked. Physical printing and independent matching almanac entries were not verified.
+7.1,Convention alignment in two benchmark tiers,Completed,Completed,True,True,alignment/summary.json,,
+8.1,Attribution candidate space and bounds,Completed,Partial,True,True,attribution/hidden_program/legacy_replay_summary.json,The spline library was compared with the production engine and every true prediction with its bound.,
+8.2,Proposition 1 checks,Completed,Partial,True,True,attribution/prefix_monotonicity.csv,"12,000 prefixes were checked for monotonicity and 9,000 labels for equality.",
+8.3,Historical and fresh hidden-program benchmarks,Completed,Completed,True,True,attribution/hidden_program/table_xiv_compatible.csv,The original 300 configurations were rerun with one row each.,
+8.4,Matched-coverage attribution baselines,Completed,Completed,True,True,attribution/baselines/matched_coverage_results.csv,,
+8.5,Near-miss foreign-program sensitivity,Completed,Partial,True,True,attribution/closure/near_miss_summary.json,Closure run: 100 configurations at all four prefixes.,
+8.6,Attribution against external applications,Completed,Completed,True,True,attribution/external/summary.json,,
+8.7,Strict and robust attribution under corruption,Completed,Partial,True,True,attribution/outliers/foreign_acceptance_tradeoff.csv,Observation-level and day-level robustness with foreign acceptance.,
+8.8,Configuration-level uncertainty,Completed,Partial,True,True,attribution/hidden_program/table_xiv_compatible.csv,Cluster bootstrap over the original 300 configurations.,
+8.9,Attribution scalability,Completed,Completed,True,True,attribution/scalability/end_to_end.csv,,
+9.1,Label-flip calibration and Delta T sensitivity,Completed,Completed,True,True,uncertainty/label_flip/calibration_metrics.json,,
+9.2,Physical uncertainty budget,Completed,Completed,True,True,uncertainty/physical_budget/analytical_and_monte_carlo.csv,,
+9.3,Final regression and reproducibility,Completed,Completed,True,True,reproducibility/spot_checks.csv,86 of 86 tests pass in a snapshot. Ten headline numbers were recomputed.,
+10.1,Preserve correct manuscript table values,Completed,Completed,False,True,baseline/manuscript_integrity.json,,
+10.2,Machine-readable experiment manifests,Partial,Partial,True,True,manifests,,"Some inherited attempts have incomplete command, source or output provenance. These manifests are preserved."
+10.3,Supplementary claims ledger,Completed,Completed,True,True,CLAIMS_EVIDENCE_MAPPING.csv,,
+10.4,Reproduction entry point,Partial,Partial,True,True,REPRODUCE.md,,Isolated replays can resume at experiment boundaries. Per-mutant resume and all originally requested plot generators are incomplete.

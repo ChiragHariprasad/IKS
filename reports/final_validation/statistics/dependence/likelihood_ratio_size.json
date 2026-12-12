@@ -1,0 +1,182 @@
+[
+ {
+  "saka": 1946,
+  "noise": "independent, sd 4 s",
+  "offsets": "null: -2.3 s for all",
+  "reject_block": 0.06,
+  "reject_block_ci95": [
+   0.031383953893483446,
+   0.1024618313083245
+  ],
+  "reject_chi2": 0.04,
+  "reject_chi2_ci95": [
+   0.017424808994480595,
+   0.07729196822601608
+  ]
+ },
+ {
+  "saka": 1946,
+  "noise": "independent, sd 4 s",
+  "offsets": "observed 1948 size: -1.3, -0.4, -4.1 s",
+  "reject_block": 1.0,
+  "reject_block_ci95": [
+   0.9817246596448638,
+   1.0
+  ],
+  "reject_chi2": 1.0,
+  "reject_chi2_ci95": [
+   0.9817246596448638,
+   1.0
+  ]
+ },
+ {
+  "saka": 1946,
+  "noise": "shared AR(1) 0.8, sd 4 s, plus independent sd 1 s",
+  "offsets": "null: -2.3 s for all",
+  "reject_block": 0.055,
+  "reject_block_ci95": [
+   0.027772254552006537,
+   0.09627764443391285
+  ],
+  "reject_chi2": 0.035,
+  "reject_chi2_ci95": [
+   0.014185525898419246,
+   0.0707809983509772
+  ]
+ },
+ {
+  "saka": 1946,
+  "noise": "shared AR(1) 0.8, sd 4 s, plus independent sd 1 s",
+  "offsets": "observed 1948 size: -1.3, -0.4, -4.1 s",
+  "reject_block": 1.0,
+  "reject_block_ci95": [
+   0.9817246596448638,
+   1.0
+  ],
+  "reject_chi2": 1.0,
+  "reject_chi2_ci95": [
+   0.9817246596448638,
+   1.0
+  ]
+ },
+ {
+  "saka": 1946,
+  "noise": "shared AR(1) 0.8, sd 8 s, plus independent sd 1 s",
+  "offsets": "null: -2.3 s for all",
+  "reject_block": 0.065,
+  "reject_block_ci95": [
+   0.035060708656979044,
+   0.10858723650381519
+  ],
+  "reject_chi2": 0.02,
+  "reject_chi2_ci95": [
+   0.0054755658795564485,
+   0.05041360908989629
+  ]
+ },
+ {
+  "saka": 1946,
+  "noise": "shared AR(1) 0.8, sd 8 s, plus independent sd 1 s",
+  "offsets": "observed 1948 size: -1.3, -0.4, -4.1 s",
+  "reject_block": 0.945,
+  "reject_block_ci95": [
+   0.9037223555660872,
+   0.9722277454479935
+  ],
+  "reject_chi2": 0.88,
+  "reject_chi2_ci95": [
+   0.8267276488358778,
+   0.9215797520036373
+  ]
+ },
+ {
+  "saka": 1948,
+  "noise": "independent, sd 4 s",
+  "offsets": "null: -2.3 s for all",
+  "reject_block": 0.07,
+  "reject_block_ci95": [
+   0.038795570429562824,
+   0.11465973353711054
+  ],
+  "reject_chi2": 0.05,
+  "reject_chi2_ci95": [
+   0.024234165472108552,
+   0.09002753770135137
+  ]
+ },
+ {
+  "saka": 1948,
+  "noise": "independent, sd 4 s",
+  "offsets": "observed 1948 size: -1.3, -0.4, -4.1 s",
+  "reject_block": 0.995,
+  "reject_block_ci95": [
+   0.9724581015427943,
+   0.999873418972133
+  ],
+  "reject_chi2": 0.995,
+  "reject_chi2_ci95": [
+   0.9724581015427943,
+   0.999873418972133
+  ]
+ },
+ {
+  "saka": 1948,
+  "noise": "shared AR(1) 0.8, sd 4 s, plus independent sd 1 s",
+  "offsets": "null: -2.3 s for all",
+  "reject_block": 0.055,
+  "reject_block_ci95": [
+   0.027772254552006537,
+   0.09627764443391285
+  ],
+  "reject_chi2": 0.03,
+  "reject_chi2_ci95": [
+   0.011087455672254776,
+   0.064150626705027
+  ]
+ },
+ {
+  "saka": 1948,
+  "noise": "shared AR(1) 0.8, sd 4 s, plus independent sd 1 s",
+  "offsets": "observed 1948 size: -1.3, -0.4, -4.1 s",
+  "reject_block": 0.99,
+  "reject_block_ci95": [
+   0.9643453316027603,
+   0.998786650986264
+  ],
+  "reject_chi2": 0.99,
+  "reject_chi2_ci95": [
+   0.9643453316027603,
+   0.998786650986264
+  ]
+ },
+ {
+  "saka": 1948,
+  "noise": "shared AR(1) 0.8, sd 8 s, plus independent sd 1 s",
+  "offsets": "null: -2.3 s for all",
+  "reject_block": 0.07,
+  "reject_block_ci95": [
+   0.038795570429562824,
+   0.11465973353711054
+  ],
+  "reject_chi2": 0.02,
+  "reject_chi2_ci95": [
+   0.0054755658795564485,
+   0.05041360908989629
+  ]
+ },
+ {
+  "saka": 1948,
+  "noise": "shared AR(1) 0.8, sd 8 s, plus independent sd 1 s",
+  "offsets": "observed 1948 size: -1.3, -0.4, -4.1 s",
+  "reject_block": 0.95,
+  "reject_block_ci95": [
+   0.9099724622986486,
+   0.9757658345278915
+  ],
+  "reject_chi2": 0.89,
+  "reject_chi2_ci95": [
+   0.8382037844304998,
+   0.9297668364707883
+  ]
+ }
+]

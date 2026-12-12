@@ -1,0 +1,80 @@
+{
+ "A_historical": {
+  "fresh": {
+   "survived": 144,
+   "killed": 28
+  },
+  "held_out": {
+   "survived": 68,
+   "killed": 56
+  },
+  "targets": {
+   "killed": 263,
+   "survived": 37
+  }
+ },
+ "B_development": {
+  "existing_uncertainty_tests_only": {
+   "killed": 78,
+   "survived": 34,
+   "timeout": 1,
+   "mutants": 113,
+   "score_killed_over_killed_plus_survived": 0.6964285714285714
+  },
+  "strengthened": {
+   "killed": 94,
+   "survived": 18,
+   "timeout": 1,
+   "mutants": 113,
+   "score_killed_over_killed_plus_survived": 0.8392857142857143
+  }
+ },
+ "B_exact_historical_uncertainty_sites": {
+  "baseline": {
+   "survived": 130,
+   "mutants": 130,
+   "score_killed_over_killed_plus_survived": 0.0
+  },
+  "strengthened": {
+   "survived": 21,
+   "killed": 108,
+   "timeout": 1,
+   "mutants": 130,
+   "score_killed_over_killed_plus_survived": 0.8372093023255814
+  }
+ },
+ "C_fresh_uncertainty_new_operators": {
+  "killed": 70,
+  "survived": 69,
+  "timeout": 1,
+  "mutants": 140,
+  "score_killed_over_killed_plus_survived": 0.5035971223021583
+ },
+ "C_fresh_unseen_modules": {
+  "killed": 89,
+  "survived": 198,
+  "timeout": 2,
+  "mutants": 289,
+  "score_killed_over_killed_plus_survived": 0.31010452961672474
+ },
+ "C_fresh_all": {
+  "killed": 159,
+  "survived": 267,
+  "timeout": 3,
+  "mutants": 429,
+  "score_killed_over_killed_plus_survived": 0.3732394366197183
+ },
+ "C_survivor_classes": {
+  "equivalent": 6,
+  "test gap or below tolerance": 131,
+  "not executed": 128,
+  "formatting only": 2
+ },
+ "identified_set_after_added_tests_development": {
+  "killed": 16,
+  "mutants": 16,
+  "score_killed_over_killed_plus_survived": 1.0
+ },
+ "still_surviving": [],
+ "never_pooled": "Cohorts use different operators, modules and test lists, so their scores are not combined."
+}

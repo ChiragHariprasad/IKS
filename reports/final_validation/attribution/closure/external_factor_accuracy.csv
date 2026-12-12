@@ -1,0 +1,113 @@
+group,program,commit,variant,days,factor,runtime,exact,reported,result,remaining,truth_retention,reason,documented,semantic_result
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,32,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,station,ujjain,True,ujjain,correct,32,N/A out of space,,ujjain,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,solar position instant,event,True,,ambiguous,32,N/A out of space,,event,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,time scale,Astronomy Engine native,False,TT,proxy only,32,N/A out of space,,Astronomy Engine native,proxy only
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,ayanamsa,lahiri,False,,ambiguous,32,N/A out of space,,lahiri,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,critical instant,sunrise,True,,ambiguous,32,N/A out of space,,sunrise,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,1,month naming,purnimanta,False,,ambiguous,32,N/A out of space,,purnimanta,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,8,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,station,ujjain,True,ujjain,correct,8,N/A out of space,,ujjain,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,solar position instant,event,True,,ambiguous,8,N/A out of space,,event,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,time scale,Astronomy Engine native,False,TT,proxy only,8,N/A out of space,,Astronomy Engine native,proxy only
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,ayanamsa,lahiri,False,,ambiguous,8,N/A out of space,,lahiri,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,critical instant,sunrise,True,sunrise,correct,8,N/A out of space,,sunrise,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,3,month naming,purnimanta,False,purnimanta,correct,8,N/A out of space,,purnimanta,proxy only
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,8,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,station,ujjain,True,ujjain,correct,8,N/A out of space,,ujjain,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,solar position instant,event,True,,ambiguous,8,N/A out of space,,event,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,time scale,Astronomy Engine native,False,TT,proxy only,8,N/A out of space,,Astronomy Engine native,proxy only
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,ayanamsa,lahiri,False,,ambiguous,8,N/A out of space,,lahiri,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,critical instant,sunrise,True,sunrise,correct,8,N/A out of space,,sunrise,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,10,month naming,purnimanta,False,purnimanta,correct,8,N/A out of space,,purnimanta,proxy only
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,8,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,station,ujjain,True,ujjain,correct,8,N/A out of space,,ujjain,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,solar position instant,event,True,,ambiguous,8,N/A out of space,,event,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,time scale,Astronomy Engine native,False,TT,proxy only,8,N/A out of space,,Astronomy Engine native,proxy only
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,ayanamsa,lahiri,False,,ambiguous,8,N/A out of space,,lahiri,ambiguous
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,critical instant,sunrise,True,sunrise,correct,8,N/A out of space,,sunrise,correct
+0,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,application default,30,month naming,purnimanta,False,purnimanta,correct,8,N/A out of space,,purnimanta,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,32,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,station,ujjain,True,ujjain,correct,32,N/A out of space,,ujjain,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,solar position instant,event,True,,ambiguous,32,N/A out of space,,event,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,time scale,Astronomy Engine native,False,TT,proxy only,32,N/A out of space,,Astronomy Engine native,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,ayanamsa,lahiri,False,,ambiguous,32,N/A out of space,,lahiri,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,critical instant,sunrise,True,,ambiguous,32,N/A out of space,,sunrise,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,1,month naming,amanta,False,,ambiguous,32,N/A out of space,,amanta,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,8,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,station,ujjain,True,ujjain,correct,8,N/A out of space,,ujjain,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,solar position instant,event,True,,ambiguous,8,N/A out of space,,event,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,time scale,Astronomy Engine native,False,TT,proxy only,8,N/A out of space,,Astronomy Engine native,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,ayanamsa,lahiri,False,,ambiguous,8,N/A out of space,,lahiri,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,critical instant,sunrise,True,sunrise,correct,8,N/A out of space,,sunrise,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,3,month naming,amanta,False,amanta,correct,8,N/A out of space,,amanta,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,8,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,station,ujjain,True,ujjain,correct,8,N/A out of space,,ujjain,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,solar position instant,event,True,,ambiguous,8,N/A out of space,,event,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,time scale,Astronomy Engine native,False,TT,proxy only,8,N/A out of space,,Astronomy Engine native,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,ayanamsa,lahiri,False,,ambiguous,8,N/A out of space,,lahiri,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,critical instant,sunrise,True,sunrise,correct,8,N/A out of space,,sunrise,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,10,month naming,amanta,False,amanta,correct,8,N/A out of space,,amanta,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,8,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,station,ujjain,True,ujjain,correct,8,N/A out of space,,ujjain,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,solar position instant,event,True,,ambiguous,8,N/A out of space,,event,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,time scale,Astronomy Engine native,False,TT,proxy only,8,N/A out of space,,Astronomy Engine native,proxy only
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,ayanamsa,lahiri,False,,ambiguous,8,N/A out of space,,lahiri,ambiguous
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,critical instant,sunrise,True,sunrise,correct,8,N/A out of space,,sunrise,correct
+1,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,engine default,30,month naming,amanta,False,amanta,correct,8,N/A out of space,,amanta,proxy only
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,ambiguous,32,N/A out of space,,Astronomy Engine SearchRiseSet,ambiguous
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,station,ujjain,True,ujjain,correct,32,N/A out of space,,ujjain,correct
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,solar position instant,event,True,,ambiguous,32,N/A out of space,,event,ambiguous
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,time scale,Astronomy Engine native,False,TT,proxy only,32,N/A out of space,,Astronomy Engine native,proxy only
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,ayanamsa,raman,False,,ambiguous,32,N/A out of space,,raman,ambiguous
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,critical instant,sunrise,True,,ambiguous,32,N/A out of space,,sunrise,ambiguous
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,1,month naming,purnimanta,False,,ambiguous,32,N/A out of space,,purnimanta,ambiguous
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,rejected,0,N/A out of space,see Raman trace,Astronomy Engine SearchRiseSet,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,station,ujjain,True,,rejected,0,N/A out of space,see Raman trace,ujjain,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,solar position instant,event,True,,rejected,0,N/A out of space,see Raman trace,event,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,time scale,Astronomy Engine native,False,,rejected,0,N/A out of space,see Raman trace,Astronomy Engine native,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,ayanamsa,raman,False,,rejected,0,N/A out of space,see Raman trace,raman,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,critical instant,sunrise,True,,rejected,0,N/A out of space,see Raman trace,sunrise,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,3,month naming,purnimanta,False,,rejected,0,N/A out of space,see Raman trace,purnimanta,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,rejected,0,N/A out of space,see Raman trace,Astronomy Engine SearchRiseSet,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,station,ujjain,True,,rejected,0,N/A out of space,see Raman trace,ujjain,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,solar position instant,event,True,,rejected,0,N/A out of space,see Raman trace,event,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,time scale,Astronomy Engine native,False,,rejected,0,N/A out of space,see Raman trace,Astronomy Engine native,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,ayanamsa,raman,False,,rejected,0,N/A out of space,see Raman trace,raman,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,critical instant,sunrise,True,,rejected,0,N/A out of space,see Raman trace,sunrise,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,10,month naming,purnimanta,False,,rejected,0,N/A out of space,see Raman trace,purnimanta,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,solar altitude at sunrise,Astronomy Engine SearchRiseSet,False,,rejected,0,N/A out of space,see Raman trace,Astronomy Engine SearchRiseSet,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,station,ujjain,True,,rejected,0,N/A out of space,see Raman trace,ujjain,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,solar position instant,event,True,,rejected,0,N/A out of space,see Raman trace,event,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,time scale,Astronomy Engine native,False,,rejected,0,N/A out of space,see Raman trace,Astronomy Engine native,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,ayanamsa,raman,False,,rejected,0,N/A out of space,see Raman trace,raman,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,critical instant,sunrise,True,,rejected,0,N/A out of space,see Raman trace,sunrise,rejected
+2,surendrajat/panchang,3945f8385d93adf62614373a73ee4cb50b229a09,documented variant,30,month naming,purnimanta,False,,rejected,0,N/A out of space,see Raman trace,purnimanta,rejected
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,solar altitude at sunrise,Swiss BIT_DISC_CENTER,False,-34',proxy only,16,N/A out of space,,Swiss BIT_DISC_CENTER,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,station,ujjain,True,ujjain,correct,16,N/A out of space,,ujjain,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,solar position instant,event,True,,ambiguous,16,N/A out of space,,event,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,time scale,Swiss calc_ut,False,TT,proxy only,16,N/A out of space,,Swiss calc_ut,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,ayanamsa,lahiri,False,,ambiguous,16,N/A out of space,,lahiri,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,critical instant,sunrise,True,,ambiguous,16,N/A out of space,,sunrise,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,1,month naming,amanta,False,,ambiguous,16,N/A out of space,,amanta,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,solar altitude at sunrise,Swiss BIT_DISC_CENTER,False,-34',proxy only,4,N/A out of space,,Swiss BIT_DISC_CENTER,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,station,ujjain,True,ujjain,correct,4,N/A out of space,,ujjain,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,solar position instant,event,True,,ambiguous,4,N/A out of space,,event,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,time scale,Swiss calc_ut,False,TT,proxy only,4,N/A out of space,,Swiss calc_ut,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,ayanamsa,lahiri,False,,ambiguous,4,N/A out of space,,lahiri,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,critical instant,sunrise,True,sunrise,correct,4,N/A out of space,,sunrise,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,3,month naming,amanta,False,amanta,correct,4,N/A out of space,,amanta,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,solar altitude at sunrise,Swiss BIT_DISC_CENTER,False,-34',proxy only,4,N/A out of space,,Swiss BIT_DISC_CENTER,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,station,ujjain,True,ujjain,correct,4,N/A out of space,,ujjain,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,solar position instant,event,True,,ambiguous,4,N/A out of space,,event,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,time scale,Swiss calc_ut,False,TT,proxy only,4,N/A out of space,,Swiss calc_ut,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,ayanamsa,lahiri,False,,ambiguous,4,N/A out of space,,lahiri,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,critical instant,sunrise,True,sunrise,correct,4,N/A out of space,,sunrise,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,10,month naming,amanta,False,amanta,correct,4,N/A out of space,,amanta,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,solar altitude at sunrise,Swiss BIT_DISC_CENTER,False,-34',proxy only,4,N/A out of space,,Swiss BIT_DISC_CENTER,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,station,ujjain,True,ujjain,correct,4,N/A out of space,,ujjain,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,solar position instant,event,True,,ambiguous,4,N/A out of space,,event,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,time scale,Swiss calc_ut,False,TT,proxy only,4,N/A out of space,,Swiss calc_ut,proxy only
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,ayanamsa,lahiri,False,,ambiguous,4,N/A out of space,,lahiri,ambiguous
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,critical instant,sunrise,True,sunrise,correct,4,N/A out of space,,sunrise,correct
+3,webresh/drik-panchanga,325c7f37c01131d1a159d9db1cc3a2e70822ee13,built-in conventions,30,month naming,amanta,False,amanta,correct,4,N/A out of space,,amanta,proxy only

@@ -1,0 +1,62 @@
+{
+ "experiment_id": "M2C-tables",
+ "task": "2.1,2.2,2.3",
+ "research_question": "Which surviving mutants are equivalent, unexecuted or true test gaps?",
+ "started_utc": "2026-12-12T19:16:00+00:00",
+ "code_revision": "51fcbf1aba9e50a9a5082bd893c8c11ba2cb6e66",
+ "working_tree_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "source_sha256": "ec7506c626107903d7c184430366f4cb210e3fb533bca43c06e382da48b2c625",
+ "datasets": {
+  "reports/final_validation/mutation/fresh_holdout_mutants_uncertainty.csv": "14c97726bad34483b90160eec8624246809407096a6feb7e2a6bfa73bdf739b2",
+  "reports/final_validation/mutation/fresh_holdout_mutants_unseen_modules.csv": "4d49c26680599066125fd9fbd0136a98b02d968eb24b60907ce72babfd32149e",
+  "reports/final_validation/reproducibility/coverage_raw.json": "453ebcb4a2f7b305795a2e00d18b94af8c24f9b2a9ca83cc74d3c22ad45657ff",
+  "tests/unit/test_identified_set_status.py": "55312af7d9605fc18e74ad8bbe851b33c1183b45dbb5988456d7c51c851e8871"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {},
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/mutation_tables.py"
+ ],
+ "outputs": [
+  "mutation/baseline_results.json",
+  "mutation/equivalence_audit.csv",
+  "mutation/fresh_holdout_mutants.csv",
+  "mutation/identified_set_after_added_tests.csv",
+  "mutation/score_by_module.csv",
+  "mutation/summary.json",
+  "mutation/uncertainty_coverage_before_after.csv",
+  "mutation/uncertainty_reference_tests.csv"
+ ],
+ "known_limitations": [
+  "Execution is taken from line coverage of the full suite, which includes the integration tests that the unseen-module cohort could not run. Scores of the API-facing modules are therefore low estimates.",
+  "Survivors on executed lines without a hand note are counted as test gaps, not proven so one by one."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 8.12
+}

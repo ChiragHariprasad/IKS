@@ -1,0 +1,49 @@
+observable_id,days_used,factor,reported,source_reference,agrees
+0,1,station,ujjain,ujjain,True
+0,1,time scale,TT,,
+0,3,station,ujjain,ujjain,True
+0,3,time scale,TT,,
+0,3,critical instant,sunrise,sunrise,True
+0,3,month naming,purnimanta,purnimanta,True
+0,10,station,ujjain,ujjain,True
+0,10,time scale,TT,,
+0,10,critical instant,sunrise,sunrise,True
+0,10,month naming,purnimanta,purnimanta,True
+0,30,station,ujjain,ujjain,True
+0,30,time scale,TT,,
+0,30,critical instant,sunrise,sunrise,True
+0,30,month naming,purnimanta,purnimanta,True
+1,1,station,ujjain,ujjain,True
+1,1,time scale,TT,,
+1,3,station,ujjain,ujjain,True
+1,3,time scale,TT,,
+1,3,critical instant,sunrise,sunrise,True
+1,3,month naming,amanta,amanta,True
+1,10,station,ujjain,ujjain,True
+1,10,time scale,TT,,
+1,10,critical instant,sunrise,sunrise,True
+1,10,month naming,amanta,amanta,True
+1,30,station,ujjain,ujjain,True
+1,30,time scale,TT,,
+1,30,critical instant,sunrise,sunrise,True
+1,30,month naming,amanta,amanta,True
+2,1,station,ujjain,ujjain,True
+2,1,time scale,TT,,
+3,1,solar altitude at sunrise,-34',,
+3,1,station,ujjain,ujjain,True
+3,1,time scale,TT,,
+3,3,solar altitude at sunrise,-34',,
+3,3,station,ujjain,ujjain,True
+3,3,time scale,TT,,
+3,3,critical instant,sunrise,sunrise,True
+3,3,month naming,amanta,amanta,True
+3,10,solar altitude at sunrise,-34',,
+3,10,station,ujjain,ujjain,True
+3,10,time scale,TT,,
+3,10,critical instant,sunrise,sunrise,True
+3,10,month naming,amanta,amanta,True
+3,30,solar altitude at sunrise,-34',,
+3,30,station,ujjain,ujjain,True
+3,30,time scale,TT,,
+3,30,critical instant,sunrise,sunrise,True
+3,30,month naming,amanta,amanta,True

@@ -1,0 +1,36 @@
+hypothesis,element,predicted_deg,residual_arcsec
+source-fixed,sun,334.4567474397353,0.5007830470049157
+literal Gregorian year on date line,sun,333.72617586018663,-2629.5569033281936
+relabel civil JD as Julian (13 days),sun,347.2695819493914,46126.705017809014
+Greenwich time-of-day epoch,sun,334.2491913843818,-746.7010162256202
+05:30 local mean time at profile meridian,sun,334.47517729678117,66.84826841214999
+daily motion rounded to 0.01 arcsec,sun,334.6873477479623,830.6618926641931
+longitude rounded to integer arcsec,sun,334.45666666666665,0.20999999987907358
+source-fixed,moon,105.76665563754017,8.610295144649172
+literal Gregorian year on date line,moon,323.22177001121463,-513152.9779596273
+relabel civil JD as Julian (13 days),moon,277.0592335423004,616661.8907522814
+Greenwich time-of-day epoch,moon,102.99187447928372,-9980.601874578657
+05:30 local mean time at profile meridian,moon,106.01304122235526,895.5984004789116
+daily motion rounded to 0.01 arcsec,moon,106.94832295785841,4262.612648290315
+longitude rounded to integer arcsec,moon,105.76666666666667,8.649999999988722
+source-fixed,sun_apogee,77.29527896175028,-0.22573769899736362
+literal Gregorian year on date line,sun_apogee,77.29524664630326,-0.342073308252111
+relabel civil JD as Julian (13 days),sun_apogee,77.29528010956672,-0.22160555978416596
+Greenwich time-of-day epoch,sun_apogee,77.29527894315672,-0.22580463573831366
+05:30 local mean time at profile meridian,sun_apogee,77.2952789634013,-0.2257317553358007
+daily motion rounded to 0.01 arcsec,sun_apogee,77.13,-595.2300000000378
+longitude rounded to integer arcsec,sun_apogee,77.29527777777778,-0.22999999989679054
+source-fixed,moon_apogee,150.4779415440558,-0.1504413991142428
+literal Gregorian year on date line,moon_apogee,109.71179635034044,-146758.27313877447
+relabel civil JD as Julian (13 days),moon_apogee,151.92591937880525,5212.569763698912
+Greenwich time-of-day epoch,moon_apogee,150.45448564384938,-84.59168214220654
+05:30 local mean time at profile meridian,moon_apogee,150.48002430134733,7.347484850401997
+daily motion rounded to 0.01 arcsec,moon_apogee,151.2697059892784,2850.2015614022866
+longitude rounded to integer arcsec,moon_apogee,150.47805555555556,0.26000000002568413
+source-fixed,moon_node,356.3940078444655,-0.6917599243251971
+literal Gregorian year on date line,moon_node,15.786449159856943,69812.09697548495
+relabel civil JD as Julian (13 days),moon_node,355.7052052840827,-2480.380977302343
+Greenwich time-of-day epoch,moon_node,356.4051658081653,39.47690939501172
+05:30 local mean time at profile meridian,moon_node,356.39301707753475,-4.258520874941496
+daily motion rounded to 0.01 arcsec,moon_node,353.96280009612735,-8753.039653941574
+longitude rounded to integer arcsec,moon_node,356.3938888888889,-1.119999999968968

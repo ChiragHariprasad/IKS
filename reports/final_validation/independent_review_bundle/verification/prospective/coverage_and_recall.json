@@ -1,0 +1,9 @@
+{
+ "commits_screened": 30,
+ "program_pairs_executed": 30,
+ "commits_with_reproduced_consequence": 15,
+ "daily_output_trigger_count": 0,
+ "commits_flagged_by_frozen_verifier": 0,
+ "trigger_conditional_recall": null,
+ "scope": "The upstream-test consequences and the verifier's daily-output probes have different applicability. Commits may contain multiple defects."
+}

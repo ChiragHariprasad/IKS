@@ -1,0 +1,22 @@
+{
+ "original_limit": 180,
+ "replay_limit": 1200,
+ "replay": {
+  "id": "analysis__new042",
+  "module": "src/beyond_panchanga/uncertainty/analysis.py",
+  "function": "sunrise_coordinate_gum_sensitivity",
+  "line": 236,
+  "operator": "negate_condition",
+  "original": "engine.engine_id == 'skyfield_de440s'",
+  "mutated": "not engine.engine_id == 'skyfield_de440s'",
+  "status": "killed",
+  "killing_test": "tests/unit/test_uncertainty_reference.py::test_independent_inputs_are_not_treated_as_correlated|call",
+  "seconds": 377.4
+ },
+ "selection": [
+  "tests/unit/test_uncertainty.py",
+  "tests/unit/test_uncertainty_reference.py"
+ ],
+ "interpretation": "Inverted engine dispatch sends Skyfield to a finite loop over range(mc_samples) with full horizon solves instead of vectorized calculation. No unbounded loop introduced. Replay terminated. Runtime sensitivity, original resource contention not measured.",
+ "aggregate": "unchanged"
+}

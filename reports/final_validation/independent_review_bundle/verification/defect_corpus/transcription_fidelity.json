@@ -1,0 +1,473 @@
+{
+ "vara_offset": {
+  "commit": "ad6c4f89",
+  "repository": "webresh/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful transcription",
+  "notes": "Sunday becomes 7 in both. Indexing differs (local replay counts from Monday).",
+  "replay": {
+   "days": {
+    "vara": 52
+   },
+   "max_seconds": {},
+   "any": 52
+  },
+  "original_program": {
+   "days": {
+    "vara": 52,
+    "month": 40
+   },
+   "max_seconds": {},
+   "any": 86
+  },
+  "day_overlap": {
+   "replay_days": 52,
+   "original_days": 52,
+   "both": 52,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "vara"
+   ]
+  },
+  "limits": "fields the program cannot compute here: ['elapsed_year']"
+ },
+ "month_modulo": {
+  "commit": "ad6c4f89",
+  "repository": "webresh/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful transcription",
+  "notes": "Same commit also corrected ritu, which the replay does not carry.",
+  "replay": {
+   "days": {
+    "month": 40
+   },
+   "max_seconds": {},
+   "any": 40
+  },
+  "original_program": {
+   "days": {
+    "vara": 52,
+    "month": 40
+   },
+   "max_seconds": {},
+   "any": 86
+  },
+  "day_overlap": {
+   "replay_days": 40,
+   "original_days": 40,
+   "both": 40,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "month"
+   ]
+  },
+  "limits": "fields the program cannot compute here: ['elapsed_year']"
+ },
+ "sunrise_from_0h_ut": {
+  "commit": "77f84a8e",
+  "repository": "webresh/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful transcription",
+  "notes": "Same effect: the next morning's sunrise is returned.",
+  "replay": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "original_program": {
+   "days": {
+    "rise": 365,
+    "tithi_endings": 17,
+    "nakshatra_index": 365,
+    "nakshatra_endings": 350,
+    "karana_index": 365
+   },
+   "max_seconds": {
+    "rise": 0.498
+   },
+   "any": 365
+  },
+  "day_overlap": {
+   "replay_days": 0,
+   "original_days": 365,
+   "both": 0,
+   "replay_only": 0,
+   "original_only": 365,
+   "fields": [
+    "rise",
+    "set",
+    "vara",
+    "month",
+    "tithi_index",
+    "tithi_endings",
+    "nakshatra_index",
+    "nakshatra_endings",
+    "yoga_index",
+    "yoga_endings",
+    "karana_index",
+    "karana_endings"
+   ]
+  },
+  "limits": "fields the program cannot compute here: ['elapsed_year', 'karana', 'masa', 'nakshatra']"
+ },
+ "skipped_limb_missed": {
+  "commit": "77f84a8e",
+  "repository": "webresh/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "partial: one limb more than the commit",
+  "notes": "The commit fixed Tithi and Nakshatra. Yoga was fixed separately in bfc581c; the replay includes Yoga, which widens the trigger.",
+  "replay": {
+   "days": {
+    "tithi_endings": 17,
+    "nakshatra_endings": 10,
+    "yoga_endings": 25
+   },
+   "max_seconds": {},
+   "any": 50
+  },
+  "original_program": {
+   "days": {
+    "rise": 365,
+    "tithi_endings": 17,
+    "nakshatra_index": 365,
+    "nakshatra_endings": 350,
+    "karana_index": 365
+   },
+   "max_seconds": {
+    "rise": 0.498
+   },
+   "any": 365
+  },
+  "day_overlap": {
+   "replay_days": 50,
+   "original_days": 350,
+   "both": 50,
+   "replay_only": 0,
+   "original_only": 300,
+   "fields": [
+    "tithi_endings",
+    "nakshatra_endings",
+    "yoga_endings"
+   ]
+  },
+  "limits": "fields the program cannot compute here: ['elapsed_year', 'karana', 'masa', 'nakshatra']"
+ },
+ "karana_local_clock": {
+  "commit": "e201c26f",
+  "repository": "bdsatish/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "partial: index fault only",
+  "notes": "The original also printed ending times several hours wrong for odd Karanas; the replay only moves the instant of evaluation.",
+  "replay": {
+   "days": {
+    "karana_index": 176,
+    "karana_endings": 233
+   },
+   "max_seconds": {
+    "karana_endings": 48089.989
+   },
+   "any": 233
+  },
+  "original_program": {
+   "days": {
+    "karana_index": 176,
+    "karana_endings": 202
+   },
+   "max_seconds": {
+    "karana_endings": 48143.0
+   },
+   "any": 202
+  },
+  "day_overlap": {
+   "replay_days": 233,
+   "original_days": 202,
+   "both": 184,
+   "replay_only": 49,
+   "original_only": 18,
+   "fields": [
+    "karana_index",
+    "karana_endings"
+   ]
+  },
+  "limits": ""
+ },
+ "skip_judged_24h_later": {
+  "commit": "144f5d16",
+  "repository": "bdsatish/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "partial before this audit, faithful after",
+  "notes": "The historical replay had only the missed side. faultlib.Replay adds the invented side.",
+  "replay": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "original_program": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "day_overlap": {
+   "replay_days": 0,
+   "original_days": 0,
+   "both": 0,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "rise",
+    "set",
+    "vara",
+    "month",
+    "tithi_index",
+    "tithi_endings",
+    "nakshatra_index",
+    "nakshatra_endings",
+    "yoga_index",
+    "yoga_endings",
+    "karana_index",
+    "karana_endings"
+   ]
+  },
+  "limits": ""
+ },
+ "purnimanta_by_full_moon": {
+  "commit": "7763a221",
+  "repository": "bdsatish/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful transcription",
+  "notes": "Same naming rule. IMD prints no purnimanta month, so no golden reference exists.",
+  "replay": {
+   "days": {
+    "month": 256
+   },
+   "max_seconds": {},
+   "any": 256
+  },
+  "original_program": {
+   "days": {
+    "month": 256
+   },
+   "max_seconds": {},
+   "any": 256
+  },
+  "day_overlap": {
+   "replay_days": 256,
+   "original_days": 256,
+   "both": 256,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "month"
+   ]
+  },
+  "limits": ""
+ },
+ "zero_elongation_index": {
+  "commit": "a43773e8",
+  "repository": "bdsatish/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "not implemented before this audit, faithful after",
+  "notes": "Named in the historical script but never implemented there: the program replayed was the correct one.",
+  "replay": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "original_program": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "day_overlap": {
+   "replay_days": 0,
+   "original_days": 0,
+   "both": 0,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "rise",
+    "set",
+    "vara",
+    "month",
+    "tithi_index",
+    "tithi_endings",
+    "nakshatra_index",
+    "nakshatra_endings",
+    "yoga_index",
+    "yoga_endings",
+    "karana_index",
+    "karana_endings"
+   ]
+  },
+  "limits": ""
+ },
+ "truncated_kali_day": {
+  "commit": "b826fb26",
+  "repository": "bdsatish/drik-panchanga",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful transcription",
+  "notes": "Same expression. The historical layer probed it off-date.",
+  "replay": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "original_program": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "day_overlap": {
+   "replay_days": 0,
+   "original_days": 0,
+   "both": 0,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "rise",
+    "set",
+    "vara",
+    "month",
+    "tithi_index",
+    "tithi_endings",
+    "nakshatra_index",
+    "nakshatra_endings",
+    "yoga_index",
+    "yoga_endings",
+    "karana_index",
+    "karana_endings"
+   ]
+  },
+  "limits": ""
+ },
+ "no_solar_aberration": {
+  "commit": "cd959562",
+  "repository": "surendrajat/panchang",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful to 0.3 arcsec",
+  "notes": "Constant 20.5 arcsec in the replay; the true aberration is 20.2 to 20.8 arcsec over the year.",
+  "replay": {
+   "days": {
+    "tithi_endings": 353,
+    "karana_endings": 365
+   },
+   "max_seconds": {
+    "tithi_endings": 45.736,
+    "karana_endings": 45.738
+   },
+   "any": 365
+  },
+  "original_program": {
+   "days": {
+    "tithi_endings": 353,
+    "karana_endings": 365
+   },
+   "max_seconds": {
+    "tithi_endings": 47.179,
+    "karana_endings": 47.224
+   },
+   "any": 365
+  },
+  "day_overlap": {
+   "replay_days": 365,
+   "original_days": 365,
+   "both": 365,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "tithi_endings",
+    "karana_endings"
+   ]
+  },
+  "limits": ""
+ },
+ "ayanamsa_base_low": {
+  "commit": "ed3e4925",
+  "repository": "surendrajat/panchang",
+  "evaluation": "original pre-fix and post-fix execution",
+  "classification": "faithful to 0.5 arcsec",
+  "notes": "The commit changes 132.48 arcsec; the replay uses 132.",
+  "replay": {
+   "days": {
+    "nakshatra_index": 1,
+    "nakshatra_endings": 350,
+    "yoga_index": 1,
+    "yoga_endings": 362
+   },
+   "max_seconds": {
+    "nakshatra_endings": 269.201,
+    "yoga_endings": 497.674
+   },
+   "any": 365
+  },
+  "original_program": {
+   "days": {
+    "nakshatra_index": 2,
+    "nakshatra_endings": 352,
+    "yoga_index": 3,
+    "yoga_endings": 362
+   },
+   "max_seconds": {
+    "nakshatra_endings": 270.181,
+    "yoga_endings": 77847.007
+   },
+   "any": 365
+  },
+  "day_overlap": {
+   "replay_days": 365,
+   "original_days": 365,
+   "both": 365,
+   "replay_only": 0,
+   "original_only": 0,
+   "fields": [
+    "nakshatra_index",
+    "nakshatra_endings",
+    "yoga_index",
+    "yoga_endings"
+   ]
+  },
+  "limits": ""
+ },
+ "leap_second_frozen": {
+  "commit": "2026-12-12",
+  "repository": "this repository",
+  "evaluation": "own defect: faulty expression executed directly",
+  "classification": "not implemented before this audit, faithful after",
+  "notes": "Named in the historical script but never implemented there.",
+  "replay": {
+   "days": {},
+   "max_seconds": {},
+   "any": 0
+  },
+  "original_program": null,
+  "day_overlap": null,
+  "limits": ""
+ },
+ "root_rtol_scaled": {
+  "commit": "2026-12-12",
+  "repository": "this repository",
+  "evaluation": "own defect: faulty expression executed directly",
+  "classification": "emulation of the size, not of the distribution",
+  "notes": "The replay adds a constant 5.2 ms. The real error varies from root to root; measured here.",
+  "replay": {
+   "days": {
+    "tithi_endings": 353,
+    "nakshatra_endings": 350,
+    "yoga_endings": 362,
+    "karana_endings": 365
+   },
+   "max_seconds": {
+    "tithi_endings": 0.005,
+    "nakshatra_endings": 0.005,
+    "yoga_endings": 0.005,
+    "karana_endings": 0.005
+   },
+   "any": 365
+  },
+  "original_program": null,
+  "day_overlap": null,
+  "limits": ""
+ }
+}

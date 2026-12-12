@@ -1,0 +1,220 @@
+{
+ "groups": [
+  {
+   "observable_id": 0,
+   "repo": "surendrajat/panchang",
+   "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+   "variant": "application default",
+   "directly_mapped_factors": {
+    "station": "ujjain",
+    "month naming": "purnimanta",
+    "critical instant": "sunrise"
+   },
+   "ayanamsa_family": "lahiri",
+   "rise_convention": "Astronomy Engine SearchRiseSet",
+   "unsupported_or_undetermined": [
+    "exact mapping to fixed sunrise altitude",
+    "exact ayanamsa normalization",
+    "exact TT conversion"
+   ],
+   "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts",
+   "runtime": {
+    "station": "ujjain",
+    "month naming": "purnimanta",
+    "critical instant": "sunrise",
+    "solar position instant": "event",
+    "station_coordinates": [
+     23.183333333333334,
+     75.76833333333333
+    ],
+    "family": "lahiri",
+    "timezone": "Asia/Kolkata",
+    "time scale": "Astronomy Engine native",
+    "solar altitude at sunrise": "Astronomy Engine SearchRiseSet",
+    "ayanamsa": "lahiri"
+   },
+   "exact": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   },
+   "exact_configuration": false,
+   "selector_matches": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   }
+  },
+  {
+   "observable_id": 1,
+   "repo": "surendrajat/panchang",
+   "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+   "variant": "engine default",
+   "directly_mapped_factors": {
+    "station": "ujjain",
+    "month naming": "amanta",
+    "critical instant": "sunrise"
+   },
+   "ayanamsa_family": "lahiri",
+   "rise_convention": "Astronomy Engine SearchRiseSet",
+   "unsupported_or_undetermined": [
+    "exact mapping to fixed sunrise altitude",
+    "exact ayanamsa normalization",
+    "exact TT conversion"
+   ],
+   "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts",
+   "runtime": {
+    "station": "ujjain",
+    "month naming": "amanta",
+    "critical instant": "sunrise",
+    "solar position instant": "event",
+    "station_coordinates": [
+     23.183333333333334,
+     75.76833333333333
+    ],
+    "family": "lahiri",
+    "timezone": "Asia/Kolkata",
+    "time scale": "Astronomy Engine native",
+    "solar altitude at sunrise": "Astronomy Engine SearchRiseSet",
+    "ayanamsa": "lahiri"
+   },
+   "exact": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   },
+   "exact_configuration": false,
+   "selector_matches": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   }
+  },
+  {
+   "observable_id": 2,
+   "repo": "surendrajat/panchang",
+   "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+   "variant": "documented variant",
+   "directly_mapped_factors": {
+    "station": "ujjain",
+    "month naming": "purnimanta",
+    "critical instant": "sunrise"
+   },
+   "ayanamsa_family": "raman",
+   "rise_convention": "Astronomy Engine SearchRiseSet",
+   "unsupported_or_undetermined": [
+    "exact mapping to fixed sunrise altitude",
+    "exact ayanamsa normalization",
+    "exact TT conversion"
+   ],
+   "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts",
+   "runtime": {
+    "station": "ujjain",
+    "month naming": "purnimanta",
+    "critical instant": "sunrise",
+    "solar position instant": "event",
+    "station_coordinates": [
+     23.183333333333334,
+     75.76833333333333
+    ],
+    "family": "raman",
+    "timezone": "Asia/Kolkata",
+    "time scale": "Astronomy Engine native",
+    "solar altitude at sunrise": "Astronomy Engine SearchRiseSet",
+    "ayanamsa": "raman"
+   },
+   "exact": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   },
+   "exact_configuration": false,
+   "selector_matches": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   }
+  },
+  {
+   "observable_id": 3,
+   "repo": "webresh/drik-panchanga",
+   "version": "325c7f37c01131d1a159d9db1cc3a2e70822ee13",
+   "variant": "built-in conventions",
+   "directly_mapped_factors": {
+    "station": "ujjain",
+    "month naming": "amanta",
+    "critical instant": "sunrise"
+   },
+   "ayanamsa_family": "lahiri",
+   "rise_convention": "Swiss BIT_DISC_CENTER",
+   "unsupported_or_undetermined": [
+    "exact mapping to fixed sunrise altitude",
+    "exact ayanamsa normalization",
+    "exact TT conversion"
+   ],
+   "reference_code": "panchanga.py: sunrise, nakshatra, yoga, masa",
+   "runtime": {
+    "station": "ujjain",
+    "month naming": "amanta",
+    "critical instant": "sunrise",
+    "solar position instant": "event",
+    "station_coordinates": [
+     23.183333333333334,
+     75.76833333333333
+    ],
+    "family": "lahiri",
+    "timezone": "+05:30",
+    "time scale": "Swiss calc_ut",
+    "solar altitude at sunrise": "Swiss BIT_DISC_CENTER",
+    "ayanamsa": "lahiri"
+   },
+   "exact": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   },
+   "exact_configuration": false,
+   "selector_matches": {
+    "solar altitude at sunrise": false,
+    "station": true,
+    "solar position instant": true,
+    "time scale": false,
+    "ayanamsa": false,
+    "critical instant": true,
+    "month naming": false
+   }
+  }
+ ],
+ "raman": "Both anchor 22.410791 deg J2000. External astro/ayanamsa.ts uses (5028.796195 T + 1.1054348 T²)/3600, no explicit longitude nutation. Internal mean uses true precession minus ERFA nut06a, true retains nutation, evaluated on selected time scale. Astronomy Engine and DE440s apparent positions and horizon models differ. No exact grid match. A failed bound is not causal evidence against the Raman constant.",
+ "mapping": "Event means contemporaneous solar evaluation. Native TT conversion and varying rise thresholds are not verified exact. Swiss BIT_DISC_CENTER uses atmospheric refraction. No complete truth candidate.",
+ "elimination": "Observation 2, JD 2461235.5, is adhika. The application keeps zero-based 3 under Purnimanta, the grid shifts to 4 and loses all 16 Purnimanta candidates. Observation 3, JD 2461263.5, is regular. The application shifts to 4, all 16 remaining Amanta candidates predict 3. Eight also fail tithi. See src/lib/panchanga/masa.ts computeMasa at pinned commit. This is a discrete rule difference. No timing correction justified.",
+ "exactness": "Family names alone do not ensure identical algorithms. Purnimanta is a matched selector only, not an exact mathematical rule. Amanta uses start sign externally vs end-sign adjustment internally, differing for double ingress. Internal label evaluation uses guarded TT at JD0+0.02. Swiss application uses SIDM_LAHIRI, BIT_DISC_CENTER and native time handling."
+}

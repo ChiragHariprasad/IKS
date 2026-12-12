@@ -1,0 +1,14 @@
+{
+ "fresh": {
+  "survived": 144,
+  "killed": 28
+ },
+ "held_out": {
+  "survived": 68,
+  "killed": 56
+ },
+ "targets": {
+  "killed": 263,
+  "survived": 37
+ }
+}

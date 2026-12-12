@@ -1,0 +1,68 @@
+{
+ "frozen_utc": "2026-12-12T17:25:59+00:00",
+ "base_commit": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "files": {
+  "src/beyond_panchanga/verification/contracts.py": "74805d4bd9ae1ebad050cc9c2f17bfab5f6912749375f313783c0df519cfc214",
+  "scripts/run_fault_study.py": "eac3bdf6b96afa9405dc6e6c8b4512aec13571a32a9766dd958688e30eac84eb",
+  "scripts/final_validation/faultlib.py": "b3f2dbf4c088786c9577424855ed2c35477422c16de7462ccce9f610a0ca9cd4",
+  "scripts/final_validation/upstream.py": "0c0443f12d0714981eeaf2225aab79e36125df93a0c838250090ab12ad6a12ac",
+  "scripts/final_validation/upstream_runner.py": "c5dff5fdc6ab8f5a08ab28d1ceaba2404576c53f0d66ce41d4bc30104fef7684",
+  "scripts/final_validation/prospective.py": "1e1635042bf58961356731b6ff185643055a542d9ac5da0560e90744a6779841"
+ },
+ "bounds": {
+  "event_s": 12.769745662808418,
+  "horizon_s": {
+   "ujjain_saka1946": 0.13337284326553345,
+   "trondheim_saka1946": 0.20966492593288422
+  },
+  "golden_s": 60.0
+ },
+ "development_version": "bdsatish/drik-panchanga a43773e8",
+ "flagged_days_on_development_version": {
+  "ujjain_saka1946": {
+   "property": 0,
+   "structural": 0,
+   "metamorphic": 0,
+   "differential": 0,
+   "golden": 0
+  },
+  "trondheim_saka1946": {
+   "property": 0,
+   "structural": 0,
+   "metamorphic": 0,
+   "differential": 0
+  },
+  "ujjain_2961bce": {
+   "property": 0,
+   "structural": 0,
+   "metamorphic": 0
+  }
+ },
+ "populations": {
+  "ujjain_saka1946": {
+   "lat": 23.1765,
+   "lon": 75.7885,
+   "tz": 5.5,
+   "first_jd": 2460390.5,
+   "days": 365
+  },
+  "trondheim_saka1946": {
+   "lat": 63.43,
+   "lon": 10.39,
+   "tz": 1.0,
+   "first_jd": 2460390.5,
+   "days": 365
+  },
+  "ujjain_2961bce": {
+   "lat": 23.1765,
+   "lon": 75.7885,
+   "tz": 5.5,
+   "first_jd": 640000.5,
+   "days": 365
+  }
+ },
+ "selection_rule": "every commit of bdsatish/drik-panchanga since 2026-01-01 whose subject starts with 'fix' (any case) and that changes panchanga.py, except the five commits of the original corpus; none is dropped",
+ "second_cohort_rule": "every commit of surendrajat/panchang with subject fix(engine|ephemeris|astro|panchanga), except the two of the original corpus",
+ "decision_rule": "a defect is detected by a layer when the pre-fix program is flagged on a day on which the post-fix program is not; it is triggered when the two programs print different day records",
+ "disclosure": "Commit subjects of all three projects had been listed on screen before the freeze, to learn whether a cohort existed. No diff, test or message body of a selected commit had been opened, and nothing in the verifier was written in response to them. This is weaker than a fully blind cohort."
+}

@@ -1,0 +1,11 @@
+quantity,stored,recomputed,tolerance,agrees
+"Vararuci RMS, arcmin",0.45454080335728186,0.4545408033557889,0.01,True
+"Saka 1946 Yoga minus Tithi, s",-2.5821817852205484,-2.5821817852205484,1e-06,True
+its lo_95_s,-5.005806515842489,-4.919403720218133,0.2,True
+its hi_95_s,-0.11266141392545082,-0.001598152717118386,0.2,True
+"ingress MAE 1946 imd_pac_variable_ayanamsa_de440_v1, s",15.19557237625122,15.19557237625122,1e-06,True
+"ingress MAE 1946 modern_iau2006_consistent_v1, s",15.157397836446762,15.157397836446762,1e-06,True
+"ingress MAE 1948 imd_pac_variable_ayanamsa_de440_v1, s",11.747753620147705,11.747753620147705,1e-06,True
+"ingress MAE 1948 modern_iau2006_consistent_v1, s",11.769628066283007,11.769628066283007,1e-06,True
+fresh hidden-program set sizes that differ from a separate counting rule (60 configurations x 4),0,0,0,True
+"best-fit errors on the factors the set reports, 30 days",15,15,0,True

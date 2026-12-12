@@ -1,0 +1,50 @@
+test,reference,status
+tests/unit/test_uncertainty_reference.py::test_linear_world_gives_the_textbook_gum_numbers,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_default_half_width_is_the_station_precision,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_independent_inputs_are_not_treated_as_correlated,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_monte_carlo_moments_quantiles_and_seeds,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_zero_and_invalid_coordinate_uncertainty,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_vectorised_skyfield_solver_against_spherical_trigonometry,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_sunrise_moves_with_the_declared_altitude,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_no_sunrise_is_an_error_and_not_a_number,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_boundary_record_on_a_uniform_motion,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_solver_sweep_reports_the_larger_of_residual_and_tolerance,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_solver_sweep_measures_a_real_residual,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_textual_variants_shift_the_boundary_by_the_known_amount,closed form or independent spherical trigonometry,passed
+tests/unit/test_uncertainty_reference.py::test_conventions_stay_discrete,closed form or independent spherical trigonometry,passed
+IMD_Central_Station equinox temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station equinox height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station equinox solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station June solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station June solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station June solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station December solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station December solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+IMD_Central_Station December solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai equinox temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai equinox height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai equinox solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai June solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai June solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai June solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai December solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai December solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Chennai December solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi equinox temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi equinox height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi equinox solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi June solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi June solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi June solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi December solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi December solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Delhi December solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh equinox temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh equinox height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh equinox solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh June solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh June solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh June solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh December solstice temperature,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh December solstice height via horizon depression,independent root of the altitude equation (closure_uncertainty.py),passed
+Leh December solstice solar semidiameter,independent root of the altitude equation (closure_uncertainty.py),passed

@@ -1,0 +1,36 @@
+{
+ "seed": 20261213,
+ "design": "60 paired 365-day controls. Three independent uniform phases/day. AR(1) 0.8 shared noise with innovation SD 1.2 s and 100 day burn-in plus independent SD 1 s. Offsets -2 across elements or -6,-2,+2 s. Round before scoring. Comparison with fixed 1946 cutoffs measures transfer only, not empirical size of refitted bootstrap.",
+ "summary": {
+  "rep": {
+   "separate": 29.5,
+   "shared": 29.5
+  },
+  "lr": {
+   "separate": 100.24006671880485,
+   "shared": 1.693879937734567
+  },
+  "above_archived_q95_7": {
+   "separate": 1.0,
+   "shared": 0.016666666666666666
+  },
+  "above_archived_q95_14": {
+   "separate": 1.0,
+   "shared": 0.016666666666666666
+  },
+  "above_archived_q95_28": {
+   "separate": 1.0,
+   "shared": 0.016666666666666666
+  },
+  "above_archived_q95_56": {
+   "separate": 1.0,
+   "shared": 0.016666666666666666
+  }
+ },
+ "null_quantiles": [
+  0.15669327408059247,
+  1.273831247814357,
+  4.0137389581808165
+ ],
+ "archived_null": "See likelihood_ratio_comparison.csv for 7/14/28/56-day summaries of translated residual null. Draws not retained."
+}

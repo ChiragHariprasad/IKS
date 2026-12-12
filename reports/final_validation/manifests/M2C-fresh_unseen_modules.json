@@ -1,0 +1,101 @@
+{
+ "experiment_id": "M2C-fresh_unseen_modules",
+ "task": "2.3C",
+ "research_question": "What share of never-seen mutants does the frozen suite kill?",
+ "started_utc": "2026-12-12T18:43:48+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "95365a4047b75be90c1ad572703cfa62181f1194c4181324e291d3720c4e60ed",
+ "source_sha256": "4644e781d68181276fc830f3912c52bb1e9db34cf6e0fabfb05fb2f7526acc03",
+ "datasets": {},
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "tests": {
+   "tests/differential/test_differential.py": "1373a2349775d720156836e76b400caec807814983d6874cf8337955b28391f1",
+   "tests/golden/test_burgess_solar_apsis.py": "b302c40839b5b310711bbd50372f2644c88d9f3a86528ebfbce37e4e6fcec5c1",
+   "tests/golden/test_imd_golden.py": "3b2ef88f2498765120cf07b31d5d61836e290c652ac0dc442e8fda5092995a1c",
+   "tests/golden/test_independent_references.py": "e59c98e3d97d49815bb88756b4e7e6c76356a0a350f89de80ff53ade70c87a81",
+   "tests/integration/test_api.py": "b574979c842c849d81042ca0bf8b77b5650ab617547b6be39d4d9112e355696a",
+   "tests/metamorphic/test_metamorphic.py": "2c140c59e97fc18ca893c23445bbfc64a8effdda47b69a8ae380c2d1a265c7eb",
+   "tests/mutation/test_fault_injection.py": "b7101f41fe31c46d05411b91439f2ceed70f696d2431e3feacec77d2954e10e4",
+   "tests/property/test_invariants.py": "cc16d70ce5cc462807294f10963bb352c46a582c786eace6a5d14eaeac17fb8e",
+   "tests/unit/test_coverage_and_eop_invariants.py": "e2cf395913ae421f18620e6767be9769610d7accda3dfc7a026fe5aa24a61096",
+   "tests/unit/test_e1_block_sensitivity.py": "81df0cc1f0023a08c288648db617f54a8b161cedff85db03005ea6b20aef3399",
+   "tests/unit/test_e3_strata.py": "fbc935a2150b1d5a1102efe4f3f052993cd6b353576aa3ac7e8fce1f068513f0",
+   "tests/unit/test_identified_set.py": "c1c4dee5cb2de2cae5a19ab8d614c7ab298f32b3df3815f5d6ccc0e1f2c072fb",
+   "tests/unit/test_mutation_hardening.py": "1ccbc62e22664f74a4486b16c7a94a7a51429a84e2a6f9287d328c52f7be9c1b",
+   "tests/unit/test_output_contracts.py": "db42239652ea84c12529fad2bce7f8378fda8a78369821235dbf8ff92b7c0936",
+   "tests/unit/test_p1_and_repro.py": "b467f69be4e988e0d28a9cc0e2e1eb91d80ddd514febc024df1e00968cd5845c",
+   "tests/unit/test_paper_integrity.py": "dfea919390b714b653e58cd4cdab6be4165bccf9b136186efdc8717aa033d779",
+   "tests/unit/test_profiles_and_core.py": "6de4bb3f2252dc8170a9c8977df50885c80735d93b2238ef6538846cf0ec9b44",
+   "tests/unit/test_run_archive.py": "7c2d7e764217b672f2b5dccd1b0d7987002fc0ed31b8fded69d9f6397857c9dd",
+   "tests/unit/test_uncertainty.py": "639697e3085735572f478313cf31988312e838cd1bbde11b48e41b6bd272eee5",
+   "tests/unit/test_uncertainty_reference.py": "02dab97bf2994d7fe8f4d42b56ad069558baa5b8ad3b09ff8856947fab9f40bc"
+  },
+  "targets": {
+   "src/beyond_panchanga/uncertainty/analysis.py": "19518bfc49b8551d9f18e671323714ea55800e65e7cfd77ba72b36e19bf81f03",
+   "src/beyond_panchanga/astronomy/astro_engine.py": "b2078fd8f036bc940bfd127617dd2d9a78fad3778b832f369e49779ecfe96eb5",
+   "src/beyond_panchanga/astronomy/factory.py": "6d364429d8f5c7ed8a15c6238dd82a815d1158cab189c3867f1652f1b45a5578",
+   "src/beyond_panchanga/verification/metamorphic.py": "f94ca4f86db9893381f99765176ce8aa19acf7cb42fa0c197541f10e2266ab98",
+   "src/beyond_panchanga/provenance/models.py": "f2bc16edbe5ccf191afc7c95557ccb91af10042775497d895bc88b4402b84151",
+   "src/beyond_panchanga/provenance/store.py": "24d94221933ce6ecbdf626e5fb4dd57720511e7bdf9484040d09fd6dbf814340",
+   "src/beyond_panchanga/benchmark/repro_runner.py": "8ca953ff9113b4ad9a3f7796547c3d0362df89899ce595ca51d32226484c473b",
+   "src/beyond_panchanga/attribution/identified_set.py": "283afb835c13216b4dd7f0829e5172a9e837da1eee2c177044c2f83f4ed18de0"
+  },
+  "operators_new": [
+   "const_plus_one",
+   "bool_flip",
+   "and_or",
+   "negate_condition",
+   "drop_minus",
+   "min_max",
+   "drop_abs",
+   "pow_to_mult"
+  ],
+  "rule": "all sites, no sampling; no test may change until fresh_holdout_mutants.csv is written",
+  "mutants": {
+   "src/beyond_panchanga/uncertainty/analysis.py": 140,
+   "src/beyond_panchanga/astronomy/astro_engine.py": 23,
+   "src/beyond_panchanga/astronomy/factory.py": 6,
+   "src/beyond_panchanga/verification/metamorphic.py": 51,
+   "src/beyond_panchanga/provenance/models.py": 72,
+   "src/beyond_panchanga/provenance/store.py": 45,
+   "src/beyond_panchanga/benchmark/repro_runner.py": 76,
+   "src/beyond_panchanga/attribution/identified_set.py": 16
+  },
+  "scope": "all frozen sites"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": "python scripts/final_validation/run.py 2.3C",
+ "outputs": [
+  "mutation/fresh_holdout_mutants_unseen_modules.csv",
+  "mutation/fresh_summary_unseen_modules.json"
+ ],
+ "known_limitations": [
+  "The same author wrote the operators and the tests. The uncertainty module itself was known; only its mutants are new."
+ ],
+ "exit_status": "ok",
+ "control_seconds": 40.2,
+ "runtime_s": 1796.1
+}

@@ -1,0 +1,38 @@
+{
+ "archived_pairs": 30,
+ "archived_consequences": 15,
+ "named_pre_only_tests_pairs": 13,
+ "caveat": "test_panchanga module-level failures alone do not prove fault reproduction. Exact triggers are pinned post-fix test bodies with module globals and setup at cited commits. Scope refers to the selected output, not every change in bundled fixes. Daily execution success excludes upstream test failures.",
+ "frozen_changed_pairs": 0,
+ "conditional_recall": null,
+ "end_to_end": "0/30 pre-only flags, not a recall estimate",
+ "post_flag_pair_count": 17,
+ "false_positive_rate": null,
+ "development": "Retrospective only. Boundary inputs from upstream tests are controlled fixtures, other fields from daily calls. Pre-only flag does not establish causal detection. No transferable calibrated reference outside frozen populations.",
+ "development_windows": 29,
+ "changed_windows": 21,
+ "pre_only_windows": 9,
+ "new": {
+  "n": 0,
+  "reachability": null,
+  "observability": null,
+  "conditional_recall": null,
+  "end_to_end": null,
+  "false_positive_rate": null,
+  "blocker": "No later pairs in local snapshot. Node three-pair second cohort already executed, including targeted cases. Previously inspected histories cannot establish independence."
+ },
+ "remote_head_checked": "git ls-remote origin HEAD returned 3d12545d56266ebd4a0a6b008a55097e972a6300",
+ "import_failures": {
+  "bd7197f": "mean_longitude",
+  "4a38174": "moonset_jd"
+ },
+ "dev_counts": {
+  "Observable and detected": 9,
+  "Observable and undetected": 9,
+  "In scope but unreachable under selected inputs": 8,
+  "Reachable but not observable": 3
+ },
+ "development_changed_pairs": 10,
+ "development_pre_only_pairs": 5,
+ "scope_note": "Classification is frozen-population evidence, separate development columns use targeted windows. Observable uses frozen differ at 1 s. Pre-only flags are window-level. Corrected-output flags may reflect other defects or assumptions, no truth labels for specificity."
+}

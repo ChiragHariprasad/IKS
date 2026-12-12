@@ -1,0 +1,46 @@
+{
+ "contrast": [
+  {
+   "saka": 1946,
+   "scenario": "anchor_only",
+   "yoga_minus_tithi_s": -1.5907195293839567
+  },
+  {
+   "saka": 1946,
+   "scenario": "baseline",
+   "yoga_minus_tithi_s": -2.5821817852205484
+  },
+  {
+   "saka": 1946,
+   "scenario": "combined",
+   "yoga_minus_tithi_s": -1.526621400262517
+  },
+  {
+   "saka": 1946,
+   "scenario": "lunar_only",
+   "yoga_minus_tithi_s": -2.518083656099109
+  },
+  {
+   "saka": 1948,
+   "scenario": "anchor_only",
+   "yoga_minus_tithi_s": -1.8020310575755232
+  },
+  {
+   "saka": 1948,
+   "scenario": "baseline",
+   "yoga_minus_tithi_s": -2.7905829963635194
+  },
+  {
+   "saka": 1948,
+   "scenario": "combined",
+   "yoga_minus_tithi_s": -1.7383004093416548
+  },
+  {
+   "saka": 1948,
+   "scenario": "lunar_only",
+   "yoga_minus_tithi_s": -2.7268523481296514
+  }
+ ],
+ "n_exact_rows": 868,
+ "max_abs_linearization_error_s": 0.0007345125514923723
+}

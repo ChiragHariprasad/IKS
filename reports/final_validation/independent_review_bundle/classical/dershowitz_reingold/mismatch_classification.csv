@@ -1,0 +1,4 @@
+quantity,classification,mapping
+same formula in local comparison,numerical agreement,Compare to the unmodified author's 488199 lunar apsis revolution count.
+Saura lunar longitude,documented convention difference,Saura source has 488203 lunar apsis revolutions; the authors' code uses a bija-corrected 488199.
+Calendar dates at sunrise,unsupported equivalent mapping,Author traditional Hindu sunrise and calendar eras remain in the raw outputs. This comparison aligns only the nominal astronomical elapsed-day coordinate.

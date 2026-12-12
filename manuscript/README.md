@@ -10,7 +10,7 @@ The provided manuscript PDF was compiled using the supplied May 2026 IEEE Access
 
 ## Author confirmation needed before submission
 
-- The confirmed order is Nischitha S K (corresponding author), Chirag H, Mayur Kumar K, and Manoj. The corresponding email is nischithask@rvce.edu.in.
+- The confirmed order is Nischitha S K (corresponding author), Mayur Kumar K, Manoj, and Chirag H. The corresponding email is nischithask@rvce.edu.in.
 - Supply ORCID identifiers, author biographies and photos if required by the journal, and funding/conflict declarations as applicable. No details were invented.
 - Supply the live repository URL and archival DOI, and freeze an immutable source/evidence release.
 - Confirm the AI disclosure, author responsibility for the manuscript, source interpretations and all experimental claims.

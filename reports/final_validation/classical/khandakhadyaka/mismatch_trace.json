@@ -1,0 +1,18 @@
+{
+ "outside_rounding": [
+  {
+   "body": "moon",
+   "anomaly_deg": 60,
+   "printed_arcmin": 256,
+   "method": "continuous_trig",
+   "profile_method": true,
+   "predicted_arcmin": 256.60615801580445,
+   "residual_arcmin": 0.6061580158044535,
+   "rounded_residual_arcmin": 1,
+   "even_deg": 31.0,
+   "odd_deg": 31.0,
+   "formula": "aryabhata_constant_epicycle"
+  }
+ ],
+ "source": "Existing checked-in transcription of Sengupta; source table image unavailable in this experiment."
+}

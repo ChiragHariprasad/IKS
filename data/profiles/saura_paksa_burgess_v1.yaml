@@ -126,12 +126,11 @@ manda:
   sun_apogee_deg:
     value: 77.13
     unit: "deg"
-    source_representation: "77° 07' 48'' at Kaliyuga start via 387 rev/kalpa * 1,955,880,000 yr (variant 77°17')"
+    source_representation: "77° 07' 48'' at Kaliyuga start via 387 rev/kalpa * 1,955,880,000 yr"
     evidence_ids: [EV-SS-05]
-    status: disputed
+    status: inferred
     factor_group: C_correction_formulae
-    discrete_variants: [77.13, 77.283333]
-    notes: "Two discrete historical/commentary readings: SS 1.41+45-47 kalpa equation (77.13 deg) vs Burgess/D&R commentary reading (77°17' = 77.283333 deg); modeled as separate deterministic branches, not a continuous distribution."
+    notes: "Epoch value derived from SS 1.41, 45–47. Burgess p. 210 gives the advanced apsis for 1860."
   sun_apogee_rev_per_kalpa:
     value: 387
     unit: "rev/kalpa"

@@ -1,0 +1,5 @@
+scheme,period,engine_delta_rms_arcsec,clock_alignment_mean_s
+native,development,3.7252267832476678,0.0
+native,evaluation,2.587639300995305,0.0
+matched_tt,development,0.9768047465703251,-6.310897633869825
+matched_tt,evaluation,0.7466797792911101,-5.091583475720892

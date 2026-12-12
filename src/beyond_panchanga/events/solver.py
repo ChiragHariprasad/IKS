@@ -65,8 +65,10 @@ def _bracketed_solve(
         return a, 0.0, 0
     if fb == 0.0:
         return b, 0.0, 0
-    root, res = brentq(fn, a, b, xtol=xtol_days, rtol=1e-13, maxiter=100, full_output=True)
-    return float(root), float(fn(root)), int(res.iterations)
+    # Solve for days since `a`: brentq's rtol scales with the root, and rtol * JD would be ~20 ms.
+    offset, res = brentq(lambda dt: fn(a + dt), 0.0, b - a, xtol=xtol_days, rtol=1e-13, maxiter=100, full_output=True)
+    root = a + float(offset)
+    return root, float(fn(root)), int(res.iterations)
 
 
 def _find_angular_crossings(

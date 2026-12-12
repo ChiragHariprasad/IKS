@@ -1,0 +1,9 @@
+{
+ "experiment_id": "R-classical-01",
+ "original": "baseline\\frozen_results\\results\\processed\\e1_classical_validation.json",
+ "reproduced": "reproducibility\\replays\\classical\\attempt-01\\e1_classical_validation.json",
+ "equal": true,
+ "original_sha256": "b77b8bc8e79313355916566715454f8e830c78c48c6376bf3b00901881367b32",
+ "reproduced_sha256": "b77b8bc8e79313355916566715454f8e830c78c48c6376bf3b00901881367b32",
+ "different_top_level_keys": []
+}

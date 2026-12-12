@@ -1,0 +1,16 @@
+{
+  "command": [
+    "E:\\IKS\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-ra",
+    "--junitxml=E:\\IKS\\tmp\\final_validation_cache\\test_replays\\test-h5t13sa_\\junit.xml"
+  ],
+  "cwd": "E:\\IKS\\tmp\\final_validation_cache\\test_replays\\test-h5t13sa_\\checkout",
+  "runtime_s": 34.67422760000045,
+  "exit_code": 0
+}

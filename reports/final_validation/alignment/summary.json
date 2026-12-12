@@ -1,0 +1,12 @@
+{
+ "internal": {
+  "expected_false_alarm_rate_aligned": 0.0,
+  "expected_false_alarm_rate_not_aligned": 1.0,
+  "flagged_day_share_aligned": 0.0
+ },
+ "independent": {
+  "expected_false_alarm_rate_aligned": 0.01100918259822369,
+  "expected_false_alarm_rate_not_aligned": 1.0,
+  "flagged_day_share_aligned": 0.0009315068493150685
+ }
+}

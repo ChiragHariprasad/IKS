@@ -1,0 +1,9 @@
+{
+ "result": "control failed on the historical source",
+ "control": {
+  "status": "killed",
+  "test": "tests/unit/test_uncertainty_reference.py::test_zero_and_invalid_coordinate_uncertainty|call",
+  "seconds": 5.2
+ },
+ "tested_mutants": 0
+}

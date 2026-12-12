@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Experiment E4: Discrepancy attribution across canonical graph scenarios (n=48, 12 clusters), author-constructed out-of-graph held-out scenarios (HO, n=80, 20 clusters), and Saka 1948 regional-convention cases (Reg, n=12). Columns report classification accuracy incl. valid abstentions (Cov*Sel gives identifiable-only correct fraction), coverage (Cov = attempted/total), selective accuracy (Sel), and invalid-hybrid rates across Gr/HO/Reg (VC3).}
+\label{tab:e4_attr}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllllll}
+\toprule
+Method & Graph (n=48) & HO (n=80) & HO Cov / Sel & Reg (n=12) & Reg Cov / Sel & Hyb (Gr/HO/Reg) \\
+\midrule
+B0: Raw Label Diff & 0.000 & 0.000 & 1.00 / 0.00 & 0.000 & 1.00 / 0.00 & 0.00 / 0.00 / 0.00 \\
+B1: Config-Aligned & 0.583 & 0.600 & 0.80 / 0.75 & 0.250 & 0.92 / 0.18 & 0.00 / 0.00 / 0.00 \\
+B2: Unprov. OFAT & 0.583 & 0.000 & 0.80 / 0.00 & 0.333 & 0.92 / 0.27 & 0.00 / 0.00 / 0.00 \\
+B3: Unconstrained & 0.583 & 0.600 & 1.00 / 0.60 & 0.917 & 1.00 / 0.92 & 0.42 / 0.20 / 0.08 \\
+B4: Compat. Fact. & 1.000 [0.76,1.00] & 1.000 [0.84,1.00] & 0.80 / 1.00 & 1.000 & 0.92 / 1.00 & 0.00 / 0.00 / 0.00 \\
+B5: Bundle Shapley & 0.833 & 1.000 & 0.80 / 1.00 & 1.000 & 0.92 / 1.00 & 0.00 / 0.00 / 0.00 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

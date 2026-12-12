@@ -1,0 +1,88 @@
+{
+ "experiment_id": "M45-yoga-anchor",
+ "task": "4.5",
+ "research_question": "How much of the Yoga–Tithi timing contrast follows from anchor or lunar differences?",
+ "started_utc": "2026-12-12T18:09:58+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "8a73c042942e34df8fcee18e22592843e4c607004481db4e200f37808fb491b6",
+ "datasets": {
+  "reports/final_validation/modern/residuals/all_events.parquet": "544eeafebef75fa90c6faa15b86d2f357b42a0d258b29b1078a7bcfdb9aef7ac",
+  "reports/final_validation/modern/anchor/combined_retrospective_interval.json": "5ab8c80a3042a37b84608cf958edb40a040644875cd7428200c231eebe929dcd",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34"
+ },
+ "input_roles": {
+  "anchor": "combined retrospective diagnostic, not calibration holdout"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "perturbations_arcsec": {
+   "baseline": [
+    0.0,
+    0.0
+   ],
+   "anchor_only": [
+    0.29196563697269085,
+    0.0
+   ],
+   "lunar_only": [
+    0.0,
+    0.233
+   ],
+   "combined": [
+    0.29196563697269085,
+    0.233
+   ]
+  },
+  "root_cases": "earliest 24 matched rows per element per year",
+  "bracket_s": [
+   -10,
+   10
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "split_root_xtol_s": 1e-05
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/anchor.py"
+ ],
+ "outputs": [
+  "modern/anchor/combined_retrospective_interval.json",
+  "modern/anchor/development_interval.json",
+  "modern/anchor/exclusion_sensitivity.csv",
+  "modern/anchor/heldout_interval.json",
+  "modern/anchor/printed_observations.csv",
+  "modern/yoga/first_order_predictions.csv",
+  "modern/yoga/offset_decomposition.json",
+  "modern/yoga/perturbation_manifest.json",
+  "modern/yoga/recomputed_roots.csv"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 5.37
+}

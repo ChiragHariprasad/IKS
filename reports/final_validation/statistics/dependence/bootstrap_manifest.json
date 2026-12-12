@@ -1,0 +1,15 @@
+{
+ "seed": 20261212,
+ "draws": 4000,
+ "lengths": [
+  7,
+  14,
+  28,
+  56
+ ],
+ "unit": "complete calendar day, preserving cross-element and within-day correlations",
+ "year_strata": [
+  1946,
+  1948
+ ]
+}

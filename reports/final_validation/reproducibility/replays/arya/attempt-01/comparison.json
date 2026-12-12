@@ -1,0 +1,9 @@
+{
+ "experiment_id": "R-arya-01",
+ "original": "baseline\\frozen_results\\results\\processed\\e1_arya_external.json",
+ "reproduced": "reproducibility\\replays\\arya\\attempt-01\\e1_arya_external.json",
+ "equal": true,
+ "original_sha256": "0d872a051201cc5370cd33739223d2fddf6e0729697cc4a598f768a22d41ac9b",
+ "reproduced_sha256": "0d872a051201cc5370cd33739223d2fddf6e0729697cc4a598f768a22d41ac9b",
+ "different_top_level_keys": []
+}

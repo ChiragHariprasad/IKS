@@ -1,0 +1,752 @@
+$ git rev-parse HEAD
+60d666e25a8196adafecc615f4d681282b6df16e
+
+$ git status --short --untracked-files=all
+ M .gitignore
+ M README.md
+ M data/benchmark/e4_heldout_scenarios.json
+ M data/profiles/compatibility_graph.yaml
+ M data/profiles/saura_paksa_burgess_v1.yaml
+ M data/profiles/saura_paksa_mean_only_v1.yaml
+ M data/profiles/saura_paksa_midnight_assign_v1.yaml
+ M data/profiles/saura_paksa_rsine_midnight_v1.yaml
+ M data/profiles/saura_paksa_rsine_v1.yaml
+ M docs/claims_ledger.csv
+ M docs/source_audit.csv
+ M frontend/src/features/overview/OverviewPage.tsx
+ M manuscript/generated/numbers.tex
+ M manuscript/generated/table_e3_ast_breakdown.tex
+ M manuscript/generated/table_external_baselines.tex
+ M manuscript/main.pdf
+ M manuscript/main.tex
+ M manuscript/references.bib
+ M research/experimental_protocol.md
+ M research/research_questions.md
+ M research/source_register/bibliography.bib
+ M research/source_register/evidence_ledger.csv
+ M research/source_register/interpretation_reviews/review_record.md
+ M research/source_register/profile_completeness.csv
+ M research/source_register/source_passages/surya_siddhanta_passages.md
+ M results/figures/fig01_architecture.png
+ M results/figures/fig01_architecture.svg
+ M results/figures/fig02_provenance_lineage.svg
+ M results/figures/fig03_phase_boundaries.png
+ M results/figures/fig03_phase_boundaries.svg
+ M results/figures/fig04_event_vs_critical_instant.svg
+ M results/figures/fig05_compatibility_graph.svg
+ M results/figures/fig06_attribution_paths.png
+ M results/figures/fig06_attribution_paths.svg
+ M results/figures/fig06_attribution_paths_data.csv
+ M results/figures/fig07_boundary_instability.png
+ M results/figures/fig07_boundary_instability.svg
+ M results/figures/fig07_boundary_instability_data.csv
+ M results/figures/fig08_uncertainty_classes.png
+ M results/figures/fig08_uncertainty_classes.svg
+ M results/figures/fig08_uncertainty_classes_data.csv
+ M results/figures/fig09_verification_families.svg
+ M results/figures/fig10_ablation_and_performance.png
+ M results/figures/fig10_ablation_and_performance.svg
+ M results/processed/all_experiments_summary.json
+ M results/processed/ast_mutation_report.json
+ M results/processed/e1_lunar_outliers.json
+ M results/raw/EXP-E1-SOURCE-CONFORMANCE/events.parquet
+ M results/raw/EXP-E1-SOURCE-CONFORMANCE/manifest.json
+ M results/raw/EXP-E1-SOURCE-CONFORMANCE/summary.json
+ M results/raw/EXP-E2-DIFFERENTIAL/events.parquet
+ M results/raw/EXP-E2-DIFFERENTIAL/manifest.json
+ M results/raw/EXP-E2-DIFFERENTIAL/summary.json
+ M results/raw/EXP-E3-FAULT-INJECTION/manifest.json
+ M results/raw/EXP-E6-EXTENSIBILITY/manifest.json
+ M results/raw/EXP-E7-REPRODUCIBILITY/events.parquet
+ M results/raw/EXP-E7-REPRODUCIBILITY/manifest.json
+ M results/raw/EXP-E7-REPRODUCIBILITY/summary.json
+ M results/raw/archive_ledger.jsonl
+ M results/tables/table01_historical_profiles.tex
+ M results/tables/table02_profile_completeness.csv
+ M results/tables/table02_profile_completeness.tex
+ M results/tables/table04_benchmark_coverage.csv
+ M results/tables/table04_benchmark_coverage.tex
+ M results/tables/table05_source_conformance_e1.tex
+ M results/tables/table09_uncertainty_e5.csv
+ M results/tables/table09_uncertainty_e5.tex
+ M results/tables/table12_reproducibility_e7.csv
+ M results/tables/table12_reproducibility_e7.tex
+ M scripts/build_paper_numbers.py
+ M scripts/run_ast_mutation.py
+ M src/beyond_panchanga/attribution/graph.py
+ M src/beyond_panchanga/benchmark/experiments.py
+ M src/beyond_panchanga/benchmark/repro_runner.py
+ M src/beyond_panchanga/coordinates/sidereal.py
+ M src/beyond_panchanga/events/solver.py
+ M src/beyond_panchanga/profiles/models.py
+ M src/beyond_panchanga/provenance/models.py
+ M src/beyond_panchanga/provenance/store.py
+ M src/beyond_panchanga/reporting/tables_and_figures.py
+ M src/beyond_panchanga/uncertainty/analysis.py
+ M tests/integration/test_api.py
+ M tests/unit/test_coverage_and_eop_invariants.py
+ M tests/unit/test_p1_and_repro.py
+ M tests/unit/test_paper_integrity.py
+ M tests/unit/test_profiles_and_core.py
+?? .gitattributes
+?? .serena/.gitignore
+?? .serena/project.yml
+?? data/external_manifests/imd_1946_sanskrit_manifest.json
+?? data/golden_vectors/imd_1946_heldout.json
+?? data/golden_vectors/jpl_horizons_icrf_vectors.json
+?? data/profiles/modern_iau2006_consistent_v1.yaml
+?? docs/superpowers/plans/2026-12-12-research-remediation.md
+?? manuscript/generated/rev_attribution.tex
+?? manuscript/generated/rev_budget.tex
+?? manuscript/generated/rev_classical.tex
+?? manuscript/generated/rev_defects.tex
+?? manuscript/generated/rev_events.tex
+?? manuscript/generated/rev_hypotheses.tex
+?? manuscript/generated/rev_mutation.tex
+?? manuscript/generated/rev_nirlon.tex
+?? manuscript/generated/rev_sunrise.tex
+?? manuscript/generated/rev_thresholds.tex
+?? manuscript/generated/rev_traditions.tex
+?? manuscript/generated/revision_numbers.tex
+?? reports/final_validation/ARTIFACT_INDEX.csv
+?? reports/final_validation/BASELINE_COMPARISON.csv
+?? reports/final_validation/CLAIMS_EVIDENCE_MAPPING.csv
+?? reports/final_validation/CODE_CHANGES.md
+?? reports/final_validation/EXECUTION_STATUS.csv
+?? reports/final_validation/FINAL_TECHNICAL_REPORT.md
+?? reports/final_validation/MASTER_RESULTS.json
+?? reports/final_validation/REPRODUCE.md
+?? reports/final_validation/UNRESOLVED_ISSUES.md
+?? reports/final_validation/alignment/alignment_capability_matrix.csv
+?? reports/final_validation/alignment/false_alarm_classification.csv
+?? reports/final_validation/alignment/independent_engine_results.csv
+?? reports/final_validation/alignment/internal_consistency_results.csv
+?? reports/final_validation/alignment/original_experiment_manifest.json
+?? reports/final_validation/alignment/summary.json
+?? reports/final_validation/attribution/baselines/calibration_results.csv
+?? reports/final_validation/attribution/baselines/frozen_thresholds.json
+?? reports/final_validation/attribution/baselines/matched_coverage_results.csv
+?? reports/final_validation/attribution/baselines/per_configuration_results.csv
+?? reports/final_validation/attribution/baselines/plots/risk_coverage.png
+?? reports/final_validation/attribution/baselines/risk_coverage_curves.csv
+?? reports/final_validation/attribution/configuration_intervals/binomial_intervals.csv
+?? reports/final_validation/attribution/configuration_intervals/status_counts_10_days.json
+?? reports/final_validation/attribution/configuration_intervals/status_counts_1_days.json
+?? reports/final_validation/attribution/configuration_intervals/status_counts_30_days.json
+?? reports/final_validation/attribution/configuration_intervals/status_counts_3_days.json
+?? reports/final_validation/attribution/external/blind_attribution_results.csv
+?? reports/final_validation/attribution/external/factor_validation.csv
+?? reports/final_validation/attribution/external/observable_outputs/group_0.json
+?? reports/final_validation/attribution/external/observable_outputs/group_1.json
+?? reports/final_validation/attribution/external/observable_outputs/group_2.json
+?? reports/final_validation/attribution/external/observable_outputs/group_3.json
+?? reports/final_validation/attribution/external/program_manifest.json
+?? reports/final_validation/attribution/external/source_configuration_reference.json
+?? reports/final_validation/attribution/external/summary.json
+?? reports/final_validation/attribution/external/unexplained_discrepancies.csv
+?? reports/final_validation/attribution/external/webresh_adapter_stderr.log
+?? reports/final_validation/attribution/external/webresh_api_shim.md
+?? reports/final_validation/attribution/hidden_program/candidate_space.json
+?? reports/final_validation/attribution/hidden_program/freeze_manifest.json
+?? reports/final_validation/attribution/hidden_program/fresh_schedule.csv
+?? reports/final_validation/attribution/hidden_program/per_configuration_results.csv
+?? reports/final_validation/attribution/hidden_program/per_factor_results.csv
+?? reports/final_validation/attribution/hidden_program/raw_observations.parquet
+?? reports/final_validation/attribution/hidden_program/table_xiv_compatible_fresh.csv
+?? reports/final_validation/attribution/hidden_program/true_candidate_exclusions.csv
+?? reports/final_validation/attribution/near_miss/base_scenarios.csv
+?? reports/final_validation/attribution/near_miss/factor_error_curves.csv
+?? reports/final_validation/attribution/near_miss/perturbation_manifest.json
+?? reports/final_validation/attribution/near_miss/plots/rejection.png
+?? reports/final_validation/attribution/near_miss/raw_results.parquet
+?? reports/final_validation/attribution/near_miss/rejection_curves.csv
+?? reports/final_validation/attribution/near_miss/summary.json
+?? reports/final_validation/attribution/outliers/december_2026_label_counterfactual.csv
+?? reports/final_validation/attribution/outliers/retention_vs_corruption.csv
+?? reports/final_validation/attribution/outliers/robust_day_results.csv
+?? reports/final_validation/attribution/outliers/strict_results.csv
+?? reports/final_validation/attribution/outliers/summary.json
+?? reports/final_validation/attribution/proposition_checks.json
+?? reports/final_validation/attribution/proposition_tests.log
+?? reports/final_validation/attribution/scalability/candidate_reduction.csv
+?? reports/final_validation/attribution/scalability/end_to_end.csv
+?? reports/final_validation/attribution/scalability/factor_dependencies.json
+?? reports/final_validation/attribution/scalability/library_build.json
+?? reports/final_validation/attribution/scalability/set_scale.csv
+?? reports/final_validation/baseline/artifact_inventory.csv
+?? reports/final_validation/baseline/coverage_by_module.csv
+?? reports/final_validation/baseline/coverage_raw.json
+?? reports/final_validation/baseline/coverage_summary.json
+?? reports/final_validation/baseline/environment.json
+?? reports/final_validation/baseline/frozen_results/docs/claims_ledger.csv
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/numbers.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_attribution.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_budget.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_classical.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_defects.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_events.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_hypotheses.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_mutation.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_nirlon.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_sunrise.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_thresholds.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/rev_traditions.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/revision_numbers.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e1_ingresses.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e1_oos_1947.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e1_outliers.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e1_sunrise_diag.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e1_timestamps.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e2_horizons_subsets.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_e3_ast_breakdown.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_external_baselines.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/generated/table_ia_rqs.tex
+?? reports/final_validation/baseline/frozen_results/manuscript/main.tex
+?? reports/final_validation/baseline/frozen_results/results/processed/all_experiments_summary.json
+?? reports/final_validation/baseline/frozen_results/results/processed/ast_mutation_report.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_arya_external.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_block_bootstrap_sensitivity.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_city_tables.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_classical_validation.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_lahiri_definition.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_lunar_outliers.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_pancanga.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_residual_mechanisms.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e1_saka1946_heldout.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e2_horizons_frames.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e3_real_defects.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e3_stratified_mcnemar.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e4_blackbox_attribution.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e4_blackbox_attribution_development.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e5_uncertainty_budget.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e7_cross_platform_fields.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e7_linux_wsl_summary.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e7_semantic_windows_sample.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e7_semantic_windows_sample_repeat.json
+?? reports/final_validation/baseline/frozen_results/results/processed/e7_workload_profile.json
+?? reports/final_validation/baseline/frozen_results/results/processed/external_baselines_summary.json
+?? reports/final_validation/baseline/frozen_results/results/tables/table01_historical_profiles.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table01_historical_profiles.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table02_profile_completeness.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table02_profile_completeness.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table03_engine_capability_matrix.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table03_engine_capability_matrix.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table04_benchmark_coverage.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table04_benchmark_coverage.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table05_source_conformance_e1.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table05_source_conformance_e1.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table06_differential_e2.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table06_differential_e2.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table07_fault_injection_e3.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table07_fault_injection_e3.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table08_attribution_e4.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table08_attribution_e4.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table09_uncertainty_e5.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table09_uncertainty_e5.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table10_ablation.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table10_ablation.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table11_extensibility_e6.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table11_extensibility_e6.tex
+?? reports/final_validation/baseline/frozen_results/results/tables/table12_reproducibility_e7.csv
+?? reports/final_validation/baseline/frozen_results/results/tables/table12_reproducibility_e7.tex
+?? reports/final_validation/baseline/junit.xml
+?? reports/final_validation/baseline/manuscript_integrity.json
+?? reports/final_validation/baseline/manuscript_result_mapping.csv
+?? reports/final_validation/baseline/repository_state.txt
+?? reports/final_validation/baseline/test_execution.log
+?? reports/final_validation/baseline/test_results.json
+?? reports/final_validation/baseline/uncommitted_changes.patch
+?? reports/final_validation/classical/dershowitz_reingold/attempt-01/comparison_results.csv
+?? reports/final_validation/classical/dershowitz_reingold/attempt-01/execution.log
+?? reports/final_validation/classical/dershowitz_reingold/attempt-01/mismatch_classification.csv
+?? reports/final_validation/classical/dershowitz_reingold/attempt-01/published_vectors.csv
+?? reports/final_validation/classical/dershowitz_reingold/attempt-01/reference_manifest.json
+?? reports/final_validation/classical/dershowitz_reingold/comparison_results.csv
+?? reports/final_validation/classical/dershowitz_reingold/execution.log
+?? reports/final_validation/classical/dershowitz_reingold/mismatch_classification.csv
+?? reports/final_validation/classical/dershowitz_reingold/published_vectors.csv
+?? reports/final_validation/classical/dershowitz_reingold/reference_manifest.json
+?? reports/final_validation/classical/imd_mean_elements/current_computation_trace.json
+?? reports/final_validation/classical/imd_mean_elements/equivalent_time_offsets.csv
+?? reports/final_validation/classical/imd_mean_elements/findings.md
+?? reports/final_validation/classical/imd_mean_elements/hypothesis_results.csv
+?? reports/final_validation/classical/imd_mean_elements/reference_values.json
+?? reports/final_validation/classical/imd_mean_elements/residuals_before_after.csv
+?? reports/final_validation/classical/imd_mean_elements/source_page_extraction.txt
+?? reports/final_validation/classical/khandakhadyaka/algorithm_comparison.csv
+?? reports/final_validation/classical/khandakhadyaka/mismatch_trace.json
+?? reports/final_validation/classical/khandakhadyaka/per_row_residuals.csv
+?? reports/final_validation/classical/khandakhadyaka/reference_table.csv
+?? reports/final_validation/classical/profile_audit/disputed_fields.csv
+?? reports/final_validation/classical/profile_audit/mandocca_regression_results.csv
+?? reports/final_validation/classical/profile_audit/profile_partition_counts.csv
+?? reports/final_validation/classical/profile_audit/source_ledger_consistency.csv
+?? reports/final_validation/classical/vararuci/exploratory_fit_results.csv
+?? reports/final_validation/classical/vararuci/fit_grid.csv
+?? reports/final_validation/classical/vararuci/metrics.json
+?? reports/final_validation/classical/vararuci/parameter_manifest.json
+?? reports/final_validation/classical/vararuci/phase_and_epoch_sensitivity.csv
+?? reports/final_validation/classical/vararuci/source_fixed_results.csv
+?? reports/final_validation/classical/worked_examples.csv
+?? reports/final_validation/manifests/A71-alignment.json
+?? reports/final_validation/manifests/A81-grid.json
+?? reports/final_validation/manifests/A82-proposition.json
+?? reports/final_validation/manifests/A83-84-hidden-fresh.json
+?? reports/final_validation/manifests/A85-near-miss.json
+?? reports/final_validation/manifests/A86-external.json
+?? reports/final_validation/manifests/A87-december-label-attempt-01.json
+?? reports/final_validation/manifests/A87-december-label.json
+?? reports/final_validation/manifests/A87-outliers.json
+?? reports/final_validation/manifests/A88-config-intervals.json
+?? reports/final_validation/manifests/A89-scalability.json
+?? reports/final_validation/manifests/C31-mean-elements.json
+?? reports/final_validation/manifests/C32-corrections-attempt-01.json
+?? reports/final_validation/manifests/C32-corrections.json
+?? reports/final_validation/manifests/C33-vakya-sensitivity.json
+?? reports/final_validation/manifests/C33-vakyas.json
+?? reports/final_validation/manifests/C34-calendrica-original-attempt-01.json
+?? reports/final_validation/manifests/C34-calendrica-original.json
+?? reports/final_validation/manifests/C36-profile-audit-attempt-01.json
+?? reports/final_validation/manifests/C36-profile-audit.json
+?? reports/final_validation/manifests/M2B-development.json
+?? reports/final_validation/manifests/M2B-exact-historical-sites.json
+?? reports/final_validation/manifests/M2B-exact-historical-sites_compatible_subset.json
+?? reports/final_validation/manifests/M2C-fresh_uncertainty.json
+?? reports/final_validation/manifests/M41-residuals.json
+?? reports/final_validation/manifests/M41-unified-residuals.json
+?? reports/final_validation/manifests/M42-clock-models.json
+?? reports/final_validation/manifests/M43-nirlon-interpolation.json
+?? reports/final_validation/manifests/M44-event-grid.json
+?? reports/final_validation/manifests/M45-yoga-anchor.json
+?? reports/final_validation/manifests/M47-anchor-split.json
+?? reports/final_validation/manifests/M61-solar-ingress.json
+?? reports/final_validation/manifests/M62-63-month-trace.json
+?? reports/final_validation/manifests/M62-kshaya-1963-1983.json
+?? reports/final_validation/manifests/R-arya-01.json
+?? reports/final_validation/manifests/R-blackbox-01.json
+?? reports/final_validation/manifests/R-blackbox-02.json
+?? reports/final_validation/manifests/R-budget-01.json
+?? reports/final_validation/manifests/R-city-01.json
+?? reports/final_validation/manifests/R-classical-01.json
+?? reports/final_validation/manifests/R-dependence-01.json
+?? reports/final_validation/manifests/R-heldout-01.json
+?? reports/final_validation/manifests/R-horizons-01.json
+?? reports/final_validation/manifests/R-mechanisms-01.json
+?? reports/final_validation/manifests/R-pancanga-01.json
+?? reports/final_validation/manifests/R-pancanga-02.json
+?? reports/final_validation/manifests/R-pancanga-03.json
+?? reports/final_validation/manifests/R93-platforms.json
+?? reports/final_validation/manifests/S51-52-inference.json
+?? reports/final_validation/manifests/S52-longitude-blocks.json
+?? reports/final_validation/manifests/U91-label-risk.json
+?? reports/final_validation/manifests/U92-physical-budget.json
+?? reports/final_validation/manifests/V11-negative-epoch.json
+?? reports/final_validation/manifests/V12-property.json
+?? reports/final_validation/manifests/V13-defect-corpus.json
+?? reports/final_validation/manifests/V14-layers.json
+?? reports/final_validation/manifests/V15-prospective-attempt-01.json
+?? reports/final_validation/manifests/V15-prospective-attempt-02.json
+?? reports/final_validation/manifests/V15-prospective.json
+?? reports/final_validation/modern/anchor/combined_retrospective_interval.json
+?? reports/final_validation/modern/anchor/development_interval.json
+?? reports/final_validation/modern/anchor/exclusion_sensitivity.csv
+?? reports/final_validation/modern/anchor/heldout_interval.json
+?? reports/final_validation/modern/anchor/printed_observations.csv
+?? reports/final_validation/modern/clock_offset/development_parameters.json
+?? reports/final_validation/modern/clock_offset/hypothesis_results.csv
+?? reports/final_validation/modern/clock_offset/parameter_estimates.json
+?? reports/final_validation/modern/clock_offset/per_element_residuals.csv
+?? reports/final_validation/modern/clock_offset/rounding_model_comparison.csv
+?? reports/final_validation/modern/clock_offset/time_conversion_trace.csv
+?? reports/final_validation/modern/clock_offset/unresolved_components.json
+?? reports/final_validation/modern/ingresses/computed_events.csv
+?? reports/final_validation/modern/ingresses/metrics_by_year.json
+?? reports/final_validation/modern/ingresses/reference_values.csv
+?? reports/final_validation/modern/ingresses/residuals.csv
+?? reports/final_validation/modern/interpolation/candidate_manifest.json
+?? reports/final_validation/modern/interpolation/heldout_results.csv
+?? reports/final_validation/modern/interpolation/model_comparison.csv
+?? reports/final_validation/modern/interpolation/plots/evaluation_likelihood.png
+?? reports/final_validation/modern/interpolation/residual_vs_interval_phase.csv
+?? reports/final_validation/modern/months/december_2026_source_check.json
+?? reports/final_validation/modern/months/december_2026_trace.csv
+?? reports/final_validation/modern/months/kshaya_intervals.csv
+?? reports/final_validation/modern/months/lunations.csv
+?? reports/final_validation/modern/months/per_day_assignments.csv
+?? reports/final_validation/modern/months/summary.json
+?? reports/final_validation/modern/nirlon/daily_angular_residuals.csv
+?? reports/final_validation/modern/nirlon/interpolation_error_summary.json
+?? reports/final_validation/modern/nirlon/interpolation_validation.csv
+?? reports/final_validation/modern/nirlon/original_vs_corrected_events.csv
+?? reports/final_validation/modern/nirlon/reconstructed_event_roots.csv
+?? reports/final_validation/modern/nirlon/saka1946_longitude_checks.csv
+?? reports/final_validation/modern/residuals/all_events.parquet
+?? reports/final_validation/modern/residuals/central_station_events.parquet
+?? reports/final_validation/modern/residuals/daily_summary.csv
+?? reports/final_validation/modern/residuals/event_matching_audit.csv
+?? reports/final_validation/modern/residuals/residual_summary_by_element.csv
+?? reports/final_validation/modern/residuals/unified_observation_inventory.csv
+?? reports/final_validation/modern/yoga/first_order_predictions.csv
+?? reports/final_validation/modern/yoga/offset_decomposition.json
+?? reports/final_validation/modern/yoga/perturbation_manifest.json
+?? reports/final_validation/modern/yoga/recomputed_roots.csv
+?? reports/final_validation/mutation/development_mutants.csv
+?? reports/final_validation/mutation/development_summary.json
+?? reports/final_validation/mutation/exact_historical_development_mutants_compatible_subset.csv
+?? reports/final_validation/mutation/exact_historical_development_summary.json
+?? reports/final_validation/mutation/exact_historical_development_summary_compatible_subset.json
+?? reports/final_validation/mutation/freeze_manifest.json
+?? reports/final_validation/mutation/fresh_holdout_mutants_uncertainty.csv
+?? reports/final_validation/mutation/fresh_summary_uncertainty.json
+?? reports/final_validation/mutation/historical/fresh.json
+?? reports/final_validation/mutation/historical/held_out.json
+?? reports/final_validation/mutation/historical/mut.log
+?? reports/final_validation/mutation/historical/mut_targets.log
+?? reports/final_validation/mutation/historical/mutation_new.log
+?? reports/final_validation/mutation/historical/summary.json
+?? reports/final_validation/mutation/historical/targets.json
+?? reports/final_validation/mutation/uncertainty_coverage.json
+?? reports/final_validation/reproducibility/coverage_by_module.csv
+?? reports/final_validation/reproducibility/coverage_raw.json
+?? reports/final_validation/reproducibility/coverage_summary.json
+?? reports/final_validation/reproducibility/final_git_status.txt
+?? reports/final_validation/reproducibility/junit.xml
+?? reports/final_validation/reproducibility/platforms/comparison.json
+?? reports/final_validation/reproducibility/platforms/environments.json
+?? reports/final_validation/reproducibility/platforms/fedora_wsl/astronomy_engine_vsop.json
+?? reports/final_validation/reproducibility/platforms/fedora_wsl/astronomy_engine_vsop.stderr.log
+?? reports/final_validation/reproducibility/platforms/fedora_wsl/siddhanta_exact.json
+?? reports/final_validation/reproducibility/platforms/fedora_wsl/siddhanta_exact.stderr.log
+?? reports/final_validation/reproducibility/platforms/fedora_wsl/skyfield_de440s.json
+?? reports/final_validation/reproducibility/platforms/fedora_wsl/skyfield_de440s.stderr.log
+?? reports/final_validation/reproducibility/platforms/windows/astronomy_engine_vsop.json
+?? reports/final_validation/reproducibility/platforms/windows/astronomy_engine_vsop.stderr.log
+?? reports/final_validation/reproducibility/platforms/windows/siddhanta_exact.json
+?? reports/final_validation/reproducibility/platforms/windows/siddhanta_exact.stderr.log
+?? reports/final_validation/reproducibility/platforms/windows/skyfield_de440s.json
+?? reports/final_validation/reproducibility/platforms/windows/skyfield_de440s.stderr.log
+?? reports/final_validation/reproducibility/replays/arya/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/arya/attempt-01/e1_arya_external.json
+?? reports/final_validation/reproducibility/replays/arya/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/arya/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/blackbox/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/blackbox/attempt-01/e4_blackbox_attribution.json
+?? reports/final_validation/reproducibility/replays/blackbox/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/blackbox/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/blackbox/attempt-02/stderr.log
+?? reports/final_validation/reproducibility/replays/blackbox/attempt-02/stdout.log
+?? reports/final_validation/reproducibility/replays/budget/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/budget/attempt-01/e5_uncertainty_budget.json
+?? reports/final_validation/reproducibility/replays/budget/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/budget/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/city/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/city/attempt-01/e1_city_tables.json
+?? reports/final_validation/reproducibility/replays/city/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/city/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/classical/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/classical/attempt-01/e1_classical_validation.json
+?? reports/final_validation/reproducibility/replays/classical/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/classical/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/dependence/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/dependence/attempt-01/e1_block_bootstrap_sensitivity.json
+?? reports/final_validation/reproducibility/replays/dependence/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/dependence/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/heldout/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/heldout/attempt-01/e1_saka1946_heldout.json
+?? reports/final_validation/reproducibility/replays/heldout/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/heldout/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/horizons/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/horizons/attempt-01/e2_horizons_frames.json
+?? reports/final_validation/reproducibility/replays/horizons/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/horizons/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/mechanisms/attempt-01/comparison.json
+?? reports/final_validation/reproducibility/replays/mechanisms/attempt-01/e1_residual_mechanisms.json
+?? reports/final_validation/reproducibility/replays/mechanisms/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/mechanisms/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-01/stderr.log
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-01/stdout.log
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-02/stderr.log
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-02/stdout.log
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-03/comparison.json
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-03/e1_pancanga.json
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-03/stderr.log
+?? reports/final_validation/reproducibility/replays/pancanga/attempt-03/stdout.log
+?? reports/final_validation/reproducibility/test_attempts/test-7ycqezva/junit.xml
+?? reports/final_validation/reproducibility/test_attempts/test-7ycqezva/stderr.log
+?? reports/final_validation/reproducibility/test_attempts/test-7ycqezva/stdout.log
+?? reports/final_validation/reproducibility/test_attempts/test-h5t13sa_/execution.json
+?? reports/final_validation/reproducibility/test_attempts/test-h5t13sa_/junit.xml
+?? reports/final_validation/reproducibility/test_attempts/test-h5t13sa_/stderr.log
+?? reports/final_validation/reproducibility/test_attempts/test-h5t13sa_/stdout.log
+?? reports/final_validation/reproducibility/test_attempts/test-y18bcwy2/junit.xml
+?? reports/final_validation/reproducibility/test_attempts/test-y18bcwy2/stderr.log
+?? reports/final_validation/reproducibility/test_attempts/test-y18bcwy2/stdout.log
+?? reports/final_validation/reproducibility/test_execution.log
+?? reports/final_validation/reproducibility/test_results.json
+?? reports/final_validation/statistics/dependence/autocorrelation.csv
+?? reports/final_validation/statistics/dependence/block_bootstrap_results.csv
+?? reports/final_validation/statistics/dependence/block_length_sensitivity.csv
+?? reports/final_validation/statistics/dependence/bootstrap_manifest.json
+?? reports/final_validation/statistics/dependence/likelihood_ratio_results.json
+?? reports/final_validation/statistics/dependence/longitude_autocorrelation.csv
+?? reports/final_validation/statistics/dependence/longitude_block_bootstrap.csv
+?? reports/final_validation/statistics/dependence/original_vs_adjusted_inference.csv
+?? reports/final_validation/statistics/likelihood/optimizer_diagnostics.json
+?? reports/final_validation/statistics/likelihood/unit_test_results.csv
+?? reports/final_validation/statistics/likelihood/zero_jitter_cases.csv
+?? reports/final_validation/uncertainty/label_flip/calibration_bins.csv
+?? reports/final_validation/uncertainty/label_flip/calibration_metrics.json
+?? reports/final_validation/uncertainty/label_flip/delta_t_sensitivity.csv
+?? reports/final_validation/uncertainty/label_flip/plots/reliability.png
+?? reports/final_validation/uncertainty/label_flip/raw_predictions.parquet
+?? reports/final_validation/uncertainty/physical_budget/analytical_and_monte_carlo.csv
+?? reports/final_validation/uncertainty/physical_budget/contributions.csv
+?? reports/final_validation/uncertainty/physical_budget/reference_assumptions.json
+?? reports/final_validation/verification/defect_corpus/defect_manifest.csv
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/ayanamsa_base_low.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/karana_local_clock.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/leap_second_frozen.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/month_modulo.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/no_solar_aberration.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/purnimanta_by_full_moon.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/root_rtol_scaled.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/skip_judged_24h_later.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/skipped_limb_missed.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/sunrise_from_0h_ut.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/truncated_kali_day.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/vara_offset.md
+?? reports/final_validation/verification/defect_corpus/minimal_reproductions/zero_elongation_index.md
+?? reports/final_validation/verification/defect_corpus/targeted_edge_case_results.csv
+?? reports/final_validation/verification/defect_corpus/transcription_fidelity.json
+?? reports/final_validation/verification/defect_corpus/trigger_coverage.csv
+?? reports/final_validation/verification/layers/analytical_vs_empirical.csv
+?? reports/final_validation/verification/layers/flags.npz
+?? reports/final_validation/verification/layers/layer_detection_matrix.csv
+?? reports/final_validation/verification/layers/leave_one_out.csv
+?? reports/final_validation/verification/layers/pairwise_ablation.csv
+?? reports/final_validation/verification/layers/per_defect_per_day.csv
+?? reports/final_validation/verification/layers/summary.json
+?? reports/final_validation/verification/layers/table_xi_original_vs_corrected.csv
+?? reports/final_validation/verification/negative_epoch/boundary_tests.csv
+?? reports/final_validation/verification/negative_epoch/findings.md
+?? reports/final_validation/verification/negative_epoch/original_commit_diff.txt
+?? reports/final_validation/verification/negative_epoch/replay_comparison.csv
+?? reports/final_validation/verification/negative_epoch/structural_detection_trace.json
+?? reports/final_validation/verification/negative_epoch/trigger_conditions.json
+?? reports/final_validation/verification/property/before_after_comparison.json
+?? reports/final_validation/verification/property/detection_traces.json
+?? reports/final_validation/verification/property/false_positive_results.csv
+?? reports/final_validation/verification/property/original_results.csv
+?? reports/final_validation/verification/property/output_contracts.json
+?? reports/final_validation/verification/property/strengthened_results.csv
+?? reports/final_validation/verification/prospective/attempt_01_console.log
+?? reports/final_validation/verification/prospective/blockers.json
+?? reports/final_validation/verification/prospective/coverage_and_recall.json
+?? reports/final_validation/verification/prospective/executed_console.log
+?? reports/final_validation/verification/prospective/external_defects.csv
+?? reports/final_validation/verification/prospective/freeze_manifest.json
+?? reports/final_validation/verification/prospective/frozen_source/contracts.py
+?? reports/final_validation/verification/prospective/frozen_source/faultlib.py
+?? reports/final_validation/verification/prospective/frozen_source/prospective.py
+?? reports/final_validation/verification/prospective/frozen_source/run_fault_study.py
+?? reports/final_validation/verification/prospective/frozen_source/upstream.py
+?? reports/final_validation/verification/prospective/frozen_source/upstream_runner.py
+?? reports/final_validation/verification/prospective/layer_results.csv
+?? reports/final_validation/verification/prospective/original_program_results.csv
+?? research/heldout_saka1946_protocol.md
+?? research/review_packet/README.md
+?? research/review_packet/review_form.csv
+?? research/source_register/interpretation_reviews/scholarly_corroboration.csv
+?? results/figures/rev_attribution.png
+?? results/figures/rev_attribution.svg
+?? results/figures/rev_city_tables.png
+?? results/figures/rev_city_tables.svg
+?? results/figures/rev_sunrise_instant.png
+?? results/figures/rev_sunrise_instant.svg
+?? results/processed/e1_arya_external.json
+?? results/processed/e1_block_bootstrap_sensitivity.json
+?? results/processed/e1_city_tables.json
+?? results/processed/e1_classical_validation.json
+?? results/processed/e1_lahiri_definition.json
+?? results/processed/e1_pancanga.json
+?? results/processed/e1_residual_mechanisms.json
+?? results/processed/e1_saka1946_heldout.json
+?? results/processed/e2_horizons_frames.json
+?? results/processed/e3_real_defects.json
+?? results/processed/e3_stratified_mcnemar.json
+?? results/processed/e4_blackbox_attribution.json
+?? results/processed/e4_blackbox_attribution_development.json
+?? results/processed/e5_uncertainty_budget.json
+?? results/processed/e7_cross_platform_fields.json
+?? results/processed/e7_semantic_windows_sample.json
+?? results/processed/e7_semantic_windows_sample_repeat.json
+?? results/processed/e7_workload_profile.json
+?? results/raw/EXP-E4-ATTRIBUTION-V2/events.parquet
+?? results/raw/EXP-E4-ATTRIBUTION-V2/manifest.json
+?? results/raw/EXP-E4-ATTRIBUTION-V2/summary.json
+?? results/raw/EXP-E4-ATTRIBUTION-V3/events.parquet
+?? results/raw/EXP-E4-ATTRIBUTION-V3/manifest.json
+?? results/raw/EXP-E4-ATTRIBUTION-V3/summary.json
+?? results/raw/EXP-E5-UNCERTAINTY-V2/events.parquet
+?? results/raw/EXP-E5-UNCERTAINTY-V2/manifest.json
+?? results/raw/EXP-E5-UNCERTAINTY-V2/summary.json
+?? scripts/analyze_e1_dependence.py
+?? scripts/analyze_e3_strata.py
+?? scripts/analyze_residual_mechanisms.py
+?? scripts/analyze_uncertainty_budget.py
+?? scripts/audit_solar_residual.py
+?? scripts/build_review_packet.py
+?? scripts/check_lahiri_definition.py
+?? scripts/compare_horizons_frames.py
+?? scripts/compare_pancanga.py
+?? scripts/compare_platform_records.py
+?? scripts/evaluate_saka1946_heldout.py
+?? scripts/final_validation/alignment.py
+?? scripts/final_validation/anchor.py
+?? scripts/final_validation/attribution_audit.py
+?? scripts/final_validation/baseline.py
+?? scripts/final_validation/calendrica.py
+?? scripts/final_validation/calendrica_adapter.lisp
+?? scripts/final_validation/classical.py
+?? scripts/final_validation/clock_models.py
+?? scripts/final_validation/common.py
+?? scripts/final_validation/defects.py
+?? scripts/final_validation/exceptional_months.py
+?? scripts/final_validation/external_attribution.py
+?? scripts/final_validation/faultlib.py
+?? scripts/final_validation/hidden_program.py
+?? scripts/final_validation/historical_uncertainty_mutants.py
+?? scripts/final_validation/inference.py
+?? scripts/final_validation/ingresses.py
+?? scripts/final_validation/interpolation.py
+?? scripts/final_validation/label_flip.py
+?? scripts/final_validation/longitude_dependence.py
+?? scripts/final_validation/months.py
+?? scripts/final_validation/mutation.py
+?? scripts/final_validation/mutation_rerun.py
+?? scripts/final_validation/near_miss.py
+?? scripts/final_validation/outliers.py
+?? scripts/final_validation/physical_budget.py
+?? scripts/final_validation/platform_replay.py
+?? scripts/final_validation/plots.py
+?? scripts/final_validation/profile_audit.py
+?? scripts/final_validation/prospective.py
+?? scripts/final_validation/replays.py
+?? scripts/final_validation/residuals.py
+?? scripts/final_validation/run.py
+?? scripts/final_validation/scalability.py
+?? scripts/final_validation/summarize.py
+?? scripts/final_validation/unify_residuals.py
+?? scripts/final_validation/upstream.py
+?? scripts/final_validation/upstream_runner.mjs
+?? scripts/final_validation/upstream_runner.py
+?? scripts/final_validation/verification.py
+?? scripts/pancanga_driver.pl
+?? scripts/paper_revision_tables.py
+?? scripts/parse_imd_1946.py
+?? scripts/profile_workload.py
+?? scripts/reproduce_city_tables.py
+?? scripts/run_blackbox_attribution.py
+?? scripts/run_fault_study.py
+?? scripts/validate_arya_external.py
+?? scripts/validate_classical_engine.py
+?? src/beyond_panchanga/attribution/identified_set.py
+?? src/beyond_panchanga/verification/contracts.py
+?? tests/golden/test_burgess_solar_apsis.py
+?? tests/golden/test_independent_references.py
+?? tests/unit/test_e1_block_sensitivity.py
+?? tests/unit/test_e3_strata.py
+?? tests/unit/test_identified_set.py
+?? tests/unit/test_output_contracts.py
+?? tests/unit/test_run_archive.py
+?? tests/unit/test_uncertainty.py
+?? tests/unit/test_uncertainty_reference.py
+
+$ git diff --stat HEAD
+ .gitignore                                         |    4 +
+ README.md                                          |   21 +-
+ data/benchmark/e4_heldout_scenarios.json           |    6 +-
+ data/profiles/compatibility_graph.yaml             |   17 +-
+ data/profiles/saura_paksa_burgess_v1.yaml          |    7 +-
+ data/profiles/saura_paksa_mean_only_v1.yaml        |    4 +-
+ data/profiles/saura_paksa_midnight_assign_v1.yaml  |    2 +-
+ data/profiles/saura_paksa_rsine_midnight_v1.yaml   |    2 +-
+ data/profiles/saura_paksa_rsine_v1.yaml            |    2 +-
+ docs/claims_ledger.csv                             |   36 +-
+ docs/source_audit.csv                              |    2 +-
+ frontend/src/features/overview/OverviewPage.tsx    |    2 +-
+ manuscript/generated/numbers.tex                   |   80 +-
+ manuscript/generated/table_e3_ast_breakdown.tex    |   10 +-
+ manuscript/generated/table_external_baselines.tex  |   19 +-
+ manuscript/main.pdf                                |  Bin 1325179 -> 910001 bytes
+ manuscript/main.tex                                |  491 ++++-----
+ manuscript/references.bib                          |  143 +++
+ research/experimental_protocol.md                  |   13 +-
+ research/research_questions.md                     |   12 +
+ research/source_register/bibliography.bib          |    7 +
+ research/source_register/evidence_ledger.csv       |    2 +-
+ .../interpretation_reviews/review_record.md        |    2 +-
+ research/source_register/profile_completeness.csv  |    9 +-
+ .../source_passages/surya_siddhanta_passages.md    |    2 +-
+ results/figures/fig01_architecture.png             |  Bin 202931 -> 198228 bytes
+ results/figures/fig01_architecture.svg             |  274 +++--
+ results/figures/fig02_provenance_lineage.svg       |   14 +-
+ results/figures/fig03_phase_boundaries.png         |  Bin 109390 -> 109578 bytes
+ results/figures/fig03_phase_boundaries.svg         |   94 +-
+ .../figures/fig04_event_vs_critical_instant.svg    |   80 +-
+ results/figures/fig05_compatibility_graph.svg      |   28 +-
+ results/figures/fig06_attribution_paths.png        |  Bin 60089 -> 60105 bytes
+ results/figures/fig06_attribution_paths.svg        |   92 +-
+ results/figures/fig06_attribution_paths_data.csv   |    4 +-
+ results/figures/fig07_boundary_instability.png     |  Bin 98798 -> 99632 bytes
+ results/figures/fig07_boundary_instability.svg     |  190 ++--
+ .../figures/fig07_boundary_instability_data.csv    |   16 +-
+ results/figures/fig08_uncertainty_classes.png      |  Bin 75800 -> 76868 bytes
+ results/figures/fig08_uncertainty_classes.svg      |  786 ++++++++------
+ results/figures/fig08_uncertainty_classes_data.csv |   10 +-
+ results/figures/fig09_verification_families.svg    |   50 +-
+ results/figures/fig10_ablation_and_performance.png |  Bin 106799 -> 105845 bytes
+ results/figures/fig10_ablation_and_performance.svg |  394 +++----
+ results/processed/all_experiments_summary.json     |  937 ++++++++---------
+ results/processed/ast_mutation_report.json         | 1109 ++++++++++++--------
+ results/processed/e1_lunar_outliers.json           |  376 +++----
+ .../raw/EXP-E1-SOURCE-CONFORMANCE/events.parquet   |  Bin 28909 -> 28642 bytes
+ .../raw/EXP-E1-SOURCE-CONFORMANCE/manifest.json    |   29 +-
+ results/raw/EXP-E1-SOURCE-CONFORMANCE/summary.json |  554 +++++-----
+ results/raw/EXP-E2-DIFFERENTIAL/events.parquet     |  Bin 17918 -> 17924 bytes
+ results/raw/EXP-E2-DIFFERENTIAL/manifest.json      |   27 +-
+ results/raw/EXP-E2-DIFFERENTIAL/summary.json       |   10 +-
+ results/raw/EXP-E3-FAULT-INJECTION/manifest.json   |   19 +-
+ results/raw/EXP-E6-EXTENSIBILITY/manifest.json     |   15 +-
+ results/raw/EXP-E7-REPRODUCIBILITY/events.parquet  |  Bin 11179 -> 11177 bytes
+ results/raw/EXP-E7-REPRODUCIBILITY/manifest.json   |   29 +-
+ results/raw/EXP-E7-REPRODUCIBILITY/summary.json    |   62 +-
+ results/raw/archive_ledger.jsonl                   |   14 +-
+ results/tables/table01_historical_profiles.tex     |    2 +-
+ results/tables/table02_profile_completeness.csv    |    9 +-
+ results/tables/table02_profile_completeness.tex    |   11 +-
+ results/tables/table04_benchmark_coverage.csv      |    2 +-
+ results/tables/table04_benchmark_coverage.tex      |    2 +-
+ results/tables/table05_source_conformance_e1.tex   |    2 +-
+ results/tables/table09_uncertainty_e5.csv          |    1 -
+ results/tables/table09_uncertainty_e5.tex          |    1 -
+ results/tables/table12_reproducibility_e7.csv      |    6 +-
+ results/tables/table12_reproducibility_e7.tex      |    6 +-
+ scripts/build_paper_numbers.py                     |   33 +-
+ scripts/run_ast_mutation.py                        |   55 +-
+ src/beyond_panchanga/attribution/graph.py          |   39 +-
+ src/beyond_panchanga/benchmark/experiments.py      |   21 +-
+ src/beyond_panchanga/benchmark/repro_runner.py     |   45 +-
+ src/beyond_panchanga/coordinates/sidereal.py       |   21 +-
+ src/beyond_panchanga/events/solver.py              |    6 +-
+ src/beyond_panchanga/profiles/models.py            |   21 +-
+ src/beyond_panchanga/provenance/models.py          |    5 +-
+ src/beyond_panchanga/provenance/store.py           |   50 +-
+ .../reporting/tables_and_figures.py                |   36 +-
+ src/beyond_panchanga/uncertainty/analysis.py       |    4 +
+ tests/integration/test_api.py                      |    2 +-
+ tests/unit/test_coverage_and_eop_invariants.py     |   10 +-
+ tests/unit/test_p1_and_repro.py                    |   49 +
+ tests/unit/test_paper_integrity.py                 |   25 +-
+ tests/unit/test_profiles_and_core.py               |   22 +
+ 86 files changed, 3641 insertions(+), 2953 deletions(-)

@@ -1,0 +1,102 @@
+commit b826fb269cb49f067e7bae3ba009e4a41025991b
+Author: Satish BD <bdsatish@gmail.com>
+Date:   Mon Sep 21 20:29:53 2026 +0000
+
+    fix(panchanga): use floor for pre-epoch elapsed year and kali day
+    
+    elapsed_year counted completed Kali years via int(x), which truncates
+    toward zero and coincides with floor only for x >= 0. Before the epoch
+    (x in (-1, 0)) that made the counter one too high: -0.68 mapped to 0
+    instead of -1, so the year before the epoch and the year after it
+    shared the same kali value and the counter failed to tick. The same
+    applies to the ahargana day count exposed as kali_day. Switch both to
+    math.floor, which is the expired-year/day definition for negative
+    values and is neutral for every post-epoch golden (existing tests only
+    cover positive x). Pin JD 588465.0 -> kali -1 and ahargana floor -1
+    against the epoch and deep-BCE year -3102.
+
+diff --git a/panchanga.py b/panchanga.py
+index 86a5456..ca39cd0 100644
+--- a/panchanga.py
++++ b/panchanga.py
+@@ -25,7 +25,7 @@
+ Use Swiss ephemeris to calculate tithi, nakshatra, etc.
+ """
+ 
+-from math import ceil
++from math import ceil, floor
+ from collections import namedtuple as struct
+ from functools import lru_cache
+ import os
+@@ -722,7 +722,7 @@ ahargana = lambda jd: jd - 588465.5
+ 
+ def elapsed_year(jd, maasa_num):
+   ahar = ahargana(jd)  # or (jd + sunrise(jd, place)[0])
+-  kali = int((ahar + (4 - maasa_num) * 30) / sidereal_year)
++  kali = floor((ahar + (4 - maasa_num) * 30) / sidereal_year)
+   saka = kali - 3179
+   vikrama = saka + 135
+   return kali, saka, vikrama
+diff --git a/tests/test_bce_ce_boundary.py b/tests/test_bce_ce_boundary.py
+index 28a170d..ca309d5 100644
+--- a/tests/test_bce_ce_boundary.py
++++ b/tests/test_bce_ce_boundary.py
+@@ -23,7 +23,7 @@ import unittest
+ import swisseph as swe
+ 
+ import panchanga
+-from panchanga import (Date, Place, elapsed_year, gregorian_to_jd, local_time_to_jdut1, lunar_longitude,
++from panchanga import (Date, Place, ahargana, elapsed_year, gregorian_to_jd, local_time_to_jdut1, lunar_longitude,
+                        reset_ayanamsa_mode, set_ayanamsa_mode, set_chosen_ayanamsa, set_nakshatra_system,
+                        solar_longitude, vaara)
+ from generate_panchanga_calendar import Location, place_for_date
+@@ -112,6 +112,28 @@ class ElapsedYearTests(BoundaryTestCase):
+     ]
+     self.assertEqual(sorted(kalis), kalis)
+ 
++  def test_pre_epoch_uses_floor_not_truncation(self):
++    # Regression for int() truncation toward zero: before the epoch
++    # (-0.5 < x < 0) must be -1, not 0. 588465.5 is the Kali epoch
++    # (ahar == 0); a half-day before it, ahar == -0.5 and with
++    # maasa 12 the fractional year x is in (-1, 0).
++    jd_before = 588465.0
++    jd_epoch = 588465.5
++    # Raw elapsed-year fraction with a late-year masa is negative just
++    # before the epoch; floor and int differ exactly there.
++    self.assertEqual(elapsed_year(jd_before, 12)[0], -1)
++    self.assertEqual(elapsed_year(jd_epoch, 1)[0], 0)
++    self.assertLess(elapsed_year(jd_before, 12)[0], elapsed_year(jd_epoch, 1)[0])
++    # Ahargana day count is the same expired-day idea; -0.5 days is
++    # day -1, not day 0, so floor is required as well.
++    import math
++    self.assertEqual(math.floor(ahargana(jd_before)), -1)
++    self.assertEqual(math.floor(ahargana(jd_epoch)), 0)
++    self.assertEqual(math.floor(ahargana(jd_epoch + 1.0)), 1)
++    # Sanity: deep-BCE rows from the sweep must also use floor.
++    self.assertEqual(elapsed_year(gregorian_to_jd(Date(-3102, 3, 22)), 2)[0], -1)
++    self.assertEqual(elapsed_year(gregorian_to_jd(Date(-3104, 4, 1)), 3)[0], -3)
++
+ 
+ class Se1GoldenTests(BoundaryTestCase):
+   """Sidereal longitudes at local noon, 1 Jan 1 CE, Ujjain (citra ayanamsa)."""
+diff --git a/webapp/day_panchanga.py b/webapp/day_panchanga.py
+index 9696f4d..9b68de7 100644
+--- a/webapp/day_panchanga.py
++++ b/webapp/day_panchanga.py
+@@ -7,6 +7,7 @@ request so ayanāṃśa / tropical mode stays stable under concurrent web use.
+ 
+ import calendar
+ import logging
++import math
+ 
+ import panchanga
+ from generate_panchanga_calendar import (
+@@ -195,7 +196,7 @@ def _compute_day_details_unlocked(location, civil, amanta=None, coordinate_selec
+   samvat_north_num = panchanga.samvatsara_north_modern(jd, lunar_num)
+   vara_num = panchanga.vaara(jd)
+   kali_year, saka_year, vikrama_year = panchanga.elapsed_year(jd, lunar_num)
+-  kali_day = int(panchanga.ahargana(jd))
++  kali_day = math.floor(panchanga.ahargana(jd))
+   sunrise_jd_ut = sunrise[0] - place.timezone / 24.0
+   if coordinate_selection == "tropical":
+     ayanamsa_degrees = None

@@ -1,0 +1,9 @@
+tier,setting,aligned,method
+internal,sunrise altitude,True,shared angular input
+internal,station,True,common latitude and longitude
+internal,ayanamsa,True,shared time-dependent spline and offset
+internal,month rule,True,shared lunation assignment
+independent,sunrise altitude,True,shared angular input
+independent,station,True,common latitude and longitude
+independent,ayanamsa,True,shared time-dependent spline and offset
+independent,month rule,True,shared lunation assignment

@@ -1,0 +1,76 @@
+{
+ "baseline": {
+  "historical_layer_flagged_days": 0,
+  "flagged_days_by_rule_on_evaluated_dates": {
+   "sunrise_before_noon": 0,
+   "sunset_after_sunrise": 0,
+   "vara_range": 0,
+   "month_range": 0,
+   "vara_step": 0,
+   "tithi_range": 0,
+   "tithi_step_equals_endings": 0,
+   "nakshatra_range": 0,
+   "nakshatra_step_equals_endings": 0,
+   "yoga_range": 0,
+   "yoga_step_equals_endings": 0,
+   "karana_range": 0,
+   "karana_step_equals_endings": 0,
+   "karana_inside_tithi": 0,
+   "month_changes_at_syzygy": 0,
+   "kali_day_step": 0
+  }
+ },
+ "mutant": {
+  "historical_layer_flagged_days": 365,
+  "flagged_days_by_rule_on_evaluated_dates": {
+   "sunrise_before_noon": 0,
+   "sunset_after_sunrise": 0,
+   "vara_range": 0,
+   "month_range": 0,
+   "vara_step": 0,
+   "tithi_range": 0,
+   "tithi_step_equals_endings": 0,
+   "nakshatra_range": 0,
+   "nakshatra_step_equals_endings": 0,
+   "yoga_range": 0,
+   "yoga_step_equals_endings": 0,
+   "karana_range": 0,
+   "karana_step_equals_endings": 0,
+   "karana_inside_tithi": 0,
+   "month_changes_at_syzygy": 0,
+   "kali_day_step": 0
+  }
+ },
+ "responsible_rule": {
+  "code": "scripts/run_fault_study.py structural(): probe = 588465.5 + arange(-3, 4) + 0.3; bad |= True",
+  "output_field": "kali_day",
+  "probe_jd": [
+   588462.8,
+   588463.8,
+   588464.8,
+   588465.8,
+   588466.8,
+   588467.8,
+   588468.8
+  ],
+  "probe_floor": [
+   -3,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3
+  ],
+  "probe_truncation": [
+   -2,
+   -1,
+   0,
+   0,
+   1,
+   2,
+   3
+  ],
+  "effect": "one failed probe near 3102 BCE marks all 365 days of Saka 1946"
+ }
+}

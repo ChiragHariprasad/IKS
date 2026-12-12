@@ -1,0 +1,51 @@
+{
+ "engines": [
+  {
+   "engine": "siddhanta_exact",
+   "profile": "saura_paksa_burgess_v1",
+   "days": 120,
+   "discrete": {
+    "discrete": 7693
+   },
+   "maximum_absolute_numeric_differences": {
+    "time_us": 0.0,
+    "angle_uas": 5.115907697472721e-05,
+    "other": 0.0
+   },
+   "strict_digest_same": false,
+   "quantized_digest_same": true
+  },
+  {
+   "engine": "skyfield_de440s",
+   "profile": "imd_pac_variable_ayanamsa_de440_v1",
+   "days": 120,
+   "discrete": {
+    "discrete": 7771
+   },
+   "maximum_absolute_numeric_differences": {
+    "time_us": 0.0,
+    "angle_uas": 0.00020463630789890885,
+    "other": 4.092726157978177e-11
+   },
+   "strict_digest_same": false,
+   "quantized_digest_same": true
+  },
+  {
+   "engine": "astronomy_engine_vsop",
+   "profile": "imd_pac_variable_ayanamsa_de440_v1",
+   "days": 120,
+   "discrete": {
+    "discrete": 7771
+   },
+   "maximum_absolute_numeric_differences": {
+    "time_us": 0.0,
+    "angle_uas": 0.0004092726157978177,
+    "other": 8.185452315956354e-11
+   },
+   "strict_digest_same": false,
+   "quantized_digest_same": true
+  }
+ ],
+ "scientific_versions_match": true,
+ "physical_hosts": 1
+}

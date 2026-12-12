@@ -1,0 +1,59 @@
+{
+ "experiment_id": "A88-config-intervals",
+ "task": "8.8",
+ "research_question": "What uncertainty follows from the 300 configuration trials?",
+ "started_utc": "2026-12-12T18:00:58+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "aba0cf7b663f64c2822a47f9f6fb87943fef02438d240341aae4f6187b96156d",
+ "datasets": {
+  "reports/final_validation/baseline/frozen_results/results/processed/e4_blackbox_attribution.json": "f47808438d3275d7269de19f10a20ddf69b9dc88eb2f2eedd7fcc124d9cac983"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "level": 0.95
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "Two-sided exact binomial confidence intervals and one-sided error upper bound",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/attribution_audit.py"
+ ],
+ "outputs": [
+  "attribution/configuration_intervals/binomial_intervals.csv",
+  "attribution/configuration_intervals/status_counts_10_days.json",
+  "attribution/configuration_intervals/status_counts_1_days.json",
+  "attribution/configuration_intervals/status_counts_30_days.json",
+  "attribution/configuration_intervals/status_counts_3_days.json",
+  "attribution/proposition_checks.json",
+  "attribution/proposition_tests.log"
+ ],
+ "known_limitations": [
+  "Historical per-configuration rows do not contain the reported factor identities or counts."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 0.04
+}

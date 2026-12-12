@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\IKS
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.27
+collected 2 items
+
+tests\unit\test_identified_set.py ..                                     [100%]
+
+============================== 2 passed in 7.90s ==============================

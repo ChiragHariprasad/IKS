@@ -1,0 +1,32 @@
+ed85584 fix renaming errors | tests 0 | trig 0 | []
+abeee5a fix(panchanga): stop unwrap_angles mutating input; guard no- | tests 4 | trig 0 | []
+bd7197f fix(panchanga): average Saptarsi longitudes across the Aries | tests 1 | trig 0 | []
+4a38174 fix(panchanga): harmonise moonrise/moonset on sunrise/sunset | tests 1 | trig 0 | []
+08893dd fix(panchanga): honour seconds in local_time_to_jdut1 | tests 0 | trig 0 | []
+b8e2e9f fix(panchanga): use night muhurta length for Tuesday second  | tests 0 | trig 0 | []
+4cc0b21 fix(panchanga): correct Garga end point 312°20' -> 313°20' | tests 0 | trig 0 | []
+670d84b fix(panchanga): clamp pratah sandhya at high-latitude should | tests 0 | trig 0 | []
+5c0fb5a fix(panchanga): sunset search starts after sunrise, not midn | tests 0 | trig 0 | []
+b815102 fix(panchanga): keep sunset guard in one time frame | tests 0 | trig 0 | []
+d193dfa fix(panchanga): sunset sweep starts at sunrise, no epsilon o | tests 0 | trig 0 | []
+cf017d7 fix(panchanga): midnight-sun anchor uses noon-to-noon transi | tests 0 | trig 0 | []
+e8410e8 fix(panchanga): clamp midnight-sun anchor at civil midnight | tests 0 | trig 0 | []
+b1b0df1 fix(panchanga): clamp sunset anchor and format midnight-exac | tests 0 | trig 0 | []
+5de2c44 fix(panchanga): find the second moon event of a civil day | tests 1 | trig 0 | []
+a6cfc4c fix(panchanga): format_hms rounds decimal hours once, halves | tests 2 | trig 0 | []
+2a55f95 fix(calendar): read a DST-spanning row's tail at the event's | tests 6 | trig 0 | []
+6a9d269 fix(core): end a Garga skip out of Revati at Asvini past 360 | tests 2 | trig 0 | []
+c2042b3 fix(ascendant): follow coordinate mode instead of always sid | tests 0 | trig 0 | []
+df3601f fix(core): make varjyam's docstring the function's first sta | tests 0 | trig 0 | []
+63029a4 fix(panchanga): treat a zero elongation as the end of karana | tests 1 | trig 0 | []
+300f36a fix: close eight logic and contract bugs from the code revie | tests 7 | trig 0 | []
+30e1029 Traceback (most recent call last):
+  File "E:\IKS\scripts\final_validation\prospective.py", line 185, in <module>
+    freeze() if sys.argv[1:] == ["freeze"] else main()
+                                                ^^^^^^
+  File "E:\IKS\scripts\final_validation\prospective.py", line 175, in main
+    print(rev, subject[:60], "| tests", len(only_before), "| trig", trig, "|", sorted(hit), flush=True)
+  File "C:\Users\chira\AppData\Roaming\uv\python\cpython-3.12.11-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1e63' in position 27: character maps to <undefined>

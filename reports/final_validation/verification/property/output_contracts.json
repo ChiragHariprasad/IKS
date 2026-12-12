@@ -1,0 +1,80 @@
+{
+ "contract": {
+  "name": "day_pipeline",
+  "index_ranges": {
+   "vara": [
+    0,
+    6
+   ],
+   "tithi": [
+    1,
+    30
+   ],
+   "nakshatra": [
+    1,
+    27
+   ],
+   "yoga": [
+    1,
+    27
+   ],
+   "karana": [
+    1,
+    60
+   ],
+   "month": [
+    1,
+    12
+   ]
+  },
+  "daily_steps": {
+   "vara": [
+    1
+   ],
+   "tithi": [
+    0,
+    1,
+    2
+   ],
+   "nakshatra": [
+    0,
+    1,
+    2
+   ],
+   "yoga": [
+    0,
+    1,
+    2
+   ],
+   "karana": [
+    1,
+    2,
+    3
+   ],
+   "month": [
+    0,
+    1
+   ]
+  },
+  "counters": [
+   "kali_day"
+  ],
+  "flags": [
+   "adhika"
+  ]
+ },
+ "evidence": {
+  "vara": "0 = Monday; data/golden_vectors/imd_1946_heldout.json gives 3 for Thursday 2024-03-21",
+  "tithi..karana": "1-based, Almanac._build and calendar/assignment.py",
+  "month": "1 = Caitra"
+ },
+ "public_record": "names plus 1-based indices, calendar/assignment.py DailyPanchangaRecord; checked by check_daily_record",
+ "pipeline_stages": {
+  "1 astronomical computation": "Almanac.longitudes; frozen_property reads elongation, lunar longitude and solar rate here",
+  "2 calendrical assignment": "Almanac._build index/month arrays; tests/property/test_invariants.py reads InstantElements here, for the production engine only",
+  "3 internal enumeration": "vara_offset and month_modulo change the integers here, after every quantity that frozen_property reads",
+  "4 domain object": "DailyPanchangaRecord uses names from date.weekday(), so the production code cannot express either defect",
+  "5-6 serialisation and print": "no separate stage in the day-level replay: the arrays are the output",
+  "7 verification": "frozen_property returns without reading vara, month or any index"
+ }
+}

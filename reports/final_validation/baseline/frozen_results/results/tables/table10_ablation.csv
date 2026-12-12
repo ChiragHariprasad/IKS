@@ -1,0 +1,7 @@
+Component / Ablation,Baseline Metric,Full Method Metric
+"Alignment (Unaligned -> Aligned, E2)",Nominal Disagree=0.492,Unexplained=0.000
+"Verifier (Example -> Hybrid, E3)","F1=0.800, FPR=0.167","F1=1.000, FPR=0.000"
+Verifier: Drop Alignment (E3),"F1=0.862, FPR=0.667","F1=1.000, FPR=0.000"
+Attribution: Drop Provenance Gate (E4 HO),Acc=0.900,Acc=1.000
+Attribution: Drop Compat. Guard (E4 HO),"Acc=0.900, Hyb=0.100","Acc=1.000, Hyb=0.000"
+Attribution: Drop Multi-Factor (E4 HO),Acc=0.200,Acc=1.000

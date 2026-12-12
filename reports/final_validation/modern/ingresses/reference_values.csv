@@ -1,0 +1,26 @@
+case_id,gregorian_date,target_sidereal_lon_deg,ist_hours,source_line,source,saka,printed_jd_utc,rasi,ist_time_raw,source_url
+IMD-1946-2024-04-13-solar-ingress,2024-04-13,0,21.066666666666666,सूयर्ः िनरयनमेषरा शं तथा अ नीनक्षत्रं प्रिवशित 21-04,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460414.148611111,,,
+IMD-1946-2024-05-14-solar-ingress,2024-05-14,30,17.9,सूयर्ः िनरयनवृषरा शं प्रिवशित घं . 17-54,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460445.0166666666,,,
+IMD-1946-2024-06-14-solar-ingress,2024-06-14,60,24.45,सूयर्ः िनरयन मथुनरा शं प्रिवशित घं . 24-27,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460476.2895833333,,,
+IMD-1946-2024-07-16-solar-ingress,2024-07-16,90,11.316666666666666,सूयर्ः िनरयनककर्टरा शं प्रिवशित घं . 11-19,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460507.742361111,,,
+IMD-1946-2024-08-16-solar-ingress,2024-08-16,120,19.733333333333334,सूयर्ः िनरयन संहरा शं मघानक्षत्रं च प्रिवशित घं . 19-44,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460539.0930555556,,,
+IMD-1946-2024-09-16-solar-ingress,2024-09-16,150,19.716666666666665,सूयर्ः िनरयनक ारा शं प्रिवशित घं . 19-43,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460570.092361111,,,
+IMD-1946-2024-10-17-solar-ingress,2024-10-17,180,7.716666666666667,सूयर्ः िनरयनतुलारा शं प्रिवशित घं . 7-43,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460600.592361111,,,
+IMD-1946-2024-11-16-solar-ingress,2024-11-16,210,7.533333333333333,सूयर्ः िनरयनवृ करा शं प्रिवशित घं . 7-32,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460630.5847222223,,,
+IMD-1946-2024-12-15-solar-ingress,2024-12-15,240,22.183333333333334,सूयर्ः िनरयनधनूरा शं मूलानक्षत्रं च प्रिवशित घं . 22-11,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460660.195138889,,,
+IMD-1946-2025-01-14-solar-ingress,2025-01-14,270,8.933333333333334,सूयर्ः िनरयनमकररा शं प्रिवशित घं . 8-56,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460689.6430555554,,,
+IMD-1946-2025-02-12-solar-ingress,2025-02-12,300,21.933333333333334,सूयर्ः िनरयनकु रा शं प्रिवशित घं . 21-56,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460719.1847222224,,,
+IMD-1946-2025-03-14-solar-ingress,2025-03-14,330,18.85,सूयर्ः िनरयनमीनरा शं प्रिवशित घं . 18-51,tmp/pdfs/imd_1946_sanskrit.pdf,1946,2460749.05625,,,
+IMD-TRANSIT-2026-04-14-Mesha,2026-04-14,0.0,9.55,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461144.66875,Mesha,09:33,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-05-15-Vrisha,2026-05-15,30.0,6.366666666666666,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461175.5361111113,Vrisha,06:22,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-06-15-Mithuna,2026-06-15,60.0,12.883333333333333,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461206.8076388887,Mithuna,12:53,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-07-16-Karkata,2026-07-16,90.0,23.65,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461238.25625,Karkata,23:39,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-08-17-Simha,2026-08-17,120.0,7.983333333333333,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461269.603472222,Simha,07:59,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-09-17-Kanya,2026-09-17,150.0,7.883333333333333,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461300.5993055557,Kanya,07:53,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-10-17-Tula,2026-10-17,180.0,19.866666666666667,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461331.0986111113,Tula,19:52,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-11-16-Vrishchika,2026-11-16,210.0,19.716666666666665,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461361.092361111,Vrishchika,19:43,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2026-12-16-Dhanus,2026-12-16,240.0,10.416666666666666,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461390.704861111,Dhanus,10:25,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2027-01-14-Makara,2027-01-14,270.0,21.166666666666668,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461420.152777778,Makara,21:10,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2027-02-13-Kumbha,2027-02-13,300.0,10.15,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461449.69375,Kumbha,10:09,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2027-03-15-Mina,2027-03-15,330.0,7.0,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461479.5625,Mina,07:00,https://packolkata.imd.gov.in/panchang/en/transist_rasis
+IMD-TRANSIT-2027-04-14-Mesha,2027-04-14,0.0,15.466666666666667,,https://packolkata.imd.gov.in/panchang/en/transist_rasis,1948,2461509.9152777777,Mesha,15:28,https://packolkata.imd.gov.in/panchang/en/transist_rasis

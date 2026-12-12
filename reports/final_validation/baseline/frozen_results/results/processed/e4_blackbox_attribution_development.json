@@ -1,0 +1,8732 @@
+{
+ "n_configurations": 1920,
+ "factors": {
+  "solar altitude at sunrise": [
+   "-47'",
+   "-50'",
+   "-34'",
+   "-16'",
+   "0'"
+  ],
+  "station": [
+   "central",
+   "ujjain",
+   "delhi"
+  ],
+  "solar position instant": [
+   "event",
+   "event + 5.5 h"
+  ],
+  "time scale": [
+   "TT",
+   "UT used as TT"
+  ],
+  "ayanamsa": [
+   "Lahiri true",
+   "Lahiri mean",
+   "Raman true",
+   "Raman mean",
+   "KP true",
+   "KP mean",
+   "True Citra",
+   "tropical"
+  ],
+  "critical instant": [
+   "sunrise",
+   "midnight"
+  ],
+  "month naming": [
+   "amanta",
+   "purnimanta"
+  ]
+ },
+ "tau_event_s": 40.0,
+ "tau_sunrise_s": 36.0,
+ "n_cases": 300,
+ "identified_set": {
+  "1": {
+   "factor_coverage": 0.4747619047619048,
+   "factors_reported": 997,
+   "factor_wrong": 0,
+   "fully_identified": 0,
+   "truth_excluded": 22,
+   "empty": 22,
+   "median_consistent": 8.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.5033333333333333,
+    "station": 0.81,
+    "solar position instant": 0.0033333333333333335,
+    "time scale": 0.9133333333333333,
+    "ayanamsa": 0.5233333333333333,
+    "critical instant": 0.19666666666666666,
+    "month naming": 0.37333333333333335
+   }
+  },
+  "3": {
+   "factor_coverage": 0.6390476190476191,
+   "factors_reported": 1342,
+   "factor_wrong": 0,
+   "fully_identified": 10,
+   "truth_excluded": 31,
+   "empty": 31,
+   "median_consistent": 4.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.64,
+    "station": 0.8966666666666666,
+    "solar position instant": 0.08,
+    "time scale": 0.8966666666666666,
+    "ayanamsa": 0.71,
+    "critical instant": 0.49333333333333335,
+    "month naming": 0.7566666666666667
+   }
+  },
+  "10": {
+   "factor_coverage": 0.7628571428571429,
+   "factors_reported": 1602,
+   "factor_wrong": 0,
+   "fully_identified": 66,
+   "truth_excluded": 34,
+   "empty": 34,
+   "median_consistent": 2.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.7733333333333333,
+    "station": 0.8866666666666667,
+    "solar position instant": 0.26,
+    "time scale": 0.8866666666666667,
+    "ayanamsa": 0.7933333333333333,
+    "critical instant": 0.8566666666666667,
+    "month naming": 0.8833333333333333
+   }
+  },
+  "30": {
+   "factor_coverage": 0.8376190476190476,
+   "factors_reported": 1759,
+   "factor_wrong": 0,
+   "fully_identified": 175,
+   "truth_excluded": 34,
+   "empty": 34,
+   "median_consistent": 1.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.8666666666666667,
+    "station": 0.8866666666666667,
+    "solar position instant": 0.6266666666666667,
+    "time scale": 0.8866666666666667,
+    "ayanamsa": 0.8233333333333334,
+    "critical instant": 0.8866666666666667,
+    "month naming": 0.8866666666666667
+   }
+  }
+ },
+ "forced_baselines": {
+  "1": {
+   "one factor at a time": {
+    "exact_configuration": 0.023333333333333334,
+    "factor_error_rate": 0.43476190476190474
+   },
+   "greedy descent": {
+    "exact_configuration": 0.12666666666666668,
+    "factor_error_rate": 0.25
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.14,
+    "factor_error_rate": 0.21523809523809523
+   }
+  },
+  "3": {
+   "one factor at a time": {
+    "exact_configuration": 0.02666666666666667,
+    "factor_error_rate": 0.43
+   },
+   "greedy descent": {
+    "exact_configuration": 0.32,
+    "factor_error_rate": 0.16476190476190475
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.38,
+    "factor_error_rate": 0.12142857142857143
+   }
+  },
+  "10": {
+   "one factor at a time": {
+    "exact_configuration": 0.02666666666666667,
+    "factor_error_rate": 0.4261904761904762
+   },
+   "greedy descent": {
+    "exact_configuration": 0.55,
+    "factor_error_rate": 0.09
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.6366666666666667,
+    "factor_error_rate": 0.05761904761904762
+   }
+  },
+  "30": {
+   "one factor at a time": {
+    "exact_configuration": 0.02666666666666667,
+    "factor_error_rate": 0.4257142857142857
+   },
+   "greedy descent": {
+    "exact_configuration": 0.78,
+    "factor_error_rate": 0.05047619047619047
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.88,
+    "factor_error_rate": 0.018571428571428572
+   }
+  }
+ },
+ "outside_space": {
+  "n_cases": 100,
+  "kinds": [
+   "Fagan-Bradley true",
+   "Surya-siddhanta true",
+   "Yukteshwar true",
+   "station 0.5-2 deg off",
+   "clock 3-10 min off"
+  ],
+  "1": {
+   "empty": 93,
+   "confident_full_explanation": 0
+  },
+  "3": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  },
+  "10": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  },
+  "30": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  }
+ },
+ "imd_saka1946": {
+  "1": {
+   "status": "partially_identified",
+   "n_consistent": 16,
+   "identified": {
+    "station": "central",
+    "time scale": "TT",
+    "critical instant": "sunrise"
+   },
+   "undetermined": {
+    "solar altitude at sunrise": [
+     "-47'",
+     "-50'"
+    ],
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ],
+    "month naming": [
+     "amanta",
+     "purnimanta"
+    ]
+   }
+  },
+  "3": {
+   "status": "partially_identified",
+   "n_consistent": 16,
+   "identified": {
+    "station": "central",
+    "time scale": "TT",
+    "critical instant": "sunrise"
+   },
+   "undetermined": {
+    "solar altitude at sunrise": [
+     "-47'",
+     "-50'"
+    ],
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ],
+    "month naming": [
+     "amanta",
+     "purnimanta"
+    ]
+   }
+  },
+  "10": {
+   "status": "jointly_identified",
+   "n_consistent": 6,
+   "identified": {
+    "station": "central",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "solar altitude at sunrise": [
+     "-47'",
+     "-50'"
+    ],
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  "30": {
+   "status": "partially_identified",
+   "n_consistent": 2,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  "90": {
+   "status": "identified",
+   "n_consistent": 1,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {}
+  },
+  "365": {
+   "status": "identified",
+   "n_consistent": 1,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {}
+  }
+ },
+ "cases": [
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2014-06-09",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-07-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-09-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-09-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-11-26",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-03-11",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-12-04",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-01-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-01-03",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-03-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-03-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-03-26",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-04-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-12-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-06-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-01-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2012-06-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-04-29",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "jointly_identified",
+    "consistent": 3
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-08-30",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 48
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-01-23",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-11-12",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-09-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2012-08-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-01-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-04-15",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-05-26",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-06-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-09-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-09-13",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-01-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2014-06-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-01-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-09-15",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-10-30",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 48
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-12-05",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-09-27",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-02-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-01-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-06-15",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 14
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-11-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-08-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-11-02",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 56
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-06-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-11-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-07-01",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-02-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-03-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-08-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-04-07",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 10
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-06-08",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-12-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-01-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-10-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-02-07",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-04-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-06-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-11-19",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-12-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-04-22",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 40
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-03-15",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-04-28",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-12-11",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-02-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-11-21",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-04-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-03-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-12-02",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-03-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-04-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-08-20",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-01-20",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-08-23",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-08-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-05-03",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-07-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-01-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-08-04",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-03-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-06-05",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-03-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-12-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-01-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2014-01-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-05-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-07-13",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "jointly_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-11-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-04-23",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-03-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-03-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-04-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-05-16",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-01-10",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2014-05-19",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-10-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-12-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-01-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-03-24",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-11-04",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-10-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-08-18",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-12-27",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-02-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-02-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-12-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-06-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-11-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-08-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-03-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-08-27",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-08-30",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-06-28",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-12-04",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-09-24",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-07-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-11-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-09-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-07-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-12-18",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-09-28",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-10-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-03-11",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-09-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-02-12",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-10-26",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-10-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-04-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-06-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-04-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-08-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-04-16",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-07-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-05-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-11-26",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-05-08",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-06-29",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-02-04",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-07-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-12-05",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-03-19",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 10
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-04-20",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-11-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-01-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-09-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-05-25",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-03-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-06-10",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-07-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-01-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-01-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-09-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-08-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-01-07",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-12-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-06-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-05-30",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-05-19",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-10-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-07-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-12-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-01-30",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-06-27",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-08-31",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-08-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-05-31",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-05-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2014-06-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-11-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-07-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-01-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-07-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-10-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-02-07",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-01-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-07-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-07-17",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-03-24",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-02-20",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-07-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "jointly_identified",
+    "consistent": 3
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-11-28",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-09-03",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 24
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-02-26",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-04-22",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-06-08",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-02-19",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-03-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-08-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-06-30",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2025-01-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-07-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-08-23",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-12-16",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-07-05",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-06-15",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2017-10-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-11-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-08-12",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-09-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-03-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-01-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-03-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-07-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-08-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-02-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-11-20",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-09-10",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-07-27",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-02-07",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-03-24",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-02-22",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-03-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-01-11",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-01-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2012-01-27",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-06-03",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-06-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2012-06-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-05-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-02-07",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-11-11",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-10-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-02-16",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-10-21",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-02-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-01-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-04-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2012-11-07",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2000-09-10",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-05-08",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 10
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-07-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-04-10",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-04-20",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-03-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-08-22",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-04-27",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-04-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2009-09-20",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-02-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-05-09",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-12-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-04-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-07-17",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-05-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-07-22",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-08-13",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-07-28",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-07-14",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-10-22",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-10-03",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2009-03-25",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-06-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2012-01-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2009-03-19",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-01-16",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-03-25",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-05-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-09-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-11-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2011-08-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2024-08-11",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-03-05",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-02-27",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2026-11-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-02-16",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-09-03",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2013-08-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-03-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2021-03-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2014-08-19",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-11-15",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-02-26",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2007-11-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-09-16",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-06-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2009-03-10",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2001-05-29",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "jointly_identified",
+    "consistent": 3
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-01-23",
+   "n1": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2018-02-01",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 10
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-02-18",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2016-09-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2006-05-19",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2027-01-01",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 32
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-03-02",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-11-07",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2008-11-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "identified",
+    "consistent": 1
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2020-05-05",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP true",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2010-02-10",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-06-29",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-03-22",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 6
+   },
+   "n10": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-50'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP true",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-12-21",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "jointly_identified",
+    "consistent": 3
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-10-04",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "tropical",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2002-12-20",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2004-05-03",
+   "n1": {
+    "status": "jointly_identified",
+    "consistent": 12
+   },
+   "n3": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2022-03-25",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2028-04-01",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-34'",
+    "station": "delhi",
+    "time scale": "UT used as TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2023-09-12",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "UT used as TT",
+    "ayanamsa": "True Citra",
+    "critical instant": "midnight",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2003-04-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   },
+   "n30": {
+    "status": "no_admissible_explanation",
+    "consistent": 0
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-47'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2019-08-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 16
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "ujjain",
+    "time scale": "UT used as TT",
+    "ayanamsa": "KP mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-06-03",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 2
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "0'",
+    "station": "central",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "midnight",
+    "month naming": "purnimanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2005-10-23",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 2
+   },
+   "n30": {
+    "status": "identified",
+    "consistent": 1
+   }
+  },
+  {
+   "config": {
+    "solar altitude at sunrise": "-16'",
+    "station": "delhi",
+    "time scale": "TT",
+    "ayanamsa": "Raman mean",
+    "critical instant": "sunrise",
+    "month naming": "amanta",
+    "solar position instant": "event"
+   },
+   "first_date": "2015-05-06",
+   "n1": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n3": {
+    "status": "partially_identified",
+    "consistent": 8
+   },
+   "n10": {
+    "status": "partially_identified",
+    "consistent": 4
+   },
+   "n30": {
+    "status": "partially_identified",
+    "consistent": 4
+   }
+  }
+ ]
+}

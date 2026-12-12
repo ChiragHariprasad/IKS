@@ -1,0 +1,9 @@
+{
+ "experiment_id": "R-pancanga-03",
+ "original": "baseline\\frozen_results\\results\\processed\\e1_pancanga.json",
+ "reproduced": "reproducibility\\replays\\pancanga\\attempt-03\\e1_pancanga.json",
+ "equal": true,
+ "original_sha256": "641031b56c3e0ea61c36796c7a3a6fd2d47a5da69e06cec54b19a9fa2bfe89cf",
+ "reproduced_sha256": "641031b56c3e0ea61c36796c7a3a6fd2d47a5da69e06cec54b19a9fa2bfe89cf",
+ "different_top_level_keys": []
+}

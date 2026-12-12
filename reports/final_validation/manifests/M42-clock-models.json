@@ -1,0 +1,70 @@
+{
+ "experiment_id": "M42-clock-models",
+ "task": "4.2,5.3",
+ "research_question": "Do parameters estimated on Saka 1948 predict clock residuals in Saka 1946?",
+ "started_utc": "2026-12-12T18:16:43+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "00a8d884eaa25bd2ca2fc8d18a230485dee7778b40fad7b647ab1d2090222170",
+ "datasets": {
+  "reports/final_validation/modern/residuals/all_events.parquet": "544eeafebef75fa90c6faa15b86d2f357b42a0d258b29b1078a7bcfdb9aef7ac"
+ },
+ "input_roles": {
+  "1948": "calibration",
+  "1946": "retrospective evaluation"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "events": [
+   "tithi",
+   "karana",
+   "nakshatra",
+   "yoga"
+  ],
+  "mean_structures": [
+   "one shared",
+   "by element",
+   "one shared with separate scatter",
+   "mean plus angular speed"
+  ],
+  "rounding": "nearest minute; fixed floor and ceiling checked separately"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "Normal interval likelihood. Fit development only. Evaluate frozen parameters by log likelihood on the earlier edition.",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/clock_models.py"
+ ],
+ "outputs": [
+  "modern/clock_offset/development_parameters.json",
+  "modern/clock_offset/hypothesis_results.csv",
+  "modern/clock_offset/unresolved_components.json"
+ ],
+ "known_limitations": [
+  "An additive rounding threshold and an additive physical clock bias are mathematically confounded by minute-rounded timestamps."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 0.18
+}

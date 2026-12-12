@@ -126,7 +126,7 @@ export const OverviewPage: React.FC = () => {
           <div className="text-xs p-2.5 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
             <div className="font-semibold text-amber-900 dark:text-amber-200">Disputed Reading Tracked</div>
             <p className="mt-1 text-amber-800 dark:text-amber-300">
-              <code>saura_paksa_burgess_v1</code> preserves Sun <em>mandocca</em> interval [77.13°, 77.2833°] rather than silently picking one constant.
+              <code>saura_paksa_burgess_v1</code> advances the solar <em>mandocca</em> from 77°07′48″ at the Kali epoch using 387 revolutions per kalpa.
             </p>
           </div>
           <div className="text-xs">

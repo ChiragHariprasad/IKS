@@ -1,0 +1,67 @@
+{
+ "experiment_id": "A87-december-label",
+ "task": "8.7",
+ "research_question": "Does the original December 8 month label change attribution in a fixed daily observation window?",
+ "started_utc": "2026-12-12T18:20:51+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "dba159a5482f8fae47e313b27f806a8e27d36424e00c01cdec9ac5760308463a",
+ "datasets": {
+  "reports/final_validation/modern/months/per_day_assignments.csv": "74fd6f44f7d6820f67e62767bf5de3a9bbd027391b3d974aff45cda7d8727c2f",
+  "reports/final_validation/modern/residuals/all_events.parquet": "544eeafebef75fa90c6faa15b86d2f357b42a0d258b29b1078a7bcfdb9aef7ac",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "civil_dates": [
+   "2026-11-25",
+   "2026-12-24"
+  ],
+  "counterfactuals": [
+   "published labels",
+   "omit December 8 month only",
+   "replace December 8 month with model amanta"
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_s": 40.0,
+  "sunrise_s": 36.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/outliers.py",
+  "december"
+ ],
+ "outputs": [
+  "attribution/outliers/december_2026_label_counterfactual.csv"
+ ],
+ "known_limitations": [
+  "Replacement label is a diagnostic counterfactual. The actual source output is preserved."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 4.13
+}

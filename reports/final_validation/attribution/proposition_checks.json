@@ -1,0 +1,9 @@
+{
+ "true_candidate_retained": true,
+ "no_ambiguous_factor_reported": true,
+ "joint_relation_preserved": true,
+ "empty_set_abstains": true,
+ "prefix_monotone": true,
+ "candidate_order_invariant": true,
+ "exact_label_equality": true
+}

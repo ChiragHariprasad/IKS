@@ -1,0 +1,74 @@
+{
+ "experiment_id": "M62-63-month-trace",
+ "task": "6.2,6.3",
+ "research_question": "How do published daily lunar months compare with both engines and two month rules?",
+ "started_utc": "2026-12-12T17:59:30+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "5453fa7c0844501dae2920a742426382e383e1278e31ec211efaf7f352472b35",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af",
+  "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
+  "data/external_manifests/imd_1948se_raw/agrahayana.html": "6d52865f9a3c91f41bb2c5e0aab09b0afbdaae15a67cb9da37cc16f06317dbcf",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1946_heldout.json": "previously examined Saka 1946",
+  "data/golden_vectors/imd_1948se_daily.json": "development",
+  "data/external_manifests/imd_1948se_raw/agrahayana.html": "archived official web page"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "primary_critical_instant": "printed local sunrise",
+  "December 7–9": "also solve engine's local sunrise",
+  "engines": [
+   "skyfield_de440s",
+   "astronomy_engine_vsop"
+  ],
+  "rules": [
+   "amanta",
+   "purnimanta"
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/months.py"
+ ],
+ "outputs": [
+  "modern/months/december_2026_source_check.json",
+  "modern/months/december_2026_trace.csv",
+  "modern/months/lunations.csv",
+  "modern/months/per_day_assignments.csv",
+  "modern/months/summary.json"
+ ],
+ "known_limitations": [
+  "Archived IMD online HTML available. The corresponding 1948 physical edition was not inspected."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 26.03
+}

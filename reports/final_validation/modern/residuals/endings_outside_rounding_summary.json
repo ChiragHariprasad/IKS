@@ -1,0 +1,99 @@
+{
+ "shared_offset_from_saka_1948_s": -2.000000000000025,
+ "anchor_arcsec_from_saka_1948": 0.3493648329289556,
+ "lunar_arcsec": -0.233,
+ "counts": {
+  "1946": {
+   "before adjustment": {
+    "outside_30s": 69,
+    "n": 1857,
+    "max_abs_s": 39.045895636081696,
+    "by_element": {
+     "karana": 28,
+     "nakshatra": 13,
+     "tithi": 5,
+     "yoga": 23
+    }
+   },
+   "shared offset": {
+    "outside_30s": 48,
+    "n": 1857,
+    "max_abs_s": 37.04589563608167,
+    "by_element": {
+     "karana": 21,
+     "nakshatra": 13,
+     "tithi": 5,
+     "yoga": 9
+    }
+   },
+   "angular model": {
+    "outside_30s": 68,
+    "n": 1857,
+    "max_abs_s": 39.45271788210184,
+    "by_element": {
+     "karana": 34,
+     "nakshatra": 13,
+     "tithi": 7,
+     "yoga": 14
+    }
+   },
+   "combined": {
+    "outside_30s": 48,
+    "n": 1857,
+    "max_abs_s": 37.45271788210181,
+    "by_element": {
+     "karana": 21,
+     "nakshatra": 14,
+     "tithi": 5,
+     "yoga": 8
+    }
+   }
+  },
+  "1948": {
+   "before adjustment": {
+    "outside_30s": 95,
+    "n": 1862,
+    "max_abs_s": 39.36961144208908,
+    "by_element": {
+     "karana": 41,
+     "nakshatra": 15,
+     "tithi": 12,
+     "yoga": 27
+    }
+   },
+   "shared offset": {
+    "outside_30s": 72,
+    "n": 1862,
+    "max_abs_s": 37.36961144208905,
+    "by_element": {
+     "karana": 32,
+     "nakshatra": 13,
+     "tithi": 12,
+     "yoga": 15
+    }
+   },
+   "angular model": {
+    "outside_30s": 100,
+    "n": 1862,
+    "max_abs_s": 39.78288716030122,
+    "by_element": {
+     "karana": 48,
+     "nakshatra": 15,
+     "tithi": 15,
+     "yoga": 22
+    }
+   },
+   "combined": {
+    "outside_30s": 66,
+    "n": 1862,
+    "max_abs_s": 37.7828871603012,
+    "by_element": {
+     "karana": 33,
+     "nakshatra": 13,
+     "tithi": 10,
+     "yoga": 10
+    }
+   }
+  }
+ }
+}

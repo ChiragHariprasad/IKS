@@ -6,14 +6,14 @@
   "vsop_imd_unsupported_fields": [
     "de440_numerical_ephemeris"
   ],
-  "tithi_boundary_diff_mae_sec": 7.09217467297942,
+  "tithi_boundary_diff_mae_sec": 7.092173309144327,
   "tithi_boundary_diff_ci95": [
-    6.773200367530019,
-    7.4109530038500235
+    6.773197213661367,
+    7.4109516229669925
   ],
   "tithi_boundary_diff_max_sec": 11.257794499397278,
-  "sunrise_diff_aligned_mae_sec": 0.09915657341480255,
-  "sunrise_diff_unaligned_mae_sec": 13.842083439230919,
+  "sunrise_diff_aligned_mae_sec": 0.09915925562381744,
+  "sunrise_diff_unaligned_mae_sec": 13.842125684022903,
   "aligned_tithi_agreement": 1.0,
   "aligned_nakshatra_agreement": 1.0,
   "aligned_month_agreement": 1.0,

@@ -1,0 +1,89 @@
+{
+ "groups": 4,
+ "30_day_results": [
+  {
+   "observable_id": 0,
+   "days_used": 30,
+   "state": "partially_identified",
+   "remaining": 8,
+   "reported": {
+    "station": "ujjain",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "purnimanta"
+   },
+   "undetermined": {
+    "solar altitude at sunrise": [
+     "-47'",
+     "-50'"
+    ],
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  {
+   "observable_id": 1,
+   "days_used": 30,
+   "state": "partially_identified",
+   "remaining": 8,
+   "reported": {
+    "station": "ujjain",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "solar altitude at sunrise": [
+     "-47'",
+     "-50'"
+    ],
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  {
+   "observable_id": 2,
+   "days_used": 30,
+   "state": "no_admissible_explanation",
+   "remaining": 0,
+   "reported": {},
+   "undetermined": {}
+  },
+  {
+   "observable_id": 3,
+   "days_used": 30,
+   "state": "partially_identified",
+   "remaining": 4,
+   "reported": {
+    "solar altitude at sunrise": "-34'",
+    "station": "ujjain",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  }
+ ],
+ "independence": "The attributor read only normalized application observations before factor reports were joined with source metadata."
+}

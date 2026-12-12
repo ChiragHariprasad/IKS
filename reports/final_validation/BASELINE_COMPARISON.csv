@@ -1,0 +1,33 @@
+metric,original,reproduced,new,classification,evidence
+Negative-epoch Saka 1946 structural P12,1,1,0,corrected retrospective replay,verification/negative_epoch/findings.md
+Property layer defects detected,0/13,0/13,5/13,development,verification/property/before_after_comparison.json
+Full verifier expected detections out of 13,8.55419656853304,,7.5541965685330394,corrected retrospective replay,verification/layers/summary.json
+Structural layer expected detections out of 13,5.589100396881904,,4.589100396881904,corrected retrospective replay,verification/layers/table_xi_original_vs_corrected.csv
+Unaligned false alarm P12,1,1.0,,reproduction,alignment/summary.json
+Aligned false alarm P12 (independent ephemerides),0.011,0.01100918259822369,,"reproduction, shared calendrical pipeline",alignment/summary.json
+Full pytest passing,57,,84,regression,reproducibility/test_results.json
+Uncertainty statement coverage,86.66666666666667,,100.0,working-tree coverage,mutation/uncertainty_coverage.json
+Uncertainty branch coverage,35.0,,100.0,working-tree coverage,mutation/uncertainty_coverage.json
+Historical fresh total mutations killed,28/172,28/172,,cached historical replay,mutation/historical/summary.json
+Historical uncertainty mutations killed,0/130,0/130,,cached historical replay,mutation/historical/summary.json
+"Exact historical uncertainty sites, compatible subset",0/130,,"{""survived"": 21, ""killed"": 108, ""timeout"": 1, ""mutants"": 130, ""score_killed_over_killed_plus_survived"": 0.8372093023255814}",development; incompatible test excluded after the unmutated control failed,mutation/exact_historical_development_summary_compatible_subset.json
+"Current uncertainty mutation score, historical operators",,,"{""existing_uncertainty_tests_only"": {""killed"": 78, ""survived"": 34, ""timeout"": 1, ""mutants"": 113, ""score_killed_over_killed_plus_survived"": 0.6964285714285714}, ""strengthened"": {""killed"": 94, ""survived"": 18, ""timeout"": 1, ""mutants"": 113, ""score_killed_over_killed_plus_survived"": 0.8392857142857143}}",development sites on current source,mutation/development_summary.json
+Fresh uncertainty mutation score,,,"{""killed"": 70, ""survived"": 69, ""timeout"": 1, ""mutants"": 140, ""score_killed_over_killed_plus_survived"": 0.5035971223021583}","frozen suite, new operators",mutation/fresh_summary_uncertainty.json
+Saura mean Moon signed residual (arcsec),8.61,8.610295144649172,,published table replay,classical/imd_mean_elements/residuals_before_after.csv
+Khandakhadyaka Moon 60° residual (arcmin),0.6,0.6061580158044535,,published table transcription replay,classical/khandakhadyaka/mismatch_trace.json
+Calendrica same-formula maximum lunar residual (arcsec),,,4.092726157978177e-10,original published executable comparison,classical/dershowitz_reingold/reference_manifest.json
+Vararuci source-fixed RMS (arcmin),0.45,0.45454080335728186,,source-fixed,classical/vararuci/metrics.json
+Vararuci fitted RMS (arcmin),,,0.41502873409129615,same observations used for calibration,classical/vararuci/metrics.json
+Saka 1946 Yoga minus Tithi mean (seconds),,-2.5821817852205484,,retrospective,reproducibility/replays/heldout/attempt-01/e1_saka1946_heldout.json
+Saka 1948 common angular-event clock offset (seconds),-2.2,,-2.1430299253452647,development fitted and evaluated on earlier edition,modern/clock_offset/hypothesis_results.csv
+Saka 1946 Yoga minus Tithi with combined perturbation (seconds),,,-1.526621400262517,retrospective time perturbation sensitivity,modern/yoga/offset_decomposition.json
+Native-clock label flips observed / expected,127 / 176.35,,127 / 176.34685,retrospective rerun,uncertainty/label_flip/calibration_metrics.json
+Matched-TT label flips observed / expected,,,31 / 44.37495,time-scale sensitivity,uncertainty/label_flip/calibration_metrics.json
+30-day identified-set reported factor errors,0/1972,0/1972,0/1982,historical and freshly sampled 300-configuration cohorts,attribution/hidden_program/table_xiv_compatible_fresh.csv
+30-day full configuration recovery,183/300,183/300,192/300,fresh Swiss Ephemeris configurations with historical combinations excluded,attribution/hidden_program/table_xiv_compatible_fresh.csv
+30-day best fit at identical factor coverage,,,15/1982,fresh matched-coverage factor comparison,attribution/baselines/matched_coverage_results.csv
+30-day erroneous-configuration one-sided upper 95% bound,,,0.00993608194445772,configuration-level exact interval from historical zero errors,attribution/configuration_intervals/binomial_intervals.csv
+Saka 1946 ingress MAE (s) — imd_pac_variable_ayanamsa_de440_v1,,,15.19557237625122,frozen profile; retrospective,modern/ingresses/metrics_by_year.json
+Saka 1946 ingress MAE (s) — modern_iau2006_consistent_v1,,,15.157397836446762,frozen profile; retrospective,modern/ingresses/metrics_by_year.json
+Saka 1948 ingress MAE (s) — imd_pac_variable_ayanamsa_de440_v1,11.75,,11.747753620147705,frozen profile; retrospective,modern/ingresses/metrics_by_year.json
+Saka 1948 ingress MAE (s) — modern_iau2006_consistent_v1,,,11.769628066283007,frozen profile; retrospective,modern/ingresses/metrics_by_year.json

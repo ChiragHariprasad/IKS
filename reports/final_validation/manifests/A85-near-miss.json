@@ -1,0 +1,343 @@
+{
+ "experiment_id": "A85-near-miss",
+ "task": "8.5",
+ "research_question": "At which perturbation magnitudes does the current identified set reject a near-miss foreign program?",
+ "started_utc": "2026-12-12T18:15:07+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "757993e16ef7b7d8e59a6c8c4a6da2afe45cb4f4b0870b557e454a0db4507de5",
+ "datasets": {
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "scripts/run_blackbox_attribution.py": "4c2f0668da14a59354c823273d7b40b33eb173826f47d055dd8ad16a4839a330"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612145,
+ "frozen_parameters": {
+  "perturbations": [
+   {
+    "clock": -1
+   },
+   {
+    "clock": 1
+   },
+   {
+    "clock": -2
+   },
+   {
+    "clock": 2
+   },
+   {
+    "clock": -5
+   },
+   {
+    "clock": 5
+   },
+   {
+    "clock": -10
+   },
+   {
+    "clock": 10
+   },
+   {
+    "clock": -15
+   },
+   {
+    "clock": 15
+   },
+   {
+    "clock": -20
+   },
+   {
+    "clock": 20
+   },
+   {
+    "clock": -30
+   },
+   {
+    "clock": 30
+   },
+   {
+    "clock": -40
+   },
+   {
+    "clock": 40
+   },
+   {
+    "clock": -60
+   },
+   {
+    "clock": 60
+   },
+   {
+    "clock": -120
+   },
+   {
+    "clock": 120
+   },
+   {
+    "clock": -180
+   },
+   {
+    "clock": 180
+   },
+   {
+    "ayanamsa": -0.25
+   },
+   {
+    "ayanamsa": 0.25
+   },
+   {
+    "ayanamsa": -0.5
+   },
+   {
+    "ayanamsa": 0.5
+   },
+   {
+    "ayanamsa": -1
+   },
+   {
+    "ayanamsa": 1
+   },
+   {
+    "ayanamsa": -2
+   },
+   {
+    "ayanamsa": 2
+   },
+   {
+    "ayanamsa": -5
+   },
+   {
+    "ayanamsa": 5
+   },
+   {
+    "ayanamsa": -10
+   },
+   {
+    "ayanamsa": 10
+   },
+   {
+    "ayanamsa": -20
+   },
+   {
+    "ayanamsa": 20
+   },
+   {
+    "ayanamsa": -30
+   },
+   {
+    "ayanamsa": 30
+   },
+   {
+    "ayanamsa": -60
+   },
+   {
+    "ayanamsa": 60
+   },
+   {
+    "latitude": -0.1
+   },
+   {
+    "latitude": 0.1
+   },
+   {
+    "latitude": -0.25
+   },
+   {
+    "latitude": 0.25
+   },
+   {
+    "latitude": -0.5
+   },
+   {
+    "latitude": 0.5
+   },
+   {
+    "latitude": -1
+   },
+   {
+    "latitude": 1
+   },
+   {
+    "latitude": -2
+   },
+   {
+    "latitude": 2
+   },
+   {
+    "latitude": -5
+   },
+   {
+    "latitude": 5
+   },
+   {
+    "latitude": -10
+   },
+   {
+    "latitude": 10
+   },
+   {
+    "latitude": -30
+   },
+   {
+    "latitude": 30
+   },
+   {
+    "longitude": -0.1
+   },
+   {
+    "longitude": 0.1
+   },
+   {
+    "longitude": -0.25
+   },
+   {
+    "longitude": 0.25
+   },
+   {
+    "longitude": -0.5
+   },
+   {
+    "longitude": 0.5
+   },
+   {
+    "longitude": -1
+   },
+   {
+    "longitude": 1
+   },
+   {
+    "longitude": -2
+   },
+   {
+    "longitude": 2
+   },
+   {
+    "longitude": -5
+   },
+   {
+    "longitude": 5
+   },
+   {
+    "longitude": -10
+   },
+   {
+    "longitude": 10
+   },
+   {
+    "longitude": -30
+   },
+   {
+    "longitude": 30
+   },
+   {
+    "altitude": -0.1
+   },
+   {
+    "altitude": 0.1
+   },
+   {
+    "altitude": -0.25
+   },
+   {
+    "altitude": 0.25
+   },
+   {
+    "altitude": -0.5
+   },
+   {
+    "altitude": 0.5
+   },
+   {
+    "altitude": -1
+   },
+   {
+    "altitude": 1
+   },
+   {
+    "altitude": -2
+   },
+   {
+    "altitude": 2
+   },
+   {
+    "altitude": -5
+   },
+   {
+    "altitude": 5
+   },
+   {
+    "clock": 10,
+    "ayanamsa": 10
+   },
+   {
+    "clock": -10,
+    "ayanamsa": -10
+   },
+   {
+    "longitude": 2,
+    "altitude": 1
+   },
+   {}
+  ],
+  "all_configurations_prefixes": [
+   1,
+   3
+  ],
+  "configurations": 100,
+  "long_prefix_subset": "first 12 configurations, prefixes 10 and 30",
+  "base_altitude": "−47 arcmin for an independently evaluated continuous horizon threshold"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_s": 40.0,
+  "sunrise_s": 36.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/near_miss.py"
+ ],
+ "outputs": [
+  "attribution/near_miss/base_scenarios.csv",
+  "attribution/near_miss/factor_error_curves.csv",
+  "attribution/near_miss/perturbation_manifest.json",
+  "attribution/near_miss/raw_results.parquet",
+  "attribution/near_miss/rejection_curves.csv",
+  "attribution/near_miss/summary.json",
+  "attribution/scalability/candidate_reduction.csv",
+  "attribution/scalability/end_to_end.csv",
+  "attribution/scalability/factor_dependencies.json",
+  "attribution/scalability/library_build.json",
+  "attribution/scalability/set_scale.csv",
+  "modern/clock_offset/development_parameters.json",
+  "modern/clock_offset/hypothesis_results.csv",
+  "modern/clock_offset/unresolved_components.json"
+ ],
+ "known_limitations": [
+  "Long prefixes cover 12 determinate base configurations. Clock shifts act before printing; changing only the clock may leave printed observations identical."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 119.03
+}

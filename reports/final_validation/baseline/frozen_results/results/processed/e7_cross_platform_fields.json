@@ -1,0 +1,50 @@
+{
+ "windows": "Windows-11-10.0.26300-SP0",
+ "engines": {
+  "astronomy_engine_vsop": {
+   "days": 120,
+   "discrete_fields": 7771,
+   "different_labels": 0,
+   "different_timestamp_strings": 0,
+   "continuous_fields": 3409,
+   "max_time_difference_us": 0.0,
+   "max_angle_difference_uas": 0.0004092726157978177,
+   "quantized_hash_equal": true,
+   "strict_hash_equal": false,
+   "median_day_ms": [
+    335.6506999998601,
+    83.2758495000121
+   ]
+  },
+  "siddhanta_exact": {
+   "days": 120,
+   "discrete_fields": 7693,
+   "different_labels": 0,
+   "different_timestamp_strings": 0,
+   "continuous_fields": 3367,
+   "max_time_difference_us": 0.0,
+   "max_angle_difference_uas": 5.115907697472721e-05,
+   "quantized_hash_equal": true,
+   "strict_hash_equal": false,
+   "median_day_ms": [
+    9.391250000589935,
+    8.312196000019867
+   ]
+  },
+  "skyfield_de440s": {
+   "days": 120,
+   "discrete_fields": 7771,
+   "different_labels": 0,
+   "different_timestamp_strings": 0,
+   "continuous_fields": 3409,
+   "max_time_difference_us": 0.0,
+   "max_angle_difference_uas": 0.00020463630789890885,
+   "quantized_hash_equal": true,
+   "strict_hash_equal": false,
+   "median_day_ms": [
+    438.79480000032345,
+    386.948493000034
+   ]
+  }
+ }
+}

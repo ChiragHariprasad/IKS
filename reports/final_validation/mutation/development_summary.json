@@ -1,0 +1,16 @@
+{
+ "existing_uncertainty_tests_only": {
+  "killed": 78,
+  "survived": 34,
+  "timeout": 1,
+  "mutants": 113,
+  "score_killed_over_killed_plus_survived": 0.6964285714285714
+ },
+ "strengthened": {
+  "killed": 94,
+  "survived": 18,
+  "timeout": 1,
+  "mutants": 113,
+  "score_killed_over_killed_plus_survived": 0.8392857142857143
+ }
+}

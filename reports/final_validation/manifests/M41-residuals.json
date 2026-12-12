@@ -1,0 +1,78 @@
+{
+ "experiment_id": "M41-residuals",
+ "task": "4.1",
+ "research_question": "What are the complete matched and unmatched timestamps in the two available daily editions?",
+ "started_utc": "2026-12-12T17:56:30+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "18660ce939f30eef9b69c3d40970f516bb693da4b7754574db9ec8e6760f34ab",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af",
+  "data/golden_vectors/imd_1947_1948_out_of_sample.json": "8f2b8d1e9676afa39e472aa768616b2a3db7fbecc7b0e2ce8e437a1aaffea153",
+  "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
+  "reports/final_validation/modern/ingresses/residuals.csv": "959059c9901b3ca74252edcd311426d9d014ff9909306be2a8233f47980117a1",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1946_heldout.json": "previously examined temporal holdout",
+  "data/golden_vectors/imd_1947_1948_out_of_sample.json": "longitude reference only",
+  "data/golden_vectors/imd_1948se_daily.json": "development"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "element_boundaries_deg": [
+   12,
+   6,
+   13.333333333333334,
+   13.333333333333334
+  ],
+  "matching": "monotone unique root within time gate; earliest copy wins",
+  "sunrise_sunset_model": "event + 5.5 h",
+  "longitude_timestamps": "00:00 TT"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_gate_s": 432.0,
+  "minute_precision_s": 60,
+  "other_clock_precision_s": 1
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/residuals.py"
+ ],
+ "outputs": [
+  "modern/residuals/all_events.parquet",
+  "modern/residuals/event_matching_audit.csv",
+  "modern/residuals/daily_summary.csv",
+  "modern/residuals/residual_summary_by_element.csv"
+ ],
+ "known_limitations": [
+  "Primary timing comparisons use only IMD-compatible DE440s.",
+  "Printed labels and month transition traces are in separate artifacts."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 160.92
+}

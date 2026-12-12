@@ -1,0 +1,99 @@
+{
+ "experiment_id": "R93-platforms",
+ "task": "9.3",
+ "research_question": "Do daily calendar records agree between Windows and Fedora WSL under matched scientific package versions?",
+ "started_utc": "2026-12-12T18:24:32+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "db8f1ed932ed9f1c75d454517096374f78d5348624680b8380e8f86102747fe8",
+ "datasets": {
+  "uv.lock": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "data/eop/dut1_window.json": "3b2359f3967424a62e2a1580af4660ec8544f865c03fc2e4420bdf2d1dfb58d2",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34",
+  "data/profiles/saura_paksa_burgess_v1.yaml": "6833299daf95f58b40cff08b243c55dde86cc3db984f0adba7585e04ca5675d0"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "engine_profile_pairs": [
+   [
+    "siddhanta_exact",
+    "saura_paksa_burgess_v1"
+   ],
+   [
+    "skyfield_de440s",
+    "imd_pac_variable_ayanamsa_de440_v1"
+   ],
+   [
+    "astronomy_engine_vsop",
+    "imd_pac_variable_ayanamsa_de440_v1"
+   ]
+  ],
+  "days": 120,
+  "packages_to_match": [
+   "numpy",
+   "scipy",
+   "skyfield",
+   "jplephem",
+   "astronomy-engine",
+   "astropy",
+   "astropy-iers-data",
+   "pyerfa",
+   "pydantic",
+   "pyyaml",
+   "psutil"
+  ],
+  "workload": "existing repro_runner with records enabled"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/platform_replay.py"
+ ],
+ "outputs": [
+  "mutation/exact_historical_development_summary.json",
+  "reproducibility/platforms/comparison.json",
+  "reproducibility/platforms/environments.json",
+  "reproducibility/platforms/fedora_wsl/astronomy_engine_vsop.json",
+  "reproducibility/platforms/fedora_wsl/astronomy_engine_vsop.stderr.log",
+  "reproducibility/platforms/fedora_wsl/siddhanta_exact.json",
+  "reproducibility/platforms/fedora_wsl/siddhanta_exact.stderr.log",
+  "reproducibility/platforms/fedora_wsl/skyfield_de440s.json",
+  "reproducibility/platforms/fedora_wsl/skyfield_de440s.stderr.log",
+  "reproducibility/platforms/windows/astronomy_engine_vsop.json",
+  "reproducibility/platforms/windows/astronomy_engine_vsop.stderr.log",
+  "reproducibility/platforms/windows/siddhanta_exact.json",
+  "reproducibility/platforms/windows/siddhanta_exact.stderr.log",
+  "reproducibility/platforms/windows/skyfield_de440s.json",
+  "reproducibility/platforms/windows/skyfield_de440s.stderr.log"
+ ],
+ "known_limitations": [
+  "One physical host with separate Windows and Fedora WSL runtime environments; interpreter minor versions may differ."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 72.3
+}

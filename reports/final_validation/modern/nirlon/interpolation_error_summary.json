@@ -1,0 +1,223 @@
+{
+ "fold_rms_arcsec": [
+  {
+   "fold": "block_0",
+   "method": "cubic spline",
+   "body": "moon",
+   "rms_arcsec": 0.04270662313645751
+  },
+  {
+   "fold": "block_0",
+   "method": "cubic spline",
+   "body": "sun",
+   "rms_arcsec": 0.02343885598003698
+  },
+  {
+   "fold": "block_0",
+   "method": "linear",
+   "body": "moon",
+   "rms_arcsec": 0.023684815352069382
+  },
+  {
+   "fold": "block_0",
+   "method": "linear",
+   "body": "sun",
+   "rms_arcsec": 0.008876899477146889
+  },
+  {
+   "fold": "block_0",
+   "method": "shape preserving",
+   "body": "moon",
+   "rms_arcsec": 0.025897819854736184
+  },
+  {
+   "fold": "block_0",
+   "method": "shape preserving",
+   "body": "sun",
+   "rms_arcsec": 0.009953625310772787
+  },
+  {
+   "fold": "block_1",
+   "method": "cubic spline",
+   "body": "moon",
+   "rms_arcsec": 0.0149181092921173
+  },
+  {
+   "fold": "block_1",
+   "method": "cubic spline",
+   "body": "sun",
+   "rms_arcsec": 0.005403731231486786
+  },
+  {
+   "fold": "block_1",
+   "method": "linear",
+   "body": "moon",
+   "rms_arcsec": 0.01603631505690216
+  },
+  {
+   "fold": "block_1",
+   "method": "linear",
+   "body": "sun",
+   "rms_arcsec": 0.011425710278462736
+  },
+  {
+   "fold": "block_1",
+   "method": "shape preserving",
+   "body": "moon",
+   "rms_arcsec": 0.015703017747567268
+  },
+  {
+   "fold": "block_1",
+   "method": "shape preserving",
+   "body": "sun",
+   "rms_arcsec": 0.011069619129694884
+  },
+  {
+   "fold": "block_2",
+   "method": "cubic spline",
+   "body": "moon",
+   "rms_arcsec": 0.010274158033388962
+  },
+  {
+   "fold": "block_2",
+   "method": "cubic spline",
+   "body": "sun",
+   "rms_arcsec": 0.007056600036748878
+  },
+  {
+   "fold": "block_2",
+   "method": "linear",
+   "body": "moon",
+   "rms_arcsec": 0.019595734271885393
+  },
+  {
+   "fold": "block_2",
+   "method": "linear",
+   "body": "sun",
+   "rms_arcsec": 0.015251023652674275
+  },
+  {
+   "fold": "block_2",
+   "method": "shape preserving",
+   "body": "moon",
+   "rms_arcsec": 0.01885415636172554
+  },
+  {
+   "fold": "block_2",
+   "method": "shape preserving",
+   "body": "sun",
+   "rms_arcsec": 0.014901757791016147
+  },
+  {
+   "fold": "block_3",
+   "method": "cubic spline",
+   "body": "moon",
+   "rms_arcsec": 0.023296195252481253
+  },
+  {
+   "fold": "block_3",
+   "method": "cubic spline",
+   "body": "sun",
+   "rms_arcsec": 0.009866159491469264
+  },
+  {
+   "fold": "block_3",
+   "method": "linear",
+   "body": "moon",
+   "rms_arcsec": 0.01240341476795655
+  },
+  {
+   "fold": "block_3",
+   "method": "linear",
+   "body": "sun",
+   "rms_arcsec": 0.005438782995094158
+  },
+  {
+   "fold": "block_3",
+   "method": "shape preserving",
+   "body": "moon",
+   "rms_arcsec": 0.01208285201216342
+  },
+  {
+   "fold": "block_3",
+   "method": "shape preserving",
+   "body": "sun",
+   "rms_arcsec": 0.004550180442786487
+  },
+  {
+   "fold": "block_4",
+   "method": "cubic spline",
+   "body": "moon",
+   "rms_arcsec": 0.03754755930624501
+  },
+  {
+   "fold": "block_4",
+   "method": "cubic spline",
+   "body": "sun",
+   "rms_arcsec": 0.006670439598365988
+  },
+  {
+   "fold": "block_4",
+   "method": "linear",
+   "body": "moon",
+   "rms_arcsec": 0.019676614092691516
+  },
+  {
+   "fold": "block_4",
+   "method": "linear",
+   "body": "sun",
+   "rms_arcsec": 0.008149417813362753
+  },
+  {
+   "fold": "block_4",
+   "method": "shape preserving",
+   "body": "moon",
+   "rms_arcsec": 0.019829203318949436
+  },
+  {
+   "fold": "block_4",
+   "method": "shape preserving",
+   "body": "sun",
+   "rms_arcsec": 0.008123044125923757
+  },
+  {
+   "fold": "interleaved",
+   "method": "cubic spline",
+   "body": "moon",
+   "rms_arcsec": 0.008559659757510309
+  },
+  {
+   "fold": "interleaved",
+   "method": "cubic spline",
+   "body": "sun",
+   "rms_arcsec": 0.005997236745120209
+  },
+  {
+   "fold": "interleaved",
+   "method": "linear",
+   "body": "moon",
+   "rms_arcsec": 0.007598897035511722
+  },
+  {
+   "fold": "interleaved",
+   "method": "linear",
+   "body": "sun",
+   "rms_arcsec": 0.0055682918654723955
+  },
+  {
+   "fold": "interleaved",
+   "method": "shape preserving",
+   "body": "moon",
+   "rms_arcsec": 0.007794250145415239
+  },
+  {
+   "fold": "interleaved",
+   "method": "shape preserving",
+   "body": "sun",
+   "rms_arcsec": 0.005546018235217193
+  }
+ ],
+ "lunar_speed_slope_s": -0.2859984590295368,
+ "n_longitudes": 379,
+ "limitation": "Daily sampling can alias sub-daily ephemeris differences. Corrected event roots are diagnostic calculations."
+}

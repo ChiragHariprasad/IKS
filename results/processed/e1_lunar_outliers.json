@@ -1,211 +1,211 @@
 {
   "n_outliers": 26,
-  "mean_moon_dist_all_km": 384212.1090074991,
-  "mean_moon_dist_outliers_km": 383020.60219332506,
+  "mean_moon_dist_all_km": 384212.1090046117,
+  "mean_moon_dist_outliers_km": 383020.60220289574,
   "exploratory_multiplicity_note": "Post-hoc diagnostic tests report unadjusted p-values with effect sizes/CIs and require exploratory interpretation.",
   "nll_shift_jitter_models": {
     "tithi": {
       "n": 354,
-      "shift_s": -1.7252363900855998,
-      "jitter_sd_s": 2.247051194444724,
-      "null_jitter_sd_s": 2.992379400827986,
-      "nll_mle": 1473.9811024888209,
-      "lrt_chi2_1df": 10.987840326280548,
-      "p_shift": 0.0009171161951155253,
+      "shift_s": -1.7254416266379204,
+      "jitter_sd_s": 2.2464445236783774,
+      "null_jitter_sd_s": 2.9919950727457176,
+      "nll_mle": 1473.977086055925,
+      "lrt_chi2_1df": 10.992261299350048,
+      "p_shift": 0.0009149311068749745,
       "p_shift_boot": 0.001999000499750125,
       "n_bootstrap": 2000,
       "half_width_sensitivity": {
         "H_29.5": {
-          "shift_s": -1.651511735350868,
-          "jitter_sd_s": 2.5989055012978683,
-          "lrt_chi2_1df": 9.905769876342674,
-          "p_chi2": 0.001647613893471863
+          "shift_s": -1.6517496510789984,
+          "jitter_sd_s": 2.5982940546005886,
+          "lrt_chi2_1df": 9.909362130092632,
+          "p_chi2": 0.0016444010243452144
         },
         "H_30.0": {
-          "shift_s": -1.7252363900855998,
-          "jitter_sd_s": 2.247051194444724,
-          "lrt_chi2_1df": 10.987840326280548,
-          "p_chi2": 0.0009171161951155253
+          "shift_s": -1.7254416266379204,
+          "jitter_sd_s": 2.2464445236783774,
+          "lrt_chi2_1df": 10.992261299350048,
+          "p_chi2": 0.0009149311068749745
         },
         "H_30.5": {
-          "shift_s": -1.8058597698197287,
-          "jitter_sd_s": 1.9059686456069387,
-          "lrt_chi2_1df": 12.005568718892391,
-          "p_chi2": 0.0005304182270601203
+          "shift_s": -1.806073217548353,
+          "jitter_sd_s": 1.9051613097468074,
+          "lrt_chi2_1df": 12.01070640524631,
+          "p_chi2": 0.0005289580482971996
         }
       },
       "neg_exceed_half_width": 12,
       "pos_exceed_half_width": 0,
       "binomial_tail_p": 0.00048828125,
-      "expected_exceedances_from_shift_alone": 6.710353195667266,
+      "expected_exceedances_from_shift_alone": 6.710837334394456,
       "observed_exceedances_gt_30s": 12
     },
     "nakshatra": {
       "n": 350,
-      "shift_s": -1.3506710923757166,
-      "jitter_sd_s": 2.353429361175387,
-      "null_jitter_sd_s": 2.8627662445197886,
-      "nll_mle": 1461.4325192832557,
-      "lrt_chi2_1df": 7.678671653211495,
-      "p_shift": 0.005587728427886818,
+      "shift_s": -1.3505855603262784,
+      "jitter_sd_s": 2.3529112275003983,
+      "null_jitter_sd_s": 2.8622308792027855,
+      "nll_mle": 1461.425678440149,
+      "lrt_chi2_1df": 7.679164589141237,
+      "p_shift": 0.005586202286956488,
       "p_shift_boot": 0.005497251374312844,
       "n_bootstrap": 2000,
       "half_width_sensitivity": {
         "H_29.5": {
-          "shift_s": -1.2902139358005553,
-          "jitter_sd_s": 2.7353017570065217,
-          "lrt_chi2_1df": 6.756994794887305,
-          "p_chi2": 0.009338089445127618
+          "shift_s": -1.290148955010231,
+          "jitter_sd_s": 2.734741094700621,
+          "lrt_chi2_1df": 6.757697869724325,
+          "p_chi2": 0.009334410829407887
         },
         "H_30.0": {
-          "shift_s": -1.3506710923757166,
-          "jitter_sd_s": 2.353429361175387,
-          "lrt_chi2_1df": 7.678671653211495,
-          "p_chi2": 0.005587728427886818
+          "shift_s": -1.3505855603262784,
+          "jitter_sd_s": 2.3529112275003983,
+          "lrt_chi2_1df": 7.679164589141237,
+          "p_chi2": 0.005586202286956488
         },
         "H_30.5": {
-          "shift_s": -1.4263758215016848,
-          "jitter_sd_s": 1.9938310689999705,
-          "lrt_chi2_1df": 8.677237324803627,
-          "p_chi2": 0.0032220905034120186
+          "shift_s": -1.4263351425272661,
+          "jitter_sd_s": 1.9936154991308388,
+          "lrt_chi2_1df": 8.677347249936702,
+          "p_chi2": 0.0032218961622149356
         }
       },
       "neg_exceed_half_width": 13,
       "pos_exceed_half_width": 1,
       "binomial_tail_p": 0.0018310546875,
-      "expected_exceedances_from_shift_alone": 1.7284604161977766,
+      "expected_exceedances_from_shift_alone": 1.7289653420448303,
       "observed_exceedances_gt_30s": 14
     },
     "yoga": {
       "n": 362,
-      "shift_s": -3.044466657279975,
-      "jitter_sd_s": 2.646623188392717,
-      "null_jitter_sd_s": 3.798322124336279,
-      "nll_mle": 1510.063225097693,
-      "lrt_chi2_1df": 34.29129962183242,
-      "p_shift": 4.744982947968937e-09,
+      "shift_s": -3.044496061091057,
+      "jitter_sd_s": 2.646725945566746,
+      "null_jitter_sd_s": 3.7985243391855845,
+      "nll_mle": 1510.0652945955094,
+      "lrt_chi2_1df": 34.290282185478645,
+      "p_shift": 4.7474642403168635e-09,
       "p_shift_boot": 0.0004997501249375312,
       "n_bootstrap": 2000,
       "half_width_sensitivity": {
         "H_29.5": {
-          "shift_s": -3.1881647164601414,
-          "jitter_sd_s": 2.9407591559684216,
-          "lrt_chi2_1df": 35.604698536634714,
-          "p_chi2": 2.417038522158407e-09
+          "shift_s": -3.1881602816669616,
+          "jitter_sd_s": 2.940916241429704,
+          "lrt_chi2_1df": 35.603378210740175,
+          "p_chi2": 2.4186773105736315e-09
         },
         "H_30.0": {
-          "shift_s": -3.044466657279975,
-          "jitter_sd_s": 2.646623188392717,
-          "lrt_chi2_1df": 34.29129962183242,
-          "p_chi2": 4.744982947968937e-09
+          "shift_s": -3.044496061091057,
+          "jitter_sd_s": 2.646725945566746,
+          "lrt_chi2_1df": 34.290282185478645,
+          "p_chi2": 4.7474642403168635e-09
         },
         "H_30.5": {
-          "shift_s": -2.8836183014917482,
-          "jitter_sd_s": 2.3805310422442383,
-          "lrt_chi2_1df": 32.20020338212089,
-          "p_chi2": 1.3907619661811087e-08
+          "shift_s": -2.8835956758192545,
+          "jitter_sd_s": 2.3806000317473863,
+          "lrt_chi2_1df": 32.199576240835086,
+          "p_chi2": 1.3912109503576469e-08
         }
       },
       "neg_exceed_half_width": 22,
       "pos_exceed_half_width": 3,
       "binomial_tail_p": 0.00015652179718017578,
-      "expected_exceedances_from_shift_alone": 24.294238239526752,
+      "expected_exceedances_from_shift_alone": 24.294153079390522,
       "observed_exceedances_gt_30s": 25
     },
     "sunrise": {
       "n": 365,
-      "shift_s": -1.8271681119292287,
-      "jitter_sd_s": 8.090551602160486,
-      "null_jitter_sd_s": 8.071989673296958,
-      "nll_mle": 1581.7516256153353,
-      "lrt_chi2_1df": 4.474489113748859,
-      "p_shift": 0.03440448666622788,
+      "shift_s": -1.8272509404654338,
+      "jitter_sd_s": 8.090426446043088,
+      "null_jitter_sd_s": 8.072276956372358,
+      "nll_mle": 1581.7525208150773,
+      "lrt_chi2_1df": 4.474822637937905,
+      "p_shift": 0.03439777240235582,
       "p_shift_boot": 0.04047976011994003,
       "n_bootstrap": 2000,
       "half_width_sensitivity": {
         "H_29.5": {
-          "shift_s": -1.8986093446707386,
-          "jitter_sd_s": 8.36133502101935,
-          "lrt_chi2_1df": 4.836278170575497,
-          "p_chi2": 0.02786697626863238
+          "shift_s": -1.8987073691620386,
+          "jitter_sd_s": 8.361426923860677,
+          "lrt_chi2_1df": 4.8366316058563825,
+          "p_chi2": 0.027861264987204287
         },
         "H_30.0": {
-          "shift_s": -1.8271681119292287,
-          "jitter_sd_s": 8.090551602160486,
-          "lrt_chi2_1df": 4.474489113748859,
-          "p_chi2": 0.03440448666622788
+          "shift_s": -1.8272509404654338,
+          "jitter_sd_s": 8.090426446043088,
+          "lrt_chi2_1df": 4.474822637937905,
+          "p_chi2": 0.03439777240235582
         },
         "H_30.5": {
-          "shift_s": -1.751924817753922,
-          "jitter_sd_s": 7.8231070728102905,
-          "lrt_chi2_1df": 4.103583288513164,
-          "p_chi2": 0.042792428881617
+          "shift_s": -1.751977999794915,
+          "jitter_sd_s": 7.823010702507909,
+          "lrt_chi2_1df": 4.10389230427927,
+          "p_chi2": 0.0427846092631748
         }
       },
       "neg_exceed_half_width": 26,
       "pos_exceed_half_width": 19,
       "binomial_tail_p": 0.3712980344710104,
-      "expected_exceedances_from_shift_alone": 17.641860455274774,
+      "expected_exceedances_from_shift_alone": 17.642136722803308,
       "observed_exceedances_gt_30s": 45
     },
     "sunset": {
       "n": 365,
-      "shift_s": -0.11803232958045026,
-      "jitter_sd_s": 8.627500152009029,
-      "null_jitter_sd_s": 8.6256847304597,
-      "nll_mle": 1602.3029554596073,
-      "lrt_chi2_1df": 0.019856448549944616,
-      "p_shift": 0.8879387422424021,
-      "p_shift_boot": 0.8865567216391804,
+      "shift_s": -0.11801165284036327,
+      "jitter_sd_s": 8.627351509229639,
+      "null_jitter_sd_s": 8.625536133470835,
+      "nll_mle": 1602.3021580475531,
+      "lrt_chi2_1df": 0.019848367963732017,
+      "p_shift": 0.8879613957492372,
+      "p_shift_boot": 0.887056471764118,
       "n_bootstrap": 2000,
       "half_width_sensitivity": {
         "H_29.5": {
-          "shift_s": -0.1329161631588386,
-          "jitter_sd_s": 9.00302408834346,
-          "lrt_chi2_1df": 0.024615687993900792,
-          "p_chi2": 0.875328487165344
+          "shift_s": -0.13289428010574372,
+          "jitter_sd_s": 9.003031722021957,
+          "lrt_chi2_1df": 0.024604514461316285,
+          "p_chi2": 0.8753565544146901
         },
         "H_30.0": {
-          "shift_s": -0.11803232958045026,
-          "jitter_sd_s": 8.627500152009029,
-          "lrt_chi2_1df": 0.019856448549944616,
-          "p_chi2": 0.8879387422424021
+          "shift_s": -0.11801165284036327,
+          "jitter_sd_s": 8.627351509229639,
+          "lrt_chi2_1df": 0.019848367963732017,
+          "p_chi2": 0.8879613957492372
         },
         "H_30.5": {
-          "shift_s": -0.10203383238980979,
-          "jitter_sd_s": 8.258172248310537,
-          "lrt_chi2_1df": 0.015155727473029401,
-          "p_chi2": 0.9020211010170813
+          "shift_s": -0.10200655646830913,
+          "jitter_sd_s": 8.258123255837823,
+          "lrt_chi2_1df": 0.01515087402822246,
+          "p_chi2": 0.9020367114894026
         }
       },
       "neg_exceed_half_width": 27,
       "pos_exceed_half_width": 28,
       "binomial_tail_p": 1.0,
-      "expected_exceedances_from_shift_alone": 1.7624003291122448,
+      "expected_exceedances_from_shift_alone": 1.762094557284547,
       "observed_exceedances_gt_30s": 55
     }
   },
   "shared_timescale_tests": {
     "tithi_vs_nak": {
-      "shared_shift_s": -1.5289991900978706,
-      "lr_df1": 0.3396422481155241,
-      "p_chi2": 0.5600357958934503,
-      "welch_diff_s": -0.8410404993460194,
-      "welch_p": 0.5218277583784878
+      "shared_shift_s": -1.5291090089139354,
+      "lr_df1": 0.34009873557351966,
+      "p_chi2": 0.5597722354212372,
+      "welch_diff_s": -0.8410359980407698,
+      "welch_p": 0.5218275227168707
     },
     "tithi_nak_yoga": {
-      "shared_shift_s": -1.9851444583161375,
-      "lr_df2": 6.961082380759763,
-      "p_chi2": 0.030790742869002866,
-      "welch_yoga_minus_tithi_s": -2.8893213222028837,
-      "welch_yoga_vs_tithi_p": 0.0261920425782919,
-      "welch_yoga_minus_nak_s": -3.7303618215489034,
-      "welch_yoga_vs_nak_p": 0.004402801494176036
+      "shared_shift_s": -1.985111753461347,
+      "lr_df2": 6.960981828608055,
+      "p_chi2": 0.030792290945642214,
+      "welch_yoga_minus_tithi_s": -2.88922514985179,
+      "welch_yoga_vs_tithi_p": 0.026197252517035755,
+      "welch_yoga_minus_nak_s": -3.7302611478925596,
+      "welch_yoga_vs_nak_p": 0.004403674110455811
     },
     "tithi_nak_yoga_sunrise": {
-      "shared_shift_s": -1.9715521295336769,
-      "lr_df3": 6.9908658585354715,
-      "p_chi2": 0.07218947919344287
+      "shared_shift_s": -1.9714972162266595,
+      "lr_df3": 6.990737438531141,
+      "p_chi2": 0.07219358854167979
     }
   },
   "perigee_spearman_tests": {
@@ -229,12 +229,12 @@
         0.11827151936853308
       ],
       "spearman_dist_vs_abs_tost_0_10_p": 0.09707485340096933,
-      "abs_slope_s_per_10k_km": 0.18128712869906252,
-      "abs_slope_se": 0.29887591107230566,
-      "perigee_apogee_50k_km_effect_s": 0.9064356434953126,
+      "abs_slope_s_per_10k_km": 0.18134488186264244,
+      "abs_slope_se": 0.29887551427393755,
+      "perigee_apogee_50k_km_effect_s": 0.9067244093132122,
       "perigee_apogee_50k_km_ci95_s": [
-        -2.02249448734929,
-        3.835365774339915
+        -2.0222018329788067,
+        3.835650651605231
       ],
       "quartile_gt30s_rates": [
         0.0449438202247191,
@@ -251,30 +251,30 @@
     },
     "nakshatra": {
       "n": 350,
-      "spearman_dist_vs_signed_r": -0.007108116334477366,
-      "spearman_dist_vs_signed_p": 0.8945835709389922,
+      "spearman_dist_vs_signed_r": -0.007047940916135759,
+      "spearman_dist_vs_signed_p": 0.895470875359764,
       "spearman_dist_vs_signed_ci95": [
-        -0.11185459517269974,
-        0.09779458103637424
+        -0.11179516925903929,
+        0.09785418358544146
       ],
-      "spearman_dist_vs_signed_tost_0_10_p": 0.04122636772730674,
-      "spearman_dist_vs_abs_r": -0.025940783190066857,
-      "spearman_dist_vs_abs_p": 0.6286322117796519,
+      "spearman_dist_vs_signed_tost_0_10_p": 0.041127466179309916,
+      "spearman_dist_vs_abs_r": -0.02600095860840846,
+      "spearman_dist_vs_abs_p": 0.6278357892012557,
       "spearman_dist_vs_abs_ci95": [
-        -0.13041596068824532,
-        0.07910415656845488
+        -0.1304751520828441,
+        0.07904431705012814
       ],
       "spearman_dist_vs_abs_ci90": [
-        -0.11375251010992017,
-        0.06227310003648472
+        -0.11381194656256001,
+        0.06221311729249524
       ],
-      "spearman_dist_vs_abs_tost_0_10_p": 0.08291792716191859,
-      "abs_slope_s_per_10k_km": -0.20818374215936788,
-      "abs_slope_se": 0.31916296134647965,
-      "perigee_apogee_50k_km_effect_s": -1.0409187107968394,
+      "spearman_dist_vs_abs_tost_0_10_p": 0.08308938633804641,
+      "abs_slope_s_per_10k_km": -0.2081904823183284,
+      "abs_slope_se": 0.3191621929857962,
+      "perigee_apogee_50k_km_effect_s": -1.040952411591642,
       "perigee_apogee_50k_km_ci95_s": [
-        -4.1686582826592975,
-        2.086820861065619
+        -4.168684453657708,
+        2.0867796304744237
       ],
       "quartile_gt30s_rates": [
         0.03409090909090909,
@@ -291,30 +291,30 @@
     },
     "combined": {
       "n": 704,
-      "spearman_dist_vs_signed_r": -0.00938338317957579,
-      "spearman_dist_vs_signed_p": 0.8037225525990225,
+      "spearman_dist_vs_signed_r": -0.009368422428332844,
+      "spearman_dist_vs_signed_p": 0.8040291331132209,
       "spearman_dist_vs_signed_ci95": [
-        -0.08321757655733052,
-        0.0645532679915688
+        -0.08320271808708948,
+        0.06456816769490609
       ],
-      "spearman_dist_vs_signed_tost_0_10_p": 0.008018471181123888,
-      "spearman_dist_vs_abs_r": 0.0007605908361787422,
-      "spearman_dist_vs_abs_p": 0.9839277850317145,
+      "spearman_dist_vs_signed_tost_0_10_p": 0.00800977445165142,
+      "spearman_dist_vs_abs_r": 0.0007203515742149563,
+      "spearman_dist_vs_abs_p": 0.9847779840467988,
       "spearman_dist_vs_abs_ci95": [
-        -0.07313541226252895,
-        0.07464828826975589
+        -0.07317543619733181,
+        0.07460827309360393
       ],
       "spearman_dist_vs_abs_ci90": [
-        -0.06128777756386996,
-        0.06280310323609843
+        -0.06132786560255263,
+        0.06276302256378004
       ],
-      "spearman_dist_vs_abs_tost_0_10_p": 0.004189772544569358,
-      "abs_slope_s_per_10k_km": -0.012327057621902273,
-      "abs_slope_se": 0.21838502798533183,
-      "perigee_apogee_50k_km_effect_s": -0.06163528810951137,
+      "spearman_dist_vs_abs_tost_0_10_p": 0.004176634646128626,
+      "abs_slope_s_per_10k_km": -0.012301030848481203,
+      "abs_slope_se": 0.21838469118214665,
+      "perigee_apogee_50k_km_effect_s": -0.06150515424240602,
       "perigee_apogee_50k_km_ci95_s": [
-        -2.2017692530607262,
-        2.0784986768417033
+        -2.2016358185830307,
+        2.0786255100982185
       ],
       "quartile_gt30s_rates": [
         0.03977272727272727,
@@ -385,8 +385,8 @@
     {
       "date": "2026-09-12",
       "element": "Nakshatra",
-      "residual_s": -31.634831428527832,
-      "moon_dist_km": 381617.9483764036,
+      "residual_s": -31.6318541765213,
+      "moon_dist_km": 381617.9485337087,
       "sunrise_margin_min": 430.0
     },
     {
@@ -399,36 +399,36 @@
     {
       "date": "2026-11-10",
       "element": "Nakshatra",
-      "residual_s": -31.078004837036133,
-      "moon_dist_km": 400201.8183261107,
+      "residual_s": -31.078045070171356,
+      "moon_dist_km": 400201.818324839,
       "sunrise_margin_min": 189.00000000000003
     },
     {
       "date": "2026-11-28",
       "element": "Nakshatra",
-      "residual_s": -31.424331665039062,
-      "moon_dist_km": 364100.90257158724,
+      "residual_s": -31.42087161540985,
+      "moon_dist_km": 364100.9027171803,
       "sunrise_margin_min": 387.99999999999994
     },
     {
       "date": "2026-12-08",
       "element": "Nakshatra",
-      "residual_s": -31.80767297744751,
-      "moon_dist_km": 403874.0487041634,
+      "residual_s": -31.808075308799744,
+      "moon_dist_km": 403874.0486960263,
       "sunrise_margin_min": 708.0
     },
     {
       "date": "2026-12-14",
       "element": "Nakshatra",
-      "residual_s": -32.408635318279266,
-      "moon_dist_km": 402874.6456039578,
+      "residual_s": -32.405175268650055,
+      "moon_dist_km": 402874.6454990959,
       "sunrise_margin_min": 160.00000000000003
     },
     {
       "date": "2027-01-19",
       "element": "Nakshatra",
-      "residual_s": 30.53373098373413,
-      "moon_dist_km": 362379.82413161173,
+      "residual_s": 30.533570051193237,
+      "moon_dist_km": 362379.82413911447,
       "sunrise_margin_min": 729.9999999999999
     },
     {
@@ -441,78 +441,78 @@
     {
       "date": "2027-02-09",
       "element": "Nakshatra",
-      "residual_s": -30.472536385059357,
-      "moon_dist_km": 393807.70972307597,
+      "residual_s": -30.47696202993393,
+      "moon_dist_km": 393807.70989591937,
       "sunrise_margin_min": 1264.0
     },
     {
       "date": "2027-02-23",
       "element": "Nakshatra",
-      "residual_s": -31.738552451133728,
-      "moon_dist_km": 372762.8920782128,
+      "residual_s": -31.73847198486328,
+      "moon_dist_km": 372762.89208323444,
       "sunrise_margin_min": 241.99999999999994
     },
     {
       "date": "2027-03-15",
       "element": "Nakshatra",
-      "residual_s": -30.68452477455139,
-      "moon_dist_km": 372921.4458496535,
+      "residual_s": -30.680662393569946,
+      "moon_dist_km": 372921.445730664,
       "sunrise_margin_min": 197.99999999999994
     },
     {
       "date": "2026-05-07",
       "element": "Tithi",
-      "residual_s": -32.02469050884247,
-      "moon_dist_km": 403323.196813065,
+      "residual_s": -32.02384561300278,
+      "moon_dist_km": 403323.1967907858,
       "sunrise_margin_min": 292.0
     },
     {
       "date": "2026-05-28",
       "element": "Tithi",
-      "residual_s": -30.45668452978134,
-      "moon_dist_km": 400824.4053698438,
+      "residual_s": -30.46082854270935,
+      "moon_dist_km": 400824.4052389023,
       "sunrise_margin_min": 163.0
     },
     {
       "date": "2026-07-04",
       "element": "Tithi",
-      "residual_s": -30.629928410053253,
-      "moon_dist_km": 394684.9759338085,
+      "residual_s": -30.62988817691803,
+      "moon_dist_km": 394684.97593204025,
       "sunrise_margin_min": 442.0
     },
     {
       "date": "2026-07-16",
       "element": "Tithi",
-      "residual_s": -31.73428773880005,
-      "moon_dist_km": 365953.8733190363,
+      "residual_s": -31.733885407447815,
+      "moon_dist_km": 365953.8733404508,
       "sunrise_margin_min": 210.0
     },
     {
       "date": "2026-08-15",
       "element": "Tithi",
-      "residual_s": -35.766854882240295,
-      "moon_dist_km": 379751.25239219324,
+      "residual_s": -35.76689511537552,
+      "moon_dist_km": 379751.2523896125,
       "sunrise_margin_min": 714.0
     },
     {
       "date": "2026-09-08",
       "element": "Tithi",
-      "residual_s": -31.31875991821289,
-      "moon_dist_km": 369239.69496652693,
+      "residual_s": -31.318719685077667,
+      "moon_dist_km": 369239.6949671929,
       "sunrise_margin_min": 539.0
     },
     {
       "date": "2026-10-08",
       "element": "Tithi",
-      "residual_s": -30.80039620399475,
-      "moon_dist_km": 380685.483877961,
+      "residual_s": -30.800355970859528,
+      "moon_dist_km": 380685.48387947254,
       "sunrise_margin_min": 983.0
     },
     {
       "date": "2026-10-30",
       "element": "Tithi",
-      "residual_s": -34.080322086811066,
-      "moon_dist_km": 366323.0103624795,
+      "residual_s": -34.07537341117859,
+      "moon_dist_km": 366323.0104769344,
       "sunrise_margin_min": 802.0
     },
     {
@@ -539,8 +539,8 @@
     {
       "date": "2027-02-23",
       "element": "Tithi",
-      "residual_s": -32.875822484493256,
-      "moon_dist_km": 375408.58453094406,
+      "residual_s": -32.87562131881714,
+      "moon_dist_km": 375408.5845442997,
       "sunrise_margin_min": 923.0
     }
   ]

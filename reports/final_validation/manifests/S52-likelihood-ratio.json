@@ -1,0 +1,78 @@
+{
+ "experiment_id": "S52-likelihood-ratio",
+ "task": "5.2,5.3,4.6",
+ "research_question": "Do element-specific clock offsets survive a block-calibrated null, what describes the lunar residual, and which endings stay outside the printed minute?",
+ "started_utc": "2026-12-12T18:48:38+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "b56880245cfd77a1ed0ad30844025b506901ba7692c24734897850a3b0b38879",
+ "datasets": {
+  "reports/final_validation/modern/residuals/all_events.parquet": "fc2701988bbf9a32a9318d6917086dc2e0b20e780378383b919d1a45c97c1ed6",
+  "reports/final_validation/modern/nirlon/daily_angular_residuals.csv": "123a6409a840e98024be294131bceebf7ecd996a8de38e1f1b0c130b51edef9a",
+  "reports/final_validation/modern/nirlon/saka1946_longitude_checks.csv": "6988326597aff41df7a753b88a72af6a2bfaabab2ac4686c0e4a33339bb99a6e"
+ },
+ "input_roles": {
+  "Saka 1948": "development",
+  "Saka 1946": "already examined, retrospective"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 20261213,
+ "frozen_parameters": {
+  "draws": 4000,
+  "block_days": [
+   7,
+   14,
+   28,
+   56
+  ],
+  "primary_block_days": 28,
+  "bias_grid_s": [
+   -9,
+   4,
+   0.1
+  ],
+  "jitter_grid_s": [
+   0.049787068367863944,
+   20.085536923187668,
+   31
+  ],
+  "lunar_offset_arcsec": -0.233
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "Null imposed by moving each series to the shared bias; circular blocks of whole days; years resampled separately; Bonferroni over the original eight hypotheses",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/statistics_gaps.py"
+ ],
+ "outputs": [
+  "modern/nirlon/lunar_model_heldout_blocks.csv",
+  "modern/nirlon/lunar_residual_models.csv",
+  "modern/residuals/endings_outside_rounding.csv",
+  "modern/residuals/endings_outside_rounding_summary.json",
+  "statistics/dependence/likelihood_ratio_results.json"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 44.02
+}

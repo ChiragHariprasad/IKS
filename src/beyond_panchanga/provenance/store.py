@@ -67,6 +67,34 @@ class RunArchiveStore:
         events_df: pd.DataFrame | None = None,
         extra_json: dict[str, Any] | None = None,
     ) -> RunManifest:
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if conn.execute("SELECT 1 FROM runs WHERE run_id = ?", (manifest.run_id,)).fetchone():
+                raise ValueError(f"Immutable run violation: run_id '{manifest.run_id}' already exists.")
+            self._write_run_artifacts(manifest, events_df, extra_json)
+            conn.execute(
+                """
+                INSERT INTO runs (run_id, created_at_utc, experiment_id, is_exploratory, status, manifest_sha256, manifest_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    manifest.run_id,
+                    manifest.created_at_utc,
+                    manifest.experiment_id,
+                    1 if manifest.is_exploratory else 0,
+                    manifest.status,
+                    manifest.manifest_sha256,
+                    manifest.model_dump_json(),
+                ),
+            )
+        return manifest
+
+    def _write_run_artifacts(
+        self,
+        manifest: RunManifest,
+        events_df: pd.DataFrame | None,
+        extra_json: dict[str, Any] | None,
+    ) -> None:
         run_dir = self.raw_dir / manifest.run_id
         run_dir.mkdir(parents=True, exist_ok=True)
         artifacts: list[ArtifactRecord] = list(manifest.output_artifacts)
@@ -137,28 +165,6 @@ class RunArchiveStore:
         manifest_path = run_dir / "manifest.json"
         manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
 
-        with self._connect() as conn:
-            existing = conn.execute(
-                "SELECT run_id FROM runs WHERE run_id = ?", (manifest.run_id,)
-            ).fetchone()
-            if existing is not None:
-                raise ValueError(f"Immutable run violation: run_id '{manifest.run_id}' already exists.")
-            conn.execute(
-                """
-                INSERT INTO runs (run_id, created_at_utc, experiment_id, is_exploratory, status, manifest_sha256, manifest_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    manifest.run_id,
-                    manifest.created_at_utc,
-                    manifest.experiment_id,
-                    1 if manifest.is_exploratory else 0,
-                    manifest.status,
-                    manifest.manifest_sha256,
-                    manifest.model_dump_json(),
-                ),
-            )
-        return manifest
 
     def list_runs(self, limit: int = 100) -> list[RunManifest]:
         with self._connect() as conn:

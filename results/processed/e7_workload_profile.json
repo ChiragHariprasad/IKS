@@ -1,0 +1,33 @@
+{
+ "days": 30,
+ "repeats": 5,
+ "engines": {
+  "siddhanta_exact": {
+   "load_s": 2.70000055024866e-06,
+   "ms_per_day": 1.6487499999736126,
+   "positions_per_day": 55.03333333333333,
+   "altitudes_per_day": 45.0,
+   "share_positions": 0.8278049026294864,
+   "share_altitude": 0.007164506872972357,
+   "hashing_ms_per_day": 0.029549999999289867
+  },
+  "astronomy_engine_vsop": {
+   "load_s": 4.600000465870835e-06,
+   "ms_per_day": 7.9383499999797404,
+   "positions_per_day": 55.96666666666667,
+   "altitudes_per_day": 51.56666666666667,
+   "share_positions": 0.6971125399343912,
+   "share_altitude": 0.24972443914512582,
+   "hashing_ms_per_day": 0.031009999959981844
+  },
+  "skyfield_de440s": {
+   "load_s": 0.02070149999963178,
+   "ms_per_day": 81.58359999997629,
+   "positions_per_day": 55.9,
+   "altitudes_per_day": 51.63333333333333,
+   "share_positions": 0.4778962609527953,
+   "share_altitude": 0.5148664338254907,
+   "hashing_ms_per_day": 0.031550000009398595
+  }
+ }
+}

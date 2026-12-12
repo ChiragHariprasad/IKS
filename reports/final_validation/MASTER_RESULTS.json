@@ -1,0 +1,539 @@
+{
+ "starting_commit": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "tasks": 47,
+ "task_counts": {
+  "Completed": 26,
+  "Partial": 21
+ },
+ "tests": {
+  "baseline": {
+   "tests": 57,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "suite_duration_s": 149.417,
+   "timestamp": "2026-12-12T22:43:04.794387+05:30",
+   "exit_code": 0,
+   "exit_code_inferred_from_junit": true
+  },
+  "final": {
+   "tests": 84,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "suite_duration_s": 87.902,
+   "timestamp": "2026-12-12T23:26:34.406619+05:30",
+   "exit_code": 0,
+   "exit_code_inferred_from_junit": true
+  }
+ },
+ "legacy_replays": [
+  {
+   "experiment_id": "R-arya-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_arya_external.json",
+   "reproduced": "reproducibility\\replays\\arya\\attempt-01\\e1_arya_external.json",
+   "equal": true,
+   "original_sha256": "0d872a051201cc5370cd33739223d2fddf6e0729697cc4a598f768a22d41ac9b",
+   "reproduced_sha256": "0d872a051201cc5370cd33739223d2fddf6e0729697cc4a598f768a22d41ac9b",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-blackbox-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e4_blackbox_attribution.json",
+   "reproduced": "reproducibility\\replays\\blackbox\\attempt-01\\e4_blackbox_attribution.json",
+   "equal": true,
+   "original_sha256": "f47808438d3275d7269de19f10a20ddf69b9dc88eb2f2eedd7fcc124d9cac983",
+   "reproduced_sha256": "f47808438d3275d7269de19f10a20ddf69b9dc88eb2f2eedd7fcc124d9cac983",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-budget-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e5_uncertainty_budget.json",
+   "reproduced": "reproducibility\\replays\\budget\\attempt-01\\e5_uncertainty_budget.json",
+   "equal": true,
+   "original_sha256": "ee3931cebe41069c151514051cfd726dbdeb623f7db8f8fb8feb5abb85629134",
+   "reproduced_sha256": "ee3931cebe41069c151514051cfd726dbdeb623f7db8f8fb8feb5abb85629134",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-city-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_city_tables.json",
+   "reproduced": "reproducibility\\replays\\city\\attempt-01\\e1_city_tables.json",
+   "equal": true,
+   "original_sha256": "0d8a9cf109b9749c1f29ef5268d2972c07ad6f99e5737a419e92234eb002f2a8",
+   "reproduced_sha256": "0d8a9cf109b9749c1f29ef5268d2972c07ad6f99e5737a419e92234eb002f2a8",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-classical-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_classical_validation.json",
+   "reproduced": "reproducibility\\replays\\classical\\attempt-01\\e1_classical_validation.json",
+   "equal": true,
+   "original_sha256": "b77b8bc8e79313355916566715454f8e830c78c48c6376bf3b00901881367b32",
+   "reproduced_sha256": "b77b8bc8e79313355916566715454f8e830c78c48c6376bf3b00901881367b32",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-dependence-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_block_bootstrap_sensitivity.json",
+   "reproduced": "reproducibility\\replays\\dependence\\attempt-01\\e1_block_bootstrap_sensitivity.json",
+   "equal": true,
+   "original_sha256": "977497b0851c452d0c6a4d8092902257d622ab66570078d2bed256251042e42e",
+   "reproduced_sha256": "977497b0851c452d0c6a4d8092902257d622ab66570078d2bed256251042e42e",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-heldout-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_saka1946_heldout.json",
+   "reproduced": "reproducibility\\replays\\heldout\\attempt-01\\e1_saka1946_heldout.json",
+   "equal": true,
+   "original_sha256": "59f11d1e6987dade879ecd4e344583fb323efae06f1ea00cf33511bea40be15f",
+   "reproduced_sha256": "59f11d1e6987dade879ecd4e344583fb323efae06f1ea00cf33511bea40be15f",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-horizons-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e2_horizons_frames.json",
+   "reproduced": "reproducibility\\replays\\horizons\\attempt-01\\e2_horizons_frames.json",
+   "equal": true,
+   "original_sha256": "7d5589317a84cc53adb724196ebd864f483f41bc6644f036a7a77503ed013ce1",
+   "reproduced_sha256": "7d5589317a84cc53adb724196ebd864f483f41bc6644f036a7a77503ed013ce1",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-mechanisms-01",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_residual_mechanisms.json",
+   "reproduced": "reproducibility\\replays\\mechanisms\\attempt-01\\e1_residual_mechanisms.json",
+   "equal": true,
+   "original_sha256": "59dd3b531d0a823cac2021d71695b21469e2bfea8103c2171adc0b00a00de7b1",
+   "reproduced_sha256": "59dd3b531d0a823cac2021d71695b21469e2bfea8103c2171adc0b00a00de7b1",
+   "different_top_level_keys": []
+  },
+  {
+   "experiment_id": "R-pancanga-03",
+   "original": "baseline\\frozen_results\\results\\processed\\e1_pancanga.json",
+   "reproduced": "reproducibility\\replays\\pancanga\\attempt-03\\e1_pancanga.json",
+   "equal": true,
+   "original_sha256": "641031b56c3e0ea61c36796c7a3a6fd2d47a5da69e06cec54b19a9fa2bfe89cf",
+   "reproduced_sha256": "641031b56c3e0ea61c36796c7a3a6fd2d47a5da69e06cec54b19a9fa2bfe89cf",
+   "different_top_level_keys": []
+  }
+ ],
+ "mutations_historical": {
+  "fresh": {
+   "total": 172,
+   "status": {
+    "survived": 144,
+    "killed": 28
+   },
+   "by_module": {
+    "src/beyond_panchanga/uncertainty/analysis.py": {
+     "survived": 130
+    },
+    "src/beyond_panchanga/profiles/models.py": {
+     "survived": 7,
+     "killed": 15
+    },
+    "src/beyond_panchanga/profiles/registry.py": {
+     "killed": 3,
+     "survived": 5
+    },
+    "src/beyond_panchanga/astronomy/de440.py": {
+     "killed": 10,
+     "survived": 2
+    }
+   },
+   "input": "mutation/historical/fresh.json"
+  },
+  "held_out": {
+   "total": 124,
+   "status": {
+    "survived": 68,
+    "killed": 56
+   },
+   "by_module": {
+    "src/beyond_panchanga/time/scales.py": {
+     "survived": 14,
+     "killed": 24
+    },
+    "src/beyond_panchanga/attribution/graph.py": {
+     "survived": 54,
+     "killed": 32
+    }
+   },
+   "input": "mutation/historical/held_out.json"
+  },
+  "targets": {
+   "total": 300,
+   "status": {
+    "killed": 263,
+    "survived": 37
+   },
+   "by_module": {
+    "src/beyond_panchanga/calendar/assignment.py": {
+     "killed": 58,
+     "survived": 3
+    },
+    "src/beyond_panchanga/coordinates/sidereal.py": {
+     "killed": 76,
+     "survived": 4
+    },
+    "src/beyond_panchanga/events/solver.py": {
+     "killed": 78,
+     "survived": 18
+    },
+    "src/beyond_panchanga/astronomy/siddhanta.py": {
+     "survived": 12,
+     "killed": 51
+    }
+   },
+   "input": "mutation/historical/targets.json"
+  }
+ },
+ "experiments": {
+  "A71-alignment": "ok",
+  "A81-grid": "ok",
+  "A82-proposition": "ok",
+  "A83-84-hidden-fresh": "ok",
+  "A85-near-miss": "ok",
+  "A86-external": "ok",
+  "A87-december-label-attempt-01": "ok",
+  "A87-december-label": "ok",
+  "A87-outliers": "ok",
+  "A88-config-intervals": "ok",
+  "A89-scalability": "ok",
+  "C31-mean-elements": "ok",
+  "C32-corrections-attempt-01": "ok",
+  "C32-corrections": "ok",
+  "C33-vakya-sensitivity": "ok",
+  "C33-vakyas": "ok",
+  "C34-calendrica-original-attempt-01": "ok",
+  "C34-calendrica-original": "ok",
+  "C36-profile-audit-attempt-01": "failed: KeyError: 'evidence_id'",
+  "C36-profile-audit": "ok",
+  "M2B-development": "ok",
+  "M2B-exact-historical-sites": "failed: RuntimeError: The unmutated historical source did not pass the current suite",
+  "M2B-exact-historical-sites_compatible_subset": "ok",
+  "M2C-fresh_uncertainty": "ok",
+  "M41-residuals": "ok",
+  "M41-unified-residuals": "ok",
+  "M42-clock-models": "ok",
+  "M43-nirlon-interpolation": "ok",
+  "M44-event-grid": "ok",
+  "M45-yoga-anchor": "ok",
+  "M47-anchor-split": "ok",
+  "M61-solar-ingress": "ok",
+  "M62-63-month-trace": "ok",
+  "M62-kshaya-1963-1983": "ok",
+  "R-arya-01": "ok",
+  "R-blackbox-01": "ok",
+  "R-blackbox-02": "failed: RuntimeError: run_blackbox_attribution exited 1. See E:\\IKS\\reports\\final_validation\\reproducibility\\replays\\blackbox\\attempt-02\\stderr.log",
+  "R-budget-01": "ok",
+  "R-city-01": "ok",
+  "R-classical-01": "ok",
+  "R-dependence-01": "ok",
+  "R-heldout-01": "ok",
+  "R-horizons-01": "ok",
+  "R-mechanisms-01": "ok",
+  "R-pancanga-01": "failed: RuntimeError: compare_pancanga exited 1. See E:\\IKS\\reports\\final_validation\\reproducibility\\replays\\pancanga\\attempt-01\\stderr.log",
+  "R-pancanga-02": "failed: RuntimeError: compare_pancanga exited 1. See E:\\IKS\\reports\\final_validation\\reproducibility\\replays\\pancanga\\attempt-02\\stderr.log",
+  "R-pancanga-03": "ok",
+  "R93-platforms": "ok",
+  "S51-52-inference": "ok",
+  "S52-longitude-blocks": "ok",
+  "U91-label-risk": "ok",
+  "U92-physical-budget": "ok",
+  "V11-negative-epoch": "ok",
+  "V12-property": "ok",
+  "V13-defect-corpus": "ok",
+  "V14-layers": "ok",
+  "V15-prospective-attempt-01": "failed: UnicodeEncodeError: 'charmap' codec can't encode character '\\u1e63' in position 27: character maps to <undefined>",
+  "V15-prospective-attempt-02": "ok",
+  "V15-prospective": "ok"
+ },
+ "numerical_comparison": [
+  {
+   "metric": "Negative-epoch Saka 1946 structural P12",
+   "original": 1,
+   "reproduced": 1,
+   "new": 0,
+   "classification": "corrected retrospective replay",
+   "evidence": "verification/negative_epoch/findings.md"
+  },
+  {
+   "metric": "Property layer defects detected",
+   "original": "0/13",
+   "reproduced": "0/13",
+   "new": "5/13",
+   "classification": "development",
+   "evidence": "verification/property/before_after_comparison.json"
+  },
+  {
+   "metric": "Full verifier expected detections out of 13",
+   "original": 8.55419656853304,
+   "reproduced": null,
+   "new": 7.5541965685330394,
+   "classification": "corrected retrospective replay",
+   "evidence": "verification/layers/summary.json"
+  },
+  {
+   "metric": "Structural layer expected detections out of 13",
+   "original": 5.589100396881904,
+   "reproduced": null,
+   "new": 4.589100396881904,
+   "classification": "corrected retrospective replay",
+   "evidence": "verification/layers/table_xi_original_vs_corrected.csv"
+  },
+  {
+   "metric": "Unaligned false alarm P12",
+   "original": 1,
+   "reproduced": 1.0,
+   "new": null,
+   "classification": "reproduction",
+   "evidence": "alignment/summary.json"
+  },
+  {
+   "metric": "Aligned false alarm P12 (independent ephemerides)",
+   "original": 0.011,
+   "reproduced": 0.01100918259822369,
+   "new": null,
+   "classification": "reproduction, shared calendrical pipeline",
+   "evidence": "alignment/summary.json"
+  },
+  {
+   "metric": "Full pytest passing",
+   "original": 57,
+   "reproduced": null,
+   "new": 84,
+   "classification": "regression",
+   "evidence": "reproducibility/test_results.json"
+  },
+  {
+   "metric": "Uncertainty statement coverage",
+   "original": 86.66666666666667,
+   "reproduced": null,
+   "new": 100.0,
+   "classification": "working-tree coverage",
+   "evidence": "mutation/uncertainty_coverage.json"
+  },
+  {
+   "metric": "Uncertainty branch coverage",
+   "original": 35.0,
+   "reproduced": null,
+   "new": 100.0,
+   "classification": "working-tree coverage",
+   "evidence": "mutation/uncertainty_coverage.json"
+  },
+  {
+   "metric": "Historical fresh total mutations killed",
+   "original": "28/172",
+   "reproduced": "28/172",
+   "new": null,
+   "classification": "cached historical replay",
+   "evidence": "mutation/historical/summary.json"
+  },
+  {
+   "metric": "Historical uncertainty mutations killed",
+   "original": "0/130",
+   "reproduced": "0/130",
+   "new": null,
+   "classification": "cached historical replay",
+   "evidence": "mutation/historical/summary.json"
+  },
+  {
+   "metric": "Exact historical uncertainty sites, compatible subset",
+   "original": "0/130",
+   "reproduced": null,
+   "new": {
+    "survived": 21,
+    "killed": 108,
+    "timeout": 1,
+    "mutants": 130,
+    "score_killed_over_killed_plus_survived": 0.8372093023255814
+   },
+   "classification": "development; incompatible test excluded after the unmutated control failed",
+   "evidence": "mutation/exact_historical_development_summary_compatible_subset.json"
+  },
+  {
+   "metric": "Current uncertainty mutation score, historical operators",
+   "original": null,
+   "reproduced": null,
+   "new": {
+    "existing_uncertainty_tests_only": {
+     "killed": 78,
+     "survived": 34,
+     "timeout": 1,
+     "mutants": 113,
+     "score_killed_over_killed_plus_survived": 0.6964285714285714
+    },
+    "strengthened": {
+     "killed": 94,
+     "survived": 18,
+     "timeout": 1,
+     "mutants": 113,
+     "score_killed_over_killed_plus_survived": 0.8392857142857143
+    }
+   },
+   "classification": "development sites on current source",
+   "evidence": "mutation/development_summary.json"
+  },
+  {
+   "metric": "Fresh uncertainty mutation score",
+   "original": null,
+   "reproduced": null,
+   "new": {
+    "killed": 70,
+    "survived": 69,
+    "timeout": 1,
+    "mutants": 140,
+    "score_killed_over_killed_plus_survived": 0.5035971223021583
+   },
+   "classification": "frozen suite, new operators",
+   "evidence": "mutation/fresh_summary_uncertainty.json"
+  },
+  {
+   "metric": "Saura mean Moon signed residual (arcsec)",
+   "original": 8.61,
+   "reproduced": 8.610295144649172,
+   "new": null,
+   "classification": "published table replay",
+   "evidence": "classical/imd_mean_elements/residuals_before_after.csv"
+  },
+  {
+   "metric": "Khandakhadyaka Moon 60° residual (arcmin)",
+   "original": 0.6,
+   "reproduced": 0.6061580158044535,
+   "new": null,
+   "classification": "published table transcription replay",
+   "evidence": "classical/khandakhadyaka/mismatch_trace.json"
+  },
+  {
+   "metric": "Calendrica same-formula maximum lunar residual (arcsec)",
+   "original": null,
+   "reproduced": null,
+   "new": 4.092726157978177e-10,
+   "classification": "original published executable comparison",
+   "evidence": "classical/dershowitz_reingold/reference_manifest.json"
+  },
+  {
+   "metric": "Vararuci source-fixed RMS (arcmin)",
+   "original": 0.45,
+   "reproduced": 0.45454080335728186,
+   "new": null,
+   "classification": "source-fixed",
+   "evidence": "classical/vararuci/metrics.json"
+  },
+  {
+   "metric": "Vararuci fitted RMS (arcmin)",
+   "original": null,
+   "reproduced": null,
+   "new": 0.41502873409129615,
+   "classification": "same observations used for calibration",
+   "evidence": "classical/vararuci/metrics.json"
+  },
+  {
+   "metric": "Saka 1946 Yoga minus Tithi mean (seconds)",
+   "original": null,
+   "reproduced": -2.5821817852205484,
+   "new": null,
+   "classification": "retrospective",
+   "evidence": "reproducibility/replays/heldout/attempt-01/e1_saka1946_heldout.json"
+  },
+  {
+   "metric": "Saka 1948 common angular-event clock offset (seconds)",
+   "original": -2.2,
+   "reproduced": null,
+   "new": -2.1430299253452647,
+   "classification": "development fitted and evaluated on earlier edition",
+   "evidence": "modern/clock_offset/hypothesis_results.csv"
+  },
+  {
+   "metric": "Saka 1946 Yoga minus Tithi with combined perturbation (seconds)",
+   "original": null,
+   "reproduced": null,
+   "new": -1.526621400262517,
+   "classification": "retrospective time perturbation sensitivity",
+   "evidence": "modern/yoga/offset_decomposition.json"
+  },
+  {
+   "metric": "Native-clock label flips observed / expected",
+   "original": "127 / 176.35",
+   "reproduced": null,
+   "new": "127 / 176.34685",
+   "classification": "retrospective rerun",
+   "evidence": "uncertainty/label_flip/calibration_metrics.json"
+  },
+  {
+   "metric": "Matched-TT label flips observed / expected",
+   "original": null,
+   "reproduced": null,
+   "new": "31 / 44.37495",
+   "classification": "time-scale sensitivity",
+   "evidence": "uncertainty/label_flip/calibration_metrics.json"
+  },
+  {
+   "metric": "30-day identified-set reported factor errors",
+   "original": "0/1972",
+   "reproduced": "0/1972",
+   "new": "0/1982",
+   "classification": "historical and freshly sampled 300-configuration cohorts",
+   "evidence": "attribution/hidden_program/table_xiv_compatible_fresh.csv"
+  },
+  {
+   "metric": "30-day full configuration recovery",
+   "original": "183/300",
+   "reproduced": "183/300",
+   "new": "192/300",
+   "classification": "fresh Swiss Ephemeris configurations with historical combinations excluded",
+   "evidence": "attribution/hidden_program/table_xiv_compatible_fresh.csv"
+  },
+  {
+   "metric": "30-day best fit at identical factor coverage",
+   "original": null,
+   "reproduced": null,
+   "new": "15/1982",
+   "classification": "fresh matched-coverage factor comparison",
+   "evidence": "attribution/baselines/matched_coverage_results.csv"
+  },
+  {
+   "metric": "30-day erroneous-configuration one-sided upper 95% bound",
+   "original": null,
+   "reproduced": null,
+   "new": 0.00993608194445772,
+   "classification": "configuration-level exact interval from historical zero errors",
+   "evidence": "attribution/configuration_intervals/binomial_intervals.csv"
+  },
+  {
+   "metric": "Saka 1946 ingress MAE (s) — imd_pac_variable_ayanamsa_de440_v1",
+   "original": null,
+   "reproduced": null,
+   "new": 15.19557237625122,
+   "classification": "frozen profile; retrospective",
+   "evidence": "modern/ingresses/metrics_by_year.json"
+  },
+  {
+   "metric": "Saka 1946 ingress MAE (s) — modern_iau2006_consistent_v1",
+   "original": null,
+   "reproduced": null,
+   "new": 15.157397836446762,
+   "classification": "frozen profile; retrospective",
+   "evidence": "modern/ingresses/metrics_by_year.json"
+  },
+  {
+   "metric": "Saka 1948 ingress MAE (s) — imd_pac_variable_ayanamsa_de440_v1",
+   "original": 11.75,
+   "reproduced": null,
+   "new": 11.747753620147705,
+   "classification": "frozen profile; retrospective",
+   "evidence": "modern/ingresses/metrics_by_year.json"
+  },
+  {
+   "metric": "Saka 1948 ingress MAE (s) — modern_iau2006_consistent_v1",
+   "original": null,
+   "reproduced": null,
+   "new": 11.769628066283007,
+   "classification": "frozen profile; retrospective",
+   "evidence": "modern/ingresses/metrics_by_year.json"
+  }
+ ]
+}

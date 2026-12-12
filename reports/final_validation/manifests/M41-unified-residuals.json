@@ -1,0 +1,65 @@
+{
+ "experiment_id": "M41-unified-residuals",
+ "task": "4.1",
+ "research_question": "What event observations and related state comparisons are available across the source editions?",
+ "started_utc": "2026-12-12T18:30:30+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "c1aca6d407cd6ea5eda71e4ab7e9b01d5c9b4e5c203ad1f3d3b0a309cb8672d0",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af",
+  "data/golden_vectors/imd_1947_1948_out_of_sample.json": "8f2b8d1e9676afa39e472aa768616b2a3db7fbecc7b0e2ce8e437a1aaffea153",
+  "reports/final_validation/modern/residuals/central_station_events.parquet": "544eeafebef75fa90c6faa15b86d2f357b42a0d258b29b1078a7bcfdb9aef7ac",
+  "reports/final_validation/modern/months/per_day_assignments.csv": "74fd6f44f7d6820f67e62767bf5de3a9bbd027391b3d974aff45cda7d8727c2f",
+  "reports/final_validation/modern/nirlon/daily_angular_residuals.csv": "123a6409a840e98024be294131bceebf7ecd996a8de38e1f1b0c130b51edef9a",
+  "reports/final_validation/modern/nirlon/saka1946_longitude_checks.csv": "6988326597aff41df7a753b88a72af6a2bfaabab2ac4686c0e4a33339bb99a6e"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1946_heldout.json": "retrospective previously examined daily labels",
+  "data/golden_vectors/imd_1947_1948_out_of_sample.json": "published bulletin timings and longitudes"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "city_algorithm": "textbook Sun and quadratic interpolation using printed station coordinates",
+  "label_comparison": "DE440 amanta at printed sunrise",
+  "timing_scope": "available printed events only"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/unify_residuals.py"
+ ],
+ "outputs": [
+  "modern/residuals/central_station_events.parquet",
+  "modern/residuals/all_events.parquet",
+  "modern/residuals/unified_observation_inventory.csv"
+ ],
+ "known_limitations": [
+  "The 1947 materials supply bulletin station times and longitude observations. No daily Saka 1947 angular event endings were available in this input set."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 0.41
+}

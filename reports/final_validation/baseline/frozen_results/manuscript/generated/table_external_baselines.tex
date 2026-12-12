@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Other Programs Against the Saka~1948 Almanac, All Endings That the Program Outputs (Number of Residuals Above 30\,s in Parentheses).}
+\label{tab:external_baselines}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lrrrrrr}
+\toprule
+Program & Ayan\={a}\d{m}\'{s}a offset & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\
+\midrule
+This work (DE440) & $0.00''$ & 0.30'' & 0.25'' & 15.11 s (12) & 14.94 s (15) & 15.38 s (27) \\
+Swiss Ephemeris, mean Lahiri (no nutation) & $-8.59''$ & 8.82'' & 8.62'' & 14.96 s (17) & 19.41 s (89) & 33.62 s (215) \\
+Swiss Ephemeris, our ayan\={a}\d{m}\'{s}a & $0.00''$ & 0.30'' & 0.58'' & 14.96 s (17) & 15.11 s (20) & 15.31 s (27) \\
+Astronomy Engine, our ayan\={a}\d{m}\'{s}a & $0.00''$ & 0.74'' & 0.73'' & 16.20 s (48) & 15.50 s (39) & 16.19 s (53) \\
+\texttt{surendrajat/panchang} (defaults) & mean Lahiri & --- & --- & 16.03 s (46) & 22.63 s (116) & 37.46 s (225) \\
+\texttt{webresh/drik-panchanga} (adapted) & mean Lahiri & --- & --- & 14.86 s (13) & 19.12 s (81) & 33.56 s (198) \\
+\bottomrule
+\end{tabular}
+}
+\\[2pt]\raggedright\scriptsize The Swiss Ephemeris runs use its built-in Moshier theory. \texttt{surendrajat/panchang} differs through its documented defaults ($-50'$ sunrise, mean Lahiri, another $\Delta T$ model), not through defects. \texttt{webresh/drik-panchanga} no longer runs with the current Swiss Ephemeris binding, so two call signatures were adapted.
+\end{table*}

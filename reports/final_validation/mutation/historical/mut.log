@@ -1,0 +1,8 @@
+fresh {'killed': 28, 'survived': 144, 'timeout': 0} 172
+held_out {'killed': 56, 'survived': 68, 'timeout': 0} 124
+control run fails: ............F
+=========================== short test summary info ===========================
+FAILED tests/unit/test_paper_integrity.py::test_required_governance_and_repro_files_exist
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+KILLED:unit_pytest
+

@@ -1,0 +1,20 @@
+{
+ "source_fixed": {
+  "n": 30,
+  "rms_arcmin": 0.45454080335728186,
+  "mae_arcmin": 0.37433560659565046,
+  "max_abs_arcmin": 1.1207986801139214,
+  "mean_arcmin": -0.04216139548952924,
+  "within_one_arcmin": 28,
+  "adjusted_parameters": 0
+ },
+ "exploratory_fit": {
+  "n": 30,
+  "rms_arcmin": 0.41502873409129615,
+  "mae_arcmin": 0.33654717537035594,
+  "max_abs_arcmin": 0.840422611216809,
+  "mean_arcmin": 0.021304054346387602,
+  "within_one_arcmin": 30,
+  "adjusted_parameters": 1
+ }
+}

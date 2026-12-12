@@ -1,0 +1,224 @@
+{
+ "bulletins": {
+  "Chennai": {
+   "n": 800,
+   "missed": 0
+  },
+  "Delhi": {
+   "n": 800,
+   "missed": 0
+  },
+  "Kolkata": {
+   "n": 800,
+   "missed": 0
+  },
+  "Mumbai": {
+   "n": 800,
+   "missed": 0
+  },
+  "Ujjain": {
+   "n": 800,
+   "missed": 0
+  }
+ },
+ "ablation_missed": {
+  "exact root, DE440": 663,
+  "parabola, DE440": 129,
+  "parabola, textbook Sun": 0
+ },
+ "n": 4000,
+ "clock_offset_allowed_s": [
+  -0.002410123766267702,
+  0.013624572399990598
+ ],
+ "days_to_identify_algorithm": {
+  "Chennai": {
+   "root method": {
+    "median_days": 4.0,
+    "p95_days": 12.0,
+    "never": 0
+   },
+   "all factors": {
+    "median_days": 20.0,
+    "p95_days": 80.0,
+    "never": 0
+   },
+   "wrong_reports": 0
+  },
+  "Delhi": {
+   "root method": {
+    "median_days": 3.0,
+    "p95_days": 10.0,
+    "never": 0
+   },
+   "all factors": {
+    "median_days": 18.0,
+    "p95_days": 62.099999999999966,
+    "never": 0
+   },
+   "wrong_reports": 0
+  },
+  "Kolkata": {
+   "root method": {
+    "median_days": 3.0,
+    "p95_days": 10.0,
+    "never": 0
+   },
+   "all factors": {
+    "median_days": 20.0,
+    "p95_days": 79.0,
+    "never": 0
+   },
+   "wrong_reports": 0
+  },
+  "Mumbai": {
+   "root method": {
+    "median_days": 4.0,
+    "p95_days": 11.0,
+    "never": 0
+   },
+   "all factors": {
+    "median_days": 24.0,
+    "p95_days": 75.0,
+    "never": 0
+   },
+   "wrong_reports": 0
+  },
+  "Ujjain": {
+   "root method": {
+    "median_days": 4.0,
+    "p95_days": 12.0,
+    "never": 0
+   },
+   "all factors": {
+    "median_days": 21.0,
+    "p95_days": 81.0,
+    "never": 0
+   },
+   "wrong_reports": 0
+  }
+ },
+ "separate_table": {
+  "fit_until": "2027-01-18",
+  "cities": {
+   "Chennai": {
+    "latitude": [
+     13,
+     4
+    ],
+    "longitude": [
+     80,
+     15
+    ],
+    "ties": 1,
+    "fit_missed": 5,
+    "fit_n": 606,
+    "new_missed": 1,
+    "new_n": 184,
+    "contradicted": [
+     [
+      "2026-05-22",
+      "sunrise"
+     ],
+     [
+      "2026-08-06",
+      "sunrise"
+     ],
+     [
+      "2027-02-15",
+      "sunrise"
+     ],
+     [
+      "2026-05-27",
+      "sunset"
+     ],
+     [
+      "2026-07-15",
+      "sunset"
+     ],
+     [
+      "2026-08-16",
+      "sunset"
+     ]
+    ]
+   },
+   "Delhi": {
+    "latitude": [
+     28,
+     39
+    ],
+    "longitude": [
+     77,
+     13
+    ],
+    "ties": 1,
+    "fit_missed": 1,
+    "fit_n": 606,
+    "new_missed": 1,
+    "new_n": 184,
+    "contradicted": [
+     [
+      "2027-02-20",
+      "sunrise"
+     ],
+     [
+      "2026-04-28",
+      "sunset"
+     ]
+    ]
+   },
+   "Kolkata": {
+    "latitude": [
+     22,
+     32
+    ],
+    "longitude": [
+     88,
+     20
+    ],
+    "ties": 1,
+    "fit_missed": 2,
+    "fit_n": 606,
+    "new_missed": 1,
+    "new_n": 184,
+    "contradicted": [
+     [
+      "2027-03-19",
+      "sunrise"
+     ],
+     [
+      "2026-05-06",
+      "sunset"
+     ],
+     [
+      "2026-05-26",
+      "sunset"
+     ]
+    ]
+   },
+   "Mumbai": {
+    "latitude": [
+     18,
+     58
+    ],
+    "longitude": [
+     72,
+     50
+    ],
+    "ties": 1,
+    "fit_missed": 1,
+    "fit_n": 606,
+    "new_missed": 0,
+    "new_n": 184,
+    "contradicted": [
+     [
+      "2026-11-15",
+      "sunset"
+     ]
+    ]
+   }
+  },
+  "new_missed": 3,
+  "new_n": 736
+ }
+}

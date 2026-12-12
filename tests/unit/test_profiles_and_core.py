@@ -71,6 +71,7 @@ def test_attribution_multipath_and_blocked():
     )
     assert res_multi.identifiability_status == "multiple_admissible_paths"
     assert len(res_multi.admissible_paths) == 2
+    assert res_multi.interaction_status == "not_tested"
 
     # Blocked joint/compound transition between Saura and DE440
     res_blocked = run_compatibility_attribution(
@@ -79,3 +80,24 @@ def test_attribution_multipath_and_blocked():
     )
     assert res_blocked.identifiability_status == "joint_compound_not_identifiable"
     assert len(res_blocked.blocked_hybrids_rejected) >= 1
+
+
+def test_root_tolerance_is_not_scaled_by_julian_date():
+    from beyond_panchanga.events.solver import _bracketed_solve
+
+    start, true_root = 2461121.0, 2461121.5 + 1 / 3
+    # A curved function, so brentq needs several steps and stops on its tolerance.
+    root, _, _ = _bracketed_solve(lambda t: (t - start) ** 3 - (true_root - start) ** 3, start, start + 1.0)
+    assert abs(root - true_root) * 86400 < 2e-4  # seconds; rtol * JD would allow 21 ms
+
+
+def test_blocked_combinations_record_why_and_never_claim_impossibility_without_reason():
+    from pathlib import Path
+
+    from beyond_panchanga.profiles import ProfileRegistry
+    from beyond_panchanga.profiles.models import CompatibilityState
+
+    graph = ProfileRegistry(Path(__file__).resolve().parents[2] / "data/profiles").graph
+    assert graph.blocked_hybrid_examples
+    assert all(b.state is CompatibilityState.UNDOCUMENTED and b.reason for b in graph.blocked_hybrid_examples)
+    assert all(e.evidence_ids for e in graph.edges if e.state is CompatibilityState.DOCUMENTED)

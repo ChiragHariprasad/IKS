@@ -12,6 +12,7 @@ edges:
       - manda.sun_epicycle_even_deg
       - manda.moon_epicycle_even_deg
     is_admissible: true
+    state: documented
     reason: "Documented transition within Āryabhaṭa tradition: sunrise (1,577,917,500) to midnight Ārdharātrika (1,577,917,800) preserving Moon apogee/node revolutions."
     evidence_ids: [EV-ARD-01]
 
@@ -30,6 +31,7 @@ edges:
       - manda.moon_epicycle_even_deg
       - manda.moon_epicycle_odd_deg
     is_admissible: true
+    state: computational
     reason: "Admissible historical midnight-school parameter & pulsating-epicycle transition from Ārdharātrika-pakṣa to Saura-pakṣa."
     evidence_ids: [EV-SS-01, EV-SS-03, EV-SS-06]
 
@@ -44,6 +46,7 @@ edges:
       - manda.moon_epicycle_even_deg
       - manda.moon_epicycle_odd_deg
     is_admissible: true
+    state: documented
     reason: "SS Ch. 1 Madhyādhikāra (mean) to SS Ch. 2 Spaṣṭādhikāra (pulsating manda epicycles)."
     evidence_ids: [EV-SS-01, EV-SS-06]
 
@@ -54,6 +57,7 @@ edges:
     changed_fields:
       - manda.sine_method
     is_admissible: true
+    state: computational
     reason: "Continuous trig vs classical 24-entry Rsine table (SS 2.15-22, R=3438')."
     evidence_ids: [EV-SS-06]
 
@@ -64,6 +68,7 @@ edges:
     changed_fields:
       - calendar_rules.civil_day_critical_instant
     is_admissible: true
+    state: computational
     reason: "Sunrise civil day assignment (SS 1.36) vs midnight assignment."
     evidence_ids: [EV-SS-04, EV-SS-09]
 
@@ -74,6 +79,7 @@ edges:
     changed_fields:
       - calendar_rules.civil_day_critical_instant
     is_admissible: true
+    state: computational
     reason: "Sunrise vs midnight civil assignment under 24-entry Rsine table."
     evidence_ids: [EV-SS-04, EV-SS-09]
 
@@ -84,6 +90,7 @@ edges:
     changed_fields:
       - manda.sine_method
     is_admissible: true
+    state: computational
     reason: "Continuous trig vs 24-entry Rsine table under midnight assignment."
     evidence_ids: [EV-SS-06]
 
@@ -95,6 +102,7 @@ edges:
       - observer.sunrise_definition
       - observer.solar_depression_deg
     is_admissible: true
+    state: computational
     reason: "IMD 47' upper-limb sunrise vs standard -0.833° (50') sunrise convention."
     evidence_ids: [EV-IMD-02]
 
@@ -105,6 +113,7 @@ edges:
     changed_fields:
       - calendar_rules.month_reckoning
     is_admissible: true
+    state: documented
     reason: "Amānta vs Pūrṇimānta month reckoning convention under identical DE440s astrometry."
     evidence_ids: [EV-IMD-01]
 
@@ -117,19 +126,23 @@ edges:
       - sidereal.ayanamsa_j2000_deg
       - sidereal.ayanamsa_rate_arcsec_per_year
     is_admissible: true
+    state: computational
     reason: "Lahiri sidereal reference vs Sāyana tropical reference (tests exact Tithi cancellation)."
     evidence_ids: [EV-IMD-03]
 
 blocked_hybrid_examples:
   - hybrid_id: HYB-01
     description: "Ārya civil days (1,577,917,500) combined with Saura Moon apogee revolutions (488,203)"
+    state: undocumented
     violated_constraint: "Coupled yuga parameter bundle mismatch (bundle_arya_paksa_1577917500 vs bundle_saura_paksa_1577917828)"
-    reason: "No primary Sanskrit astronomical text combines Āryabhaṭa's civil-day count with Saura apogee revolution counts."
+    reason: "None of the sources audited for this project combines Āryabhaṭa's civil-day count with Saura apogee revolution counts. This is an absence of evidence, not a proof of impossibility."
   - hybrid_id: HYB-02
     description: "Saura midnight epoch combined with Ārya constant 13.5°/31.5° epicycles and 1,577,917,500 days"
+    state: undocumented
     violated_constraint: "Epoch/epicycle cross-pakṣa contamination"
     reason: "Midnight epoch in Ārya tradition is Ārdharātrika (1,577,917,800 days, 14°/31°), not 1,577,917,500."
   - hybrid_id: HYB-03
     description: "JPL DE440 solar longitude combined with Siddhāntic Kaliyuga ahargaṇa lunar longitude"
+    state: undocumented
     violated_constraint: "Disjoint astronomical model families (numerical ephemeris vs Siddhāntic epicycle)"
-    reason: "Combining modern DE440 Sun with historical epicycle Moon yields non-physical phase drift unsupported by any tradition."
+    reason: "Combining modern DE440 Sun with historical epicycle Moon mixes two lunisolar phase models. No audited source does this."

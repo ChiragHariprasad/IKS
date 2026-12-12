@@ -1,0 +1,14 @@
+{
+ "baseline": {
+  "survived": 130,
+  "mutants": 130,
+  "score_killed_over_killed_plus_survived": 0.0
+ },
+ "strengthened": {
+  "survived": 21,
+  "killed": 108,
+  "timeout": 1,
+  "mutants": 130,
+  "score_killed_over_killed_plus_survived": 0.8372093023255814
+ }
+}

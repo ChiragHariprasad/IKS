@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Published Defects Replayed in the Pipeline: Probability That a Suite of 12 Random Days Exposes Each One, by Verification Layer.}
+\label{tab:defects}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrr}
+\toprule
+Defect & Fixed in & Golden & Property & Metamorphic & Differential & Structural \\
+\midrule
+Weekday 7 instead of 0 & W \texttt{ad6c4f89} & 0.85 & --- & --- & 0.85 & 0.98 \\
+Month 12 printed as 0 & W \texttt{ad6c4f89} & 0.76 & --- & --- & 0.76 & 0.76 \\
+Sunrise searched from 0h UT & W \texttt{77f84a8e} & 0.97 & --- & 0.95 & 0.98 & 0.97 \\
+Skipped element not reported & W \texttt{77f84a8e} & 0.81 & --- & --- & 0.81 & 0.81 \\
+\textit{Kara\d{n}a} at local clock time used as UT & B \texttt{e201c26f} & 1.00 & --- & --- & 1.00 & 0.96 \\
+Skip judged 24\,h after sunrise & B \texttt{144f5d16} & --- & --- & --- & --- & --- \\
+\textit{P\={u}r\d{n}im\={a}nta} month from full-moon \textit{r\={a}\'{s}i} & B \texttt{7763a221} & --- & --- & --- & 1.00 & 0.10 \\
+Index 0 at exactly zero elongation & B \texttt{a43773e8} & --- & --- & --- & --- & --- \\
+Day count truncated before the Kali epoch & B \texttt{b826fb26} & --- & --- & --- & --- & 1.00 \\
+Solar aberration omitted & S \texttt{cd959562} & 1.00 & --- & --- & 1.00 & --- \\
+ayan\={a}\d{m}\'{s}a base $132''$ low & S \texttt{ed3e4925} & 1.00 & --- & --- & 1.00 & --- \\
+2026 leap seconds at all epochs & this repository & --- & --- & --- & --- & --- \\
+Root tolerance scaled by Julian Date & this repository & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+}
+\\[2pt]\raggedright\scriptsize W: webresh/drik-panchanga; B: bdsatish/drik-panchanga; S: surendrajat/panchang. A dash means that no day of Saka~1946 exposes the defect. The property and metamorphic checks were fixed before the corpus was collected. The structural rules were written afterwards, so their column is a development result.
+\end{table*}

@@ -1,22 +1,21 @@
 \begin{table*}[t]
 \centering
-\caption{Comparison Against Unaligned vs.\ Fair Eq.~(5)-Aligned {\normalfont\ttfamily pyswisseph} 2.10, Aligned {\normalfont\ttfamily astronomy-engine}, and Executed External Panchanga Repositories Over Saka 1948.}
+\caption{Other Programs Against the Saka~1948 Almanac, All Endings That the Program Outputs (Number of Residuals Above 30\,s in Parentheses).}
 \label{tab:external_baselines}
 \scriptsize
 \resizebox{\textwidth}{!}{
 \begin{tabular}{lrrrrrr}
 \toprule
-Backend / External Tool & $\Delta A$ vs.\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\
+Program & Ayan\={a}\d{m}\'{s}a offset & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\
 \midrule
-Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & 0.30'' & 0.25'' & 15.05 s (12) & 14.84 s (14) & 15.19 s (25) \\
-SwissEph (\texttt{SE\_SIDM\_LAHIRI}, \texttt{MOSEPH}*) & $-8.59''$ & 8.82'' & 8.62'' & 14.96 s (17) & 19.41 s (89) & 33.62 s (215) \\
-SwissEph (Fair Eq.~(5)-Aligned \texttt{MOSEPH}*) & $0.00''$ & 0.30'' & 0.58'' & 14.96 s (17) & 15.11 s (20) & 15.31 s (27) \\
-SwissEph (\texttt{SE\_SIDM\_TRUE\_CITRA}, \texttt{MOSEPH}*) & $-66.38''$ & 66.61'' & 66.41'' & --- & --- & --- \\
-Astronomy Engine 2.1.19 (Eq.~(5)-Aligned) & $0.00''$ & 0.74'' & 0.73'' & 16.20 s (48) & 15.50 s (39) & 16.19 s (53) \\
-\texttt{surendrajat/panchang} (Default Node 22**) & Mean IAU06 & --- & --- & 16.03 s (46) & 22.63 s (116) & 37.46 s (225) \\
-\texttt{webresh/drik-panchanga} (Shimmed\dag) & \texttt{SIDM\_LAHIRI} & --- & --- & 14.86 s (13) & 19.12 s (81) & 33.56 s (198) \\
+This work (DE440) & $0.00''$ & 0.30'' & 0.25'' & 15.11 s (12) & 14.94 s (15) & 15.38 s (27) \\
+Swiss Ephemeris, mean Lahiri (no nutation) & $-8.59''$ & 8.82'' & 8.62'' & 14.96 s (17) & 19.41 s (89) & 33.62 s (215) \\
+Swiss Ephemeris, our ayan\={a}\d{m}\'{s}a & $0.00''$ & 0.30'' & 0.58'' & 14.96 s (17) & 15.11 s (20) & 15.31 s (27) \\
+Astronomy Engine, our ayan\={a}\d{m}\'{s}a & $0.00''$ & 0.74'' & 0.73'' & 16.20 s (48) & 15.50 s (39) & 16.19 s (53) \\
+\texttt{surendrajat/panchang} (defaults) & mean Lahiri & --- & --- & 16.03 s (46) & 22.63 s (116) & 37.46 s (225) \\
+\texttt{webresh/drik-panchanga} (adapted) & mean Lahiri & --- & --- & 14.86 s (13) & 19.12 s (81) & 33.56 s (198) \\
 \bottomrule
 \end{tabular}
 }
-\\[2pt]\raggedright\scriptsize*PyPI \texttt{pyswisseph} 2.10 ships without external \texttt{.se1} JPL ephemeris files, so \texttt{FLG\_SWIEPH} falls back silently to built-in analytical Moshier series (\texttt{FLG\_MOSEPH}, return flag 4; $0.58''$ TT Moon MAE). Once Eq.~(5)-aligned, SwissEph matches our solver accuracy closely (15.31 vs.\ 15.19 s Yoga MAE). **Differs under legitimate default settings ($-50'$ sunrise, IAU-2006 mean Lahiri, Espenak--Meeus $\Delta T$), not software bugs. \dag{}Unmodified repo raises \texttt{TypeError} under \texttt{pyswisseph} 2.10; row reports API-shimmed run (\texttt{BIT\_DISC\_CENTER} $+44.04$\,s sunrise offset).
+\\[2pt]\raggedright\scriptsize The Swiss Ephemeris runs use its built-in Moshier theory. \texttt{surendrajat/panchang} differs through its documented defaults ($-50'$ sunrise, mean Lahiri, another $\Delta T$ model), not through defects. \texttt{webresh/drik-panchanga} no longer runs with the current Swiss Ephemeris binding, so two call signatures were adapted.
 \end{table*}

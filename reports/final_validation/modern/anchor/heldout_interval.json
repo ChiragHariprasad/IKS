@@ -1,0 +1,14 @@
+{
+ "imd_pac_variable_ayanamsa_de440_v1": {
+  "n": 13,
+  "lower_arcsec": 0.22963751564145696,
+  "upper_arcsec": 0.35429375830392473,
+  "feasible": true
+ },
+ "modern_iau2006_consistent_v1": {
+  "n": 13,
+  "lower_arcsec": 0.20851073256648078,
+  "upper_arcsec": 0.335727003757313,
+  "feasible": true
+ }
+}

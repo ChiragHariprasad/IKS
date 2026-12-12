@@ -1,6 +1,6 @@
 # Beyond Panchanga Calculation
 
-**A Variant-Aware, Source-Grounded Framework for Reproducible Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars**
+**A Variant-Aware, Source-Traceable Framework for Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars**
 
 > *Core Principle:* A difference between two Indian calendrical outputs is a question to investigate, not a defect to assume.
 
@@ -33,9 +33,22 @@ uv run pytest
 # 4. Run reproducible experiment suite E1-E7 (generates results/raw, results/processed, tables, figures)
 uv run python scripts/run_all_experiments.py
 
-# 5. Regenerate Paper-as-Code macros & supplementary LaTeX tables and run AST mutation sweep
-uv run python scripts/build_paper_numbers.py
-uv run python scripts/run_ast_mutation.py
+# 5. Studies behind the paper (each writes one file in results/processed/)
+uv run python scripts/parse_imd_1946.py data/external_manifests/SanskritRP2425.zip   # needs Poppler; the zip is IMD's, not redistributed
+uv run python scripts/evaluate_saka1946_heldout.py        # RQ1, protocol in research/heldout_saka1946_protocol.md
+uv run python scripts/analyze_residual_mechanisms.py      # RQ1, where the residuals come from
+uv run python scripts/validate_classical_engine.py        # RQ1, classical engine, month rule, root solver
+uv run python scripts/validate_arya_external.py           # RQ1, published tables for the Arya and Ardharatrika traditions
+uv run python scripts/compare_pancanga.py PATH            # RQ1, PANCANGA 3.14 from its authors' server (needs Perl; not redistributed)
+uv run python scripts/reproduce_city_tables.py            # RQ1 and RQ3, the algorithm behind the city sunrise tables
+uv run python scripts/build_review_packet.py              # form for an independent specialist
+uv run python scripts/compare_horizons_frames.py          # RQ1, ephemeris versus reference frame
+uv run python scripts/run_fault_study.py                  # RQ2, published defects
+uv run python scripts/run_ast_mutation.py --pre-hardening --held-out   # RQ2, about an hour
+uv run --with pyswisseph python scripts/run_blackbox_attribution.py    # RQ3
+uv run --with pyswisseph python scripts/check_lahiri_definition.py     # RQ1
+uv run python scripts/analyze_uncertainty_budget.py       # supporting
+uv run python scripts/build_paper_numbers.py              # macros, tables and figures of the manuscript
 
 # 6. Start API backend + Research Workbench UI
 uv run uvicorn beyond_panchanga.api.app:app --reload --port 8000

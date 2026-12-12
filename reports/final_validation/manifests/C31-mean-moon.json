@@ -1,0 +1,61 @@
+{
+ "experiment_id": "C31-mean-moon",
+ "task": "3.1",
+ "research_question": "Can a daily motion kept to a few sexagesimal digits, another integer constant, or an epoch constant give the printed mean Moon?",
+ "started_utc": "2026-12-12T18:50:36+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "89229df11330f1c11816e7b4216ba0595bce258d6df53c796f986976e4393981",
+ "datasets": {
+  "data/profiles/saura_paksa_burgess_v1.yaml": "6833299daf95f58b40cff08b243c55dde86cc3db984f0adba7585e04ca5675d0"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {},
+ "candidate_hypotheses": [
+  "rounded daily motion",
+  "truncated daily motion",
+  "other revolution numbers",
+  "other civil-day count",
+  "Moon at the epoch"
+ ],
+ "tolerances": {
+  "joint_arcsec": 0.75
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/mean_moon.py"
+ ],
+ "outputs": [
+  "classical/imd_mean_elements/extended_hypotheses.csv",
+  "classical/imd_mean_elements/extended_summary.json"
+ ],
+ "known_limitations": [
+  "The digits IMD keeps are not documented. A match is a possible mechanism, not an identification.",
+  "About 2 x 8 digit cases were tried, so one chance match for the Moon alone is not unlikely."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 0.01
+}

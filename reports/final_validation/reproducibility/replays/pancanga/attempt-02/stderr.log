@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "E:\IKS\tmp\final_validation_cache\replays\pancanga\attempt-02\scripts\compare_pancanga.py", line 112, in <module>
+    main()
+  File "E:\IKS\tmp\final_validation_cache\replays\pancanga\attempt-02\scripts\compare_pancanga.py", line 71, in main
+    p, theirs = reg.get(pid), run(path, system, sample)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\IKS\tmp\final_validation_cache\replays\pancanga\attempt-02\scripts\compare_pancanga.py", line 31, in run
+    text = subprocess.run(["perl", str(ROOT / "scripts/pancanga_driver.pl"), path.as_posix(), system], check=True, capture_output=True, text=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chira\AppData\Roaming\uv\python\cpython-3.12.11-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['perl', 'E:\\IKS\\tmp\\final_validation_cache\\replays\\pancanga\\attempt-02\\scripts\\pancanga_driver.pl', 'E:/IKS/tmp/final_validation_cache/replays/pancanga/attempt-02/tmp/pancanga_src/pancanga3.14.pl', 'SuryaSiddhanta']' returned non-zero exit status 3221225794.

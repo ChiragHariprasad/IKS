@@ -1,0 +1,65 @@
+{
+ "experiment_id": "V14-layers",
+ "task": "1.4",
+ "research_question": "What does each layer detect once the replay is corrected?",
+ "started_utc": "2026-12-12T17:21:34+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "1c8b0624a427eeb4d48c51b476998b96b6fa032b9108c93ceb0c945bd2b5aec8",
+ "source_sha256": "84aa5560ecdd77cc8b4942ef13121bb37105e313e244494fe4a135f97e654df3",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1946_heldout.json": "golden layer; already examined, so this is a re-measurement"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 20261212,
+ "frozen_parameters": {
+  "suite_days": 12,
+  "monte_carlo_suites": 20000
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event": 14.113884419202805,
+  "sunrise": 1.0,
+  "event_printed": 40.0,
+  "sunrise_printed": 45.0
+ },
+ "statistical_method": "hypergeometric probability, checked by Monte Carlo",
+ "command": "python scripts/final_validation/run.py 1.4",
+ "outputs": [
+  "verification/layers/analytical_vs_empirical.csv",
+  "verification/layers/flags.npz",
+  "verification/layers/layer_detection_matrix.csv",
+  "verification/layers/leave_one_out.csv",
+  "verification/layers/pairwise_ablation.csv",
+  "verification/layers/per_defect_per_day.csv",
+  "verification/layers/summary.json",
+  "verification/layers/table_xi_original_vs_corrected.csv",
+  "verification/property/before_after_comparison.json",
+  "verification/property/false_positive_results.csv"
+ ],
+ "known_limitations": [
+  "golden layer has no reference for purnimanta output: 0 testable dates"
+ ],
+ "exit_status": "ok",
+ "runtime_s": 29.03
+}

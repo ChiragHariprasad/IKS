@@ -1,0 +1,22 @@
+{
+ "commits": 3,
+ "errors": [],
+ "default": {
+  "triggered": [],
+  "flagged": [],
+  "genuinely_detected": []
+ },
+ "targeted": {
+  "triggered": [
+   "0b669ac",
+   "183c036"
+  ],
+  "flagged": [
+   "0b669ac",
+   "183c036"
+  ],
+  "genuinely_detected": [
+   "0b669ac"
+  ]
+ }
+}

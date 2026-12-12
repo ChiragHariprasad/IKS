@@ -1,0 +1,24 @@
+claim_id,manuscript_section,claim_summary,evidence_source_path,metric_key_or_macro
+C01,Sec. Data,UT1-UTC range over the 1948 year from the pinned USNO snapshot,data/eop/dut1_window.json,NumDutMinS/NumDutStartS
+C02,RQ1 classical,Saura mean elements agree with IMD's own Surya-siddhanta page,results/processed/e1_classical_validation.json,RevSsSun/RevSsMoon/RevSsRestMax
+C03,RQ1 classical,Separate Dershowitz-Reingold formulation gives the same true longitudes; 488199 apogee revolutions do not,results/processed/e1_classical_validation.json,RevDrN/RevDrOtherMax/RevDrOtherTithi
+C04,RQ1 held-out year,All printed Saka 1946 endings matched at the rounding floor; labels and months complete,results/processed/e1_saka1946_heldout.json,RevHeldEndings/RevHeldMatched/RevRepeat/RevSkip
+C05,RQ1 held-out year,Yoga minus Tithi offset not robust under simultaneous inference,results/processed/e1_saka1946_heldout.json,RevYtEst/RevYtCi/RevYtCiSim
+C06,RQ1 residuals,Solar bias lies inside the anchor interval allowed by 24 printed ayanamsas,results/processed/e1_residual_mechanisms.json,RevAnchorLo/RevAnchorHi/RevAnchorN/RevSunBias
+C07,RQ1 residuals,Swiss Ephemeris Lahiri with nutation exceeds the anchor by the same amount,results/processed/e1_lahiri_definition.json,RevLahTrue/RevLahMean
+C08,RQ1 residuals,Central-station rise and set tables use the Sun's place 5.5 h after the event,results/processed/e1_residual_mechanisms.json,RevSrLo/RevSrHi/RevSrEventMiss/RevSrNoonMiss
+C09,RQ1 frame,DE440 and DE441 agree in inertial coordinates; the of-date offset is a frame effect,results/processed/e2_horizons_frames.json,RevHorSunVec/RevHorMoonVec/RevHorSunDate/RevHorMoonDate
+C10,RQ1 month rule,Adhika days of Saka 1948 and intercalations 1900-2050,results/processed/e1_classical_validation.json,RevAdhikaDays/RevMonthOkFortyEight/RevAdhikaN/RevKshayaN
+C11,RQ2,Published defects exposed by each layer and by their union,results/processed/e3_real_defects.json,RevBugN/RevBugFrozen/RevBugFull/RevBugNever
+C12,RQ2,False alarms on legitimate variants with and without aligned conventions,results/processed/e3_real_defects.json,RevFpAligned/RevFpRaw/RevFpN
+C13,RQ2,Mutation scores before and after targeted tests and on modules never targeted,results/processed/ast_mutation_report.json,RevMutPre/RevMutPost/RevMutFresh
+C14,RQ3,No reported factor wrong; coverage grows with observed days; foreign programs rejected,results/processed/e4_blackbox_attribution.json,RevBoxWrong/RevBoxCovOne/RevBoxCov/RevBoxOut
+C15,RQ3,Development run excluded the truth only for the True Citra candidate,results/processed/e4_blackbox_attribution_development.json,RevDevExcl/RevDevWrong
+C16,Supporting,Sunrise uncertainty budget and margin-based risk of label disagreement,results/processed/e5_uncertainty_budget.json,RevUncCoord/RevUncPhys/RevRiskObs/RevRiskPred/RevRiskSet
+C17,Supporting,Field-by-field agreement between Windows and Linux,results/processed/e7_cross_platform_fields.json,RevPlatFields/RevPlatLabels/RevPlatAngle
+C18,RQ1 classical,Arya profile reproduces Vararuci's Moon sentences; other traditions do not,results/processed/e1_arya_external.json,RevVakRms/RevVakN/RevVakWithin/RevVakOther
+C19,RQ1 classical,Ardharatrika profile reproduces the Khandakhadyaka corrections and Prthudaka's example,results/processed/e1_arya_external.json,RevKkhEqual/RevKkhMax/RevKkhSun/RevKkhMoon
+C20,RQ1 classical,PANCANGA 3.14 agrees in mean elements and (with its simplifications) in every month 500-1900,results/processed/e1_pancanga.json,RevPanDays/RevPanLun/RevPanSaura/RevPanMid
+C21,RQ1 residuals,City sunrise tables follow the textbook parabola algorithm exactly; unseen dates predicted,results/processed/e1_city_tables.json,RevCityN/RevCityExact/RevCityPara/RevCityFull/RevCityNew
+C22,RQ2,Covering suites expose every detectable defect with the same number of days,results/processed/e3_real_defects.json,RevCovCases/RevCovReliable/RevCovPlain
+C23,RQ3,Days needed to identify the algorithm of the city tables,results/processed/e1_city_tables.json,RevAlgRoot/RevAlgAll

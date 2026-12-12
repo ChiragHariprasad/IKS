@@ -1,0 +1,242 @@
+[
+ {
+  "years": "1946",
+  "block_days": 7,
+  "draws": 4000,
+  "lr": 2.485599346427989,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.2885751697592475,
+  "p_block_bootstrap": 0.31142214446388405,
+  "p_block_bonferroni_8": 1.0,
+  "null_mean": 2.15499620391479,
+  "null_95_percentile": 6.474113558779215,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.4000000000000234,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224
+  }
+ },
+ {
+  "years": "1946",
+  "block_days": 14,
+  "draws": 4000,
+  "lr": 2.485599346427989,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.2885751697592475,
+  "p_block_bootstrap": 0.34266433391652085,
+  "p_block_bonferroni_8": 1.0,
+  "null_mean": 2.3662771397636626,
+  "null_95_percentile": 7.279499738187869,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.4000000000000234,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224
+  }
+ },
+ {
+  "years": "1946",
+  "block_days": 28,
+  "draws": 4000,
+  "lr": 2.485599346427989,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.2885751697592475,
+  "p_block_bootstrap": 0.3541614596350912,
+  "p_block_bonferroni_8": 1.0,
+  "null_mean": 2.452274469780729,
+  "null_95_percentile": 7.48936325460486,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.4000000000000234,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224
+  }
+ },
+ {
+  "years": "1946",
+  "block_days": 56,
+  "draws": 4000,
+  "lr": 2.485599346427989,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.2885751697592475,
+  "p_block_bootstrap": 0.23569107723069233,
+  "p_block_bonferroni_8": 1.0,
+  "null_mean": 1.8311101960426395,
+  "null_95_percentile": 5.9193186105868305,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.4000000000000234,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224
+  }
+ },
+ {
+  "years": "1948",
+  "block_days": 7,
+  "draws": 4000,
+  "lr": 7.105771982719006,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.028641860100386576,
+  "p_block_bootstrap": 0.012496875781054736,
+  "p_block_bonferroni_8": 0.09997500624843789,
+  "null_mean": 1.597827220501657,
+  "null_95_percentile": 4.7492949284487995,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.000000000000025,
+  "separate_bias_s": {
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1948",
+  "block_days": 14,
+  "draws": 4000,
+  "lr": 7.105771982719006,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.028641860100386576,
+  "p_block_bootstrap": 0.019245188702824295,
+  "p_block_bonferroni_8": 0.15396150962259436,
+  "null_mean": 1.5984869122849135,
+  "null_95_percentile": 4.961097005088417,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.000000000000025,
+  "separate_bias_s": {
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1948",
+  "block_days": 28,
+  "draws": 4000,
+  "lr": 7.105771982719006,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.028641860100386576,
+  "p_block_bootstrap": 0.030492376905773555,
+  "p_block_bonferroni_8": 0.24393901524618844,
+  "null_mean": 1.751163155611299,
+  "null_95_percentile": 5.878047230593365,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.000000000000025,
+  "separate_bias_s": {
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1948",
+  "block_days": 56,
+  "draws": 4000,
+  "lr": 7.105771982719006,
+  "degrees_of_freedom": 2,
+  "p_chi2_independent": 0.028641860100386576,
+  "p_block_bootstrap": 0.03424143964008998,
+  "p_block_bonferroni_8": 0.27393151712071984,
+  "null_mean": 1.775564599706067,
+  "null_95_percentile": 6.112338459520653,
+  "chi2_95_percentile": 5.991464547107979,
+  "shared_bias_s": -2.000000000000025,
+  "separate_bias_s": {
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1946+1948",
+  "block_days": 7,
+  "draws": 4000,
+  "lr": 10.562743865128823,
+  "degrees_of_freedom": 5,
+  "p_chi2_independent": 0.06077281091933343,
+  "p_block_bootstrap": 0.0849787553111722,
+  "p_block_bonferroni_8": 0.6798300424893776,
+  "null_mean": 5.301223290050333,
+  "null_95_percentile": 12.058354182226642,
+  "chi2_95_percentile": 11.070497693516351,
+  "shared_bias_s": -2.200000000000024,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224,
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1946+1948",
+  "block_days": 14,
+  "draws": 4000,
+  "lr": 10.562743865128823,
+  "degrees_of_freedom": 5,
+  "p_chi2_independent": 0.06077281091933343,
+  "p_block_bootstrap": 0.07023244188952762,
+  "p_block_bonferroni_8": 0.561859535116221,
+  "null_mean": 5.064248324003842,
+  "null_95_percentile": 11.66367526415999,
+  "chi2_95_percentile": 11.070497693516351,
+  "shared_bias_s": -2.200000000000024,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224,
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1946+1948",
+  "block_days": 28,
+  "draws": 4000,
+  "lr": 10.562743865128823,
+  "degrees_of_freedom": 5,
+  "p_chi2_independent": 0.06077281091933343,
+  "p_block_bootstrap": 0.07323169207698076,
+  "p_block_bonferroni_8": 0.585853536615846,
+  "null_mean": 4.927691561177691,
+  "null_95_percentile": 11.890343748442254,
+  "chi2_95_percentile": 11.070497693516351,
+  "shared_bias_s": -2.200000000000024,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224,
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ },
+ {
+  "years": "1946+1948",
+  "block_days": 56,
+  "draws": 4000,
+  "lr": 10.562743865128823,
+  "degrees_of_freedom": 5,
+  "p_chi2_independent": 0.06077281091933343,
+  "p_block_bootstrap": 0.06098475381154711,
+  "p_block_bonferroni_8": 0.4878780304923769,
+  "null_mean": 4.413230905171458,
+  "null_95_percentile": 11.068213664414165,
+  "chi2_95_percentile": 11.070497693516351,
+  "shared_bias_s": -2.200000000000024,
+  "separate_bias_s": {
+   "1946 tithi": -1.8000000000000256,
+   "1946 nakshatra": -2.4000000000000234,
+   "1946 yoga": -2.7000000000000224,
+   "1948 tithi": -1.700000000000026,
+   "1948 nakshatra": -1.400000000000027,
+   "1948 yoga": -3.0000000000000213
+  }
+ }
+]

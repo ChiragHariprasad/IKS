@@ -39,6 +39,8 @@ def build_all() -> dict[str, str]:
     e6 = summary["E6"]
     e7 = summary["E7"]
     rr = e1["residual_reports"]
+    e1_block = json.loads((ROOT / "results/processed/e1_block_bootstrap_sensitivity.json").read_text(encoding="utf-8"))
+    e3_strata = json.loads((ROOT / "results/processed/e3_stratified_mcnemar.json").read_text(encoding="utf-8"))
     srs = e1["sunrise_sunset_systematics"]
     sw = e1["event_matching_sweep"]
     ing = e1["ingress_baselines"]["models"]
@@ -58,7 +60,6 @@ def build_all() -> dict[str, str]:
     cent_jun_10 = next(g for g in gum_10 if g["date_iso"] == "2026-06-21" and "Central" in g["case_id"])
     stress = e5["high_latitude_stress_test"]
     mc_diffs = [abs(g["mc_sigma_seconds"] - g["half_width_seconds"]) for g in gum_10 if g.get("mc_sigma_seconds") is not None]
-    saura_var = next(h for h in e5["historical_discrete_variants"] if "saura" in h["case_id"] and abs(h["nominal_value"]) > 1e-6)
     ard_var = next(h for h in e5["historical_discrete_variants"] if "ardharatrike" in h["case_id"] and abs(h["nominal_value"]) > 1e-6)
     sunrise_var = next(s for s in e5["sunrise_convention_shifts"] if abs(s["nominal_value"]) > 1e-6)
 
@@ -143,6 +144,11 @@ def build_all() -> dict[str, str]:
         _macro("NumNakEventsTot", str(sw["nakshatra"]["table_events_total"])),
         _macro("NumYogaEventsTot", str(sw["yoga"]["table_events_total"])),
         _macro("NumTithiMaeS", _fmt_float(rr["tithi"]["mae_s"])),
+        _macro("NumTithiBlockLoS", _fmt_float(e1_block["results"]["tithi"]["28"]["ci95_s"][0])),
+        _macro("NumTithiBlockHiS", _fmt_float(e1_block["results"]["tithi"]["28"]["ci95_s"][1])),
+        _macro("NumEthreeDefectStratumP", _fmt_float(e3_strata["detectable_defects"]["exact_mcnemar_two_sided_p"], 6)),
+        _macro("NumEthreeLegitStratumP", _fmt_float(e3_strata["legitimate_variations"]["exact_mcnemar_two_sided_p"], 6)),
+        _macro("NumEthreeFprUpper", _fmt_float(e3["hybrid_full"]["fpr_ci95"][1], 3)),
         _macro("NumTithiCiLoS", _fmt_float(rr["tithi"]["mae_ci95"][0])),
         _macro("NumTithiCiHiS", _fmt_float(rr["tithi"]["mae_ci95"][1])),
         _macro("NumTithiMeanS", f"{rr['tithi']['signed_mean_s']:+.2f}"),
@@ -496,7 +502,6 @@ def build_all() -> dict[str, str]:
         _macro("NumEfiveStressQlowS", _fmt_float(stress["mc_q025_seconds"], 1)),
         _macro("NumEfiveStressQhighS", _fmt_float(stress["mc_q975_seconds"], 1)),
         _macro("NumEfiveStressSigmaDiffPct", _fmt_pct(stress_diff_pct, 1)),
-        _macro("NumEfiveSauraVarS", _fmt_float(abs(saura_var["nominal_value"]), 2)),
         _macro("NumEfiveArdVarS", _fmt_float(abs(ard_var["nominal_value"]), 2)),
         _macro("NumEfiveSunriseScenS", _fmt_float(abs(sunrise_var["nominal_value"]), 2)),
         # E6 & E7
@@ -738,23 +743,24 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural dem
     (GEN_DIR / "table_e1_outliers.tex").write_text(t_out, encoding="utf-8")
 
     # Supplementary External Panchanga Baselines Table (FAIR aligned SwissEph FLG_MOSEPH + real tools)
+    every = json.loads((ROOT / "results/processed/e1_residual_mechanisms.json").read_text(encoding="utf-8"))["events"]["1948"]
     ext_rows = [
-        f"Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & {dl_de_sun['mae_arcsec']:.2f}'' & {dl_de_moon['mae_arcsec']:.2f}'' & {rr['tithi']['mae_s']:.2f} s ({rr['tithi']['n_exceed_30s']}) & {rr['nakshatra']['mae_s']:.2f} s ({rr['nakshatra']['n_exceed_30s']}) & {rr['yoga']['mae_s']:.2f} s ({rr['yoga']['n_exceed_30s']}) \\\\",
-        f"SwissEph (\\texttt{{SE\\_SIDM\\_LAHIRI}}, \\texttt{{MOSEPH}}*) & ${sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_lah.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"SwissEph (Fair Eq.~(5)-Aligned \\texttt{{MOSEPH}}*) & $0.00''$ & {sw_al.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"SwissEph (\\texttt{{SE\\_SIDM\\_TRUE\\_CITRA}}, \\texttt{{MOSEPH}}*) & ${sw_tc.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_tc.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_tc.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & --- & --- & --- \\\\",
-        f"Astronomy Engine 2.1.19 (Eq.~(5)-Aligned) & $0.00''$ & {e1['vsop_0h_tt_sun_mae_arcsec']:.2f}'' & {e1['vsop_0h_tt_moon_mae_arcsec']:.2f}'' & {ae_ext.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"\\texttt{{surendrajat/panchang}} (Default Node 22**) & Mean IAU06 & --- & --- & {sj_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
-        f"\\texttt{{webresh/drik-panchanga}} (Shimmed\\dag) & \\texttt{{SIDM\\_LAHIRI}} & --- & --- & {drik_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        # All programs are scored on every printed ending, so this row uses the all-endings statistics too.
+        f"This work (DE440) & $0.00''$ & {dl_de_sun['mae_arcsec']:.2f}'' & {dl_de_moon['mae_arcsec']:.2f}'' & " + " & ".join(f"{every[k]['mae_s']:.2f} s ({every[k]['n_over_30s']})" for k in ("tithi", "nakshatra", "yoga")) + " \\\\",
+        f"Swiss Ephemeris, mean Lahiri (no nutation) & ${sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_lah.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"Swiss Ephemeris, our ayan\\={{a}}\\d{{m}}\\'{{s}}a & $0.00''$ & {sw_al.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"Astronomy Engine, our ayan\\={{a}}\\d{{m}}\\'{{s}}a & $0.00''$ & {e1['vsop_0h_tt_sun_mae_arcsec']:.2f}'' & {e1['vsop_0h_tt_moon_mae_arcsec']:.2f}'' & {ae_ext.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"\\texttt{{surendrajat/panchang}} (defaults) & mean Lahiri & --- & --- & {sj_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+        f"\\texttt{{webresh/drik-panchanga}} (adapted) & mean Lahiri & --- & --- & {drik_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
     ]
     t_ext = (
         "\\begin{table*}[t]\n\\centering\n"
-        "\\caption{Comparison Against Unaligned vs.\\ Fair Eq.~(5)-Aligned {\\normalfont\\ttfamily pyswisseph} 2.10, Aligned {\\normalfont\\ttfamily astronomy-engine}, and Executed External Panchanga Repositories Over Saka 1948.}\n"
+        "\\caption{Other Programs Against the Saka~1948 Almanac, All Endings That the Program Outputs (Number of Residuals Above 30\\,s in Parentheses).}\n"
         "\\label{tab:external_baselines}\n\\scriptsize\n\\resizebox{\\textwidth}{!}{\n\\begin{tabular}{lrrrrrr}\n\\toprule\n"
-        "Backend / External Tool & $\\Delta A$ vs.\\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\\\\n\\midrule\n"
+        "Program & Ayan\\={a}\\d{m}\\'{s}a offset & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\\\\n\\midrule\n"
         + "\n".join(ext_rows)
         + "\n\\bottomrule\n\\end{tabular}\n}\n"
-        + "\\\\[2pt]\\raggedright\\scriptsize*PyPI \\texttt{pyswisseph} 2.10 ships without external \\texttt{.se1} JPL ephemeris files, so \\texttt{FLG\\_SWIEPH} falls back silently to built-in analytical Moshier series (\\texttt{FLG\\_MOSEPH}, return flag 4; $0.58''$ TT Moon MAE). Once Eq.~(5)-aligned, SwissEph matches our solver accuracy closely (15.31 vs.\\ 15.19 s Yoga MAE). **Differs under legitimate default settings ($-50'$ sunrise, IAU-2006 mean Lahiri, Espenak--Meeus $\\Delta T$), not software bugs. \\dag{}Unmodified repo raises \\texttt{TypeError} under \\texttt{pyswisseph} 2.10; row reports API-shimmed run (\\texttt{BIT\\_DISC\\_CENTER} $+44.04$\\,s sunrise offset).\n"
+        + "\\\\[2pt]\\raggedright\\scriptsize The Swiss Ephemeris runs use its built-in Moshier theory. \\texttt{surendrajat/panchang} differs through its documented defaults ($-50'$ sunrise, mean Lahiri, another $\\Delta T$ model), not through defects. \\texttt{webresh/drik-panchanga} no longer runs with the current Swiss Ephemeris binding, so two call signatures were adapted.\n"
         + "\\end{table*}\n"
     )
     (GEN_DIR / "table_external_baselines.tex").write_text(t_ext, encoding="utf-8")
@@ -805,5 +811,8 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural dem
 
 
 if __name__ == "__main__":
+    from paper_revision_tables import write_all
+
     out = build_all()
+    print(write_all(), "revision macros")
     print("Generated Paper-as-Code artifacts:", out)

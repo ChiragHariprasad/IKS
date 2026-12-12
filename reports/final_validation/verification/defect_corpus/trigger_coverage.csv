@@ -1,0 +1,14 @@
+defect,dates,triggering_dates_saka_1946,share,rules_violated_by_defect,rules_violated_by_correct_program,genuine_rules
+vara_offset,365,52,0.14246575342465753,"[""vara:impossible_daily_step"", ""vara:outside_0..6"", ""vara_range"", ""vara_step""]",[],"[""vara:impossible_daily_step"", ""vara:outside_0..6"", ""vara_range"", ""vara_step""]"
+month_modulo,365,40,0.1095890410958904,"[""month:outside_1..12"", ""month_range""]",[],"[""month:outside_1..12"", ""month_range""]"
+sunrise_from_0h_ut,365,96,0.26301369863013696,[],[],[]
+skipped_limb_missed,365,47,0.12876712328767123,"[""month_changes_at_syzygy"", ""nakshatra_step_equals_endings"", ""tithi_step_equals_endings"", ""yoga_step_equals_endings""]",[],"[""month_changes_at_syzygy"", ""nakshatra_step_equals_endings"", ""tithi_step_equals_endings"", ""yoga_step_equals_endings""]"
+karana_local_clock,365,234,0.6410958904109589,"[""karana_end:outside_panchanga_day"", ""karana_inside_tithi""]",[],"[""karana_end:outside_panchanga_day"", ""karana_inside_tithi""]"
+skip_judged_24h_later,365,0,0.0,[],[],[]
+purnimanta_by_full_moon,365,256,0.7013698630136986,"[""month:impossible_daily_step"", ""month_changes_at_syzygy""]",[],"[""month:impossible_daily_step"", ""month_changes_at_syzygy""]"
+zero_elongation_index,365,0,0.0,[],[],[]
+truncated_kali_day,365,0,0.0,[],[],[]
+no_solar_aberration,365,365,1.0,[],[],[]
+ayanamsa_base_low,365,365,1.0,[],[],[]
+leap_second_frozen,365,0,0.0,[],[],[]
+root_rtol_scaled,365,365,1.0,[],[],[]

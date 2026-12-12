@@ -1,0 +1,81 @@
+{
+ "baseline_residuals_arcsec": {
+  "sun": 0.500783047142786,
+  "moon": 8.610295144616009,
+  "sun_apogee": -0.22573769895068535,
+  "moon_apogee": -0.15044139908234963,
+  "moon_node": -0.6917599243755431
+ },
+ "arcsec_per_moon_revolution": 1537.4787139561997,
+ "revolutions_needed": 0.0056002694973644376,
+ "cases": 36,
+ "cases_removing_the_moon_residual": [],
+ "cases_consistent_with_all_five": [],
+ "shift_from_digit_loss_arcsec": {
+  "sun": {
+   "residual_arcsec": 0.500783047142786,
+   "digit_residue": {
+    "3": {
+     "rounded": -1.806,
+     "truncated": -1.806
+    },
+    "4": {
+     "rounded": 0.072,
+     "truncated": -0.072
+    }
+   }
+  },
+  "moon": {
+   "residual_arcsec": 8.610295144616009,
+   "digit_residue": {
+    "3": {
+     "rounded": -1.161,
+     "truncated": -1.161
+    },
+    "4": {
+     "rounded": -0.005,
+     "truncated": -0.005
+    }
+   }
+  },
+  "sun_apogee": {
+   "residual_arcsec": -0.22573769895068535,
+   "digit_residue": {
+    "3": {
+     "rounded": 2.972,
+     "truncated": -5.694
+    },
+    "4": {
+     "rounded": -0.061,
+     "truncated": -0.061
+    }
+   }
+  },
+  "moon_apogee": {
+   "residual_arcsec": -0.15044139908234963,
+   "digit_residue": {
+    "3": {
+     "rounded": -0.867,
+     "truncated": -0.867
+    },
+    "4": {
+     "rounded": -0.001,
+     "truncated": -0.001
+    }
+   }
+  },
+  "moon_node": {
+   "residual_arcsec": -0.6917599243755431,
+   "digit_residue": {
+    "3": {
+     "rounded": 0.636,
+     "truncated": 0.636
+    },
+    "4": {
+     "rounded": 0.058,
+     "truncated": 0.058
+    }
+   }
+  }
+ }
+}

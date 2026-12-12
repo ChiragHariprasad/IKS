@@ -1,0 +1,151 @@
+kind,case,original_flagged_days,strengthened_flagged_days,rules,expected
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -24.2, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -34.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": false, ""extra_aya"": -0.09685230000000189, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -47.0, ""purnimanta"": true, ""extra_aya"": -24.2, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [28.65, 77.2167]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": true, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": 0.0, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [13.0667, 80.25]}",0,0,[],pass
+valid convention,"{""alt"": -16.0, ""purnimanta"": false, ""extra_aya"": -1.4463013000000018, ""station"": [18.9667, 72.8333]}",0,0,[],pass
+valid convention,"{""alt"": -50.0, ""purnimanta"": false, ""extra_aya"": 0.0, ""station"": [22.5833, 88.3833]}",0,0,[],pass
+valid convention,"{""alt"": 0.0, ""purnimanta"": true, ""extra_aya"": -0.09685230000000189, ""station"": [23.183333333333334, 82.5]}",0,0,[],pass
+boundary value,vara=0,,0,,pass
+boundary value,vara=6,,0,,pass
+malformed,vara=-1,,1,"[""vara:outside_0..6""]",flag
+malformed,vara=7,,1,"[""vara:outside_0..6""]",flag
+malformed,vara=None,,1,"[""vara:missing_or_not_integer""]",flag
+malformed,vara=nan,,1,"[""vara:missing_or_not_integer""]",flag
+malformed,vara='0',,1,"[""vara:missing_or_not_integer""]",flag
+boundary value,tithi=1,,0,,pass
+boundary value,tithi=30,,0,,pass
+malformed,tithi=0,,1,"[""tithi:outside_1..30""]",flag
+malformed,tithi=31,,1,"[""tithi:outside_1..30""]",flag
+malformed,tithi=None,,1,"[""tithi:missing_or_not_integer""]",flag
+malformed,tithi=nan,,1,"[""tithi:missing_or_not_integer""]",flag
+malformed,tithi='1',,1,"[""tithi:missing_or_not_integer""]",flag
+boundary value,nakshatra=1,,0,,pass
+boundary value,nakshatra=27,,0,,pass
+malformed,nakshatra=0,,1,"[""nakshatra:outside_1..27""]",flag
+malformed,nakshatra=28,,1,"[""nakshatra:outside_1..27""]",flag
+malformed,nakshatra=None,,1,"[""nakshatra:missing_or_not_integer""]",flag
+malformed,nakshatra=nan,,1,"[""nakshatra:missing_or_not_integer""]",flag
+malformed,nakshatra='1',,1,"[""nakshatra:missing_or_not_integer""]",flag
+boundary value,yoga=1,,0,,pass
+boundary value,yoga=27,,0,,pass
+malformed,yoga=0,,1,"[""yoga:outside_1..27""]",flag
+malformed,yoga=28,,1,"[""yoga:outside_1..27""]",flag
+malformed,yoga=None,,1,"[""yoga:missing_or_not_integer""]",flag
+malformed,yoga=nan,,1,"[""yoga:missing_or_not_integer""]",flag
+malformed,yoga='1',,1,"[""yoga:missing_or_not_integer""]",flag
+boundary value,karana=1,,0,,pass
+boundary value,karana=60,,0,,pass
+malformed,karana=0,,1,"[""karana:outside_1..60""]",flag
+malformed,karana=61,,1,"[""karana:outside_1..60""]",flag
+malformed,karana=None,,1,"[""karana:missing_or_not_integer""]",flag
+malformed,karana=nan,,1,"[""karana:missing_or_not_integer""]",flag
+malformed,karana='1',,1,"[""karana:missing_or_not_integer""]",flag
+boundary value,month=1,,0,,pass
+boundary value,month=12,,0,,pass
+malformed,month=0,,1,"[""month:outside_1..12""]",flag
+malformed,month=13,,1,"[""month:outside_1..12""]",flag
+malformed,month=None,,1,"[""month:missing_or_not_integer""]",flag
+malformed,month=nan,,1,"[""month:missing_or_not_integer""]",flag
+malformed,month='1',,1,"[""month:missing_or_not_integer""]",flag
+malformed,sunrise NaN,,1,"[""horizon:missing_or_not_finite""]",flag
+malformed,sunset before sunrise,,1,"[""horizon:not_in_order""]",flag
+malformed,endings reversed,,1,"[""tithi_end:not_in_order"", ""nakshatra_end:not_in_order"", ""yoga_end:not_in_order"", ""karana_end:not_in_order""]",flag
+malformed,ending after next sunrise,,1,"[""tithi_end:outside_panchanga_day"", ""nakshatra_end:outside_panchanga_day"", ""yoga_end:outside_panchanga_day"", ""karana_end:outside_panchanga_day""]",flag
+malformed,endings missing,,1,"[""tithi_end:missing_or_not_finite"", ""nakshatra_end:missing_or_not_finite"", ""yoga_end:missing_or_not_finite"", ""karana_end:missing_or_not_finite""]",flag
+malformed,angle 360,,1,"[""elongation:angle_outside_0..360""]",flag
+malformed,adhika as text,,1,"[""adhika:not_boolean""]",flag
+malformed,tithi 5 -> 4,,1,"[""tithi:impossible_daily_step""]",flag

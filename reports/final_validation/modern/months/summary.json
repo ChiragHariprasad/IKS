@@ -1,0 +1,48 @@
+[
+ {
+  "saka": 1946,
+  "engine": "astronomy_engine_vsop",
+  "days": 365,
+  "amanta_mismatch": 0,
+  "status_counts": {
+   "shuddha": 365
+  },
+  "repeated_tithis": 12,
+  "skipped_tithis": 17
+ },
+ {
+  "saka": 1946,
+  "engine": "skyfield_de440s",
+  "days": 365,
+  "amanta_mismatch": 0,
+  "status_counts": {
+   "shuddha": 365
+  },
+  "repeated_tithis": 12,
+  "skipped_tithis": 17
+ },
+ {
+  "saka": 1948,
+  "engine": "astronomy_engine_vsop",
+  "days": 365,
+  "amanta_mismatch": 1,
+  "status_counts": {
+   "shuddha": 335,
+   "adhika": 30
+  },
+  "repeated_tithis": 11,
+  "skipped_tithis": 17
+ },
+ {
+  "saka": 1948,
+  "engine": "skyfield_de440s",
+  "days": 365,
+  "amanta_mismatch": 1,
+  "status_counts": {
+   "shuddha": 335,
+   "adhika": 30
+  },
+  "repeated_tithis": 11,
+  "skipped_tithis": 17
+ }
+]

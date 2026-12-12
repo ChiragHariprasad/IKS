@@ -1,0 +1,48 @@
+task_id,description,status,code_changed,experiment_executed,evidence,unresolved_or_blocker
+0.1,Repository and environment capture,Completed,False,True,baseline/environment.json,
+0.2,Baseline tests and research replays,Partial,False,True,baseline/test_results.json,Exact command and separate stderr for the inherited test capture were not retained. Research replays use the current working tree.
+0.3,Preservation and manuscript evidence mapping,Completed,False,True,baseline/manuscript_result_mapping.csv,
+1.1,Negative-epoch detection audit,Completed,True,True,verification/negative_epoch/findings.md,
+1.2,Output contract and original property comparison,Completed,True,True,verification/property/before_after_comparison.json,
+1.3,Original logic and all 13 transcriptions,Partial,True,True,verification/defect_corpus/transcription_fidelity.json,Some reproductions are partial; inspect the per-defect fidelity record.
+1.4,"Layer detection, ablations and Monte Carlo",Completed,True,True,verification/layers/summary.json,
+1.5,Frozen prospective defect validation,Partial,True,True,verification/prospective/coverage_and_recall.json,"Upstream probes reproduced consequences for a subset. The frozen daily output does not expose every fault, and a second cohort was not run."
+2.1,"Uncertainty statement, branch and function coverage",Completed,False,True,mutation/uncertainty_coverage.json,
+2.2,Independent uncertainty tests,Partial,True,True,mutation/uncertainty_coverage.json,"Analytical references and corner cases executed. Explicit refraction, semidiameter and supported correlated-input coverage was not established across the production tests."
+2.3,"Historical, development and fresh mutations",Partial,True,True,mutation,The full strengthened suite fails the old unmutated control. All 130 historical sites ran with the compatible subset. The fresh run covers new operators in uncertainty. Reachability and equivalence were not independently adjudicated.
+3.1,Mean Moon discrepancy and printed source,Partial,True,True,classical/imd_mean_elements/findings.md,The mean-Moon residual remains unexplained. Alternate source constants and independently supported epoch-initialization hypotheses were not fully tested.
+3.2,Khandakhadyaka corrections,Partial,True,True,classical/khandakhadyaka/mismatch_trace.json,Validated against existing transcription. Original source image and alternative historical interpolation or sine scales were not independently established.
+3.3,Vararuci source-fixed and fitted results,Completed,True,True,classical/vararuci/metrics.json,
+3.4,Execute original Dershowitz–Reingold algorithms,Completed,True,True,classical/dershowitz_reingold/reference_manifest.json,
+3.5,Historical worked examples,Partial,True,True,classical/worked_examples.csv,Numerical checks use existing source transcriptions. Full source-page re-extraction and procedural reconstruction were not executed.
+3.6,Historical metadata and mandocca propagation,Completed,True,True,classical/profile_audit/profile_partition_counts.csv,
+4.1,Observation-level residual dataset,Partial,True,True,modern/residuals/all_events.parquet,Saka 1947 contributed station clocks and longitudes. Daily angular-event endings for that edition were absent. Kshaya boundaries are retained in their dedicated trace.
+4.2,Common event-clock offset,Partial,True,True,modern/clock_offset/hypothesis_results.csv,Development and evaluation models executed. The IMD production time chain and rounding threshold remain unobserved separately.
+4.3,High-resolution event reconstructions,Completed,True,True,modern/nirlon/interpolation_error_summary.json,
+4.4,Event interpolation mechanisms,Completed,True,True,modern/interpolation/heldout_results.csv,
+4.5,Anchor rounding and Yoga contrast,Completed,True,True,modern/yoga/offset_decomposition.json,
+4.6,Lunar residual and speed relationship,Partial,True,True,modern/nirlon/interpolation_error_summary.json,"Existing fits reproduced and raw daily speeds retained. Full phase, outlier, profile and block sensitivity grid incomplete."
+4.7,Separate anchor development and evaluation,Completed,True,True,modern/anchor/exclusion_sensitivity.csv,
+5.1,Stable minute-interval likelihood,Completed,True,True,statistics/likelihood,
+5.2,Dependence-sensitive statistical inference,Partial,True,True,statistics/dependence,Timing intervals use civil-day blocks. A censored-likelihood null bootstrap and complete multivariate dependence grid were not executed.
+5.3,Residuals beyond minute rounding,Partial,True,True,modern/residuals/residual_summary_by_element.csv,Out-of-window tails quantified. Physical attribution of every residual remains unresolved.
+6.1,Solar Rasi ingresses in both editions,Completed,True,True,modern/ingresses/metrics_by_year.json,
+6.2,Lunar month and exceptional-event regressions,Completed,True,True,modern/months/summary.json,
+6.3,December 8 month label,Partial,True,True,modern/months/december_2026_source_check.json,Original archived website checked. Physical printing and independent matching almanac entries were not verified.
+7.1,Convention alignment in two benchmark tiers,Completed,True,True,alignment/summary.json,
+8.1,Attribution candidate space and bounds,Partial,True,True,attribution/hidden_program/candidate_space.json,Full grid exported. Direct-versus-cached validation and per-comparison bound traces incomplete.
+8.2,Proposition 1 checks,Partial,True,True,attribution/proposition_checks.json,Fixed-mask and factor-reporting checks executed. Direct production prediction and label-matching cases remain incomplete.
+8.3,Historical and fresh hidden-program benchmarks,Completed,True,True,attribution/hidden_program/table_xiv_compatible_fresh.csv,
+8.4,Matched-coverage attribution baselines,Completed,True,True,attribution/baselines/matched_coverage_results.csv,
+8.5,Near-miss foreign-program sensitivity,Partial,True,True,attribution/near_miss/summary.json,Short prefixes cover 100 configurations. Long prefixes cover 12 configurations around the −47′ horizon scenario.
+8.6,Attribution against external applications,Completed,True,True,attribution/external/summary.json,
+8.7,Strict and robust attribution under corruption,Partial,True,True,attribution/outliers/retention_vs_corruption.csv,"Strict, day-bounded and December 8 comparisons executed. Optional observation-level robustness and foreign-program tradeoff were not evaluated."
+8.8,Configuration-level uncertainty,Partial,True,True,attribution/configuration_intervals/binomial_intervals.csv,Exact configuration intervals and fresh cluster intervals computed. Historical per-configuration factor masks are missing for cluster bootstrap.
+8.9,Attribution scalability,Completed,True,True,attribution/scalability/end_to_end.csv,
+9.1,Label-flip calibration and Delta T sensitivity,Completed,True,True,uncertainty/label_flip/calibration_metrics.json,
+9.2,Physical uncertainty budget,Completed,True,True,uncertainty/physical_budget/analytical_and_monte_carlo.csv,
+9.3,Final regression and reproducibility,Completed,True,True,reproducibility/platforms/comparison.json,
+10.1,Preserve correct manuscript table values,Completed,False,True,baseline/manuscript_integrity.json,
+10.2,Machine-readable experiment manifests,Partial,True,True,manifests,"Some inherited attempts have incomplete command, source or output provenance. These manifests are preserved."
+10.3,Supplementary claims ledger,Completed,True,True,CLAIMS_EVIDENCE_MAPPING.csv,
+10.4,Reproduction entry point,Partial,True,True,REPRODUCE.md,Isolated replays can resume at experiment boundaries. Per-mutant resume and all originally requested plot generators are incomplete.

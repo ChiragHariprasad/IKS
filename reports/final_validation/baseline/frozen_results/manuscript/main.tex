@@ -1,0 +1,406 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% Safe UTF-8 diacritics and symbols for pdflatex compatibility with generated tables
+\DeclareUnicodeCharacter{00B0}{\textdegree{}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{0101}{\={a}}
+\DeclareUnicodeCharacter{0100}{\={A}}
+\DeclareUnicodeCharacter{012B}{\={\i}}
+\DeclareUnicodeCharacter{012A}{\={I}}
+\DeclareUnicodeCharacter{016B}{\={u}}
+\DeclareUnicodeCharacter{1E5B}{\d{r}}
+\DeclareUnicodeCharacter{1E45}{\.{n}}
+\DeclareUnicodeCharacter{1E47}{\d{n}}
+\DeclareUnicodeCharacter{1E6D}{\d{t}}
+\DeclareUnicodeCharacter{1E0D}{\d{d}}
+\DeclareUnicodeCharacter{015B}{\'{s}}
+\DeclareUnicodeCharacter{1E63}{\d{s}}
+\DeclareUnicodeCharacter{1E43}{\d{m}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{1E25}{\d{h}}
+
+
+\graphicspath{{../results/figures/}}
+
+\input{generated/numbers.tex}
+\input{generated/revision_numbers.tex}
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{Beyond Panchanga Calculation: A Variant-Aware, Source-Traceable Framework for Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars}
+
+\author{
+[REQUIRED BEFORE SUBMISSION: Author Name(s), Affiliations, and ORCID iDs]%
+\thanks{[REQUIRED BEFORE SUBMISSION: Institutional affiliation(s), correspondence email, funding statement, and short author biography/biographies formatted for single-anonymized \textit{IEEE Access} peer review using \texttt{ieeeaccess.cls}.] Framework source code and schema artifacts carry an MIT license.}
+}
+
+\maketitle
+
+\begin{abstract}
+Two correct Indian calendar programs can disagree because they follow different conventions, and a faulty one can look like a third convention. We present a framework that stores conventions as source-traceable profiles and asks whether the models are right, whether tests separate faults from legitimate variation, and whether the convention behind an unknown program can be recovered from its output. Three classical traditions are checked against references outside this project, among them a traditional table of the true Moon (\RevVakRms{}$'$ rms), a ninth-century worked example (\RevKkhSun{}$''$ for the Sun) and an independent program. With hypotheses fixed beforehand, a modern profile reproduces all \RevHeldEndings{} event endings of an unused almanac year within minute rounding. Residuals that resembled astronomical errors had computational causes: a rounded constant, a time shift, and a textbook interpolation that explains all \RevCityN{} printed minutes of five city tables. Of \RevBugN{} real defects, mostly from other projects, generic checks and independent references reliably expose \RevBugFrozen{}; rules linking successive days and systematically chosen dates raise this to \RevCovReliable{}. Aligning conventions cuts false alarms from \RevFpRaw{} to \RevFpAligned{}. For attribution we compute all configurations consistent with bounded errors and report only what they share. Across \RevBoxN{} random configurations of an independent program no reported factor was wrong, and \RevBoxCov{} were determined after 30 days of output. Review of the source readings by independent specialists is still outstanding.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Astronomical software, calendars, discrepancy attribution, Indian lunisolar calendar, partial identification, provenance, scientific software testing, software verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{n} Indian almanac (\textit{Panchanga}) combines continuous astronomy with discrete rules. The Sun and Moon determine when a lunar day (\textit{Tithi}), a lunar mansion (\textit{Nak\d{s}atra}) or a \textit{Yoga} ends. Conventions decide the rest. The Calendar Reform Committee chose one ayan\={a}\d{m}\'{s}a, the offset that fixes the sidereal zero point, for official use \cite{saha1955calendar}, but others remain common. Chatterjee documents how regions differ in the naming and reckoning of months \cite{chatterjee1998indian}. Programs also differ in how far below the horizon the Sun stands at sunrise and at which instant the day takes its label. When two programs print different labels, the strings alone do not say whether one of them has a bug.
+
+The algorithms themselves are well understood. Plofker's history traces them from their origins to the modern period \cite{plofker2009mathematics}, Dershowitz and Reingold turned the Indian calendars into executable form \cite{dershowitz2011indian}, and modern ephemerides place the Moon far more precisely than any almanac prints it. We therefore do not propose another calculator. We study the disagreement itself, through three questions.
+
+\begin{itemize}
+    \item \textbf{RQ1 (Reconstruction).} Do executable profiles of historical and modern conventions reproduce results that were computed independently of this project?
+    \item \textbf{RQ2 (Verification).} Which kinds of check expose real defects in calendar software, and does aligning conventions first prevent legitimate variation from being reported as a defect?
+    \item \textbf{RQ3 (Attribution).} Under what conditions do the printed outputs of a program determine the conventions it used, and can a method recognize when they do not?
+\end{itemize}
+
+The contributions are as follows.
+\begin{enumerate}
+    \item A profile model that separates astronomical model, calendar rules and engine, records the source and the evidence status of every field, and distinguishes undocumented combinations of parameters from contradictory ones (Section~\ref{sec:framework}).
+    \item Independent tests of three classical traditions and of a modern profile, the latter on an almanac year that had not been used before and against eight hypotheses written down in advance (Section~\ref{sec:rq1}). The residuals are traced to their causes: a rounded constant, a Sun evaluated 5.5\,h late, and the interpolation scheme of a textbook.
+    \item A verification study that replays \RevBugN{} real defects, most of them fixed by other projects, measures what each layer of checks contributes and how large an error must be before it is noticed, and shows that choosing the test dates systematically matters as much as adding checks (Section~\ref{sec:rq2}).
+    \item An attribution method that returns the set of admissible configurations, with a proof of what it can and cannot conclude, tested on an independent program whose configuration is hidden from the method and on tables whose algorithm was unknown (Section~\ref{sec:rq3}).
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Calendar Computation and Computational Indology}
+The third edition of \textit{Calendrical Calculations} gives executable definitions of the mean-motion and true-position Hindu calendars \cite{dershowitz2007calendrical}; the fourth revises and extends them \cite{dershowitz2018calendrical}. The \textit{Pancanga} program of Yano and Fushimi computes almanacs from the \textit{S\={u}rya-siddh\={a}nta} to date historical documents \cite{yano2014pancanga}. Sewell and D\={\i}k\d{s}ita's tables remain a standard tool for date conversion \cite{sewell1896indian}. Duke analysed how the revolution numbers of the Sanskrit texts encode positions for the year 499 \cite{duke2008mean}. Pai describes how South Indian astronomers computed the true Moon from memorized sentences that encode a 248-day table \cite{pai2025moon}. Cidambi, Montelle and Plofker show that a single handbook, the \textit{Graha-l\={a}ghava}, already mixes parameters of several schools \cite{cidambi2024grahalaghava}, and Billard fitted the parameters of Sanskrit texts to the sky of their time \cite{billard1971astronomie}. Those works fix one tradition at a time. Our concern is the comparison: which difference in parameters or rules produces which difference in output.
+
+\subsection{Testing Software With Many Valid Configurations}
+Kanewala and Bieman name the missing reference for correct output as a main difficulty in testing scientific programs \cite{kanewala2014scientific}, an instance of the oracle problem surveyed by Barr et al.\ \cite{barr2015oracle}. Metamorphic testing replaces the oracle with relations between outputs \cite{segura2016metamorphic}, property-based testing with invariants \cite{maciver2019hypothesis}, and differential testing with a second implementation. Independently written programs can still fail on the same inputs \cite{knight1986experimental}, so agreement between engines that share a library proves little. Mutation testing measures how sensitive a suite is to small code changes \cite{jia2011mutation}; how far such changes stand in for real faults is an empirical matter \cite{just2014mutants}, and for that reason we also use real defects. Calendar conventions behave like the options of a configurable product, for which feature models describe the valid combinations \cite{benavides2010automated} and combinatorial designs sample them \cite{nie2011combinatorial}. In our setting a ``wrong'' combination may simply be undocumented, which feature models do not distinguish.
+
+\subsection{Explaining Differences}
+Delta debugging narrows a failing input to the part that matters by running the program repeatedly \cite{zeller2002simplifying}. A printed almanac cannot be rerun. Shapley values divide a difference among factors \cite{shapley1953value}, but they presuppose that the factors are known and that every intermediate combination is meaningful. Our problem comes one step earlier: finding the factors from the output alone. Set-membership estimation \cite{milanese1991optimal} and partial identification \cite{tamer2010partial} treat such problems by reporting every parameter value compatible with the data, and the trade-off between answering and abstaining goes back to Chow \cite{chow1970optimum}. We apply these ideas to discrete configurations.
+
+\subsection{Existing Software}
+The R package VedicDateTime \cite{bokde2024vedicdatetime}, the original drik-panchanga program \cite{webresh2014drik} and its actively maintained successor \cite{bdsatish2026drik} all use the Swiss Ephemeris \cite{swisseph}, so agreement among them is not independent evidence. The \texttt{surendrajat/panchang} application \cite{surendrajat2026panchang} uses Astronomy Engine \cite{cross2023astronomyengine}, whose Sun rests on the planetary theory VSOP87 \cite{bretagnon1988vsop87} and whose Moon rests on the Improved Lunar Ephemeris \cite{eckert1954ile}. It takes its precession from the NOVAS library \cite{bangert2011novas}, shortens the abridged nutation model IAU~2000B \cite{mccarthy2003iau2000b} to five terms, and computes $\Delta T$ from the polynomials of Espenak and Meeus \cite{espenak2006canon}. It thus shares neither ephemeris nor $\Delta T$ model with our main engine, and only a shortened form of its nutation. We use these programs for comparison, as an independent engine, and as a source of real defects.
+
+\section{Data and Their Roles}
+\label{sec:data}
+
+Table~\ref{tab:roles} lists every reference and what it was used for. The distinction that matters most is between data that shaped the models or the tolerances and data that did not.
+
+\begin{table*}[t]
+\centering
+\caption{Reference Data, Their Nature, and Their Role in This Study.}
+\label{tab:roles}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{p{4.6cm}p{5.0cm}p{6.6cm}}
+\toprule
+Reference & Content & Role \\
+\midrule
+IMD \textit{Rashtriya Panchang} 1948~SE (2026--27) \cite{imd2026rashtriyapanchang} & 365 days: event endings, labels, sunrise, sunset, ingresses; longitudes to $1''$ & Development: anchor, tolerances, hypotheses \\
+IMD longitude bulletin (Dec.\ 2025--Jan.\ 2027) & \RevNirlonN{} daily longitudes of Sun and Moon to $0.0001''$ & Development: analysis of residuals \\
+IMD \textit{Rashtriya Panchang} 1946~SE (2024--25) \cite{imd2024rashtriyapanchang} & 365 days, parsed from the Sanskrit edition; also equation of time and local noon to 1\,s & Held out; evaluated with frozen model and hypotheses \\
+Same edition, printed p.~186 & \textit{S\={u}rya-siddh\={a}nta} mean elements to $0.01''$ & External test, \textit{Saura} \\
+Critical edition of the \textit{\={A}ryabha\d{t}\={\i}ya} \cite{shukla1976aryabhatiya} & Mean positions for noon, 21 March 499, in both systems of \={A}ryabha\d{t}a & External test, \textit{\={A}rya} and \textit{\={A}rdhar\={a}trika} \\
+Moon sentences of Vararuci, as printed by Pai \cite{pai2025moon} & \RevVakN{} values of the true Moon to $1'$ & External test, \textit{\={A}rya} \\
+\textit{Kha\d{n}\d{d}akh\={a}dyaka}, tr.\ Sengupta \cite{sengupta1934khandakhadyaka} & Twelve tabulated corrections; P\d{r}th\={u}daka's worked example & External test, \textit{\={A}rdhar\={a}trika} \\
+\textit{Pancanga} 3.14 \cite{yano2014pancanga} & Unmodified program with \textit{Saura} and \textit{\={A}rdhar\={a}trika} constants & External test of elements and months \\
+IMD sunrise bulletins for five cities, and the four-city table of the 1948 almanac & 4{,}000 and 3{,}160 printed minutes & Search for the algorithm; 92 later days held back \\
+JPL Horizons (DE441) \cite{giorgini1996horizons}, queried through its programming interface \cite{jpl2025horizonsapi} & 365 inertial vectors and ecliptic-of-date longitudes & Check of ephemeris and reference frame \\
+Swiss Ephemeris 2.10 \cite{swisseph} & Program with known, hidden configuration & Black box for attribution \\
+Commit histories of the three projects named in Section~II & Published fixes of calendar defects & Corpus for verification \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\textbf{Nature of the evidence.} Almanacs and ephemerides are predictions. Agreement with them shows that two computations follow the same model, not that the sky was observed at that moment. We have no observed sunrise times and make no claim about observed sunrise.
+
+\textbf{Time scales.} IMD tabulates longitudes at 00:00 Terrestrial Time (TT), the argument that its \textit{Indian Astronomical Ephemeris} also uses \cite{imd2026iae}, and prints the moment as 05:29 Indian Standard Time (IST). The alternatives of 05:30~IST and 00:00~UT1 miss the printed lunar longitudes by 38$''$. We convert event times through leap seconds (TT$-$UTC $=69.184$\,s over the whole period) with the time routines of Astropy \cite{astropy2022}. For horizon events we use measured and predicted UT1$-$UTC from the U.S.\ Naval Observatory series \cite{iers2026finals2000a}, dated \texttt{\NumEopSnapshotDate{}} and so later than the provider's change of algorithm in October 2026 \cite{iers2026msg566}. Over the 1948 year UT1$-$UTC runs from \NumDutStartS{} to \NumDutMinS{}\,s. Polar motion and observed celestial-pole offsets are stored but not applied; both are far below the printed resolution. The relaxation of the limit on UT1$-$UTC, decided in principle in 2022 \cite{cgpm2022res4}, takes effect on 20~May 2027 \cite{cgpm2026res5}, after the dates studied here.
+
+\section{Framework}
+\label{sec:framework}
+
+\subsection{Profiles, Engines and Evidence Status}
+A computation is the combination of an astronomical model, a set of calendar rules, and an engine that executes them (Fig.~\ref{fig:arch}). A \emph{profile} states the first two. Before running, the engine compares its capabilities with the profile and refuses combinations that it cannot execute faithfully; a modern ephemeris, for example, does not accept a classical epicycle.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.84\textwidth]{fig01_architecture.png}
+    \caption{Architecture. Source ledger and profiles on one side, engines on the other, joined by event solving and day assignment. Verification, attribution and uncertainty analysis read stored results only.}
+    \label{fig:arch}
+\end{figure*}
+
+Every field carries a value, its wording in the source, identifiers of the evidence following the W3C provenance model \cite{w3c2013provdm}, and one status: \emph{documented}, \emph{inferred}, \emph{disputed}, \emph{experimental assumption} or \emph{unresolved}. Table~\ref{tab:profile_completeness} counts them for the 13 profiles. These counts measure how completely a profile is documented, not whether it is right. A profile in which every field were cited and wrong would score 100\%. Correctness is the subject of Section~\ref{sec:rq1}. The authors checked all passages against the editions cited below. In addition, 34 entries for the constants of the three traditions were compared with what published specialists read in the same texts (Shukla and Sarma, Sengupta, Duke, and Yano and Fushimi), and all agree. This covers the numbers but not the interpretation of the procedures. No specialist has yet reviewed the encoding itself; a form for two independent reviewers is part of the repository.
+
+\input{../results/tables/table02_profile_completeness.tex}
+
+Combinations of parameters carry a second status. A combination can be \emph{documented} by a source, merely \emph{computational} (well defined and executable, with no claim of use), \emph{undocumented} (no source found), \emph{disputed}, or \emph{incompatible} (shown to be contradictory, with the reason recorded). The three cross-school mixtures that the framework blocks by default are all \emph{undocumented}. We found no source for them, which does not prove that none existed; the \textit{Graha-l\={a}ghava} is a reminder that historical authors did mix parameters \cite{cidambi2024grahalaghava}.
+
+\subsection{Classical Model}
+\label{sec:classical}
+Three traditions are encoded (Table~\ref{tab:hist_profiles}). For \textit{\={A}rya} we follow Clark's translation of the \textit{\={A}ryabha\d{t}\={\i}ya} \cite{clark1930aryabhatiya} and check it against the critical edition of Shukla and Sarma \cite{shukla1976aryabhatiya}. \textit{\={A}rdhar\={a}trika}, the midnight system, rests on Chatterjee's edition of the \textit{Kha\d{n}\d{d}akh\={a}dyaka} \cite{chatterjee1970khandakhadyaka} and on Shukla's edition of the \textit{Mah\={a}bh\={a}skar\={\i}ya}, whose seventh chapter sets out the differences between the two systems \cite{shukla1960mahabhaskariya}. \textit{Saura} follows Burgess's translation of the \textit{S\={u}rya-siddh\={a}nta} \cite{burgess1860suryasiddhanta}. Let $d$ be the days elapsed since the Kali epoch, 17/18~February 3102~BCE (Julian), at midnight or, for \textit{\={A}rya}, at 6\,h, in mean local time of the Ujjain meridian (75$^\circ$46$'$06$''$\,E). For a body with $R$ revolutions in $D$ civil days the mean longitude is
+\begin{equation}
+\bar\lambda(d)=\lambda_0+360^\circ\,\operatorname{frac}\!\left(\frac{R\,d}{D}\right),
+\end{equation}
+with $\lambda_0=0$ for Sun and Moon, $90^\circ$ for the lunar apogee and $180^\circ$ for the node. The solar apogee moves as well. The \textit{S\={u}rya-siddh\={a}nta} gives it 387 revolutions in a \textit{kalpa} of $1000D$ days, so the value at the Kali epoch, $77^\circ07'48''$, grows to the $77^\circ17'24''$ that Burgess computed for 1860. The two numbers are one parameter at two dates, not rival readings.
+
+With the anomaly $\alpha=\bar\lambda-\lambda_{\rm apogee}$, the true longitude follows from
+\begin{align}
+E(\alpha)&=E_{\rm even}-(E_{\rm even}-E_{\rm odd})\,|\sin\alpha|,\\
+\lambda&=\bar\lambda-\arcsin\!\left(\frac{E(\alpha)}{360^\circ}\sin\alpha\right),
+\end{align}
+where $E_{\rm even}=E_{\rm odd}$ for \textit{\={A}rya} and \textit{\={A}rdhar\={a}trika}. Profiles choose between the continuous sine and the 24-entry table of the text, $R\sin(3.75^\circ k)$ with $R=3438'$, interpolated linearly in both directions. Sunrise is 6\,h mean local time at the observer.
+
+This is a model of the core computation and leaves parts of the traditional procedure out: the correction for the equation of time (\textit{bhuj\={a}ntara}), the correction for the length of daylight (\textit{cara}) when finding sunrise, later \textit{b\={\i}ja} corrections, and intermediate rounding to sexagesimal places. The continuous-sine profiles are modern idealizations; the tabular profiles are closer to the text.
+
+\input{../results/tables/table01_historical_profiles.tex}
+
+\subsection{Modern Models}
+\label{sec:modern}
+Apparent geocentric positions come from the JPL ephemeris DE440 \cite{park2021de440}. They are computed with Skyfield \cite{rhodes2019skyfield}, which applies light time, aberration, the IAU~2006 precession and the IAU~2000A nutation of Mathews et al.\ \cite{mathews2002nutation}. The true ayan\={a}\d{m}\'{s}a is anchored at the value IMD prints for 22~March 2026, 00:00~TT:
+\begin{equation}
+A(t)=24^\circ13'30''+\bigl[p(t)-p(t_0)\bigr]+\bigl[\Delta\psi(t)-\Delta\psi(t_0)\bigr].
+\label{eq:aya}
+\end{equation}
+Two profiles use this formula for two purposes.
+\begin{itemize}
+    \item The \emph{IMD-compatible} profile takes $p$ from Lieske et al.\ \cite{lieske1977precession} and $\Delta\psi$ from the 14 largest terms of the 1980 nutation series \cite{seidelmann1982nutation}, in the form that Meeus tabulates for programmers \cite{meeus1998algorithms}. Its nutation differs from the one inside the longitudes by at most $0.04''$.
+    \item The \emph{physically consistent} profile uses IAU~2006/2000A throughout, computed with the routines of the SOFA collection \cite{sofa2023}, so nutation cancels in sidereal longitudes.
+\end{itemize}
+The IMD-compatible profile was fixed as the primary model before the held-out year was opened, and the other is reported beside it where the difference is visible.
+
+\subsection{Events and Day Assignment}
+Event times are roots of unwrapped angles: $12^\circ$ steps of elongation for \textit{Tithi}, $6^\circ$ for \textit{Kara\d{n}a}, $13^\circ20'$ of lunar longitude for \textit{Nak\d{s}atra} and of the longitude sum for \textit{Yoga}. Brackets are refined with Brent's method. During this work we found that the solver's relative tolerance had been applied to the Julian Date itself, which permits errors near 20\,ms however small the absolute tolerance. Comparison with a solution in split day-and-fraction time showed actual errors of up to 5\,ms. After solving in time relative to the bracket, the largest error over \RevRootN{} roots is \RevRootMax{}\,ms, the spacing of double-precision Julian Dates.
+
+The day takes the \textit{Tithi} in force at its critical instant. An \textit{Am\={a}nta} month takes its name from the solar ingress it contains; a month without an ingress is intercalary (\textit{adhika}), and one with two is marked as containing a suppressed month (\textit{k\d{s}aya}). \textit{P\={u}r\d{n}im\={a}nta} reckoning moves the dark fortnight to the next month name.
+
+\subsection{Statistical Methods}
+Printed minutes do not give event times but intervals. If the almanac rounds to the nearest minute, a correct model leaves residuals spread over $\pm30$\,s with a mean absolute error (MAE) of 15\,s and a standard deviation of 17.3\,s. An MAE near 15\,s therefore means conformity within the printed resolution and cannot rank ephemerides. For bias and scatter beyond rounding we maximize the interval-censored likelihood
+\begin{equation}
+L(b,\sigma)=\prod_i\left[\Phi\!\left(\frac{e_i-b+30}{\sigma}\right)-\Phi\!\left(\frac{e_i-b-30}{\sigma}\right)\right],
+\label{eq:censored}
+\end{equation}
+where $e_i$ is model minus printed time in seconds.
+
+Neighbouring days are not independent: the daily solar residual has a lag-one autocorrelation of \RevSunLag{}. All intervals for almanac data therefore come from a circular block bootstrap \cite{kunsch1989jackknife} over civil days with 28-day blocks. Every printed ending counts once, including second endings on the same day. Tests on the development data are exploratory. Those on the held-out year were fixed beforehand, in a protocol file that records the hypotheses, the decision rules and the hashes of the model files; this was an internal freeze, not an external registration. Two changes followed the freeze: the correction of the root tolerance described above, which moves events by at most 5\,ms, and an equivalent formula for sunrise based on the equation of time. Neither alters an outcome.
+
+\section{RQ1: Do the Profiles Reproduce Independent Results?}
+\label{sec:rq1}
+
+\subsection{Classical Profiles}
+Table~\ref{tab:traditions} collects the evidence. No number in it was used to build or adjust a profile. Two references are not fully independent of the profiles, however: the critical edition behind the first row is also a source of the \textit{\={A}rya} constants, and the \textit{Kha\d{n}\d{d}akh\={a}dyaka}, here in Sengupta's translation, is the text on which the \textit{\={A}rdhar\={a}trika} profile rests. They test whether we encoded these texts correctly. The other rows come from works outside the profiles' sources.
+
+\input{generated/rev_traditions.tex}
+
+\textbf{\textit{\={A}rya}.} The mean positions that Shukla and Sarma print for noon on 21~March 499 are reproduced exactly, as are Duke's, for both systems of \={A}ryabha\d{t}a. The two systems differ by 300 civil days and by six hours in their epoch, yet reach this moment together; the profiles show the same property. A sharper test concerns the true Moon. The sentences attributed to Vararuci encode its longitude, to the arcminute, on 248 successive days after it passes its apogee. Pai prints \RevVakN{} of them. With the revolution numbers and the $31.5^\circ$ epicycle of the \textit{\={A}rya} profile we obtain them with an rms error of \RevVakRms{}$'$, and \RevVakWithin{} of \RevVakN{} agree within $1'$. The other two traditions miss by \RevVakOther{}$'$ or more. If the epicycle is varied, the sentences are fitted best at \RevVakBest{}$^\circ$. The solar correction of this profile was confirmed only through its constants.
+
+\textbf{\textit{\={A}rdhar\={a}trika}.} The \textit{Kha\d{n}\d{d}akh\={a}dyaka} tabulates the corrections of Sun and Moon at six values of the anomaly. Our profile reproduces \RevKkhEqual{} of the twelve after rounding, with a largest difference of \RevKkhMax{}$'$; the other traditions reproduce none. The same source contains a worked example by the commentator P\d{r}th\={u}daka, 72{,}715 days after the epoch of the text. Our mean Sun differs from it by \RevKkhSun{}$''$ and the mean Moon by \RevKkhMoon{}$''$. Apogee and node differ by \RevKkhApogee{}$''$ and \RevKkhNode{}$''$, because Brahmagupta's handbook replaces the exact ratios by short approximate ones.
+
+\textbf{\textit{Saura}.} IMD's 1946 almanac contains a page of mean longitudes computed by the rules of the \textit{S\={u}rya-siddh\={a}nta}. After 1.87~million days of motion our mean Sun agrees to \RevSsSun{}$''$ and the mean Moon to \RevSsMoon{}$''$, the distance it covers in \RevSsMoonSec{}\,s (Table~\ref{tab:classical}). Apogees and node agree within \RevSsRestMax{}$''$. IMD's solar apogee includes the motion of 387 revolutions per \textit{kalpa}, and its lunar apogee requires 488{,}203 revolutions per \textit{mah\={a}yuga}, not the 488{,}199 used in some modern implementations. Burgess's worked example for Washington in January 1860 is reproduced to the printed minute.
+
+\input{generated/rev_classical.tex}
+
+\textbf{An independent program.} We ran \textit{Pancanga} 3.14 unmodified in both of its modes. On \RevPanDays{} random days between 500 and 1900 its mean elements agree with ours to the precision of its arithmetic. Its true longitudes differ by up to \RevPanSunDiff{}$'$ in \textit{Saura} mode and \RevPanMidMoonDiff{}$'$ in \textit{\={A}rdhar\={a}trika} mode. The cause is known: the program keeps the epicycles at their average size and the solar apogee at $77^\circ17'$ in both modes. When our engine adopts these simplifications, the true longitudes agree as well, and so do the names of all \RevPanLun{} lunar months from 500 to 1900, including every intercalary one. The size of the effect is instructive. With the epicycles of the texts, \RevPanSaura{} intercalary months coincide for \textit{Saura} and \RevPanMid{} for \textit{\={A}rdhar\={a}trika}. For dating a document from an intercalary month, the choice of epicycle can decide.
+
+\textbf{A second formulation.} The definitions of Dershowitz and Reingold express the same model differently, with rational periods counted from creation, their own rounding of the sine table, and a contracting epicycle. Written out separately, they agree with our tabular \textit{Saura} profile to better than $10^{-9}$ arcseconds at \RevDrN{} random instants. With 488{,}199 revolutions of the apogee the Moon moves by up to \RevDrOtherMax{}$'$, and \RevDrOtherTithi{} of the \textit{Tithis} change.
+
+Mean motions are computed with exact fractions. This guarantees exact periodicity, but the practical gain is negligible: between about 4200~BCE and 2200~CE, double-precision arithmetic differs by at most ${\RevFloatGain}''$.
+
+\subsection{The Held-Out Year}
+All \RevHeldEndings{} printed endings of \textit{Tithi}, \textit{Nak\d{s}atra}, \textit{Yoga} and \textit{Kara\d{n}a} in Saka~1946 were matched within 7.2 minutes, and their MAE equals the rounding floor (Table~\ref{tab:events}). The model gives the correct \textit{Tithi} at sunrise and the correct month name on all \RevHeldDays{} days, including \RevRepeat{} days that repeat a \textit{Tithi} and \RevSkip{} at which one is skipped. Table~\ref{tab:hypotheses} gives the outcome for each hypothesis.
+
+\input{generated/rev_events.tex}
+\input{generated/rev_hypotheses.tex}
+
+Saka~1946 has no intercalary month, but 1948 does. There the model reproduces all \RevAdhikaDays{} printed days of \textit{adhika} \textit{Jyai\d{s}\d{t}ha} and \RevMonthOkFortyEight{} of 365 month labels. The exception is 8~December 2026, where the almanac assigns the new-moon day to the dark half of \textit{M\={a}rga\'{s}\={\i}r\d{s}a} although the day before belongs to \textit{K\={a}rttika} and the day after opens the bright half of \textit{M\={a}rga\'{s}\={\i}r\d{s}a}; this appears to be a printing error. As a stress test we applied the month rule to \RevLunations{} lunations from 1900 to 2050 with two independent ephemerides. Both give the same \RevAdhikaN{} intercalary months and the same \RevKshayaN{} suppressed ones, in 1963 and 1983. We have no printed almanacs for those years, so this tests the sensitivity of the rule and not its historical use. Festival rules are outside the scope of the framework.
+
+\subsection{Where the Residuals Come From}
+\textbf{Solar bias.} Against the $0.0001''$ bulletin the Moon is unbiased ($\RevMoonMean''$), while the Sun is off by $\RevSunBias''$ (Table~\ref{tab:nirlon}). At first sight the solar ephemeris is at fault. The printed ayan\={a}\d{m}\'{s}as show otherwise. Each is rounded to $1''$, so each confines the true anchor in \eqref{eq:aya} to an interval one arcsecond wide. The \RevAnchorN{} legible values in the two almanacs (one misprint excluded) have a common intersection: the anchor must be raised by between $\RevAnchorLo''$ and $\RevAnchorHi''$. The solar bias lies inside that interval. A third, independent route gives the same number: the Lahiri ayan\={a}\d{m}\'{s}a built into the Swiss Ephemeris exceeds our anchored one by $\RevLahTrue''$. The solar bias is therefore the rounding error of the published $24^\circ13'30''$.
+
+\textbf{Lunar offset.} A shift of the anchor moves Sun and Moon together, so the difference between their residuals, $\RevMoonSun''$ with 95\% interval $\RevMoonSunCi''$, remains. Once the anchor is corrected it belongs to the Moon: IMD's lunar longitudes run \RevMoonLead{}$''$ ahead of DE440. Part of the lunar residual follows the Moon's speed, with a slope of $\RevSlope$\,s, as a small error of orbital phase would. IMD does not say which lunar theory it uses, and we do not guess. In time the offset amounts to less than half a second.
+
+\input{generated/rev_nirlon.tex}
+
+\textbf{Choice of nutation.} Both precession--nutation models satisfy all \RevAnchorN{} printed values. The consistent model leaves less scatter in the lunar residual. The data give no reason to prefer the older series except compatibility with IMD's published conventions.
+
+We keep the printed anchor in the profiles. Adding $0.24''$ would improve every statistic in this section, but the profile would no longer contain the published constant.
+
+\textbf{A common clock offset.} On the development year, \textit{Yoga} endings appeared 2.9\,s earlier relative to \textit{Tithi} endings, and we had suspected an error specific to IMD's \textit{Yoga} routine. The held-out difference is $\RevYtEst$\,s, with 95\% interval $\RevYtCi$ but a simultaneous interval of $\RevYtCiSim$, which includes zero. Moreover, the means of raw residuals are affected by where events happen to fall within the minute. The likelihood \eqref{eq:censored}, which accounts for rounding, finds one shared offset of $\RevClock$\,s ($\RevClockCi$) compatible with all three elements over both years ($p=\RevClockP$ against separate offsets; $p=\RevClockPFortySix$ for 1946 alone and $\RevClockPFortyEight$ for 1948 alone). The printed sunrise and sunset times carry nearly the same offset, between $\RevSrLo$ and $\RevSrHi$\,s, although they do not depend on the Moon or on TT. A rounding threshold a little below 30\,s, or a constant in the final conversion to clock time, would produce this pattern. The data do not support an error specific to \textit{Yoga}.
+
+\textbf{Sunrise and sunset.} When the Sun's declination and the equation of time are taken at the moment of sunrise or sunset, \RevSrEventMiss{} of the 730 printed minutes of the held-out year cannot be reproduced with any single clock offset (Table~\ref{tab:sunrise}, Fig.~\ref{fig:sunrise}). Taking them 5.5\,h later reproduces every one. That is what happens if IST is passed to a routine that expects Universal Time. Local noon, which lies close to ``sunrise plus 5.5\,h'', explains sunrise almost as well but fails for sunset and misses \RevSrNoonMiss{} minutes in all. The effect is below half a minute and matters only for analyses at that level. In the same almanac the equation of time, printed to the second, is correctly evaluated at local noon (residual standard deviation \RevEotNoonSd{}\,s, the rounding floor), so the shift concerns the rise and set tables only. We inferred the mechanism from printed output; IMD has not confirmed it.
+
+\input{generated/rev_sunrise.tex}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.86\textwidth]{rev_sunrise_instant.png}
+    \caption{Held-out year: model minus printed sunrise (top) and sunset (bottom) at the central station for three choices of the instant at which the Sun's place is taken. The grey band is the range that rounding to one minute allows after a common offset of $-2.8$\,s. Only the right column stays inside it.}
+    \label{fig:sunrise}
+\end{figure*}
+
+\textbf{City tables.} IMD's sunrise bulletins for five cities behave differently. An exact solution with the stated $50'$ misses \RevCityExact{} of \RevCityN{} printed minutes, and no choice of instant or coordinates removes the discrepancy. Plotted against the season the residuals look irregular; plotted against clock time they fall on one wave, the same for all cities, with zeros at the full hours and extremes of $\pm16$\,s in between (Fig.~\ref{fig:city}). That is the signature of interpolation. If the sine of the Sun's altitude is computed at three successive hours and joined by a parabola, the neglected cubic term shifts the root by up to
+\begin{equation}
+\frac{1}{6}\cdot\frac{2}{3\sqrt3}\left(\frac{15\pi}{180}\right)^{2}\,\text{h}\approx 15.8\,\text{s}.
+\end{equation}
+Montenbruck and Pfleger present this procedure in a widely used textbook, together with a two-term formula for the Sun \cite{montenbruck2000astronomy}. We wrote our own implementation of both. The parabola with the DE440 Sun still misses \RevCityPara{} minutes. With the textbook's own Sun it misses \RevCityFull{} of \RevCityN{}. Nothing was fitted: coordinates and altitude are those printed on the bulletins, and the clock offset the data allow lies between $\RevCityLo$ and $\RevCityHi$\,s.
+
+The 1948 almanac prints a separate table for four of the cities, with other coordinates. We determined these to the arcminute from the dates that the bulletins also cover. The search returned the values IMD documents for Chennai, Delhi and Mumbai and $22^\circ32'$\,N, $88^\circ20'$\,E for Kolkata. The algorithm then predicted \RevCityNew{} of \RevCityNewN{} minutes on the 92 remaining days. The almanac thus contains two sunrise computations with different errors: the central station is solved exactly for a shifted Sun, the cities approximately for the correct one. Neither error exceeds a third of the printed resolution, but both exceed the difference between any two modern ephemerides.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.86\textwidth]{rev_city_tables.png}
+    \caption{City tables: difference between an exact solution and the printed minute (blue) for five cities and 400 days, against clock time. The orange curve is the error of a parabola through three hourly altitudes, computed without reference to the data. The blue points fill the $\pm30$\,s band that rounding leaves around it.}
+    \label{fig:city}
+\end{figure*}
+
+\subsection{Ephemeris and Reference Frame}
+DE440 and JPL Horizons (DE441) differ in ecliptic longitude of date by \RevHorSunDate{} milliarcseconds (mas) for the Sun and \RevHorMoonDate{} for the Moon. To find the cause we compared geometric vectors in the inertial frame, where no precession or nutation enters. There the two ephemerides agree within $\RevHorSunVec$\,mas for the Sun and \RevHorMoonVec{}\,mas for the Moon. The offset is thus a property of the of-date frame. Horizons documents that its frame follows the IAU 1976/1980 models with corrections and differs in origin from IAU 2006/2000A by about 53\,mas \cite{jplhorizonsmanual}. It says nothing about the ephemerides.
+
+\subsection{Comparison With Other Programs}
+Table~\ref{tab:external_baselines} compares other programs with the 1948 almanac. With the ayan\={a}\d{m}\'{s}a of \eqref{eq:aya}, the Swiss Ephemeris and Astronomy Engine reach nearly the same errors as DE440. The choice of ephemeris hardly matters at this resolution. Conventions do. The Swiss Ephemeris function that several tools call returns the mean Lahiri value, $\RevLahMean''$ from the true one on average, and subtracting it from true longitudes more than doubles the \textit{Yoga} error. Including nutation removes that offset.
+
+\input{generated/table_external_baselines.tex}
+
+\textbf{Answer to RQ1.} Yes, within stated limits. The constants and mean motions of all three traditions are confirmed by references outside this project, and the lunar correction of \textit{\={A}rya} and both corrections of \textit{\={A}rdhar\={a}trika} by tables from the traditions themselves. The modern profile is confirmed within the printed resolution of two almanac years. Not confirmed are the parts of the traditional procedure that Section~\ref{sec:classical} leaves out.
+
+\section{RQ2: Which Checks Expose Real Defects?}
+\label{sec:rq2}
+
+\subsection{Design}
+A verifier is often evaluated by injecting faults of one's own design and comparing the faulty program with the original. Detection then follows almost by construction: our own pilot of this kind found every fault. We therefore changed three things.
+
+\textbf{Real defects.} We searched the public histories of three programs for fixes that change calendar output, and transcribed the faulty logic of eleven. Two further defects were found in this repository during the work: the leap-second count of 2026 applied at every epoch, and the root tolerance described in Section~\ref{sec:framework}. All \RevBugN{} are replayed in a day-level pipeline for Saka~1946.
+
+\textbf{Independent references.} The \emph{golden} layer compares with IMD's printed values. The \emph{differential} layer uses Astronomy Engine, which shares no ephemeris code with DE440 or Skyfield. Its tolerances are the largest difference between the engines over Saka~1948 plus 25\% (\RevTolEvent{}\,s for events), fixed before 1946 was examined.
+
+\textbf{Order of work.} The \emph{property} checks (ranges, solar rate) and five \emph{metamorphic} relations existed before we collected the defects. The golden and differential comparisons were programmed alongside the corpus but contain nothing specific to it; they only compare outputs. The \emph{structural} rules were written afterwards. They require that successive days agree: the \textit{Tithi} index advances by the number of endings printed in between, the weekday advances by one, and a month changes only at new or full moon. Their results show what such rules can do and are not an independent evaluation.
+
+A test suite consists of 12 random days. If a layer flags $k$ of the 365 days, the probability that a suite exposes the defect is $1-\binom{365-k}{12}/\binom{365}{12}$.
+
+\subsection{Results}
+Table~\ref{tab:defects} shows a sobering picture. The property checks expose none of the \RevBugN{} defects and the metamorphic relations one. Real mistakes in this domain mostly give smooth, plausible values that satisfy every range check. The four layers that contain no rule derived from the defects together expose \RevBugFrozen{} with at least 95\% probability (\RevBugFrozenExp{} expected); with the structural rules the figure is \RevBugFull{} (\RevBugFullExp{} expected).
+
+\input{generated/rev_defects.tex}
+
+The layers differ in what they contribute. The differential layer finds the most on its own (\RevBugDiff{} expected), followed by the golden layer (\RevBugGold{}) and the structural rules (\RevBugStruct{}). Differential and structural checks together reach \RevBugDiffStruct{}, practically the value of all five layers. Where no second engine exists, golden values with structural rules reach \RevBugGoldStruct{}.
+
+Of all defects, \RevBugNever{} were never exposed. Two need a coincidence that did not occur in the year, such as an elongation of exactly zero. The other two, both our own, change the output by less than a hundredth of a second. They came to light through code review and a targeted accuracy test, not through comparison of almanacs.
+
+\textbf{Choosing the dates.} Random days waste effort. Calendar rules branch on a limited number of cases: the weekday, the month, the half of the month, a skipped or repeated element, and whether the Sun rises before or after 0h~UT. Saka~1946 shows \RevCovCases{} such cases, and a greedy search in the manner of combinatorial testing finds sets of 12 days that contain them all. The cases are read off the almanac and not off the defects, although we knew the defects when we listed them. With the same 12 days and the same checks, such covering suites reliably expose \RevCovReliable{} defects instead of \RevBugFull{} (\RevCovExp{} expected). Without the structural rules the number is \RevCovPlain{} instead of \RevBugFrozen{}. These are all the defects that any of our checks can expose in that year.
+
+Table~\ref{tab:thresholds} gives the size an error must have. Comparison with printed minutes notices a clock error of \RevThClock{}\,s or a lunar error of \RevThMoon{}$''$. Smaller errors usually pass.
+
+\input{generated/rev_thresholds.tex}
+
+\textbf{Legitimate variation.} We generated \RevFpN{} variants with other sunrise definitions, ayan\={a}\d{m}\'{s}as, month systems and cities. Compared with a fixed IMD-type reference, \RevFpRaw{} of the suites raise an alarm. When the reference first adopts the variant's declared conventions, the rate is \RevFpAligned{}, caused by a few days on which an event falls within seconds of sunrise.
+
+\textbf{Mutation testing.} Table~\ref{tab:mutation} complements the defects with small code changes. The intervals use Wilson's method, which behaves well for proportions near the ends of the scale \cite{wilson1927probable}. Tests written to kill surviving mutants raised the score of four modules from \RevMutPre{} to \RevMutPost{}. That gain is local. Modules that had never been targeted reach only \RevMutFresh{} (\RevMutFreshN{} mutants). Most of that shortfall has one cause: the suite killed \RevMutBlindKilled{} of \RevMutBlindN{} mutants in the module for uncertainty analysis because no test executed it. In the other three modules it killed \RevMutRestKilled{} of \RevMutRestN{}. Tests for that module were added afterwards and are not counted here. The experience is a reminder that a high score on the modules one has worked on says nothing about the rest.
+
+\input{generated/rev_mutation.tex}
+
+\textbf{Answer to RQ2.} Independent references expose most defects that affect printed output, rules of day-to-day consistency add what they miss, and a covering choice of dates turns likely detection into reliable detection at no extra cost. Generic invariants contribute little. Aligning conventions is what makes comparison usable at all.
+
+\section{RQ3: When Does Output Determine Conventions?}
+\label{sec:rq3}
+
+\subsection{Identified Sets}
+Let $X$ be a finite set of configurations, each a choice for factors $1,\dots,k$, and let $f_i(x)$ be the value that configuration $x$ predicts for output $i$. We observe $y_i=f_i(x^*)+\varepsilon_i$ with $|\varepsilon_i|\le\tau_i$, where $\tau_i$ covers rounding and the tolerance between models; for labels, $\tau_i=0$ and observations close to a boundary are not used. The \emph{identified set} is
+\begin{equation}
+I(y)=\{x\in X:\ |y_i-f_i(x)|\le\tau_i\ \text{for all } i\}.
+\end{equation}
+
+\begin{proposition}
+(a) If $x^*\in X$ and the bounds hold, then $x^*\in I(y)$, and any factor that has the same value in all of $I(y)$ has that value in $x^*$.
+(b) If some factor takes two values in $I(y)$, no rule that depends on $y$ alone can determine it with certainty.
+(c) If $I(y)$ is empty, then $x^*\notin X$ or a bound is violated.
+(d) Further observations can only shrink $I(y)$.
+\end{proposition}
+
+\begin{IEEEproof}
+(a) By assumption $|y_i-f_i(x^*)|\le\tau_i$ for all $i$, so $x^*\in I(y)$, and a value shared by all members is shared by $x^*$. (b) Take $x,x'\in I(y)$ that differ in the factor. With errors $y_i-f_i(x)$ and $y_i-f_i(x')$, both admissible, either one produces exactly $y$, so any rule returns the same answer in both cases and is wrong in one. (c) is the contrapositive of (a). (d) Each observation adds a constraint.
+\end{IEEEproof}
+
+The method reports a factor only if it is constant on $I(y)$ and otherwise lists the remaining values. If the open factors constrain each other, it says that they are \emph{jointly} identified. If $I(y)$ is empty, it answers that no admissible explanation exists. The guarantee is conditional: it holds for conventions in the declared space and for valid bounds, and it does not single out causes outside them.
+
+\subsection{Experiment}
+The candidate space has \RevBoxSpace{} configurations: five solar altitudes at sunrise, three stations, two instants for the Sun's place, correct or missing TT conversion, eight sidereal settings, sunrise or midnight as critical instant, and two month systems. Predictions come from our DE440 model. The program under test is built on the Swiss Ephemeris, with its own lunar theory, $\Delta T$, refraction, ayan\={a}\d{m}\'{s}a and rise--set code. It receives a random configuration and prints, for random dates between 2000 and 2030, sunrise and the ends of \textit{Tithi}, \textit{Nak\d{s}atra} and \textit{Yoga} to the minute, and the labels. The attribution method sees only these lines. The bounds, 40\,s for events and 36\,s for sunrise, were set on Saka~1948.
+
+Three alternatives receive the same data and models and always answer: the best configuration that differs from the reference in one factor, greedy descent over single factors, and the best fit over the whole space.
+
+A development run of \RevBoxN{} cases contained \RevDevExcl{} in which the true configuration was excluded. All of them used the star-based ``True Citra'' setting, for which our candidate model had ignored the annual aberration of Spica (about $20''$). The method had reported that no explanation existed and had named no wrong factor. We corrected that candidate and repeated the experiment with a new random seed. Table~\ref{tab:attribution} and Fig.~\ref{fig:attribution} show the new run.
+
+\input{generated/rev_attribution.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{rev_attribution.png}
+    \caption{Attribution against the number of observed days. Left: share of factors that the identified set reports. Right: share of factors that forced-choice methods get wrong.}
+    \label{fig:attribution}
+\end{figure}
+
+\subsection{Results}
+None of the reported factors was wrong at any length of observation. One day of output determines \RevBoxCovOne{} of the factors, and 30 days determine \RevBoxCov{}. The complete configuration was recovered in \RevBoxFull{} of \RevBoxN{} cases. What stays open is mostly the instant at which the Sun's place is taken, determined in \RevBoxInst{} of cases; its effect is smaller than the rounding for much of the year. The unrestricted best fit errs on \RevBoxBestOne{} of factors after one day and still on \RevBoxBest{} after 30, with no sign of which answers are doubtful. Changing one factor at a time fails on \RevBoxOfat{} because most configurations differ from the reference in several.
+
+Programs outside the candidate space test part (c): other sidereal zero points, stations 0.5 to $2^\circ$ away, and clocks wrong by 3 to 10 minutes. After three days the method rejected all \RevBoxOutN{}.
+
+\textbf{IMD as the unknown program.} We then treated the printed pages of Saka~1946 as output of an unknown program. One day leaves \RevImdSetOne{} configurations and ten days \RevImdSetTen{}, which differ only in whether the ayan\={a}\d{m}\'{s}a includes nutation. With all \RevImdFull{} days one configuration remains: altitude $-47'$, the central station, TT, true Lahiri ayan\={a}\d{m}\'{s}a, sunrise labels and \textit{Am\={a}nta} months. These are the conventions that IMD documents. The seventh factor, the 5.5\,h shift, is documented nowhere; the method selected it by itself. This is not a fully blind test, since the shift had been placed among the candidates because of the 1948 data.
+
+\textbf{Algorithms as factors.} Nothing in the method restricts factors to conventions. For the city bulletins we took the root method (exact or parabola), the solar theory (ephemeris or textbook) and the altitude as factors, with $\tau=31$\,s. Over 200 random orders of the days for each city, the root method was determined after a median of \RevAlgRoot{} days and all three factors after about \RevAlgAll{}, without a wrong report. The candidates came from our own analysis of the same tables, so this measures how much data the method needs and not how well it discovers an unknown algorithm.
+
+\subsection{Dividing a Difference Among Known Factors}
+Once two configurations are known, one may ask how much each factor contributes to a difference in output. Such a division is not unique. Changing factor $A$ before $B$ and $B$ before $A$ gives two sequences of steps that both sum to the total but assign different amounts when the factors interact. The framework therefore reports single-factor effects and the interaction that remains. It can also compute Shapley values \cite{shapley1953value}, which average over all orders and so divide the interaction by convention. This requires every combination of the changed factors to be executable. The requirement holds when the factors are separate settings within one parameter bundle, which the code verifies; across bundles it declines to answer. We claim no advantage for the Shapley division. It is a way of presenting an interaction, not evidence about causes.
+
+\textbf{Answer to RQ3.} Output determines a convention when every admissible configuration that fits within the error bounds shares it. For the seven factors studied, a month of printed output usually suffices, and the method recognizes the cases in which it does not.
+
+\section{Supporting Results}
+
+\subsection{Uncertainty}
+Table~\ref{tab:budget} separates the contributions to a computed sunrise. The error of the station coordinates is among the smallest: \RevUncCoord{}\,s in Delhi. Temperature and the height of the observer dominate, for a combined physical uncertainty of about \RevUncPhys{}\,s. Observed refraction at the horizon varies more than this simple scaling suggests \cite{schaefer1990refraction}, so the value is a lower limit. At 3{,}500\,m, thinner air alone moves sunrise by about \RevLehShift{}\,s from the value for sea level. The difference between the $47'$ and $50'$ definitions is a convention. It is listed for scale and must not be added to random errors, since the standard guide combines only quantities that describe a state of knowledge by a distribution \cite{jcgm2008gum}. For these inputs the propagation is linear: a Monte Carlo calculation after the guide's first supplement \cite{jcgm2008monte} changes the contribution of the coordinates by less than 0.01\,s.
+
+\input{generated/rev_budget.tex}
+
+A label can flip when a boundary lies close to the critical instant. Whether the angular margin predicts such flips was tested between engines. The distribution of differences between DE440 and Astronomy Engine over Saka~1948 gives every instant a risk of disagreement, which we compared with the actual labels at two million random instants of Saka~1946. All \RevRiskObs{} disagreements fell among the \RevRiskSet{} instants with non-zero risk. The total was overestimated (\RevRiskPred{} expected), because the engines' models of $\Delta T$ differ less in 2024 than in 2026.
+
+\subsection{Portability and Extension}
+The same 120 days were computed under Windows~11 (Python~3.12) and Fedora Linux (Python~3.13) with identical library versions. Across three engines all \RevPlatFields{} labels and time stamps agree, and angles agree within $\RevPlatAngle$ microarcseconds. Both systems ran on one machine; macOS and other processors were not tested. \RevPerfSentence{}
+
+The \textit{\={A}rdhar\={a}trika} profile was added with \NumEsixYamlLines{} lines of configuration and no change to the code. This shows that another member of the same family of equations can be added by substituting parameters. It does not show that a different kind of algorithm could be, such as the tables of the \textit{V\={a}kya} school or the cycles of the \textit{Graha-l\={a}ghava}. Those would need a new engine behind the same interface.
+
+\section{Limitations}
+\textbf{Historical validity.} The external tests cover constants, mean motions and, in part, the corrections for the true Sun and Moon. They do not show that a historical almanac maker proceeded as our profiles do, and the corrections listed in Section~\ref{sec:classical} are missing. The numbers agree with published specialists, but no specialist has reviewed our interpretation of the procedures; a review form with 95 items has been prepared and not yet filled in. Comparison with dated inscriptions and regional almanacs would be the next step.
+
+\textbf{Modern data.} The almanac data cover two full years and parts of two more, all from one institution. Saka~1946 was held out from model development, but it has the same publisher, so agreement with it does not extend to other almanac makers.
+
+\textbf{Defects.} Thirteen defects from four code bases are few, and our search through commit messages favours mistakes that someone noticed. We replayed the faulty logic in our own pipeline and did not run the original programs.
+
+\textbf{Attribution.} The guarantee covers the declared candidates and bounds. A program with an unlisted convention that happens to imitate a listed one within the bounds would be misread; in our \RevBoxOutN{} trials this did not occur. The program under test was configured by us, although its astronomy is independent.
+
+\textbf{Inference about IMD.} Our statements about IMD's procedures are inferred from printed output. They describe computations that would produce the printed values, not necessarily the ones that did. For the city tables the match is complete, which makes a different algorithm unlikely; for the central station an offset of about $-2.8$\,s remains unexplained.
+
+\section{Conclusion}
+Disagreement between calendars becomes tractable when conventions are explicit. With conventions aligned, a modern ephemeris reproduces two years of a national almanac to the limit of its printing, and three classical traditions agree with a handbook of the seventh century, a traditional lunar table, a published critical edition and an independent program. Residuals that had looked like errors in astronomy came from a rounded constant, a shifted clock and a parabola. Real defects mostly escape generic checks; they are caught by independent references, by rules that tie one day to the next, and by dates chosen to cover the cases that the rules distinguish. Printed output often determines the conventions, and even the algorithm, behind it, and reporting only what all admissible configurations share avoids wrong answers where it does not. The approach should carry over to other fields in which several legitimate computations coexist. The main gap is a review of our source readings by specialists.
+
+\section*{Code and Data Availability}
+Source code, profiles, parsed reference values, the protocol for the held-out year, result files and the scripts that generate every number and table in this paper are in the project repository, under the MIT license. The almanac PDFs are copyrighted by the Government of India, and \textit{Pancanga} by its authors; neither is redistributed, and the scripts record addresses and hashes. Scripts that use the Swiss Ephemeris run outside the package because of its license. Public archival repository URL and Zenodo DOI: \textbf{[REQUIRED BEFORE SUBMISSION: insert live public GitHub repository URL and Zenodo DOI]}.
+
+\section*{Acknowledgment and Responsible AI}
+This work describes calendar traditions and does not recommend one over another. In accordance with IEEE policy on AI-generated content, AI assistance (Google DeepMind Antigravity and Anthropic Claude) was used for software implementation, for the design and execution of analyses, for tables and figures, and for drafting and editing the text. [REQUIRED BEFORE SUBMISSION: the author(s) must confirm that they have reviewed and verified the source encodings, analyses and claims, and take responsibility for them.]
+
+\IEEEtriggeratref{42}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

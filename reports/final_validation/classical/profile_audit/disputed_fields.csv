@@ -1,0 +1,3 @@
+profile_id,field,evidence_status,value,known_stale_field_corrected
+ardharatrike_paksa_v1,manda.sun_apogee_deg,disputed,80.0,False
+saura_paksa_mean_only_v1,manda.sun_apogee_deg,inferred,77.13,True

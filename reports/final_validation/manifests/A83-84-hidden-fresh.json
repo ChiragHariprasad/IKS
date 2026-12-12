@@ -1,0 +1,108 @@
+{
+ "experiment_id": "A83-84-hidden-fresh",
+ "task": "8.3,8.4,8.8",
+ "research_question": "How accurately do identified sets and comparator decisions recover fresh configurations?",
+ "started_utc": "2026-12-12T18:07:45+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "79f078e7f3a080bb3878d7962eaae2fb0701fb6e056e6a4c961123425cb93b22",
+ "datasets": {
+  "scripts/run_blackbox_attribution.py": "4c2f0668da14a59354c823273d7b40b33eb173826f47d055dd8ad16a4839a330",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "reports/final_validation/baseline/frozen_results/results/processed/e4_blackbox_attribution.json": "f47808438d3275d7269de19f10a20ddf69b9dc88eb2f2eedd7fcc124d9cac983"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612141,
+ "frozen_parameters": {
+  "configuration_sampling": "without replacement within the event solar-evaluation subset",
+  "development": 60,
+  "evaluation": 300,
+  "prefix_days": [
+   1,
+   3,
+   10,
+   30
+  ],
+  "calibration": "quantiles of normalized best-to-competing-factor loss gap evaluated on development only",
+  "calibrated_rule": "largest development coverage with zero wrong factors, or abstain"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_s": 40.0,
+  "sunrise_s": 36.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/hidden_program.py"
+ ],
+ "outputs": [
+  "attribution/baselines/calibration_results.csv",
+  "attribution/baselines/frozen_thresholds.json",
+  "attribution/baselines/matched_coverage_results.csv",
+  "attribution/baselines/per_configuration_results.csv",
+  "attribution/baselines/risk_coverage_curves.csv",
+  "attribution/hidden_program/fresh_schedule.csv",
+  "attribution/hidden_program/per_configuration_results.csv",
+  "attribution/hidden_program/per_factor_results.csv",
+  "attribution/hidden_program/raw_observations.parquet",
+  "attribution/hidden_program/table_xiv_compatible_fresh.csv",
+  "attribution/hidden_program/true_candidate_exclusions.csv",
+  "modern/anchor/combined_retrospective_interval.json",
+  "modern/anchor/development_interval.json",
+  "modern/anchor/exclusion_sensitivity.csv",
+  "modern/anchor/heldout_interval.json",
+  "modern/anchor/printed_observations.csv",
+  "modern/yoga/first_order_predictions.csv",
+  "modern/yoga/offset_decomposition.json",
+  "modern/yoga/perturbation_manifest.json",
+  "modern/yoga/recomputed_roots.csv"
+ ],
+ "known_limitations": [
+  "Fresh independently seeded configurations within a previously used Swiss Ephemeris program family.",
+  "Development and evaluation use disjoint configurations and exclude every historical evaluation configuration."
+ ],
+ "exit_status": "ok",
+ "cache": {
+  "ends": {
+   "hits": 397766,
+   "misses": 336668,
+   "maxsize": 32768,
+   "currsize": 32768
+  },
+  "sunrise": {
+   "hits": 354090,
+   "misses": 293940,
+   "maxsize": 32768,
+   "currsize": 32768
+  },
+  "month": {
+   "hits": 112128,
+   "misses": 60680,
+   "maxsize": 32768,
+   "currsize": 32768
+  }
+ },
+ "runtime_s": 207.39
+}

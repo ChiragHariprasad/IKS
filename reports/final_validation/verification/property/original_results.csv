@@ -1,0 +1,15 @@
+program,suite,flagged_days,days,detected
+unmodified,original,0,365,False
+vara_offset,original,0,365,False
+month_modulo,original,0,365,False
+sunrise_from_0h_ut,original,0,365,False
+skipped_limb_missed,original,0,365,False
+karana_local_clock,original,0,365,False
+skip_judged_24h_later,original,0,365,False
+purnimanta_by_full_moon,original,0,365,False
+zero_elongation_index,original,0,365,False
+truncated_kali_day,original,0,365,False
+no_solar_aberration,original,0,365,False
+ayanamsa_base_low,original,0,365,False
+leap_second_frozen,original,0,365,False
+root_rtol_scaled,original,0,365,False

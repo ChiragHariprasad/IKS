@@ -173,6 +173,10 @@ def sunrise_coordinate_gum_sensitivity(
     Gaussian sigma assumption, u = a. Central finite differences compute J = [dt/dphi, dt/dlambda].
     """
     half_width_arcmin = coord_sigma_arcmin if coord_sigma_arcmin is not None else location.coordinate_precision_arcmin
+    if not math.isfinite(half_width_arcmin) or half_width_arcmin < 0:
+        raise ValueError(f"Coordinate uncertainty must be finite and non-negative, got {half_width_arcmin}")
+    if distribution not in ("rectangular_halfwidth", "gaussian_sigma"):
+        raise ValueError(f"Unknown distribution: {distribution}")
     h_arcmin = 0.25
     h_deg = h_arcmin / 60.0
     r0, _ = find_local_sunrise_sunset(engine, profile, year, month, day, location)

@@ -1,0 +1,58 @@
+{
+ "pdf_sha256": "6e24a62c9444ec018956b1a79c917315ca82b0a5c255173d03d4224d3c2264d9",
+ "pdf_page": 206,
+ "printed_page": 186,
+ "printed_date_line": "21 March 2023, 05:30 IST",
+ "date_in_note": "21 March 2024",
+ "saka_header": "1946 (2024–25)",
+ "meridian": "IST is printed. A model reference meridian is not specified on this page.",
+ "convention": "Sūrya-siddhānta column before bīja corrections",
+ "precision_arcsec": 0.01,
+ "rows": {
+  "sun": {
+   "printed": [
+    11,
+    4,
+    27,
+    23.79
+   ],
+   "normalized_deg": 334.45660833333335
+  },
+  "sun_apogee": {
+   "printed": [
+    8,
+    17,
+    17,
+    43.23
+   ],
+   "normalized_deg": 77.29534166666666
+  },
+  "moon": {
+   "printed": [
+    3,
+    15,
+    45,
+    51.35
+   ],
+   "normalized_deg": 105.76426388888889
+  },
+  "moon_apogee": {
+   "printed": [
+    11,
+    0,
+    28,
+    40.74
+   ],
+   "normalized_deg": 150.47798333333333
+  },
+  "moon_node": {
+   "printed": [
+    11,
+    26,
+    23,
+    39.12
+   ],
+   "normalized_deg": 356.3942
+  }
+ }
+}

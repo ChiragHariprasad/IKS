@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Recovering the Configuration of an Independent Program From Its Printed Output (300 Random Configurations, 1{,}920 Candidates, Fresh Random Seed).}
+\label{tab:attribution}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{rrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Identified set (this work)} & \multicolumn{3}{c}{Factor error rate when an answer is forced} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Days & Factors reported & Wrong & Median set size & Foreign rejected & One at a time & Greedy & Best fit \\
+\midrule
+1 & 53.8\% & 0/1{,}130 & 8 & 91/100 & 44.9\% & 24.6\% & 20.0\% \\
+3 & 70.9\% & 0/1{,}488 & 4 & 100/100 & 44.3\% & 17.1\% & 12.8\% \\
+10 & 85.8\% & 0/1{,}802 & 2 & 100/100 & 44.0\% & 7.9\% & 5.4\% \\
+30 & 93.9\% & 0/1{,}972 & 1 & 100/100 & 43.9\% & 4.8\% & 2.3\% \\
+\bottomrule
+\end{tabular}
+}
+\\[2pt]\raggedright\scriptsize ``Foreign rejected'' counts programs whose convention lies outside the candidate space and for which the method answered that no admissible explanation exists. All methods received the same observations and the same candidate models.
+\end{table*}

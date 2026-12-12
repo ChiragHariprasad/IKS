@@ -1,0 +1,26 @@
+{
+ "event_roots": [
+  "ayanamsa (excluding tithi)",
+  "time scale",
+  "date"
+ ],
+ "sunrise": [
+  "station",
+  "solar altitude",
+  "solar evaluation instant",
+  "date"
+ ],
+ "critical_instant_label": [
+  "critical instant",
+  "sunrise-dependent station and solar settings",
+  "time scale",
+  "date"
+ ],
+ "month_label": [
+  "date",
+  "ayanamsa",
+  "naming rule",
+  "candidate-specific guard"
+ ],
+ "scope": "Dependencies inspected in the tested consistency routine. No replacement factorization was introduced."
+}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Research Questions (RQ1--RQ6) Aligned to Reported Benchmarks, Empirical Validation Targets, and Software Invariants.}
+\label{tab:rq_matrix}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llllll}
+\toprule
+RQ & Theme & Criterion & Benchmark Partition & Primary Reported Metric (vs.\ Software Invariant) & Location \\
+\midrule
+RQ1 & Source-grounded specification & VC1 & 12 YAML profiles & Primary-documented fraction \& resolved coverage (inv.: partition sum $=N$) & Sec.~III-D, Tab.~\ref{tab:profile_completeness} \\
+RQ2 & Empirical verification \& recall & VC2 & E1--E3 + 294/126 AST & IMD/Horizons/OOS parity; Hyb $F_1>\text{Ex}$ at $\text{FPR}=0$; hardened \& held-out AST scores (inv.: aligned E2 $=0\%$) & Sec.~VI-A--C, Tab.~\ref{tab:e3_fault} \\
+RQ3 & Multi-factor discrepancy attribution & VC3 & E4 (Graph+HO+Reg.) & Selective accuracy, coverage, \& zero invalid hybrids on coupled tiers (inv.: Shapley eff.\ $=0$) & Sec.~III-E, Sec.~VI-D, Tab.~\ref{tab:e4_attr} \\
+RQ4 & Separated uncertainty \& nonlinearity & VC4 & E5 (96 cusp + GUM/MC) & Linear GUM vs.\ MC comparison across Indian vs.\ $64.5^\circ$N regimes (inv.: linear flip consistency) & Sec.~III-F, Sec.~VI-E, Tab.~\ref{tab:e5_uncertainty} \\
+RQ5 & Cross-OS determinism & VC5 & E7 (Win + WSL2) & Identical quantized SHA-256 across Windows/Linux \& peak RSS telemetry & Sec.~VI-F, Tab.~\ref{tab:e7_perf} \\
+RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural demonstration: YAML-only onboarding \& test-suite reuse & Sec.~VI-F, Tab.~\ref{tab:e6_ext} \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

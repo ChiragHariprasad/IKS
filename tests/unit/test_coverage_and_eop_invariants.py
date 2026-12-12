@@ -13,10 +13,18 @@ from beyond_panchanga.profiles.models import CoverageSummary
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_eop_metadata_distinguishes_pole_offsets_from_nutation():
+    from beyond_panchanga.provenance.models import _collect_skyfield_eop_metadata
+
+    usage = _collect_skyfield_eop_metadata(ROOT)["eop_product_usage"]
+    assert "not applied" in usage["celestial_pole_offsets_dx_dy"].lower()
+    assert "iau2000a" in usage["theoretical_nutation_model"].lower()
+
+
 def test_coverage_summary_partition_all_profiles():
     reg = ProfileRegistry(ROOT / "data" / "profiles")
     profiles = reg.list_profiles()
-    assert len(profiles) == 12
+    assert len(profiles) == 13
     for prof in profiles:
         s = prof.completeness_summary()
         sc = s["status_counts"]

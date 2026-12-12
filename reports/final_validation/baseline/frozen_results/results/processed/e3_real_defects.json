@@ -1,0 +1,553 @@
+{
+ "suite_days": 12,
+ "bounds_s": {
+  "event": 14.113884419202805,
+  "sunrise": 1.0,
+  "event_printed": 40.0,
+  "sunrise_printed": 45.0
+ },
+ "saka1948_max_engine_difference_s": {
+  "event": 11.291107535362244,
+  "sunrise": 0.12560784816741943
+ },
+ "clean_year_flagged_days": {
+  "golden": 1,
+  "property": 0,
+  "metamorphic": 0,
+  "differential": 0,
+  "structural": 0
+ },
+ "real_defects": {
+  "vara_offset": {
+   "origin": "webresh/drik-panchanga",
+   "commit": "ad6c4f89",
+   "defect": "weekday formula returns 7 for day 0",
+   "flagged_days": {
+    "golden": 52,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 52,
+    "structural": 104
+   },
+   "detection_probability": {
+    "golden": 0.84665608181462,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.84665608181462,
+    "structural": 0.983401507275625
+   }
+  },
+  "month_modulo": {
+   "origin": "webresh/drik-panchanga",
+   "commit": "ad6c4f89",
+   "defect": "month 12 reported as 0",
+   "flagged_days": {
+    "golden": 40,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 40,
+    "structural": 40
+   },
+   "detection_probability": {
+    "golden": 0.7572273969409422,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.7572273969409422,
+    "structural": 0.7572273969409422
+   }
+  },
+  "sunrise_from_0h_ut": {
+   "origin": "webresh/drik-panchanga",
+   "commit": "77f84a8e",
+   "defect": "sunrise searched from 0h UT, not local midnight",
+   "flagged_days": {
+    "golden": 95,
+    "property": 0,
+    "metamorphic": 80,
+    "differential": 96,
+    "structural": 95
+   },
+   "detection_probability": {
+    "golden": 0.9748511722992891,
+    "property": 0.0,
+    "metamorphic": 0.951242912926487,
+    "differential": 0.9759688979748762,
+    "structural": 0.9748511722992891
+   }
+  },
+  "skipped_limb_missed": {
+   "origin": "webresh/drik-panchanga",
+   "commit": "77f84a8e",
+   "defect": "only the first ending of a day is reported",
+   "flagged_days": {
+    "golden": 47,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 47,
+    "structural": 47
+   },
+   "detection_probability": {
+    "golden": 0.8139045298875893,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.8139045298875893,
+    "structural": 0.8139045298875893
+   }
+  },
+  "karana_local_clock": {
+   "origin": "bdsatish/drik-panchanga",
+   "commit": "e201c26f",
+   "defect": "Karana taken at the local-clock Julian Date used as UT",
+   "flagged_days": {
+    "golden": 178,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 234,
+    "structural": 87
+   },
+   "detection_probability": {
+    "golden": 0.9997262020598002,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.9999967370877086,
+    "structural": 0.9640388646645466
+   }
+  },
+  "skip_judged_24h_later": {
+   "origin": "bdsatish/drik-panchanga",
+   "commit": "144f5d16",
+   "defect": "skipped element judged 24 h after sunrise, not at next sunrise",
+   "flagged_days": {
+    "golden": 0,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 0,
+    "structural": 0
+   },
+   "detection_probability": {
+    "golden": 0.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.0,
+    "structural": 0.0
+   }
+  },
+  "purnimanta_by_full_moon": {
+   "origin": "bdsatish/drik-panchanga",
+   "commit": "7763a221",
+   "defect": "Purnimanta month named from full-moon rasi",
+   "flagged_days": {
+    "golden": 0,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 256,
+    "structural": 3
+   },
+   "detection_probability": {
+    "golden": 0.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.9999996777179447,
+    "structural": 0.09567692581391207
+   }
+  },
+  "zero_elongation_index": {
+   "origin": "bdsatish/drik-panchanga",
+   "commit": "a43773e8",
+   "defect": "index 0 when the elongation is exactly 0",
+   "flagged_days": {
+    "golden": 0,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 0,
+    "structural": 0
+   },
+   "detection_probability": {
+    "golden": 0.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.0,
+    "structural": 0.0
+   }
+  },
+  "truncated_kali_day": {
+   "origin": "bdsatish/drik-panchanga",
+   "commit": "b826fb26",
+   "defect": "truncation instead of floor before the Kali epoch",
+   "flagged_days": {
+    "golden": 0,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 0,
+    "structural": 365
+   },
+   "detection_probability": {
+    "golden": 0.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.0,
+    "structural": 1.0
+   }
+  },
+  "no_solar_aberration": {
+   "origin": "surendrajat/panchang",
+   "commit": "cd959562",
+   "defect": "Tithi and Karana use elongation without solar aberration",
+   "flagged_days": {
+    "golden": 264,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 365,
+    "structural": 0
+   },
+   "detection_probability": {
+    "golden": 0.9999998774014603,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 1.0,
+    "structural": 0.0
+   }
+  },
+  "ayanamsa_base_low": {
+   "origin": "surendrajat/panchang",
+   "commit": "ed3e4925",
+   "defect": "Lahiri J2000 value 132 arcsec too small",
+   "flagged_days": {
+    "golden": 364,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 365,
+    "structural": 0
+   },
+   "detection_probability": {
+    "golden": 1.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 1.0,
+    "structural": 0.0
+   }
+  },
+  "leap_second_frozen": {
+   "origin": "this repository",
+   "commit": "2026-12-12",
+   "defect": "TT-UTC of 2026 applied to the ayanamsa at every epoch",
+   "flagged_days": {
+    "golden": 0,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 0,
+    "structural": 0
+   },
+   "detection_probability": {
+    "golden": 0.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.0,
+    "structural": 0.0
+   }
+  },
+  "root_rtol_scaled": {
+   "origin": "this repository",
+   "commit": "2026-12-12",
+   "defect": "root tolerance multiplied by the Julian Date (about 5 ms)",
+   "flagged_days": {
+    "golden": 0,
+    "property": 0,
+    "metamorphic": 0,
+    "differential": 0,
+    "structural": 0
+   },
+   "detection_probability": {
+    "golden": 0.0,
+    "property": 0.0,
+    "metamorphic": 0.0,
+    "differential": 0.0,
+    "structural": 0.0
+   }
+  }
+ },
+ "layer_subsets": {
+  "golden": {
+   "expected_detected": 6.392365260403701,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "property": {
+   "expected_detected": 0.0,
+   "always_or_mostly_detected": 0,
+   "never_detected": 13
+  },
+  "metamorphic": {
+   "expected_detected": 0.951242912926487,
+   "always_or_mostly_detected": 1,
+   "never_detected": 12
+  },
+  "differential": {
+   "expected_detected": 7.393753321423681,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "structural": {
+   "expected_detected": 5.589100396881904,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "golden+property": {
+   "expected_detected": 6.392365260403701,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "golden+metamorphic": {
+   "expected_detected": 6.417158393046754,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "golden+differential": {
+   "expected_detected": 7.393753321423681,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "golden+structural": {
+   "expected_detected": 7.625905337354206,
+   "always_or_mostly_detected": 6,
+   "never_detected": 4
+  },
+  "property+metamorphic": {
+   "expected_detected": 0.951242912926487,
+   "always_or_mostly_detected": 1,
+   "never_detected": 12
+  },
+  "property+differential": {
+   "expected_detected": 7.393753321423681,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "property+structural": {
+   "expected_detected": 5.589100396881904,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "metamorphic+differential": {
+   "expected_detected": 7.417451075724611,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "metamorphic+structural": {
+   "expected_detected": 5.613915876858422,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "differential+structural": {
+   "expected_detected": 8.530498814232109,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "golden+property+metamorphic": {
+   "expected_detected": 6.417158393046754,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "golden+property+differential": {
+   "expected_detected": 7.393753321423681,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "golden+property+structural": {
+   "expected_detected": 7.625905337354206,
+   "always_or_mostly_detected": 6,
+   "never_detected": 4
+  },
+  "golden+metamorphic+differential": {
+   "expected_detected": 7.417451075724611,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "golden+metamorphic+structural": {
+   "expected_detected": 7.649603091655136,
+   "always_or_mostly_detected": 6,
+   "never_detected": 4
+  },
+  "golden+differential+structural": {
+   "expected_detected": 8.530498814232109,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "property+metamorphic+differential": {
+   "expected_detected": 7.417451075724611,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "property+metamorphic+structural": {
+   "expected_detected": 5.613915876858422,
+   "always_or_mostly_detected": 4,
+   "never_detected": 6
+  },
+  "property+differential+structural": {
+   "expected_detected": 8.530498814232109,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "metamorphic+differential+structural": {
+   "expected_detected": 8.55419656853304,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "golden+property+metamorphic+differential": {
+   "expected_detected": 7.417451075724611,
+   "always_or_mostly_detected": 5,
+   "never_detected": 5
+  },
+  "golden+property+metamorphic+structural": {
+   "expected_detected": 7.649603091655136,
+   "always_or_mostly_detected": 6,
+   "never_detected": 4
+  },
+  "golden+property+differential+structural": {
+   "expected_detected": 8.530498814232109,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "golden+metamorphic+differential+structural": {
+   "expected_detected": 8.55419656853304,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "property+metamorphic+differential+structural": {
+   "expected_detected": 8.55419656853304,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  },
+  "golden+property+metamorphic+differential+structural": {
+   "expected_detected": 8.55419656853304,
+   "always_or_mostly_detected": 7,
+   "never_detected": 4
+  }
+ },
+ "covering_suites": {
+  "features": [
+   "bright half",
+   "dark half",
+   "month 1",
+   "month 10",
+   "month 11",
+   "month 12",
+   "month 2",
+   "month 3",
+   "month 4",
+   "month 5",
+   "month 6",
+   "month 7",
+   "month 8",
+   "month 9",
+   "nakshatra repeated",
+   "nakshatra skipped",
+   "sunrise after 0h UT",
+   "sunrise before 0h UT",
+   "tithi repeated",
+   "tithi skipped",
+   "weekday 0",
+   "weekday 1",
+   "weekday 2",
+   "weekday 3",
+   "weekday 4",
+   "weekday 5",
+   "weekday 6",
+   "yoga repeated",
+   "yoga skipped"
+  ],
+  "suites": 2000,
+  "greedy_success_share": 0.9328358208955224,
+  "detection_probability": {
+   "vara_offset": 1.0,
+   "month_modulo": 1.0,
+   "sunrise_from_0h_ut": 1.0,
+   "skipped_limb_missed": 1.0,
+   "karana_local_clock": 1.0,
+   "skip_judged_24h_later": 0.0,
+   "purnimanta_by_full_moon": 1.0,
+   "zero_elongation_index": 0.0,
+   "truncated_kali_day": 1.0,
+   "no_solar_aberration": 1.0,
+   "ayanamsa_base_low": 1.0,
+   "leap_second_frozen": 0.0,
+   "root_rtol_scaled": 0.0
+  },
+  "detection_probability_without_structural": {
+   "vara_offset": 1.0,
+   "month_modulo": 1.0,
+   "sunrise_from_0h_ut": 1.0,
+   "skipped_limb_missed": 1.0,
+   "karana_local_clock": 1.0,
+   "skip_judged_24h_later": 0.0,
+   "purnimanta_by_full_moon": 1.0,
+   "zero_elongation_index": 0.0,
+   "truncated_kali_day": 0.0,
+   "no_solar_aberration": 1.0,
+   "ayanamsa_base_low": 1.0,
+   "leap_second_frozen": 0.0,
+   "root_rtol_scaled": 0.0
+  },
+  "expected_detected": 9.0,
+  "reliably_detected": 9,
+  "expected_detected_without_structural": 8.0,
+  "reliably_detected_without_structural": 8
+ },
+ "n_real_defects": 13,
+ "smallest_detected_error": {
+  "clock_s": {
+   "golden": 12.591551045765724,
+   "property": null,
+   "metamorphic": null,
+   "differential": 19.963546298206584,
+   "structural": null
+  },
+  "moon_as": {
+   "golden": 6.307271692954113,
+   "property": null,
+   "metamorphic": null,
+   "differential": 10.0,
+   "structural": null
+  },
+  "sun_as": {
+   "golden": 7.941833348134491,
+   "property": null,
+   "metamorphic": null,
+   "differential": 5.009130066684769,
+   "structural": null
+  },
+  "aya_as": {
+   "golden": 7.941833348134491,
+   "property": null,
+   "metamorphic": null,
+   "differential": 3.159394427592619,
+   "structural": null
+  },
+  "alt_arcmin": {
+   "golden": 4.99871778771102,
+   "property": null,
+   "metamorphic": null,
+   "differential": 0.2082264960098215,
+   "structural": null
+  },
+  "lon_arcmin": {
+   "golden": 4.99871778771102,
+   "property": null,
+   "metamorphic": null,
+   "differential": 0.2658977452466825,
+   "structural": null
+  },
+  "lat_arcmin": {
+   "golden": 14.395050493289618,
+   "property": null,
+   "metamorphic": null,
+   "differential": 0.5240882192882786,
+   "structural": null
+  }
+ },
+ "legitimate_variants": {
+  "n": 100,
+  "expected_false_alarm_rate_aligned": 0.01100918259822369,
+  "expected_false_alarm_rate_not_aligned": 1.0,
+  "flagged_day_share_aligned": 0.0009315068493150685
+ }
+}

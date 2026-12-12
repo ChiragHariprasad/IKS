@@ -8,7 +8,7 @@
   - **1.35–36:** *"udayādudayaṃ bhānorbhūmisāvanavāsaraḥ"* — Civil days (*sāvana*) run from sunrise to sunrise; lunar minus solar months give intercalary (*adhimāsa*) months; lunar minus civil days give omitted lunar days (*tithikṣaya*).
   - **1.50:** *"labdhonarātrirahitā laṅkāyāṃ ārdharātrikaḥ"* — *Ahargaṇa* calculation epoch is **midnight** on the meridian of Laṅkā.
   - **1.57–58:** At the end of Kṛtayuga, mean planets are at $0^\circ$ Aries, Moon's apsis at $0^\circ$ Capricorn ($270^\circ$), Moon's node at $0^\circ$ Libra ($180^\circ$). Advancing $0.5$ Mahāyuga (Treta + Dvāpara) to Kaliyuga start gives Sun $0^\circ$, Moon $0^\circ$, Moon apogee $90^\circ$, Moon node $180^\circ$.
-  - **1.41, 45–47:** Sun's apsis completes $387$ revolutions in a Kalpa ($4{,}320{,}000{,}000$ years). At Kaliyuga start ($1{,}955{,}880{,}000$ years post-creation), mean solar *mandocca* $= 77^\circ 07' 48''$ ($77.130^\circ$); alternative commentary/499 CE readings around $77^\circ 15'$–$77^\circ 17'$ are preserved as a `disputed` interval.
+  - **1.41, 45–47:** Sun's apsis completes $387$ revolutions in a Kalpa ($4{,}320{,}000{,}000$ years). At Kaliyuga start ($1{,}955{,}880{,}000$ years post-creation), mean solar *mandocca* $= 77^\circ 07' 48''$ ($77.130^\circ$). Burgess gives 1,811,945 elapsed days at Ujjayinī on January 1, 1860. At the resolution of the apsis table, the meridian shift to Washington leaves the same rounded second. The printed apsis in the Washington calculation is two signs plus 17°17′24″, or 77°17′24″. [Burgess, pp. 173–178 and 210](https://archive.org/details/jstor-592174/page/n69/mode/2up).
 
 ## Passage SS-P2: Pulsating *Manda* Epicycles & True Place (Ch. 2, vv. 34, 38–39)
 

@@ -1,0 +1,35 @@
+profile_id,field_path,value,scholar,work,locator
+arya_paksa_commentary_v1,constants.civil_days_in_period,1577917500,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 2
+arya_paksa_commentary_v1,constants.civil_days_in_period,1577917500,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+arya_paksa_commentary_v1,constants.moon_revolutions,57753336,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+arya_paksa_commentary_v1,constants.moon_apogee_revolutions,488219,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+arya_paksa_commentary_v1,constants.moon_node_revolutions,-232226,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+arya_paksa_commentary_v1,epoch.initial_moon_apogee_deg,90,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+arya_paksa_commentary_v1,epoch.initial_moon_node_deg,180,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+arya_paksa_commentary_v1,manda.sun_apogee_deg,78,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 3
+arya_paksa_commentary_v1,manda.sun_apogee_deg,78,Duke,Mean motions and longitudes 2008,Table 1 (sunrise)
+arya_paksa_commentary_v1,manda.sun_epicycle_even_deg,13.5,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 4
+arya_paksa_commentary_v1,manda.sun_epicycle_odd_deg,13.5,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 4
+arya_paksa_commentary_v1,manda.moon_epicycle_even_deg,31.5,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 4
+arya_paksa_commentary_v1,manda.moon_epicycle_odd_deg,31.5,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 4
+ardharatrike_paksa_v1,constants.civil_days_in_period,1577917800,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 2
+ardharatrike_paksa_v1,constants.civil_days_in_period,1577917800,Duke,Mean motions and longitudes 2008,section on Aryabhatiya revolution numbers
+ardharatrike_paksa_v1,constants.civil_days_in_period,1577917800,Sengupta,Khandakhadyaka translation 1934,notes to I.8 and I.10
+ardharatrike_paksa_v1,constants.civil_days_in_period,1577917800,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_InPancasiddhantika
+ardharatrike_paksa_v1,constants.moon_revolutions,57753336,Sengupta,Khandakhadyaka translation 1934,note to I.10
+ardharatrike_paksa_v1,constants.moon_revolutions,57753336,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_InPancasiddhantika
+ardharatrike_paksa_v1,constants.moon_apogee_revolutions,488219,Sengupta,Khandakhadyaka translation 1934,note to I.13
+ardharatrike_paksa_v1,constants.moon_apogee_revolutions,488219,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_InPancasiddhantika
+ardharatrike_paksa_v1,constants.moon_node_revolutions,-232226,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_InPancasiddhantika
+ardharatrike_paksa_v1,manda.sun_apogee_deg,80,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 3
+ardharatrike_paksa_v1,manda.sun_apogee_deg,80,Sengupta,Khandakhadyaka translation 1934,illustration to I.16
+ardharatrike_paksa_v1,manda.sun_epicycle_even_deg,14,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 4
+ardharatrike_paksa_v1,manda.sun_epicycle_even_deg,14,Sengupta,Khandakhadyaka translation 1934,note to I.16
+ardharatrike_paksa_v1,manda.moon_epicycle_even_deg,31,Shukla and Sarma,Aryabhatiya critical edition 1976,Introduction Table 4
+ardharatrike_paksa_v1,manda.moon_epicycle_even_deg,31,Sengupta,Khandakhadyaka translation 1934,note to I.17
+saura_paksa_burgess_v1,constants.civil_days_in_period,1577917828,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_SuryaSiddhanta
+saura_paksa_burgess_v1,constants.moon_revolutions,57753336,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_SuryaSiddhanta
+saura_paksa_burgess_v1,constants.moon_apogee_revolutions,488203,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_SuryaSiddhanta
+saura_paksa_burgess_v1,constants.moon_node_revolutions,-232238,Yano and Fushimi,PANCANGA 3.14 source,set_primary_constant_SuryaSiddhanta
+saura_paksa_burgess_v1,epoch.initial_moon_apogee_deg,90,Yano and Fushimi,PANCANGA 3.14 source,get_tllong
+saura_paksa_burgess_v1,epoch.initial_moon_node_deg,180,Yano and Fushimi,PANCANGA 3.14 source,calculations

@@ -170,7 +170,7 @@
     },
     {
       "ho_id": "HO12",
-      "description": "Saura-paksa: commentary mandocca (77.2833°) + midnight assignment",
+      "description": "Saura-paksa: synthetic epoch-apogee perturbation (77.2833°) + midnight assignment",
       "base_profile_a_id": "saura_paksa_burgess_v1",
       "base_profile_b_id": null,
       "overrides_b": {
@@ -184,7 +184,7 @@
     },
     {
       "ho_id": "HO13",
-      "description": "Saura-paksa: commentary mandocca (77.2833°) + Purnimanta on Tithi boundary",
+      "description": "Saura-paksa: synthetic epoch-apogee perturbation (77.2833°) + Purnimanta on Tithi boundary",
       "base_profile_a_id": "saura_paksa_burgess_v1",
       "base_profile_b_id": null,
       "overrides_b": {
@@ -198,7 +198,7 @@
     },
     {
       "ho_id": "HO14",
-      "description": "Saura-paksa Rsine: commentary mandocca (77.2833°) + midnight assignment",
+      "description": "Saura-paksa Rsine: synthetic epoch-apogee perturbation (77.2833°) + midnight assignment",
       "base_profile_a_id": "saura_paksa_rsine_v1",
       "base_profile_b_id": null,
       "overrides_b": {

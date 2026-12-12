@@ -1,0 +1,71 @@
+{
+ "fresh": {
+  "total": 172,
+  "status": {
+   "survived": 144,
+   "killed": 28
+  },
+  "by_module": {
+   "src/beyond_panchanga/uncertainty/analysis.py": {
+    "survived": 130
+   },
+   "src/beyond_panchanga/profiles/models.py": {
+    "survived": 7,
+    "killed": 15
+   },
+   "src/beyond_panchanga/profiles/registry.py": {
+    "killed": 3,
+    "survived": 5
+   },
+   "src/beyond_panchanga/astronomy/de440.py": {
+    "killed": 10,
+    "survived": 2
+   }
+  },
+  "input": "mutation/historical/fresh.json"
+ },
+ "held_out": {
+  "total": 124,
+  "status": {
+   "survived": 68,
+   "killed": 56
+  },
+  "by_module": {
+   "src/beyond_panchanga/time/scales.py": {
+    "survived": 14,
+    "killed": 24
+   },
+   "src/beyond_panchanga/attribution/graph.py": {
+    "survived": 54,
+    "killed": 32
+   }
+  },
+  "input": "mutation/historical/held_out.json"
+ },
+ "targets": {
+  "total": 300,
+  "status": {
+   "killed": 263,
+   "survived": 37
+  },
+  "by_module": {
+   "src/beyond_panchanga/calendar/assignment.py": {
+    "killed": 58,
+    "survived": 3
+   },
+   "src/beyond_panchanga/coordinates/sidereal.py": {
+    "killed": 76,
+    "survived": 4
+   },
+   "src/beyond_panchanga/events/solver.py": {
+    "killed": 78,
+    "survived": 18
+   },
+   "src/beyond_panchanga/astronomy/siddhanta.py": {
+    "survived": 12,
+    "killed": 51
+   }
+  },
+  "input": "mutation/historical/targets.json"
+ }
+}

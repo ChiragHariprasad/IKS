@@ -1,0 +1,78 @@
+[
+ {
+  "observable_id": 0,
+  "repo": "surendrajat/panchang",
+  "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+  "variant": "application default",
+  "directly_mapped_factors": {
+   "station": "ujjain",
+   "month naming": "purnimanta",
+   "critical instant": "sunrise"
+  },
+  "ayanamsa_family": "lahiri",
+  "rise_convention": "Astronomy Engine SearchRiseSet",
+  "unsupported_or_undetermined": [
+   "exact mapping to fixed sunrise altitude",
+   "exact ayanamsa normalization",
+   "exact TT conversion"
+  ],
+  "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts"
+ },
+ {
+  "observable_id": 1,
+  "repo": "surendrajat/panchang",
+  "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+  "variant": "engine default",
+  "directly_mapped_factors": {
+   "station": "ujjain",
+   "month naming": "amanta",
+   "critical instant": "sunrise"
+  },
+  "ayanamsa_family": "lahiri",
+  "rise_convention": "Astronomy Engine SearchRiseSet",
+  "unsupported_or_undetermined": [
+   "exact mapping to fixed sunrise altitude",
+   "exact ayanamsa normalization",
+   "exact TT conversion"
+  ],
+  "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts"
+ },
+ {
+  "observable_id": 2,
+  "repo": "surendrajat/panchang",
+  "version": "3945f8385d93adf62614373a73ee4cb50b229a09",
+  "variant": "documented variant",
+  "directly_mapped_factors": {
+   "station": "ujjain",
+   "month naming": "purnimanta",
+   "critical instant": "sunrise"
+  },
+  "ayanamsa_family": "raman",
+  "rise_convention": "Astronomy Engine SearchRiseSet",
+  "unsupported_or_undetermined": [
+   "exact mapping to fixed sunrise altitude",
+   "exact ayanamsa normalization",
+   "exact TT conversion"
+  ],
+  "reference_code": "src/lib/panchanga/types.ts and src/lib/astro/sunrise.ts"
+ },
+ {
+  "observable_id": 3,
+  "repo": "webresh/drik-panchanga",
+  "version": "325c7f37c01131d1a159d9db1cc3a2e70822ee13",
+  "variant": "built-in conventions",
+  "directly_mapped_factors": {
+   "station": "ujjain",
+   "month naming": "amanta",
+   "critical instant": "sunrise"
+  },
+  "ayanamsa_family": "lahiri",
+  "rise_convention": "Swiss BIT_DISC_CENTER",
+  "unsupported_or_undetermined": [
+   "exact mapping to fixed sunrise altitude",
+   "exact ayanamsa normalization",
+   "exact TT conversion"
+  ],
+  "reference_code": "panchanga.py: sunrise, nakshatra, yoga, masa"
+ }
+]

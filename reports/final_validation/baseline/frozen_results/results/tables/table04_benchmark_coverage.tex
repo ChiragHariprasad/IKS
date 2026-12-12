@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Benchmark dataset partitions, evaluation windows, decomposed sample counts, and spatial scopes.}
+\label{tab:benchmark_coverage}
+\scriptsize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llll}
+\toprule
+Partition & Window & Cases & Location \\
+\midrule
+A1: IMD 1948 Daily + 0h TT Lon & 2026-03-22..2027-03-21 & 365 days & Central (23\textdegree{}11'N, 82\textdegree{}30'E) \\
+A2: IMD Solar Rasi Transits & 2026-04-14..2027-04-14 & 13 ingresses & Geocentric IMD Aya. \\
+B1: Cross-Engine Civil \& 365d Lon & 2026-03-22..2027-03-21 & 120 + 365 & Central + 0h TT/UT \\
+B2: NASA JPL Horizons DE441 Parity & 2026-03-22..2027-03-21 & 365 epochs & 0h TT (256M/87P/22B) \\
+C1: Fault Inject. + Unseen + AST & 5 Anchor + 12 Unseen & 38 + 12 + 300 + 124 & Central Station \\
+C2: Discrepancy Attribution & 12x4 Gr. + 20x4 HO + 12 Reg. & 48 + 80 + 12 & Central + Delhi / Mumbai \\
+C3: Boundary Geom. + GUM/MC & 12x8 Strata + 3x5x2 + 64.5\textdegree{}N & 96 + 30 + 1 & 5 Cities + 64.5\textdegree{}N \\
+C4: Subprocess Repeatability & 120 Days x 3 Eng. x 10 & 30 Win + 3 WSL & Central + Delhi \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

@@ -6,8 +6,9 @@ imd_pac_variable_ayanamsa_de440_v1,Modern Ref.,14,14,0,0,0,0,1.0,1.0
 modern_de440_generic_0833_v1,Modern Ref.,14,12,0,0,2,0,1.0,0.8571
 modern_de440_purnimanta_v1,Modern Ref.,14,14,0,0,0,0,1.0,1.0
 modern_de440_sayana_v1,Modern Ref.,14,14,0,0,0,0,1.0,1.0
-saura_paksa_burgess_v1,Hist. Cand.,36,33,2,1,0,0,1.0,0.9167
+modern_iau2006_consistent_v1,Modern Ref.,14,13,0,0,1,0,1.0,0.9286
+saura_paksa_burgess_v1,Hist. Cand.,36,33,3,0,0,0,1.0,0.9167
 saura_paksa_mean_only_v1,Hist. Cand.,36,33,2,1,0,0,1.0,0.9167
-saura_paksa_midnight_assign_v1,Hist. Cand.,36,32,3,1,0,0,1.0,0.8889
-saura_paksa_rsine_midnight_v1,Hist. Cand.,36,32,3,1,0,0,1.0,0.8889
-saura_paksa_rsine_v1,Hist. Cand.,36,33,2,1,0,0,1.0,0.9167
+saura_paksa_midnight_assign_v1,Hist. Cand.,36,32,4,0,0,0,1.0,0.8889
+saura_paksa_rsine_midnight_v1,Hist. Cand.,36,32,4,0,0,0,1.0,0.8889
+saura_paksa_rsine_v1,Hist. Cand.,36,33,3,0,0,0,1.0,0.9167

@@ -1,0 +1,53 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\IKS
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.27
+collected 84 items
+
+tests\differential\test_differential.py .                                [  1%]
+tests\golden\test_burgess_solar_apsis.py ..                              [  3%]
+tests\golden\test_imd_golden.py .                                        [  4%]
+tests\golden\test_independent_references.py ........                     [ 14%]
+tests\integration\test_api.py .                                          [ 15%]
+tests\metamorphic\test_metamorphic.py .                                  [ 16%]
+tests\mutation\test_fault_injection.py .                                 [ 17%]
+tests\property\test_invariants.py .                                      [ 19%]
+tests\unit\test_coverage_and_eop_invariants.py ....                      [ 23%]
+tests\unit\test_e1_block_sensitivity.py ...                              [ 27%]
+tests\unit\test_e3_strata.py .                                           [ 28%]
+tests\unit\test_identified_set.py ..                                     [ 30%]
+tests\unit\test_mutation_hardening.py ....                               [ 35%]
+tests\unit\test_output_contracts.py ............                         [ 50%]
+tests\unit\test_p1_and_repro.py .........                                [ 60%]
+tests\unit\test_paper_integrity.py ......                                [ 67%]
+tests\unit\test_profiles_and_core.py ........                            [ 77%]
+tests\unit\test_run_archive.py .                                         [ 78%]
+tests\unit\test_uncertainty.py ...                                       [ 82%]
+tests\unit\test_uncertainty_reference.py ...............                 [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\IKS\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: E:\IKS\tmp\final_validation_cache\junit_final_profile.xml -
+============================ slowest 15 durations =============================
+42.36s call     tests/mutation/test_fault_injection.py::test_hybrid_verifier_detects_all_13_faults_and_avoids_convention_false_positives
+7.43s call     tests/integration/test_api.py::test_api_core_endpoints
+6.45s call     tests/unit/test_p1_and_repro.py::test_verifier_config_alignment_blocks_false_positives
+3.14s call     tests/unit/test_p1_and_repro.py::test_bundle_safe_shapley_and_four_outcome_scoring
+1.94s call     tests/metamorphic/test_metamorphic.py::test_metamorphic_relations_hold_across_profiles
+1.75s call     tests/unit/test_uncertainty_reference.py::test_monte_carlo_moments_quantiles_and_seeds
+1.73s call     tests/golden/test_imd_golden.py::test_imd_1948se_anchor_days_and_adhika_month
+0.87s call     tests/unit/test_output_contracts.py::test_public_record_contract
+0.82s call     tests/unit/test_p1_and_repro.py::test_uniform_normal_nll_bootstrap_and_binomial_tail
+0.77s call     tests/unit/test_uncertainty.py::test_sunrise_jacobian_matches_spherical_trigonometry
+0.65s call     tests/unit/test_uncertainty_reference.py::test_conventions_stay_discrete
+0.63s call     tests/unit/test_profiles_and_core.py::test_attribution_multipath_and_blocked
+0.60s call     tests/unit/test_uncertainty_reference.py::test_vectorised_skyfield_solver_against_spherical_trigonometry[60.0-0.0-12.0]
+0.50s call     tests/unit/test_uncertainty_reference.py::test_sunrise_moves_with_the_declared_altitude
+0.44s call     tests/unit/test_uncertainty.py::test_boundary_instability_follows_distance_to_the_boundary
+================== 84 passed, 1 warning in 87.94s (0:01:27) ===================

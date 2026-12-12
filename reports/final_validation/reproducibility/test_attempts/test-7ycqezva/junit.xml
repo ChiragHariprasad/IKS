@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="9.371" timestamp="2026-12-12T23:36:28.397609+05:30" hostname="Monster"><testcase classname="" name="tests.integration.test_api" time="0.000"><error message="collection failure">ImportError while importing test module 'E:\IKS\tmp\final_validation_cache\test_replays\test-7ycqezva\checkout\tests\integration\test_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\chira\AppData\Roaming\uv\python\cpython-3.12.11-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_api.py:7: in &lt;module&gt;
+    from beyond_panchanga.api import app
+src\beyond_panchanga\api\__init__.py:1: in &lt;module&gt;
+    from beyond_panchanga.api.app import app
+src\beyond_panchanga\api\app.py:66: in &lt;module&gt;
+    from worker.job_runner import LocalJobWorker
+E   ModuleNotFoundError: No module named 'worker'</error></testcase></testsuite></testsuites>

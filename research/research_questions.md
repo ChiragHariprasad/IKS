@@ -1,3 +1,15 @@
+# Research Questions (revised 2026-12-12)
+
+The paper asks three questions. The six earlier questions and hypotheses are kept below as a record.
+
+- **RQ1 (Reconstruction):** Do executable profiles of historical and modern conventions reproduce results that were computed independently of this project?
+- **RQ2 (Verification):** Which kinds of check expose real defects in calendar software, and does aligning conventions first prevent legitimate variation from being reported as a defect?
+- **RQ3 (Attribution):** Under what conditions do the printed outputs of a program determine the conventions it used, and can a method recognize when they do not?
+
+Uncertainty, portability and extension are supporting analyses.
+
+# Earlier version
+
 # Research Questions and Testable Hypotheses
 
 ## Research Questions

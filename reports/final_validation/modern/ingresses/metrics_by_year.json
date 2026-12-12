@@ -1,0 +1,54 @@
+[
+ {
+  "saka": 1946,
+  "profile": "imd_pac_variable_ayanamsa_de440_v1",
+  "printed": 12,
+  "matched": 12,
+  "unmatched": 0,
+  "mae_s": 15.19557237625122,
+  "bias_s": -4.862228035926819,
+  "rmse_s": 17.39488170222719,
+  "sample_sd_s": 17.44416488929362,
+  "max_abs_s": 27.8422549366951,
+  "outside_30s": 0
+ },
+ {
+  "saka": 1946,
+  "profile": "modern_iau2006_consistent_v1",
+  "printed": 12,
+  "matched": 12,
+  "unmatched": 0,
+  "mae_s": 15.157397836446762,
+  "bias_s": -4.473864287137985,
+  "rmse_s": 17.271172272306266,
+  "sample_sd_s": 17.423430306237385,
+  "max_abs_s": 27.673155069351196,
+  "outside_30s": 0
+ },
+ {
+  "saka": 1948,
+  "profile": "imd_pac_variable_ayanamsa_de440_v1",
+  "printed": 13,
+  "matched": 13,
+  "unmatched": 0,
+  "mae_s": 11.747753620147705,
+  "bias_s": -2.486661535042983,
+  "rmse_s": 14.69629535050935,
+  "sample_sd_s": 15.075833168557178,
+  "max_abs_s": 27.05022543668747,
+  "outside_30s": 0
+ },
+ {
+  "saka": 1948,
+  "profile": "modern_iau2006_consistent_v1",
+  "printed": 13,
+  "matched": 13,
+  "unmatched": 0,
+  "mae_s": 11.769628066283007,
+  "bias_s": -2.381882071495056,
+  "rmse_s": 14.770999493621531,
+  "sample_sd_s": 15.172941458109877,
+  "max_abs_s": 26.836547255516052,
+  "outside_30s": 0
+ }
+]

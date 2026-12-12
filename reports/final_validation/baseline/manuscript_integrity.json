@@ -1,0 +1,11 @@
+{
+ "files_verified": 142,
+ "all_match": false,
+ "differences": [
+  {
+   "path": "results/raw/runs.sqlite",
+   "matches_baseline": false
+  }
+ ],
+ "sqlite_observation": "The API integration test inserts and deletes a synthetic run. Even after deleting the row, SQLite changes its page/header bytes. The exact baseline database image is not available."
+}

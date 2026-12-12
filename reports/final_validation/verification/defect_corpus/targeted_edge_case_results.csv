@@ -1,0 +1,30 @@
+defect,case,before_fix,after_fix,differs,expected_after_fix,after_fix_as_expected,note
+skip_judged_24h_later,Ujjain missed 2020-12-11 tithi,[26],"[26, 27]",True,,True,limbs listed for the day
+skip_judged_24h_later,Ujjain invented 2003-04-22 tithi,"[21, 22]",[21],True,,True,limbs listed for the day
+skip_judged_24h_later,Helsinki 2023-08-25 tithi,[9],[9],False,,True,limbs listed for the day
+skip_judged_24h_later,Helsinki 2022-04-15 nakshatra,"[12, 13]",[12],True,,True,limbs listed for the day
+skip_judged_24h_later,Helsinki 2021-08-22 yoga,[5],"[5, 6]",True,,True,limbs listed for the day
+skip_judged_24h_later,Helsinki 2021-04-24 yoga,"[12, 13]",[12],True,,True,limbs listed for the day
+sunrise_from_0h_ut,"original program at 82.5 E, days with the wrong day's sunrise",92 days; replay 81; both 81,0 days,True,,True,"the trigger needs sunrise before 0h UT, which never happens at Ujjain"
+zero_elongation_index,original tithi() with phase exactly 0.0 at sunrise,0,30,True,30,True,
+zero_elongation_index,ceil rule at 0.0 deg,0,30,True,,True,
+zero_elongation_index,ceil rule at 5e-324 deg,0,30,True,,True,
+zero_elongation_index,ceil rule at 1e-12 deg,1,1,False,,True,
+zero_elongation_index,ceil rule at 12.0 deg,1,1,False,,True,
+zero_elongation_index,ceil rule at np.float64(12.000000000000002) deg,2,2,False,,True,
+zero_elongation_index,ceil rule at 359.999999 deg,30,30,False,,True,
+zero_elongation_index,ceil rule at 360.0 deg,0,30,True,,True,
+truncated_kali_day,upstream tests changed by b826fb26: tests/test_bce_ce_boundary.py,"[""test_pre_epoch_uses_floor_not_truncation""]",[],True,[],True,failing before the fix only; failing after too: []
+zero_elongation_index,upstream tests changed by a43773e8: tests/test_panchanga.py,"[""test_zero_phase_resolves_to_cycle_end""]",[],True,[],True,"failing before the fix only; failing after too: ['test_apr24_bangalore', 'test_feb3_bangalore', 'test_sidereal_saptarshi_nakshatra', 'test_varjyam_computes_at_polar_day', 'test_varjyam_helsinki_summer', 'test_varjyam_polar_shoulder_still_computes', 'test_varjyam_reykjavik_midnight_sun', 'test_varjyam_reykjavik_spring_two_periods', 'test_varjyam_southern_hemisphere', 'test_varjyam_wraps_past_midnight']"
+skip_judged_24h_later,upstream tests changed by 144f5d16: tests/test_panchanga.py,"[""test_nakshatra"", ""test_tithi"", ""test_yoga""]",[],True,[],True,"failing before the fix only; failing after too: ['test_apr24_bangalore', 'test_feb3_bangalore', 'test_sidereal_saptarshi_nakshatra', 'test_varjyam_computes_at_polar_day', 'test_varjyam_helsinki_summer', 'test_varjyam_polar_shoulder_still_computes', 'test_varjyam_reykjavik_midnight_sun', 'test_varjyam_reykjavik_spring_two_periods', 'test_varjyam_southern_hemisphere', 'test_varjyam_wraps_past_midnight']"
+karana_local_clock,upstream tests changed by e201c26f: tests/test_panchanga.py,[],[],False,[],True,"failing before the fix only; failing after too: ['test_apr24_bangalore', 'test_feb3_bangalore', 'test_karana_helsinki', 'test_sidereal_saptarshi_nakshatra', 'test_varjyam_delhi', 'test_varjyam_helsinki_summer', 'test_varjyam_polar_shoulder_still_computes', 'test_varjyam_reykjavik_midnight_sun', 'test_varjyam_reykjavik_spring_two_periods', 'test_varjyam_wraps_past_midnight']"
+purnimanta_by_full_moon,upstream tests changed by 7763a221: tests/test_panchanga.py,"[""test_full_moon_on_purnima_is_current_not_next_month"", ""test_purnimanta_adhika_keeps_amanta_name"", ""test_purnimanta_is_next_month_on_ordinary_krishna"", ""test_purnimanta_magha_krishna_is_phalguna"", ""test_purnimanta_matches_amanta_on_shukla"", ""test_purnimanta_no_false_fm_adhika_in_2022""]",[],True,[],True,"failing before the fix only; failing after too: ['test_apr24_bangalore', 'test_feb3_bangalore', 'test_sidereal_saptarshi_nakshatra', 'test_varjyam_delhi']"
+leap_second_frozen,1973-07-01,"TT-UTC 69.184 s, ayanamsa +3.98e-05 arcsec, Yoga -1.35e-04 s",TT-UTC 44.184 s,True,,True,far below any printed digit
+leap_second_frozen,1985-07-01,"TT-UTC 69.184 s, ayanamsa +2.23e-05 arcsec, Yoga -7.56e-05 s",TT-UTC 55.184 s,True,,True,far below any printed digit
+leap_second_frozen,1999-07-01,"TT-UTC 69.184 s, ayanamsa +7.97e-06 arcsec, Yoga -2.70e-05 s",TT-UTC 64.184 s,True,,True,far below any printed digit
+leap_second_frozen,2012-07-01,"TT-UTC 69.184 s, ayanamsa +3.19e-06 arcsec, Yoga -1.08e-05 s",TT-UTC 67.184 s,True,,True,far below any printed digit
+leap_second_frozen,2016-07-01,"TT-UTC 69.184 s, ayanamsa +1.59e-06 arcsec, Yoga -5.40e-06 s",TT-UTC 68.184 s,True,,True,far below any printed digit
+leap_second_frozen,2017-07-01,"TT-UTC 69.184 s, ayanamsa +0.00e+00 arcsec, Yoga -0.00e+00 s",TT-UTC 69.184 s,True,,True,far below any printed digit
+leap_second_frozen,2024-07-01,"TT-UTC 69.184 s, ayanamsa +0.00e+00 arcsec, Yoga -0.00e+00 s",TT-UTC 69.184 s,True,,True,far below any printed digit
+leap_second_frozen,2026-07-01,"TT-UTC 69.184 s, ayanamsa +0.00e+00 arcsec, Yoga -0.00e+00 s",TT-UTC 69.184 s,True,,True,far below any printed digit
+root_rtol_scaled,all Tithi roots of Saka 1946 with the old brentq call,"{""roots"": 369, ""mean_ms"": -0.0033, ""rms_ms"": 1.459, ""max_abs_ms"": 5.3108, ""bound_ms"": 21.2578}",root errors below 1e-4 ms,True,,True,the corpus emulates this as +5.2 ms on every root

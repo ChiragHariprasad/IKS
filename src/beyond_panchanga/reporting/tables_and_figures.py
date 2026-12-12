@@ -72,6 +72,12 @@ def _save_fig(fig: plt.Figure, fig_dir: Path, stem: str, df_data: pd.DataFrame |
         df_data.to_csv(fig_dir / f"{stem}_data.csv", index=False)
 
 
+def _matched_event_count(sweep: dict[str, Any], window_days: float = 0.2) -> str:
+    """Use the recorded event-matching result for the stated window."""
+    entry = next(item for item in sweep["sweep"] if item["w_days"] == window_days)
+    return f"{entry['matched_events']}/{entry['table_events']}"
+
+
 def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     proc_path = root / "results" / "processed" / "all_experiments_summary.json"
     summary: dict[str, Any] = json.loads(proc_path.read_text(encoding="utf-8"))
@@ -126,7 +132,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
             "Moon Epi E/O": f"{p.manda.moon_epicycle_even_deg.value:.2f}° / {p.manda.moon_epicycle_odd_deg.value:.2f}°",
         })
     _save_table(pd.DataFrame(t1_rows), tables_dir, "table01_historical_profiles",
-                "Source-grounded classical astronomical profile parameters (per Mahayuga = 4,320,000 years; exposing both even- and odd-quadrant epicycles).",
+                "Constants of the classical profiles per mah\\={a}yuga of 4,320,000 years, as transcribed from the cited editions; epicycles at even and odd quadrants.",
                 "tab:hist_profiles")
 
     # --- TABLE 2: Profile evidence coverage (compact legible columns, VC1) ---
@@ -154,7 +160,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         t2_df,
         tables_dir,
         "table02_profile_completeness",
-        "Profile evidence-status partition (Req = Doc + Inf + Disp + Exp + Unres + Miss, with Miss = 0 across all 12 profiles) alongside resolved coverage ratio (Cov) and primary-documented fraction (Prim.Doc).",
+        "Evidence status of the profile fields: required, documented, inferred, disputed, experimental, unresolved; share resolved (Cov) and share documented (Prim.Doc). These are measures of documentation, not of correctness.",
         "tab:profile_completeness",
     )
 
@@ -205,7 +211,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         {
             "Benchmark Target": "Tithi Boundary",
             "Matched Days": rr["tithi"]["n"],
-            "Events": f"{sw_e1['tithi']['table_events_total']}/{sw_e1['tithi']['table_events_total']}",
+            "Events": _matched_event_count(sw_e1["tithi"]),
             "Mean ± SD": f"{rr['tithi']['signed_mean_s']:+.2f} ± {rr['tithi']['sd_s']:.2f} s",
             "MAE [95% CI]": f"{rr['tithi']['mae_s']:.2f} [{rr['tithi']['mae_ci95'][0]:.2f}, {rr['tithi']['mae_ci95'][1]:.2f}] s",
             "p95": f"{rr['tithi']['p95_abs_s']:.2f} s",
@@ -215,7 +221,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         {
             "Benchmark Target": "Nakshatra Boundary",
             "Matched Days": rr["nakshatra"]["n"],
-            "Events": f"{sw_e1['nakshatra']['table_events_total']}/{sw_e1['nakshatra']['table_events_total']}",
+            "Events": _matched_event_count(sw_e1["nakshatra"]),
             "Mean ± SD": f"{rr['nakshatra']['signed_mean_s']:+.2f} ± {rr['nakshatra']['sd_s']:.2f} s",
             "MAE [95% CI]": f"{rr['nakshatra']['mae_s']:.2f} [{rr['nakshatra']['mae_ci95'][0]:.2f}, {rr['nakshatra']['mae_ci95'][1]:.2f}] s",
             "p95": f"{rr['nakshatra']['p95_abs_s']:.2f} s",
@@ -225,7 +231,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         {
             "Benchmark Target": "Yoga Boundary",
             "Matched Days": rr["yoga"]["n"],
-            "Events": f"{sw_e1['yoga']['table_events_total']}/{sw_e1['yoga']['table_events_total']}",
+            "Events": _matched_event_count(sw_e1["yoga"]),
             "Mean ± SD": f"{rr['yoga']['signed_mean_s']:+.2f} ± {rr['yoga']['sd_s']:.2f} s",
             "MAE [95% CI]": f"{rr['yoga']['mae_s']:.2f} [{rr['yoga']['mae_ci95'][0]:.2f}, {rr['yoga']['mae_ci95'][1]:.2f}] s",
             "p95": f"{rr['yoga']['p95_abs_s']:.2f} s",
@@ -274,7 +280,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
         },
     ]
     _save_table(pd.DataFrame(t5_rows), tables_dir, "table05_source_conformance_e1",
-                "Experiment E1: DE440s residual distributions against IMD 1948 SE nearest-minute rounded tables (Uniform[-30,+30]s baseline MAE=15.00 s, SD=17.32 s) and 1-arcsec 00:00 TT (5h-29m IST) longitudes (Uniform[-0.5,+0.5]'' baseline MAE=0.25'', SD=0.29'').",
+                "E1: Residual statistics and >30 s fractions use the first printed ending per matched day. Event counts separately include all printed endings matched within 0.2 d. Confidence intervals use an independent-observation bootstrap. Minute rounding baseline MAE=15.00 s and SD=17.32 s; 1-arcsec longitude rounding baseline MAE=0.25'' and SD=0.29''.",
                 "tab:e1_conformance")
 
     # --- TABLE 6: E2 Per-element disagreement before vs after alignment ---
@@ -417,7 +423,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     })
     for h in e5["historical_discrete_variants"]:
         if abs(h["nominal_value"]) > 1e-6:
-            h_lbl = "Saura Mandocca 77.28°" if "saura" in h["case_id"] else ("Ārdharātrika Mandocca 77.00°" if "ardharatrike" in h["case_id"] else h["case_id"].replace("TEXT-VAR-", ""))
+            h_lbl = ("Ārdharātrika Mandocca 77.00°" if "ardharatrike" in h["case_id"] else h["case_id"].replace("TEXT-VAR-", ""))
             t9_rows.append({"Quantity": f"Tithi Shift: {h_lbl}", "Class": "Discrete", "Estimate": f"{h['nominal_value']:.2f} s", "Detail / 95% CI": "Textual mandocca branch"})
     for sc in e5["sunrise_convention_shifts"]:
         if abs(sc["nominal_value"]) > 1e-6:
@@ -500,13 +506,13 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     ax.axis("off")
     pad1 = 0.012
     boxes = [
-        (0.03, 0.72, 0.25, 0.18, "1. Source & Evidence Ledger\n(Primary Texts, IMD 1948 SE,\nJPL DE440s, PROV-DM)"),
+        (0.03, 0.72, 0.25, 0.18, "1. Source & Evidence Ledger\n(Primary Texts, IMD 1946-48 SE,\nJPL DE440s, PROV-DM)"),
         (0.375, 0.72, 0.25, 0.18, "2. Versioned Profile Registry\n(Typed Units, Completeness Gate,\nCompatibility Graph G=(V,E))"),
         (0.72, 0.72, 0.25, 0.18, "3. Pluggable Engines\n(Siddhanta Exact, DE440s,\nVSOP87/ILE-54 + Cap. Matrix)"),
         (0.03, 0.38, 0.25, 0.18, "4. Astronomical Event Layer\n(Unwrapped Phase, Brent Roots,\nConjunction, Ingress, Sunrise)"),
         (0.375, 0.38, 0.25, 0.18, "5. Calendrical Assignment\n(Critical Instant C_p, Vāra,\nTithi/Nakṣatra/Karaṇa, Māsa)"),
-        (0.72, 0.38, 0.25, 0.18, "6. Hybrid Verification\n(Golden, Property, Metamorphic,\nDifferential, 13 Fault Mutators)"),
-        (0.17, 0.05, 0.28, 0.18, "7. Discrepancy Attribution\n(Admissible Path Enumeration,\nInteraction & Unresolved Status)"),
+        (0.72, 0.38, 0.25, 0.18, "6. Hybrid Verification\n(Golden, Property, Metamorphic,\nDifferential, Structural)"),
+        (0.17, 0.05, 0.28, 0.18, "7. Discrepancy Attribution\n(Identified Sets, Interactions,\nExplicit Abstention)"),
         (0.55, 0.05, 0.28, 0.18, "8. Uncertainty & Workbench\n(GUM, Intervals, Scenarios,\nImmutable SQLite/Parquet Runs)"),
     ]
     for x, y, w, h, txt in boxes:
@@ -662,7 +668,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     _save_fig(fig, fig_dir, "fig06_attribution_paths", fig6_df)
 
     # FIG 7: Boundary distance vs Label Instability (E5)
-    e5_df = pd.read_parquet(raw_dir / "EXP-E5-UNCERTAINTY" / "events.parquet")
+    e5_df = pd.read_parquet(raw_dir / e5.get("run_id", "EXP-E5-UNCERTAINTY") / "events.parquet")
     grp = e5_df.groupby("offset_minutes", as_index=False).agg(
         mean_margin=("angular_margin_deg", "mean"),
         instab_60=("instability_60s", "mean"),
@@ -679,14 +685,14 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
     _save_fig(fig, fig_dir, "fig07_boundary_instability", grp)
 
     # FIG 8: Separated Uncertainty Classes (E5)
-    saura_var = [h for h in e5["historical_discrete_variants"] if abs(h["nominal_value"]) > 1e-6][0]
-    gum_jun_delhi = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Delhi" in g["case_id"]][0]
-    gum_jun_chennai = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Chennai" in g["case_id"]][0]
+    gum_jun_delhi = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Delhi" in g["case_id"] and g["coord_box_arcmin"] == 1.0][0]
+    gum_jun_chennai = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Chennai" in g["case_id"] and g["coord_box_arcmin"] == 1.0][0]
     u_rows = [
         {"label": "Numerical Tol (1e-3s)", "half_width_s": e5["tolerance_sweeps"][0]["half_width_seconds"], "class": "Numerical Bound"},
         {"label": "GUM Rect ±1' (Chennai Jun 21)", "half_width_s": gum_jun_chennai["half_width_seconds"], "class": "Probabilistic GUM"},
         {"label": "GUM Rect ±1' (Delhi Jun 21)", "half_width_s": gum_jun_delhi["half_width_seconds"], "class": "Probabilistic GUM"},
-        {"label": "Saura Mandocca 77.13 vs 77.28", "half_width_s": abs(saura_var["nominal_value"]), "class": "Discrete Variant"},
+        *[{"label": h["case_id"].removeprefix("TEXT-VAR-"), "half_width_s": abs(h["nominal_value"]), "class": "Discrete Variant"}
+          for h in e5["historical_discrete_variants"] if abs(h["nominal_value"]) > 1e-6],
         {"label": "Sunrise 47' vs 50' Scenario", "half_width_s": abs(e5["discrete_sunrise_scenarios"][1]["nominal_value"]), "class": "Discrete Scenario"},
     ]
     fig8_df = pd.DataFrame(u_rows)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import platform
 import sys
@@ -22,6 +23,39 @@ from beyond_panchanga.provenance import sha256_json
 from beyond_panchanga.time import gregorian_to_jd, load_benchmark_locations
 
 
+def compare_records(left: Any, right: Any, tolerances: dict[str, float]) -> list[str]:
+    """Return differing paths; numeric tolerances use the units of each named field."""
+    if any(not math.isfinite(value) or value < 0 for value in tolerances.values()):
+        raise ValueError("Tolerances must be finite and non-negative")
+    differences: list[str] = []
+
+    def visit(a: Any, b: Any, path: str) -> None:
+        if type(a) is not type(b):
+            differences.append(path)
+        elif isinstance(a, dict):
+            for key in sorted(a.keys() | b.keys()):
+                child = f"{path}.{key}" if path else key
+                if key not in a or key not in b:
+                    differences.append(child)
+                else:
+                    visit(a[key], b[key], child)
+        elif isinstance(a, list):
+            for i in range(max(len(a), len(b))):
+                child = f"{path}[{i}]"
+                if i >= len(a) or i >= len(b):
+                    differences.append(child)
+                else:
+                    visit(a[i], b[i], child)
+        elif isinstance(a, float) and path in tolerances:
+            if not math.isfinite(a) or not math.isfinite(b) or abs(a - b) > tolerances[path]:
+                differences.append(path)
+        elif a != b:
+            differences.append(path)
+
+    visit(left, right, "")
+    return differences
+
+
 def quantize_value(obj: Any) -> Any:
     """Round continuous JDs to 1e-9 d (~0.09 ms) and other floats to 1e-8 for cross-platform hash checks."""
     if isinstance(obj, dict):
@@ -37,7 +71,9 @@ def quantize_value(obj: Any) -> Any:
     return obj
 
 
-def run_single_isolated(root: Path, engine_id: str, profile_id: str, n_days: int = 120) -> dict[str, Any]:
+def run_single_isolated(
+    root: Path, engine_id: str, profile_id: str, n_days: int = 120, include_records: bool = False
+) -> dict[str, Any]:
     reg = ProfileRegistry(root / "data" / "profiles")
     locs = load_benchmark_locations(root)
     central = locs["IMD_Central_Station"]
@@ -76,7 +112,7 @@ def run_single_isolated(root: Path, engine_id: str, profile_id: str, n_days: int
     total_sec = sum(latencies_ms) / 1000.0
     strict_hash = sha256_json(out_records)
     quant_hash = sha256_json(quantize_value(out_records))
-    return {
+    result = {
         "engine_id": engine_id,
         "profile_id": profile_id,
         "days_evaluated": n_days,
@@ -88,6 +124,9 @@ def run_single_isolated(root: Path, engine_id: str, profile_id: str, n_days: int
         "peak_rss_mb": float(peak_rss_bytes / (1024.0 * 1024.0)),
         "peak_py_heap_mb": float(peak_py_bytes / (1024.0 * 1024.0)),
     }
+    if include_records:
+        result["records"] = out_records
+    return result
 
 
 if __name__ == "__main__":
@@ -95,4 +134,4 @@ if __name__ == "__main__":
     eng_id = sys.argv[2]
     prof_id = sys.argv[3]
     days = int(sys.argv[4]) if len(sys.argv) > 4 else 120
-    print(json.dumps(run_single_isolated(root_path, eng_id, prof_id, days)))
+    print(json.dumps(run_single_isolated(root_path, eng_id, prof_id, days, "--include-records" in sys.argv[5:])))

@@ -1,0 +1,219 @@
+{
+  "run_id": "EXP-E4-ATTRIBUTION-V2",
+  "created_at_utc": "2026-12-12T13:09:52.440497+00:00",
+  "experiment_id": "E4_attribution",
+  "is_exploratory": false,
+  "profile_ids_and_hashes": {
+    "ardharatrike_paksa_v1@1.0.0": "b65d33c53d83a34453bb3d5786cfc024d29ecb77d6779d9db65871fea6aad056",
+    "arya_paksa_commentary_v1@1.0.0": "9feb899250d39ef4ecb56fa1f1d3896fb877d4ad1608a4ae93790fc40f1bd3d4",
+    "arya_paksa_strict_v1@1.0.0": "53b517b3091d638117a757b202ea8596340e3498beaf8fb47e2fa05a796a5cde",
+    "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
+    "modern_de440_generic_0833_v1@1.0.0": "e91c14b84b7b564c12422a17692857ce1adf1c93fec2f08c7f6081fddb02ae8b",
+    "modern_de440_purnimanta_v1@1.0.0": "3a2e4236b32e2860dc3c49d85ebc6818a673680b21f83e98666ddb0c079b5aec",
+    "modern_de440_sayana_v1@1.0.0": "809e9ec5831f2728becd9fc9a324f6046f9a2d3abe5a6004f8d22dd8d33880f9",
+    "saura_paksa_burgess_v1@1.0.0": "5a33dd550427e8b104acffeeb337d41d962bd021d3eae09d1ac896e59f9e680f",
+    "saura_paksa_mean_only_v1@1.0.0": "a67fef3d202ec9fdb523be8c14d77689dbf10695ccc8fa277c46d7b4deec0df5",
+    "saura_paksa_midnight_assign_v1@1.0.0": "902607612ae14f97596bc9f6fbca7c5050a9ddfa0f696cdfa1c005bd32a34ff3",
+    "saura_paksa_rsine_midnight_v1@1.0.0": "06a3373c518d6e5386dba47a705fa427c6bcd4db3d9b27aed7e723946e4eea26",
+    "saura_paksa_rsine_v1@1.0.0": "d2cc8912128646b81b9b6d472ac5bafef531837cb21a6f60ca3cbe2ffd31b777"
+  },
+  "engine_ids_and_versions": {
+    "siddhanta_exact": "0.1.0",
+    "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
+    "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
+  },
+  "code_git_commit": "60d666e25a8196adafecc615f4d681282b6df16e",
+  "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
+  "python_version": "3.12.11",
+  "ephemeris_manifest": {
+    "artifact_id": "JPL-DE440S-SPK",
+    "filename": "de440s.bsp",
+    "path": "data/ephemerides/de440s.bsp",
+    "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+    "coverage_note": "JPL DE440 short-span planetary & lunar SPK kernel (~1849-2150)",
+    "citation": "R. S. Park et al., The Astronomical Journal, 161:105, 2021, DOI 10.3847/1538-3881/abd414",
+    "size_bytes": 32726016,
+    "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
+  },
+  "dataset_version_hash": "15b3fcc54f6bfdbd364e4edfec49aec01540ac6bc123e3fb0e2ee84a2a250b33",
+  "dataset_checksums": {
+    "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "data/eop/finals2000A.all": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
+    "data/eop/dut1_window.json": "3b2359f3967424a62e2a1580af4660ec8544f865c03fc2e4420bdf2d1dfb58d2",
+    "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
+    "data/benchmark/e4_heldout_scenarios.json": "025d923f5199b33b4856029a4ae5c4dffe170d09d6ae245199a92a62b3ee6ef7",
+    "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
+    "data/golden_vectors/imd_1948se_transits.json": "26a660fc26d2888d8658fc1f5792952fa0f77f5848f37ce50c3221e5d65cf488",
+    "data/golden_vectors/imd_1948se_longitudes.json": "59a99e8ed2aee01755ff15570ffcef5cc0b5cda9e9cbcf6d64158ebe315cfe92",
+    "data/golden_vectors/jpl_horizons_2026_sample.json": "0f81b35c643dc5fd7dd68dea76d2019b6cdaf0379b2c7366bd634f70937e60cf"
+  },
+  "environment_metadata": {
+    "os_system": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26300",
+    "machine_arch": "AMD64",
+    "python_version": "3.12.11",
+    "packages": {
+      "skyfield": "1.55",
+      "astronomy-engine": "2.1.19",
+      "astropy": "8.0.3",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "tzdata": "2026.6",
+      "psutil": "7.2.2"
+    },
+    "iers_eop": {
+      "skyfield_builtin_files": {
+        "iers.npz": {
+          "size_bytes": 62966,
+          "sha256": "c7d7536d898dfa9f8cd43e8044ff51e108cc8289675a13fee9822010a1c4935c",
+          "arrays": {
+            "tt_jd_minus_arange": [
+              19745
+            ],
+            "delta_t_1e7": [
+              19745
+            ],
+            "leap_dates": [
+              27
+            ],
+            "leap_offsets": [
+              27
+            ]
+          }
+        },
+        "delta_t.npz": {
+          "size_bytes": 1547,
+          "sha256": "2d12bd3e789543b78a1f53c8b76ed7fecffdf7e5149cfb6a0aed21a8b3db5ff6",
+          "arrays": {
+            "Table-S15.2020.txt": [
+              6,
+              58
+            ]
+          }
+        },
+        "nutation.npz": {
+          "size_bytes": 15728,
+          "sha256": "db231254da3bcbef24faa994eadb80f378d39460aa407026c156e6627c30f11a",
+          "arrays": {
+            "ke0_t": [
+              33,
+              14
+            ],
+            "ke1": [
+              14
+            ],
+            "lunisolar_longitude_coefficients": [
+              678,
+              3
+            ],
+            "lunisolar_obliquity_coefficients": [
+              678,
+              3
+            ],
+            "nals_t": [
+              678,
+              5
+            ],
+            "napl_t": [
+              687,
+              14
+            ],
+            "nutation_coefficients_longitude": [
+              687,
+              2
+            ],
+            "nutation_coefficients_obliquity": [
+              687,
+              2
+            ],
+            "se0_t_0": [
+              33
+            ],
+            "se0_t_1": [
+              33
+            ]
+          }
+        }
+      },
+      "iers_builtin_start_utc": "1973-01-02T00:00:00Z",
+      "iers_builtin_end_utc": "2027-01-23T00:00:00Z",
+      "leap_seconds": {
+        "last_leap_utc": "2016-12-31T23:58:52Z",
+        "tai_minus_utc_sec": 37.0,
+        "tt_minus_utc_sec": 69.184,
+        "note": "Valid while TAI-UTC=37 s remains unchanged; 27th CGPM Res. 4 (2022) and 28th CGPM Res. 5 (Oct 2026) expand |UT1-UTC| tolerance to 3,600 s effective 20 May 2027."
+      },
+      "usno_finals2000A": {
+        "source_file": "data/eop/finals2000A.all",
+        "source_url": "https://maia.usno.navy.mil/ser7/finals2000A.all",
+        "sha256": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
+        "size_bytes": 3781808,
+        "snapshot_date_iso": "2026-12-03",
+        "iers_algorithm_note": "Bulletin A snapshot incorporates IERS Message No. 566 (2026-10-15) Kalman smoother & weighted cubic spline update",
+        "tt_minus_utc_sec": 69.184,
+        "mjd_start": 61121.0,
+        "mjd_end": 61485.0,
+        "n_days": 365,
+        "dut1_on_2026_03_22_s": 0.0556433,
+        "dT_on_2026_03_22_s": 69.1283567,
+        "dut1_min_s": -0.2071468,
+        "dut1_min_mjd": 61485.0,
+        "dut1_max_s": 0.0556433,
+        "dut1_max_mjd": 61121.0,
+        "dT_min_s": 69.1283567,
+        "dT_max_s": 69.3911468,
+        "status_counts": {
+          "I": 257,
+          "P": 108
+        },
+        "bulletin_b_final_days": 225,
+        "bulletin_a_rapid_only_days": 32,
+        "last_bulletin_b_mjd": 61345.0,
+        "last_bulletin_b_date": "2026-11-01",
+        "last_measured_mjd": 61377.0,
+        "first_predicted_mjd": 61378.0
+      },
+      "active_timescale_eop_source": "data/eop/finals2000A.all (2026-12-03 snapshot; Bulletin B final + Bulletin A rapid/predicted)",
+      "eop_product_usage": {
+        "tai_minus_utc_leap_seconds": "Active in both Skyfield Timescale and TT-UTC offset",
+        "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
+        "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
+        "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
+        "celestial_pole_offsets_dx_dy": "Present in finals2000A.all; not applied by the configured Skyfield timescale or the astronomy-engine backend",
+        "theoretical_nutation_model": "Skyfield Time._nutation_angles_radians invokes iau2000a_radians; AE v2.1.19 uses 5-term _iau2000b. These theoretical models are not observed celestial pole offsets"
+      },
+      "jpl_horizons_eop": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)"
+    }
+  },
+  "solver_config": {
+    "max_hops": 5
+  },
+  "inputs_summary": {
+    "n_scenarios": 48
+  },
+  "seed": 20261204,
+  "status": "completed",
+  "canonical_output_sha256": "c9e434d642b1bf0a685f73c564e4a5a942542b5b78c80640517b54a85e581527",
+  "content_addressed_id": "8994ff46ef735bafd887ca8c",
+  "ledger_chain_hash": "4a82f43a14cafca25ea47a33c1f053e9589b9ea262bf83f3ee9340395571c45e",
+  "output_artifacts": [
+    {
+      "path": "results/raw/EXP-E4-ATTRIBUTION-V2/events.parquet",
+      "format": "parquet",
+      "sha256": "7a73faf897ab78b9507abc0dbb203e7bdf9aa8d9d3c984fc8fcd47edbfe2f806",
+      "size_bytes": 15743,
+      "role": "event_results"
+    },
+    {
+      "path": "results/raw/EXP-E4-ATTRIBUTION-V2/summary.json",
+      "format": "json",
+      "sha256": "f7bfa5a40ac31341e7b99c63d0b9439469c2e217b4d68d9326829ea51bcdae28",
+      "size_bytes": 83985,
+      "role": "run_summary"
+    }
+  ],
+  "manifest_sha256": "2fd5d18cca9c8a49def4d023a95564958349e11d9dd34029d330131e99e1b721"
+}

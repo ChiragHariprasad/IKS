@@ -1,0 +1,9 @@
+{
+ "experiment_id": "R-city-01",
+ "original": "baseline\\frozen_results\\results\\processed\\e1_city_tables.json",
+ "reproduced": "reproducibility\\replays\\city\\attempt-01\\e1_city_tables.json",
+ "equal": true,
+ "original_sha256": "0d8a9cf109b9749c1f29ef5268d2972c07ad6f99e5737a419e92234eb002f2a8",
+ "reproduced_sha256": "0d8a9cf109b9749c1f29ef5268d2972c07ad6f99e5737a419e92234eb002f2a8",
+ "different_top_level_keys": []
+}

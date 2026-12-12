@@ -1,0 +1,61 @@
+{
+ "experiment_id": "A83-legacy-per-configuration",
+ "task": "8.1,8.2,8.3,8.8",
+ "research_question": "Does every original configuration reproduce, and how are errors, sizes and bound margins distributed over configurations?",
+ "started_utc": "2026-12-12T18:52:22+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "1f20133a80c0fc0c6088664adb8f3b2acbe7e99c315a143017bf5ed6ed6e276d",
+ "datasets": {
+  "scripts/run_blackbox_attribution.py": "4c2f0668da14a59354c823273d7b40b33eb173826f47d055dd8ad16a4839a330",
+  "reports/final_validation/baseline/frozen_results/results/processed/e4_blackbox_attribution.json": "f47808438d3275d7269de19f10a20ddf69b9dc88eb2f2eedd7fcc124d9cac983",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 20261213,
+ "frozen_parameters": {
+  "cases": 300,
+  "outside": 100,
+  "prefix_days": [
+   1,
+   3,
+   10,
+   30
+  ],
+  "bounds_s": [
+   40.0,
+   36.0
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "Exact binomial intervals over configurations; cluster bootstrap with 4000 draws of whole configurations",
+ "command": [
+  "C:\\Users\\chira\\AppData\\Local\\uv\\cache\\builds-v0\\.tmpZG2fUM\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/attribution_gaps.py"
+ ],
+ "outputs": [],
+ "known_limitations": [],
+ "exit_status": "running"
+}

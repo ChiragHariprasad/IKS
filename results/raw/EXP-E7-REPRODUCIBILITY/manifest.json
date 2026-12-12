@@ -1,18 +1,18 @@
 {
   "run_id": "EXP-E7-REPRODUCIBILITY",
-  "created_at_utc": "2026-12-07T19:31:45.508361+00:00",
+  "created_at_utc": "2026-12-12T14:57:35.322544+00:00",
   "experiment_id": "E7_reproducibility_performance",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
     "imd_pac_variable_ayanamsa_de440_v1@1.0.0": "d86573dc0e0f40332da7ba034c63e431eb94a604342c1f6bda3e023d183d3e01",
-    "saura_paksa_burgess_v1@1.0.0": "62cdedafca5d19e2a43a20e15db3fb604c7d6204b654dc098b04e7ee5eb51baa"
+    "saura_paksa_burgess_v1@1.0.0": "5a33dd550427e8b104acffeeb337d41d962bd021d3eae09d1ac896e59f9e680f"
   },
   "engine_ids_and_versions": {
     "siddhanta_exact": "0.1.0",
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "ebf4427393016c8f9f4b7a2ce7e8cff9d65d3859",
+  "code_git_commit": "60d666e25a8196adafecc615f4d681282b6df16e",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -26,13 +26,13 @@
     "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
   },
-  "dataset_version_hash": "e5658e262b8f85eedd9f6247874c218d5ec53ee83474373e474d0dd8fcea3190",
+  "dataset_version_hash": "15b3fcc54f6bfdbd364e4edfec49aec01540ac6bc123e3fb0e2ee84a2a250b33",
   "dataset_checksums": {
     "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "data/eop/finals2000A.all": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
     "data/eop/dut1_window.json": "3b2359f3967424a62e2a1580af4660ec8544f865c03fc2e4420bdf2d1dfb58d2",
     "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
-    "data/benchmark/e4_heldout_scenarios.json": "31b22e13ec1d43aa3e05639b8edada380d5b6a211a6f02b1affdb00189bda5ab",
+    "data/benchmark/e4_heldout_scenarios.json": "025d923f5199b33b4856029a4ae5c4dffe170d09d6ae245199a92a62b3ee6ef7",
     "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
     "data/golden_vectors/imd_1948se_transits.json": "26a660fc26d2888d8658fc1f5792952fa0f77f5848f37ce50c3221e5d65cf488",
     "data/golden_vectors/imd_1948se_longitudes.json": "59a99e8ed2aee01755ff15570ffcef5cc0b5cda9e9cbcf6d64158ebe315cfe92",
@@ -172,7 +172,8 @@
         "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
         "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
         "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
-        "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz / Time._nutation_angles_radians invokes iau2000a_radians (678+687 terms; Table VI benchmarks iau2000b_radians); AE v2.1.19 uses 5-term _iau2000b"
+        "celestial_pole_offsets_dx_dy": "Present in finals2000A.all; not applied by the configured Skyfield timescale or the astronomy-engine backend",
+        "theoretical_nutation_model": "Skyfield Time._nutation_angles_radians invokes iau2000a_radians; AE v2.1.19 uses 5-term _iau2000b. These theoretical models are not observed celestial pole offsets"
       },
       "jpl_horizons_eop": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)"
     }
@@ -192,24 +193,24 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "006cd6c1d113ed1e221a0fa266e525e3933a5712b5ac9e56a9f069353eb7453a",
-  "content_addressed_id": "b5dca4cab3e8bdb7f730bfbd",
-  "ledger_chain_hash": "6e14587a33fcb302b1ee68bfb4f196f48df64df400c9b864cd81f2a4554d85c8",
+  "canonical_output_sha256": "036faafe4c16d3d8300368ea74649d28d0cf2e1397d575cb42b18cfc275bf77d",
+  "content_addressed_id": "5da4a098c61ee7718227c053",
+  "ledger_chain_hash": "c0ffc4d330eae10b1b02395d780df0eb22dc41dab825b0f475c5d58ca38dec3e",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E7-REPRODUCIBILITY/events.parquet",
       "format": "parquet",
-      "sha256": "23d90bbf416c3d8f63560ee5acb406a720743d7c4ef40a893ff1ca6b559203ed",
-      "size_bytes": 11179,
+      "sha256": "e73e29fe4c8a9148cea9e83705e32784a8b33eaab62dd44619965427cd7a5c00",
+      "size_bytes": 11177,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E7-REPRODUCIBILITY/summary.json",
       "format": "json",
-      "sha256": "9534560a3bce42e908670e0c56515e552a2149e168151be2891e0f368fbce1f2",
-      "size_bytes": 4464,
+      "sha256": "333a5591d0f7ba1655c58e9d0cde05004993595474d74f6ef0f6023aa62e9a5b",
+      "size_bytes": 4466,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "c7e98dc7d2c9025dd7be38e489e545f7a35738a511b9cab6b7e1821d7fc1aa9b"
+  "manifest_sha256": "0b62d8e36ac43c44639407beece3863aabf736c78172cad28bb56a6d4428633b"
 }

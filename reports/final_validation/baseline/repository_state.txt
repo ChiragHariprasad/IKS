@@ -1,0 +1,273 @@
+$ git branch -vv
+* main 60d666e docs(manuscript): address scientific/statistical review items, trim Abstract, add AST breakdown table, and compile PDF
+
+
+$ git log -5 --oneline
+60d666e docs(manuscript): address scientific/statistical review items, trim Abstract, add AST breakdown table, and compile PDF
+83eada3 data(results): regenerate E1-E7 summaries, held-out AST report, external baselines, and paper tables/figures
+d156142 fix(diagnostics,ast): calibrate 60s AST baseline/held-out sweep, FLG_MOSEPH disclosure, Yoga/SMRS tests, and 0.64 as/s bound
+ebf4427 docs(manuscript): switch to single-anonymized metadata structure, add statistical diagnostics and fair external baselines, and recompile PDF
+e04cc08 data(results): regenerate E1-E7 benchmarks, outlier statistics, tables, and figures
+
+
+$ git status --porcelain=v1 -uall
+ M .gitignore
+ M README.md
+ M data/benchmark/e4_heldout_scenarios.json
+ M data/profiles/compatibility_graph.yaml
+ M data/profiles/saura_paksa_burgess_v1.yaml
+ M data/profiles/saura_paksa_midnight_assign_v1.yaml
+ M data/profiles/saura_paksa_rsine_midnight_v1.yaml
+ M data/profiles/saura_paksa_rsine_v1.yaml
+ M docs/claims_ledger.csv
+ M docs/source_audit.csv
+ M frontend/src/features/overview/OverviewPage.tsx
+ M manuscript/generated/numbers.tex
+ M manuscript/generated/table_e3_ast_breakdown.tex
+ M manuscript/generated/table_external_baselines.tex
+ M manuscript/main.pdf
+ M manuscript/main.tex
+ M manuscript/references.bib
+ M research/experimental_protocol.md
+ M research/research_questions.md
+ M research/source_register/bibliography.bib
+ M research/source_register/evidence_ledger.csv
+ M research/source_register/interpretation_reviews/review_record.md
+ M research/source_register/profile_completeness.csv
+ M research/source_register/source_passages/surya_siddhanta_passages.md
+ M results/figures/fig01_architecture.png
+ M results/figures/fig01_architecture.svg
+ M results/figures/fig02_provenance_lineage.svg
+ M results/figures/fig03_phase_boundaries.png
+ M results/figures/fig03_phase_boundaries.svg
+ M results/figures/fig04_event_vs_critical_instant.svg
+ M results/figures/fig05_compatibility_graph.svg
+ M results/figures/fig06_attribution_paths.png
+ M results/figures/fig06_attribution_paths.svg
+ M results/figures/fig06_attribution_paths_data.csv
+ M results/figures/fig07_boundary_instability.png
+ M results/figures/fig07_boundary_instability.svg
+ M results/figures/fig07_boundary_instability_data.csv
+ M results/figures/fig08_uncertainty_classes.png
+ M results/figures/fig08_uncertainty_classes.svg
+ M results/figures/fig08_uncertainty_classes_data.csv
+ M results/figures/fig09_verification_families.svg
+ M results/figures/fig10_ablation_and_performance.png
+ M results/figures/fig10_ablation_and_performance.svg
+ M results/processed/all_experiments_summary.json
+ M results/processed/ast_mutation_report.json
+ M results/processed/e1_lunar_outliers.json
+ M results/raw/EXP-E1-SOURCE-CONFORMANCE/events.parquet
+ M results/raw/EXP-E1-SOURCE-CONFORMANCE/manifest.json
+ M results/raw/EXP-E1-SOURCE-CONFORMANCE/summary.json
+ M results/raw/EXP-E2-DIFFERENTIAL/events.parquet
+ M results/raw/EXP-E2-DIFFERENTIAL/manifest.json
+ M results/raw/EXP-E2-DIFFERENTIAL/summary.json
+ M results/raw/EXP-E3-FAULT-INJECTION/manifest.json
+ M results/raw/EXP-E6-EXTENSIBILITY/manifest.json
+ M results/raw/EXP-E7-REPRODUCIBILITY/events.parquet
+ M results/raw/EXP-E7-REPRODUCIBILITY/manifest.json
+ M results/raw/EXP-E7-REPRODUCIBILITY/summary.json
+ M results/raw/archive_ledger.jsonl
+ M results/tables/table01_historical_profiles.tex
+ M results/tables/table02_profile_completeness.csv
+ M results/tables/table02_profile_completeness.tex
+ M results/tables/table04_benchmark_coverage.csv
+ M results/tables/table04_benchmark_coverage.tex
+ M results/tables/table05_source_conformance_e1.tex
+ M results/tables/table09_uncertainty_e5.csv
+ M results/tables/table09_uncertainty_e5.tex
+ M results/tables/table12_reproducibility_e7.csv
+ M results/tables/table12_reproducibility_e7.tex
+ M scripts/build_paper_numbers.py
+ M scripts/run_ast_mutation.py
+ M src/beyond_panchanga/attribution/graph.py
+ M src/beyond_panchanga/benchmark/experiments.py
+ M src/beyond_panchanga/benchmark/repro_runner.py
+ M src/beyond_panchanga/coordinates/sidereal.py
+ M src/beyond_panchanga/events/solver.py
+ M src/beyond_panchanga/profiles/models.py
+ M src/beyond_panchanga/provenance/models.py
+ M src/beyond_panchanga/provenance/store.py
+ M src/beyond_panchanga/reporting/tables_and_figures.py
+ M tests/integration/test_api.py
+ M tests/unit/test_coverage_and_eop_invariants.py
+ M tests/unit/test_p1_and_repro.py
+ M tests/unit/test_paper_integrity.py
+ M tests/unit/test_profiles_and_core.py
+?? .gitattributes
+?? .serena/.gitignore
+?? .serena/project.yml
+?? data/external_manifests/imd_1946_sanskrit_manifest.json
+?? data/golden_vectors/imd_1946_heldout.json
+?? data/golden_vectors/jpl_horizons_icrf_vectors.json
+?? data/profiles/modern_iau2006_consistent_v1.yaml
+?? docs/superpowers/plans/2026-12-12-research-remediation.md
+?? manuscript/generated/rev_attribution.tex
+?? manuscript/generated/rev_budget.tex
+?? manuscript/generated/rev_classical.tex
+?? manuscript/generated/rev_defects.tex
+?? manuscript/generated/rev_events.tex
+?? manuscript/generated/rev_hypotheses.tex
+?? manuscript/generated/rev_mutation.tex
+?? manuscript/generated/rev_nirlon.tex
+?? manuscript/generated/rev_sunrise.tex
+?? manuscript/generated/rev_thresholds.tex
+?? manuscript/generated/rev_traditions.tex
+?? manuscript/generated/revision_numbers.tex
+?? reports/final_validation/baseline/environment.json
+?? research/heldout_saka1946_protocol.md
+?? research/review_packet/README.md
+?? research/review_packet/review_form.csv
+?? research/source_register/interpretation_reviews/scholarly_corroboration.csv
+?? results/figures/rev_attribution.png
+?? results/figures/rev_attribution.svg
+?? results/figures/rev_city_tables.png
+?? results/figures/rev_city_tables.svg
+?? results/figures/rev_sunrise_instant.png
+?? results/figures/rev_sunrise_instant.svg
+?? results/processed/e1_arya_external.json
+?? results/processed/e1_block_bootstrap_sensitivity.json
+?? results/processed/e1_city_tables.json
+?? results/processed/e1_classical_validation.json
+?? results/processed/e1_lahiri_definition.json
+?? results/processed/e1_pancanga.json
+?? results/processed/e1_residual_mechanisms.json
+?? results/processed/e1_saka1946_heldout.json
+?? results/processed/e2_horizons_frames.json
+?? results/processed/e3_real_defects.json
+?? results/processed/e3_stratified_mcnemar.json
+?? results/processed/e4_blackbox_attribution.json
+?? results/processed/e4_blackbox_attribution_development.json
+?? results/processed/e5_uncertainty_budget.json
+?? results/processed/e7_cross_platform_fields.json
+?? results/processed/e7_semantic_windows_sample.json
+?? results/processed/e7_semantic_windows_sample_repeat.json
+?? results/processed/e7_workload_profile.json
+?? results/raw/EXP-E4-ATTRIBUTION-V2/events.parquet
+?? results/raw/EXP-E4-ATTRIBUTION-V2/manifest.json
+?? results/raw/EXP-E4-ATTRIBUTION-V2/summary.json
+?? results/raw/EXP-E4-ATTRIBUTION-V3/events.parquet
+?? results/raw/EXP-E4-ATTRIBUTION-V3/manifest.json
+?? results/raw/EXP-E4-ATTRIBUTION-V3/summary.json
+?? results/raw/EXP-E5-UNCERTAINTY-V2/events.parquet
+?? results/raw/EXP-E5-UNCERTAINTY-V2/manifest.json
+?? results/raw/EXP-E5-UNCERTAINTY-V2/summary.json
+?? scripts/analyze_e1_dependence.py
+?? scripts/analyze_e3_strata.py
+?? scripts/analyze_residual_mechanisms.py
+?? scripts/analyze_uncertainty_budget.py
+?? scripts/audit_solar_residual.py
+?? scripts/build_review_packet.py
+?? scripts/check_lahiri_definition.py
+?? scripts/compare_horizons_frames.py
+?? scripts/compare_pancanga.py
+?? scripts/compare_platform_records.py
+?? scripts/evaluate_saka1946_heldout.py
+?? scripts/final_validation/baseline.py
+?? scripts/final_validation/common.py
+?? scripts/pancanga_driver.pl
+?? scripts/paper_revision_tables.py
+?? scripts/parse_imd_1946.py
+?? scripts/profile_workload.py
+?? scripts/reproduce_city_tables.py
+?? scripts/run_blackbox_attribution.py
+?? scripts/run_fault_study.py
+?? scripts/validate_arya_external.py
+?? scripts/validate_classical_engine.py
+?? src/beyond_panchanga/attribution/identified_set.py
+?? tests/golden/test_burgess_solar_apsis.py
+?? tests/golden/test_independent_references.py
+?? tests/unit/test_e1_block_sensitivity.py
+?? tests/unit/test_e3_strata.py
+?? tests/unit/test_identified_set.py
+?? tests/unit/test_run_archive.py
+?? tests/unit/test_uncertainty.py
+
+
+$ git diff HEAD --stat
+ .gitignore                                         |    4 +
+ README.md                                          |   21 +-
+ data/benchmark/e4_heldout_scenarios.json           |    6 +-
+ data/profiles/compatibility_graph.yaml             |   17 +-
+ data/profiles/saura_paksa_burgess_v1.yaml          |    7 +-
+ data/profiles/saura_paksa_midnight_assign_v1.yaml  |    2 +-
+ data/profiles/saura_paksa_rsine_midnight_v1.yaml   |    2 +-
+ data/profiles/saura_paksa_rsine_v1.yaml            |    2 +-
+ docs/claims_ledger.csv                             |   36 +-
+ docs/source_audit.csv                              |    2 +-
+ frontend/src/features/overview/OverviewPage.tsx    |    2 +-
+ manuscript/generated/numbers.tex                   |   80 +-
+ manuscript/generated/table_e3_ast_breakdown.tex    |   10 +-
+ manuscript/generated/table_external_baselines.tex  |   19 +-
+ manuscript/main.pdf                                |  Bin 1325179 -> 910001 bytes
+ manuscript/main.tex                                |  491 ++++-----
+ manuscript/references.bib                          |  143 +++
+ research/experimental_protocol.md                  |   13 +-
+ research/research_questions.md                     |   12 +
+ research/source_register/bibliography.bib          |    7 +
+ research/source_register/evidence_ledger.csv       |    2 +-
+ .../interpretation_reviews/review_record.md        |    2 +-
+ research/source_register/profile_completeness.csv  |    9 +-
+ .../source_passages/surya_siddhanta_passages.md    |    2 +-
+ results/figures/fig01_architecture.png             |  Bin 202931 -> 198228 bytes
+ results/figures/fig01_architecture.svg             |  274 +++--
+ results/figures/fig02_provenance_lineage.svg       |   14 +-
+ results/figures/fig03_phase_boundaries.png         |  Bin 109390 -> 109578 bytes
+ results/figures/fig03_phase_boundaries.svg         |   94 +-
+ .../figures/fig04_event_vs_critical_instant.svg    |   80 +-
+ results/figures/fig05_compatibility_graph.svg      |   28 +-
+ results/figures/fig06_attribution_paths.png        |  Bin 60089 -> 60105 bytes
+ results/figures/fig06_attribution_paths.svg        |   92 +-
+ results/figures/fig06_attribution_paths_data.csv   |    4 +-
+ results/figures/fig07_boundary_instability.png     |  Bin 98798 -> 99632 bytes
+ results/figures/fig07_boundary_instability.svg     |  190 ++--
+ .../figures/fig07_boundary_instability_data.csv    |   16 +-
+ results/figures/fig08_uncertainty_classes.png      |  Bin 75800 -> 76868 bytes
+ results/figures/fig08_uncertainty_classes.svg      |  786 ++++++++------
+ results/figures/fig08_uncertainty_classes_data.csv |   10 +-
+ results/figures/fig09_verification_families.svg    |   50 +-
+ results/figures/fig10_ablation_and_performance.png |  Bin 106799 -> 105845 bytes
+ results/figures/fig10_ablation_and_performance.svg |  394 +++----
+ results/processed/all_experiments_summary.json     |  937 ++++++++---------
+ results/processed/ast_mutation_report.json         | 1109 ++++++++++++--------
+ results/processed/e1_lunar_outliers.json           |  376 +++----
+ .../raw/EXP-E1-SOURCE-CONFORMANCE/events.parquet   |  Bin 28909 -> 28642 bytes
+ .../raw/EXP-E1-SOURCE-CONFORMANCE/manifest.json    |   29 +-
+ results/raw/EXP-E1-SOURCE-CONFORMANCE/summary.json |  554 +++++-----
+ results/raw/EXP-E2-DIFFERENTIAL/events.parquet     |  Bin 17918 -> 17924 bytes
+ results/raw/EXP-E2-DIFFERENTIAL/manifest.json      |   27 +-
+ results/raw/EXP-E2-DIFFERENTIAL/summary.json       |   10 +-
+ results/raw/EXP-E3-FAULT-INJECTION/manifest.json   |   19 +-
+ results/raw/EXP-E6-EXTENSIBILITY/manifest.json     |   15 +-
+ results/raw/EXP-E7-REPRODUCIBILITY/events.parquet  |  Bin 11179 -> 11177 bytes
+ results/raw/EXP-E7-REPRODUCIBILITY/manifest.json   |   29 +-
+ results/raw/EXP-E7-REPRODUCIBILITY/summary.json    |   62 +-
+ results/raw/archive_ledger.jsonl                   |   14 +-
+ results/tables/table01_historical_profiles.tex     |    2 +-
+ results/tables/table02_profile_completeness.csv    |    9 +-
+ results/tables/table02_profile_completeness.tex    |   11 +-
+ results/tables/table04_benchmark_coverage.csv      |    2 +-
+ results/tables/table04_benchmark_coverage.tex      |    2 +-
+ results/tables/table05_source_conformance_e1.tex   |    2 +-
+ results/tables/table09_uncertainty_e5.csv          |    1 -
+ results/tables/table09_uncertainty_e5.tex          |    1 -
+ results/tables/table12_reproducibility_e7.csv      |    6 +-
+ results/tables/table12_reproducibility_e7.tex      |    6 +-
+ scripts/build_paper_numbers.py                     |   33 +-
+ scripts/run_ast_mutation.py                        |   55 +-
+ src/beyond_panchanga/attribution/graph.py          |   39 +-
+ src/beyond_panchanga/benchmark/experiments.py      |   21 +-
+ src/beyond_panchanga/benchmark/repro_runner.py     |   45 +-
+ src/beyond_panchanga/coordinates/sidereal.py       |   21 +-
+ src/beyond_panchanga/events/solver.py              |    6 +-
+ src/beyond_panchanga/profiles/models.py            |   21 +-
+ src/beyond_panchanga/provenance/models.py          |    5 +-
+ src/beyond_panchanga/provenance/store.py           |   50 +-
+ .../reporting/tables_and_figures.py                |   36 +-
+ tests/integration/test_api.py                      |    2 +-
+ tests/unit/test_coverage_and_eop_invariants.py     |   10 +-
+ tests/unit/test_p1_and_repro.py                    |   49 +
+ tests/unit/test_paper_integrity.py                 |   25 +-
+ tests/unit/test_profiles_and_core.py               |   22 +
+ 84 files changed, 3635 insertions(+), 2951 deletions(-)

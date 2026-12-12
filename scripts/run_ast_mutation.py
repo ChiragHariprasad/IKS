@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+MUTANT_TIMEOUT_S = 180  # the suite needs 25-60 s under load; a short limit would count slow runs as kills
 TARGETS = [
     Path("src/beyond_panchanga/calendar/assignment.py"),
     Path("src/beyond_panchanga/coordinates/sidereal.py"),
@@ -22,6 +23,15 @@ TARGETS = [
 HELD_OUT_TARGETS = [
     Path("src/beyond_panchanga/time/scales.py"),
     Path("src/beyond_panchanga/attribution/graph.py"),
+]
+
+# Added 2026-12-12 and never used to write or choose a test. graph.py and scales.py gained tests during revision,
+# so HELD_OUT_TARGETS is no longer a zero-shot cohort; this one is.
+FRESH_TARGETS = [
+    Path("src/beyond_panchanga/uncertainty/analysis.py"),
+    Path("src/beyond_panchanga/profiles/models.py"),
+    Path("src/beyond_panchanga/profiles/registry.py"),
+    Path("src/beyond_panchanga/astronomy/de440.py"),
 ]
 
 _BINOP_SWAP = {
@@ -247,6 +257,13 @@ def _apply_mutation(source: str, target_idx: int) -> str:
     return ast.unparse(tree)
 
 
+def _run_harness(src_dir: Path, mode: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, "-c", _MUTANT_HARNESS, str(src_dir), str(ROOT / "src"), mode],
+        cwd=ROOT, env=os.environ | {"PYTHONPATH": str(src_dir)}, capture_output=True, text=True, timeout=MUTANT_TIMEOUT_S,
+    )
+
+
 def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str], mode: str = "post_hardening") -> dict[str, Any]:
     rel_file = site["file"]
     mut_src = _apply_mutation(orig_sources[rel_file], site["index_in_ast"])
@@ -256,17 +273,8 @@ def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str], mode
         shutil.copytree(ROOT / "src", tmp_src, ignore=shutil.ignore_patterns("__pycache__"))
         (tmp_root / rel_file).write_text(mut_src, encoding="utf-8")
 
-        env = os.environ.copy()
-        env["PYTHONPATH"] = str(tmp_src)
         try:
-            res = subprocess.run(
-                [sys.executable, "-c", _MUTANT_HARNESS, str(tmp_src), str(ROOT / "src"), mode],
-                cwd=ROOT,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
+            res = _run_harness(tmp_src, mode)
             if res.returncode == 0:
                 status = "survived"
                 killed_by = None
@@ -311,6 +319,9 @@ def _run_target_group(target_paths: list[Path], mode: str, max_workers: int = 6)
         for fut in as_completed(futs):
             results.append(fut.result())
     results.sort(key=lambda r: r["id"])
+    control = _run_harness(ROOT / "src", mode)
+    if control.returncode != 0:
+        raise RuntimeError(f"The unmutated code fails the {mode} suite, so mutant kills mean nothing: {control.stdout[-800:]}")
     return results, orig_sources
 
 
@@ -336,7 +347,7 @@ def run_ast_mutation_benchmark(
     out_path = ROOT / "results" / "processed" / "ast_mutation_report.json"
     prev = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
 
-    if not include_pre_hardening and prev.get("total_mutants") == 294 and prev.get("by_file"):
+    if not include_pre_hardening and not include_held_out and prev.get("by_file"):
         results = prev.get("all_mutants", [])
         orig_sources = {str(p).replace("\\", "/"): (ROOT / p).read_text(encoding="utf-8") for p in TARGETS}
     else:
@@ -364,8 +375,8 @@ def run_ast_mutation_benchmark(
         pre_res, pre_src = _run_target_group(TARGETS, "pre_hardening", max_workers=max_workers)
         pre_k = [r for r in pre_res if r["status"] == "killed"]
         pre_summary = {
-            "timeout_s": 60,
-            "note": "Exact pre-hardening suite (omitting test_mutation_hardening.py) run at 60s timeout to eliminate 20s timeout artifacts.",
+            "timeout_s": MUTANT_TIMEOUT_S,
+            "note": "Exact pre-hardening suite (omitting test_mutation_hardening.py) run with the same timeout as every other cohort.",
             "total_mutants": len(pre_res),
             "killed_count": len(pre_k),
             "raw_mutation_score": len(pre_k) / len(pre_res) if pre_res else 0.0,
@@ -383,8 +394,23 @@ def run_ast_mutation_benchmark(
             "total_mutants": len(ho_res),
             "killed_count": len(ho_k),
             "survived_count": len(ho_res) - len(ho_k),
+            "timeout_count": sum(1 for r in ho_k if r["killed_by"] == "timeout"),
             "raw_mutation_score": len(ho_k) / len(ho_res) if ho_res else 0.0,
             "by_file": ho_by_file,
+        }
+
+    fresh_summary = prev.get("fresh_untouched_modules")
+    if include_held_out:
+        fr_res, fr_src = _run_target_group(FRESH_TARGETS, "held_out", max_workers=max_workers)
+        fr_k = [r for r in fr_res if r["status"] == "killed"]
+        fresh_summary = {
+            "target_files": [str(p).replace("\\", "/") for p in FRESH_TARGETS],
+            "note": "Modules that were never targeted by mutation testing before this run; suite frozen beforehand.",
+            "total_mutants": len(fr_res),
+            "killed_count": len(fr_k),
+            "timeout_count": sum(1 for r in fr_k if r["killed_by"] == "timeout"),
+            "raw_mutation_score": len(fr_k) / len(fr_res) if fr_res else 0.0,
+            "by_file": _by_file_stats(fr_res, fr_src),
         }
 
     report = {
@@ -408,6 +434,7 @@ def run_ast_mutation_benchmark(
         "by_file": _by_file_stats(results, orig_sources),
         "pre_hardening_baseline_timeout60": pre_summary,
         "held_out_unseen_modules": held_out_summary,
+        "fresh_untouched_modules": fresh_summary,
         "survivors": survived,
         "all_mutants": results,
     }
@@ -432,7 +459,7 @@ if __name__ == "__main__":
         print(f"  {f}: {d['killed']}/{d['total']} ({d['score']*100:.1f}%)")
     if rep.get("pre_hardening_baseline_timeout60"):
         pb = rep["pre_hardening_baseline_timeout60"]
-        print(f"Pre-hardening (60s): {pb['killed_count']}/{pb['total_mutants']} ({pb['raw_mutation_score']*100:.1f}%) -> {pb['by_file']}")
+        print(f"Pre-hardening: {pb['killed_count']}/{pb['total_mutants']} ({pb['raw_mutation_score']*100:.1f}%) -> {pb['by_file']}")
     if rep.get("held_out_unseen_modules"):
         ho = rep["held_out_unseen_modules"]
         print(f"Held-out unseen: {ho['killed_count']}/{ho['total_mutants']} ({ho['raw_mutation_score']*100:.1f}%) -> {ho['by_file']}")

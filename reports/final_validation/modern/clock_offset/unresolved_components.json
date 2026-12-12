@@ -1,0 +1,9 @@
+{
+ "conversion": "UTC, TT, UT1 and IST are retained in the residual table. TAI follows TT − 32.184 seconds. No production clock correction was applied.",
+ "offset_identifiability": "A displaced rounding window has the same likelihood as an opposite constant clock term.",
+ "remaining": [
+  "IMD intermediate clock precision",
+  "original production interpolation",
+  "unmeasured implementation time chain"
+ ]
+}

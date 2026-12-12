@@ -1,0 +1,23 @@
+{
+ "covered_lines": 2421,
+ "num_statements": 4231,
+ "percent_covered": 56.04862049006367,
+ "percent_covered_display": "56",
+ "missing_lines": 1810,
+ "excluded_lines": 0,
+ "percent_statements_covered": 57.22051524462302,
+ "percent_statements_covered_display": "57",
+ "num_branches": 952,
+ "num_partial_branches": 102,
+ "covered_branches": 484,
+ "missing_branches": 468,
+ "percent_branches_covered": 50.84033613445378,
+ "percent_branches_covered_display": "51",
+ "coverage": {
+  "format": 3,
+  "version": "7.18.0",
+  "timestamp": "2026-12-12T23:20:53.056210",
+  "branch_coverage": true,
+  "show_contexts": true
+ }
+}

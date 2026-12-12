@@ -1,0 +1,125 @@
+{
+ "experiment_id": "U92-physical-budget",
+ "task": "9.2",
+ "research_question": "What changes when physical uncertainty laws are propagated instead of uniform output half-widths?",
+ "started_utc": "2026-12-12T18:08:44+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "45f01c13e673ce6afb533ce6f4690be1f4e7cc6ffdd5f81f5ab5d50afcde9e19",
+ "datasets": {
+  "reports/final_validation/reproducibility/replays/budget/attempt-01/e5_uncertainty_budget.json": "ee3931cebe41069c151514051cfd726dbdeb623f7db8f8fb8feb5abb85629134",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612142,
+ "frozen_parameters": {
+  "samples": 30000,
+  "stations": [
+   "IMD_Central_Station",
+   "Delhi",
+   "Chennai",
+   "Leh"
+  ],
+  "temperature_range_c": {
+   "sea_level": [
+    5,
+    45
+   ],
+   "Leh": [
+    -15,
+    20
+   ]
+  },
+  "height_range_m": [
+   0,
+   10
+  ],
+  "coordinate_half_width_arcmin": 0.5,
+  "semidiameter_half_width_arcmin": 0.27,
+  "horizon_dip_arcmin_per_sqrt_meter": 1.76,
+  "pressure_hpa_at_sea_level": 1013.25,
+  "scale_height_m": 8400
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "Independent rectangular inputs, finite differences and vectorized Monte Carlo",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/physical_budget.py"
+ ],
+ "outputs": [
+  "attribution/baselines/calibration_results.csv",
+  "attribution/baselines/frozen_thresholds.json",
+  "attribution/baselines/matched_coverage_results.csv",
+  "attribution/baselines/per_configuration_results.csv",
+  "attribution/baselines/risk_coverage_curves.csv",
+  "attribution/external/blind_attribution_results.csv",
+  "attribution/external/factor_validation.csv",
+  "attribution/external/observable_outputs/group_0.json",
+  "attribution/external/observable_outputs/group_1.json",
+  "attribution/external/observable_outputs/group_2.json",
+  "attribution/external/observable_outputs/group_3.json",
+  "attribution/external/program_manifest.json",
+  "attribution/external/source_configuration_reference.json",
+  "attribution/external/summary.json",
+  "attribution/external/unexplained_discrepancies.csv",
+  "attribution/external/webresh_adapter_stderr.log",
+  "attribution/external/webresh_api_shim.md",
+  "attribution/hidden_program/per_configuration_results.csv",
+  "attribution/hidden_program/per_factor_results.csv",
+  "attribution/hidden_program/raw_observations.parquet",
+  "attribution/hidden_program/table_xiv_compatible_fresh.csv",
+  "attribution/hidden_program/true_candidate_exclusions.csv",
+  "attribution/outliers/retention_vs_corruption.csv",
+  "attribution/outliers/robust_day_results.csv",
+  "attribution/outliers/strict_results.csv",
+  "attribution/outliers/summary.json",
+  "modern/anchor/combined_retrospective_interval.json",
+  "modern/anchor/development_interval.json",
+  "modern/anchor/exclusion_sensitivity.csv",
+  "modern/anchor/heldout_interval.json",
+  "modern/anchor/printed_observations.csv",
+  "modern/interpolation/candidate_manifest.json",
+  "modern/interpolation/heldout_results.csv",
+  "modern/interpolation/model_comparison.csv",
+  "modern/interpolation/residual_vs_interval_phase.csv",
+  "modern/nirlon/daily_angular_residuals.csv",
+  "modern/nirlon/interpolation_error_summary.json",
+  "modern/nirlon/interpolation_validation.csv",
+  "modern/nirlon/original_vs_corrected_events.csv",
+  "modern/nirlon/reconstructed_event_roots.csv",
+  "modern/yoga/first_order_predictions.csv",
+  "modern/yoga/offset_decomposition.json",
+  "modern/yoga/perturbation_manifest.json",
+  "modern/yoga/recomputed_roots.csv",
+  "uncertainty/physical_budget/analytical_and_monte_carlo.csv",
+  "uncertainty/physical_budget/contributions.csv",
+  "uncertainty/physical_budget/reference_assumptions.json"
+ ],
+ "known_limitations": [
+  "Pressure is a fixed site assumption. Heights and temperature ranges are scenarios. Terrain obstruction is outside the horizon model."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 369.95
+}

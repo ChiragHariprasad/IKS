@@ -1,0 +1,57 @@
+{
+ "experiment_id": "V11-negative-epoch",
+ "task": "1.1",
+ "research_question": "Is the structural detection of b826fb26 a Saka 1946 detection?",
+ "started_utc": "2026-12-12T17:20:47+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "1c8b0624a427eeb4d48c51b476998b96b6fa032b9108c93ceb0c945bd2b5aec8",
+ "source_sha256": "84aa5560ecdd77cc8b4942ef13121bb37105e313e244494fe4a135f97e654df3",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1946_heldout.json": "civil dates only"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "rules": "structural layer of scripts/run_fault_study.py, unchanged"
+ },
+ "candidate_hypotheses": [
+  "probe outside the evaluated dates",
+  "baseline violation",
+  "effect on positive day counts"
+ ],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": "python scripts/final_validation/run.py 1.1",
+ "outputs": [
+  "verification/negative_epoch/boundary_tests.csv",
+  "verification/negative_epoch/findings.md",
+  "verification/negative_epoch/original_commit_diff.txt",
+  "verification/negative_epoch/replay_comparison.csv",
+  "verification/negative_epoch/structural_detection_trace.json",
+  "verification/negative_epoch/trigger_conditions.json"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 0.73
+}

@@ -1,0 +1,330 @@
+{
+ "grid": {
+  "clock": [
+   1,
+   2,
+   5,
+   10,
+   15,
+   20,
+   30,
+   40,
+   60,
+   120,
+   180
+  ],
+  "ayanamsa": [
+   0.25,
+   0.5,
+   1,
+   2,
+   5,
+   10,
+   20,
+   30,
+   60
+  ],
+  "latitude": [
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2,
+   5,
+   10,
+   30
+  ],
+  "longitude": [
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2,
+   5,
+   10,
+   30
+  ],
+  "altitude": [
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2,
+   5
+  ]
+ },
+ "units": {
+  "clock": "s",
+  "ayanamsa": "arcsec",
+  "latitude": "arcmin",
+  "longitude": "arcmin",
+  "altitude": "arcmin"
+ },
+ "schedule": [
+  {
+   "clock": -1
+  },
+  {
+   "clock": 1
+  },
+  {
+   "clock": -2
+  },
+  {
+   "clock": 2
+  },
+  {
+   "clock": -5
+  },
+  {
+   "clock": 5
+  },
+  {
+   "clock": -10
+  },
+  {
+   "clock": 10
+  },
+  {
+   "clock": -15
+  },
+  {
+   "clock": 15
+  },
+  {
+   "clock": -20
+  },
+  {
+   "clock": 20
+  },
+  {
+   "clock": -30
+  },
+  {
+   "clock": 30
+  },
+  {
+   "clock": -40
+  },
+  {
+   "clock": 40
+  },
+  {
+   "clock": -60
+  },
+  {
+   "clock": 60
+  },
+  {
+   "clock": -120
+  },
+  {
+   "clock": 120
+  },
+  {
+   "clock": -180
+  },
+  {
+   "clock": 180
+  },
+  {
+   "ayanamsa": -0.25
+  },
+  {
+   "ayanamsa": 0.25
+  },
+  {
+   "ayanamsa": -0.5
+  },
+  {
+   "ayanamsa": 0.5
+  },
+  {
+   "ayanamsa": -1
+  },
+  {
+   "ayanamsa": 1
+  },
+  {
+   "ayanamsa": -2
+  },
+  {
+   "ayanamsa": 2
+  },
+  {
+   "ayanamsa": -5
+  },
+  {
+   "ayanamsa": 5
+  },
+  {
+   "ayanamsa": -10
+  },
+  {
+   "ayanamsa": 10
+  },
+  {
+   "ayanamsa": -20
+  },
+  {
+   "ayanamsa": 20
+  },
+  {
+   "ayanamsa": -30
+  },
+  {
+   "ayanamsa": 30
+  },
+  {
+   "ayanamsa": -60
+  },
+  {
+   "ayanamsa": 60
+  },
+  {
+   "latitude": -0.1
+  },
+  {
+   "latitude": 0.1
+  },
+  {
+   "latitude": -0.25
+  },
+  {
+   "latitude": 0.25
+  },
+  {
+   "latitude": -0.5
+  },
+  {
+   "latitude": 0.5
+  },
+  {
+   "latitude": -1
+  },
+  {
+   "latitude": 1
+  },
+  {
+   "latitude": -2
+  },
+  {
+   "latitude": 2
+  },
+  {
+   "latitude": -5
+  },
+  {
+   "latitude": 5
+  },
+  {
+   "latitude": -10
+  },
+  {
+   "latitude": 10
+  },
+  {
+   "latitude": -30
+  },
+  {
+   "latitude": 30
+  },
+  {
+   "longitude": -0.1
+  },
+  {
+   "longitude": 0.1
+  },
+  {
+   "longitude": -0.25
+  },
+  {
+   "longitude": 0.25
+  },
+  {
+   "longitude": -0.5
+  },
+  {
+   "longitude": 0.5
+  },
+  {
+   "longitude": -1
+  },
+  {
+   "longitude": 1
+  },
+  {
+   "longitude": -2
+  },
+  {
+   "longitude": 2
+  },
+  {
+   "longitude": -5
+  },
+  {
+   "longitude": 5
+  },
+  {
+   "longitude": -10
+  },
+  {
+   "longitude": 10
+  },
+  {
+   "longitude": -30
+  },
+  {
+   "longitude": 30
+  },
+  {
+   "altitude": -0.1
+  },
+  {
+   "altitude": 0.1
+  },
+  {
+   "altitude": -0.25
+  },
+  {
+   "altitude": 0.25
+  },
+  {
+   "altitude": -0.5
+  },
+  {
+   "altitude": 0.5
+  },
+  {
+   "altitude": -1
+  },
+  {
+   "altitude": 1
+  },
+  {
+   "altitude": -2
+  },
+  {
+   "altitude": 2
+  },
+  {
+   "altitude": -5
+  },
+  {
+   "altitude": 5
+  },
+  {
+   "clock": 10,
+   "ayanamsa": 10
+  },
+  {
+   "clock": -10,
+   "ayanamsa": -10
+  },
+  {
+   "longitude": 2,
+   "altitude": 1
+  },
+  {}
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "experiment_id": "M61-solar-ingress",
+ "task": "6.1",
+ "research_question": "What are the solar ingress residuals under each frozen profile?",
+ "started_utc": "2026-12-12T17:54:14+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "e9811d158c77624b15de1a6a2831570d26a7445ee7ea687b7a208b4e0adcf84a",
+ "datasets": {
+  "tmp/pdfs/imd_1946_sanskrit.pdf": "6e24a62c9444ec018956b1a79c917315ca82b0a5c255173d03d4224d3c2264d9",
+  "data/golden_vectors/imd_1948se_transits.json": "26a660fc26d2888d8658fc1f5792952fa0f77f5848f37ce50c3221e5d65cf488",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34",
+  "data/profiles/modern_iau2006_consistent_v1.yaml": "011031de35abfc53002a1cec715c7a01bf1d6d7f30bd7ade90dbacc1252a220f",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {
+  "tmp/pdfs/imd_1946_sanskrit.pdf": "previously examined Saka 1946 edition; newly extracted ingress field",
+  "data/golden_vectors/imd_1948se_transits.json": "development reference"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "profiles": [
+   "imd_pac_variable_ayanamsa_de440_v1",
+   "modern_iau2006_consistent_v1"
+  ],
+  "sign_order": "Mesha onward",
+  "matching": "chronological, same sidereal sign; one-to-one"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "matching_days": 3,
+  "printed_half_width_s": 30,
+  "speed_central_difference_days": 0.01
+ },
+ "statistical_method": "none",
+ "command": "python scripts/final_validation/run.py 6.1",
+ "outputs": [
+  "modern/ingresses/computed_events.csv",
+  "modern/ingresses/metrics_by_year.json",
+  "modern/ingresses/reference_values.csv",
+  "modern/ingresses/residuals.csv"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 7.52
+}

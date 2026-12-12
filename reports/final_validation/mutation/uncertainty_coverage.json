@@ -1,0 +1,453 @@
+{
+ "before": {
+  "summary": {
+   "covered_lines": 169,
+   "num_statements": 195,
+   "percent_covered": 77.87234042553192,
+   "percent_covered_display": "78",
+   "missing_lines": 26,
+   "excluded_lines": 0,
+   "percent_statements_covered": 86.66666666666667,
+   "percent_statements_covered_display": "87",
+   "num_branches": 40,
+   "num_partial_branches": 12,
+   "covered_branches": 14,
+   "missing_branches": 26,
+   "percent_branches_covered": 35.0,
+   "percent_branches_covered_display": "35"
+  },
+  "functions_executed": 8,
+  "functions_total": 8,
+  "missing_lines": [
+   77,
+   179,
+   182,
+   202,
+   209,
+   219,
+   220,
+   229,
+   230,
+   231,
+   235,
+   236,
+   237,
+   241,
+   242,
+   256,
+   308,
+   309,
+   310,
+   311,
+   312,
+   366,
+   372,
+   373,
+   378,
+   427
+  ],
+  "missing_branches": [
+   [
+    76,
+    77
+   ],
+   [
+    176,
+    178
+   ],
+   [
+    178,
+    179
+   ],
+   [
+    200,
+    204
+   ],
+   [
+    209,
+    212
+   ],
+   [
+    209,
+    214
+   ],
+   [
+    221,
+    266
+   ],
+   [
+    222,
+    225
+   ],
+   [
+    229,
+    230
+   ],
+   [
+    229,
+    254
+   ],
+   [
+    230,
+    231
+   ],
+   [
+    230,
+    234
+   ],
+   [
+    236,
+    237
+   ],
+   [
+    236,
+    241
+   ],
+   [
+    242,
+    243
+   ],
+   [
+    242,
+    251
+   ],
+   [
+    252,
+    229
+   ],
+   [
+    252,
+    253
+   ],
+   [
+    304,
+    306
+   ],
+   [
+    310,
+    311
+   ],
+   [
+    310,
+    312
+   ],
+   [
+    312,
+    313
+   ],
+   [
+    312,
+    315
+   ],
+   [
+    335,
+    355
+   ],
+   [
+    406,
+    409
+   ],
+   [
+    411,
+    427
+   ]
+  ],
+  "functions": {
+   "solver_tolerance_sweep": {
+    "covered_lines": 12,
+    "num_statements": 13,
+    "percent_covered": 88.23529411764706,
+    "percent_covered_display": "88",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 92.3076923076923,
+    "percent_statements_covered_display": "92",
+    "num_branches": 4,
+    "num_partial_branches": 1,
+    "covered_branches": 3,
+    "missing_branches": 1,
+    "percent_branches_covered": 75.0,
+    "percent_branches_covered_display": "75"
+   },
+   "_vectorized_skyfield_sunrise_mc": {
+    "covered_lines": 28,
+    "num_statements": 28,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 2,
+    "num_partial_branches": 0,
+    "covered_branches": 2,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "_vectorized_skyfield_sunrise_mc._f": {
+    "covered_lines": 3,
+    "num_statements": 3,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 0,
+    "num_partial_branches": 0,
+    "covered_branches": 0,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "sunrise_coordinate_gum_sensitivity": {
+    "covered_lines": 45,
+    "num_statements": 60,
+    "percent_covered": 60.97560975609756,
+    "percent_covered_display": "61",
+    "missing_lines": 15,
+    "excluded_lines": 0,
+    "percent_statements_covered": 75.0,
+    "percent_statements_covered_display": "75",
+    "num_branches": 22,
+    "num_partial_branches": 7,
+    "covered_branches": 5,
+    "missing_branches": 17,
+    "percent_branches_covered": 22.727272727272727,
+    "percent_branches_covered_display": "23"
+   },
+   "historical_parameter_interval_sweep": {
+    "covered_lines": 14,
+    "num_statements": 19,
+    "percent_covered": 59.25925925925926,
+    "percent_covered_display": "59",
+    "missing_lines": 5,
+    "excluded_lines": 0,
+    "percent_statements_covered": 73.6842105263158,
+    "percent_statements_covered_display": "74",
+    "num_branches": 8,
+    "num_partial_branches": 2,
+    "covered_branches": 2,
+    "missing_branches": 6,
+    "percent_branches_covered": 25.0,
+    "percent_branches_covered_display": "25"
+   },
+   "historical_parameter_interval_sweep._solve_at_apogee": {
+    "covered_lines": 3,
+    "num_statements": 3,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 0,
+    "num_partial_branches": 0,
+    "covered_branches": 0,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "evaluate_boundary_instability": {
+    "covered_lines": 9,
+    "num_statements": 13,
+    "percent_covered": 69.23076923076923,
+    "percent_covered_display": "69",
+    "missing_lines": 4,
+    "excluded_lines": 0,
+    "percent_statements_covered": 69.23076923076923,
+    "percent_statements_covered_display": "69",
+    "num_branches": 0,
+    "num_partial_branches": 0,
+    "covered_branches": 0,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "discrete_convention_scenarios": {
+    "covered_lines": 9,
+    "num_statements": 10,
+    "percent_covered": 78.57142857142857,
+    "percent_covered_display": "79",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 90.0,
+    "percent_statements_covered_display": "90",
+    "num_branches": 4,
+    "num_partial_branches": 2,
+    "covered_branches": 2,
+    "missing_branches": 2,
+    "percent_branches_covered": 50.0,
+    "percent_branches_covered_display": "50"
+   }
+  }
+ },
+ "final": {
+  "summary": {
+   "covered_lines": 195,
+   "num_statements": 195,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 40,
+   "num_partial_branches": 0,
+   "covered_branches": 40,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "functions_executed": 8,
+  "functions_total": 8,
+  "missing_lines": [],
+  "missing_branches": [],
+  "functions": {
+   "solver_tolerance_sweep": {
+    "covered_lines": 13,
+    "num_statements": 13,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 4,
+    "num_partial_branches": 0,
+    "covered_branches": 4,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "_vectorized_skyfield_sunrise_mc": {
+    "covered_lines": 28,
+    "num_statements": 28,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 2,
+    "num_partial_branches": 0,
+    "covered_branches": 2,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "_vectorized_skyfield_sunrise_mc._f": {
+    "covered_lines": 3,
+    "num_statements": 3,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 0,
+    "num_partial_branches": 0,
+    "covered_branches": 0,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "sunrise_coordinate_gum_sensitivity": {
+    "covered_lines": 60,
+    "num_statements": 60,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 22,
+    "num_partial_branches": 0,
+    "covered_branches": 22,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "historical_parameter_interval_sweep": {
+    "covered_lines": 19,
+    "num_statements": 19,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 8,
+    "num_partial_branches": 0,
+    "covered_branches": 8,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "historical_parameter_interval_sweep._solve_at_apogee": {
+    "covered_lines": 3,
+    "num_statements": 3,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 0,
+    "num_partial_branches": 0,
+    "covered_branches": 0,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "evaluate_boundary_instability": {
+    "covered_lines": 13,
+    "num_statements": 13,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 0,
+    "num_partial_branches": 0,
+    "covered_branches": 0,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   },
+   "discrete_convention_scenarios": {
+    "covered_lines": 10,
+    "num_statements": 10,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100",
+    "num_branches": 4,
+    "num_partial_branches": 0,
+    "covered_branches": 4,
+    "missing_branches": 0,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100"
+   }
+  }
+ },
+ "assertions": {
+  "test_file": "tests/unit/test_uncertainty_reference.py",
+  "paths_exercised": [
+   "GUM reference values",
+   "independent latitude and longitude",
+   "rectangular inputs",
+   "Monte Carlo seed and moments",
+   "zero and invalid widths",
+   "altitude and observer height",
+   "polar no sunrise",
+   "boundary sensitivity",
+   "discrete scenarios"
+  ],
+  "distinction": "Coverage records execution. It does not establish a quantitative assertion about each physical input."
+ }
+}

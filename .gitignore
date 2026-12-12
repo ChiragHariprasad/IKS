@@ -20,3 +20,7 @@ manuscript/*.bbl
 manuscript/*.blg
 manuscript/*.log
 manuscript/*.out
+
+# IMD publications: redistribution permission not established; scripts record URL and hash
+data/external_manifests/*.zip
+tmp/

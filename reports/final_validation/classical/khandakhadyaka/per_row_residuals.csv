@@ -1,0 +1,13 @@
+body,anomaly_deg,printed_arcmin,method,profile_method,predicted_arcmin,residual_arcmin,rounded_residual_arcmin,even_deg,odd_deg,formula
+sun,15,35,continuous_trig,True,34.602141793405565,-0.39785820659443516,0,14.0,14.0,aryabhata_constant_epicycle
+sun,30,67,continuous_trig,True,66.84928901800019,-0.1507109819998078,0,14.0,14.0,aryabhata_constant_epicycle
+sun,45,95,continuous_trig,True,94.54513116040171,-0.4548688395982907,0,14.0,14.0,aryabhata_constant_epicycle
+sun,60,116,continuous_trig,True,115.80096646439873,-0.19903353560127357,0,14.0,14.0,aryabhata_constant_epicycle
+sun,75,129,continuous_trig,True,129.16515903289738,0.1651590328973782,0,14.0,14.0,aryabhata_constant_epicycle
+sun,90,134,continuous_trig,True,133.7238727716278,-0.2761272283721894,0,14.0,14.0,aryabhata_constant_epicycle
+moon,15,77,continuous_trig,True,76.62407886694844,-0.3759211330515626,0,31.0,31.0,aryabhata_constant_epicycle
+moon,30,148,continuous_trig,True,148.05986621656456,0.05986621656455782,0,31.0,31.0,aryabhata_constant_epicycle
+moon,45,209,continuous_trig,True,209.4531064461017,0.4531064461017138,0,31.0,31.0,aryabhata_constant_epicycle
+moon,60,256,continuous_trig,True,256.60615801580445,0.6061580158044535,1,31.0,31.0,aryabhata_constant_epicycle
+moon,75,286,continuous_trig,True,286.2720183307343,0.2720183307342836,0,31.0,31.0,aryabhata_constant_epicycle
+moon,90,296,continuous_trig,True,296.39526792978313,0.39526792978313097,0,31.0,31.0,aryabhata_constant_epicycle

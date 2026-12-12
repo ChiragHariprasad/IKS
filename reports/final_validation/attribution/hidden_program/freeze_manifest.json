@@ -1,0 +1,7 @@
+{
+ "legacy_seed": 20261213,
+ "legacy_source_sha256": "4c2f0668da14a59354c823273d7b40b33eb173826f47d055dd8ad16a4839a330",
+ "legacy_candidate_count": 1920,
+ "evidence_kind": "current grid audit of historical benchmark parameters",
+ "explicit_caching_decorators": []
+}

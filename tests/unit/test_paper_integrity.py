@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import csv
-import json
 import re
 from pathlib import Path
 
@@ -33,7 +32,7 @@ def test_claims_ledger_references_valid_macros():
     rows = list(csv.DictReader(CLAIMS_CSV.open(encoding="utf-8")))
     assert len(rows) >= 10
     if NUMBERS_TEX.exists():
-        num_txt = NUMBERS_TEX.read_text(encoding="utf-8")
+        num_txt = NUMBERS_TEX.read_text(encoding="utf-8") + (NUMBERS_TEX.parent / "revision_numbers.tex").read_text(encoding="utf-8")
         defined_macros = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", num_txt))
         for r in rows:
             for m in r["metric_key_or_macro"].split("/"):
@@ -91,3 +90,25 @@ def test_manuscript_latex_integrity_and_abstract_limits():
     for forbidden in ("Anonymous Authors", "Blind Review Draft", "double-blind", "will be populated upon acceptance"):
         assert forbidden.lower() not in tex.lower(), f"Forbidden anonymization string present in main.tex: {forbidden}"
     assert "sub-minute" not in tex.lower(), "m <= 0.017 deg is <= 2 min (~2.0 min), not sub-minute"
+
+
+def test_reported_event_count_uses_measured_matches():
+    from beyond_panchanga.reporting.tables_and_figures import _matched_event_count
+
+    sweep = {"sweep": [{"w_days": 0.2, "matched_events": 8, "table_events": 10}]}
+    assert _matched_event_count(sweep) == "8/10"
+
+
+def test_every_macro_used_in_the_paper_is_generated():
+    tex = MAIN_TEX.read_text(encoding="utf-8")
+    generated = NUMBERS_TEX.read_text(encoding="utf-8") + (NUMBERS_TEX.parent / "revision_numbers.tex").read_text(encoding="utf-8")
+    defined = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", generated))
+    used = set(re.findall(r"\\((?:Num|Rev)[A-Z][A-Za-z]*)", tex))
+    assert used and not used - defined, sorted(used - defined)
+
+
+def test_every_bibliography_entry_is_cited():
+    tables = "".join(f.read_text(encoding="utf-8") for f in (ROOT / "manuscript" / "generated").glob("rev_*.tex"))
+    cited = {k.strip() for g in re.findall(r"\\cite\{([^}]+)\}", MAIN_TEX.read_text(encoding="utf-8") + tables) for k in g.split(",")}
+    entries = set(re.findall(r"@\w+\{([^,]+),", BIB_TEX.read_text(encoding="utf-8")))
+    assert entries == cited, f"uncited: {sorted(entries - cited)}; undefined: {sorted(cited - entries)}"

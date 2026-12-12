@@ -1,0 +1,32 @@
+{
+ "development_selected": {
+  "hours": 24.0,
+  "order": 3,
+  "n": 1875,
+  "nll_per_event": 0.0406559870189109,
+  "bias_s": -2.1460935860835977,
+  "jitter_s": 1.327381399741199,
+  "mae_s": 15.00742966950074
+ },
+ "source_year_roles": {
+  "1948": "development",
+  "1946": "retrospective evaluation"
+ },
+ "node_positions_within_grid": {
+  "1": [
+   0,
+   1
+  ],
+  "2": [
+   -1,
+   0,
+   1
+  ],
+  "3": [
+   -1,
+   0,
+   1,
+   2
+  ]
+ }
+}

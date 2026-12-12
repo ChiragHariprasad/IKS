@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import math
 
+import erfa
+
 from beyond_panchanga.profiles.models import CalendarProfile
-from beyond_panchanga.time.scales import wrap_360
+from beyond_panchanga.time.scales import utc_to_tt_jd, wrap_360
 
 # J2000.0 epoch: JD 2451545.0 TT (2000-01-01 12:00 TT)
 J2000_JD = 2451545.0
@@ -63,14 +65,22 @@ _P_IMD_REF_DEG = lieske1977_general_precession_deg(IMD_REF_JD)
 _DPSI_IMD_REF_DEG = iau_nutation_dpsi_deg(IMD_REF_JD)
 
 
+def iau2006_2000a_true_precession_deg(jd_tt: float) -> float:
+    """IAU 2006 general precession plus IAU 2000A (P03-adjusted) nutation in longitude, in degrees."""
+    d = jd_tt - 2400000.5
+    return math.degrees(erfa.p06e(2400000.5, d)[12] + erfa.nut06a(2400000.5, d)[0])
+
+
+_P_DPSI_2006_IMD_REF_DEG = iau2006_2000a_true_precession_deg(IMD_REF_JD)
+
+
 def ayanamsa_deg(profile: CalendarProfile, jd_val: float, scale: str = "UT") -> float:
     """Return profile-defined sidereal offset A_p(t) relative to the true equinox of date."""
     model = profile.sidereal.ayanamsa_model.value
     if model in ("siddhantic_zero", "tropical_zero"):
         return 0.0
-    # Precession/nutation depend on TT. When scale="UT" (UTC proxy jd_val), TT - UTC = 69.184 s
-    # (TAI - UTC = 37 s + 32.184 s; distinct from TT - UT1 = TT - UTC - DUT1 ~ 69.09..69.15 s), < 0.0001" shift.
-    jd_tt = jd_val if scale == "TT" else (jd_val + 69.184 / 86400.0)
+    # The engine treats UT input as UTC; leap seconds vary with the epoch.
+    jd_tt = jd_val if scale == "TT" else utc_to_tt_jd(jd_val)
     rate = float(profile.sidereal.ayanamsa_rate_arcsec_per_year.value or 50.290966)
     if model == "lahiri_imd_1948":
         years_since_imd = (jd_tt - IMD_REF_JD) / 365.25
@@ -82,6 +92,9 @@ def ayanamsa_deg(profile: CalendarProfile, jd_val: float, scale: str = "UT") -> 
         delta_p = lieske1977_general_precession_deg(jd_tt) - _P_IMD_REF_DEG
         delta_nut = iau_nutation_dpsi_deg(jd_tt) - _DPSI_IMD_REF_DEG
         return IMD_REF_AYANAMSA_DEG + delta_p + delta_nut
+    if model == "iau2006_2000a_anchored":
+        # Same anchor, but the precession-nutation model that Skyfield applies to the longitudes.
+        return IMD_REF_AYANAMSA_DEG + iau2006_2000a_true_precession_deg(jd_tt) - _P_DPSI_2006_IMD_REF_DEG
     if model == "lahiri_j2000_linear":
         base = float(profile.sidereal.ayanamsa_j2000_deg.value or CHITRAPAKSA_J2000_BASELINE_DEG)
         years_since_j2000 = (jd_tt - J2000_JD) / 365.25

@@ -1,0 +1,288 @@
+{
+ "n_configurations": 1920,
+ "tau_event_s": 40.0,
+ "tau_sunrise_s": 36.0,
+ "n_cases": 300,
+ "identified_set": {
+  "1": {
+   "factor_coverage": 0.5380952380952381,
+   "factors_reported": 1130,
+   "factor_wrong": 0,
+   "fully_identified": 0,
+   "truth_excluded": 0,
+   "empty": 0,
+   "median_consistent": 8.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.54,
+    "station": 0.8666666666666667,
+    "solar position instant": 0.0033333333333333335,
+    "time scale": 0.99,
+    "ayanamsa": 0.66,
+    "critical instant": 0.26666666666666666,
+    "month naming": 0.44
+   }
+  },
+  "3": {
+   "factor_coverage": 0.7085714285714285,
+   "factors_reported": 1488,
+   "factor_wrong": 0,
+   "fully_identified": 8,
+   "truth_excluded": 0,
+   "empty": 0,
+   "median_consistent": 4.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.71,
+    "station": 1.0,
+    "solar position instant": 0.08333333333333333,
+    "time scale": 1.0,
+    "ayanamsa": 0.8233333333333334,
+    "critical instant": 0.56,
+    "month naming": 0.7833333333333333
+   }
+  },
+  "10": {
+   "factor_coverage": 0.8580952380952381,
+   "factors_reported": 1802,
+   "factor_wrong": 0,
+   "fully_identified": 64,
+   "truth_excluded": 0,
+   "empty": 0,
+   "median_consistent": 2.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.8566666666666667,
+    "station": 1.0,
+    "solar position instant": 0.31333333333333335,
+    "time scale": 1.0,
+    "ayanamsa": 0.9066666666666666,
+    "critical instant": 0.9333333333333333,
+    "month naming": 0.9966666666666667
+   }
+  },
+  "30": {
+   "factor_coverage": 0.939047619047619,
+   "factors_reported": 1972,
+   "factor_wrong": 0,
+   "fully_identified": 183,
+   "truth_excluded": 0,
+   "empty": 0,
+   "median_consistent": 1.0,
+   "coverage_by_factor": {
+    "solar altitude at sunrise": 0.9733333333333334,
+    "station": 1.0,
+    "solar position instant": 0.6433333333333333,
+    "time scale": 1.0,
+    "ayanamsa": 0.9566666666666667,
+    "critical instant": 1.0,
+    "month naming": 1.0
+   }
+  }
+ },
+ "forced_baselines": {
+  "1": {
+   "one factor at a time": {
+    "exact_configuration": 0.02,
+    "factor_error_rate": 0.44904761904761903
+   },
+   "greedy descent": {
+    "exact_configuration": 0.15,
+    "factor_error_rate": 0.24571428571428572
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.18333333333333332,
+    "factor_error_rate": 0.20047619047619047
+   }
+  },
+  "3": {
+   "one factor at a time": {
+    "exact_configuration": 0.02666666666666667,
+    "factor_error_rate": 0.44333333333333336
+   },
+   "greedy descent": {
+    "exact_configuration": 0.3,
+    "factor_error_rate": 0.17142857142857143
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.36,
+    "factor_error_rate": 0.12761904761904763
+   }
+  },
+  "10": {
+   "one factor at a time": {
+    "exact_configuration": 0.02666666666666667,
+    "factor_error_rate": 0.43952380952380954
+   },
+   "greedy descent": {
+    "exact_configuration": 0.6133333333333333,
+    "factor_error_rate": 0.07857142857142857
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.6566666666666666,
+    "factor_error_rate": 0.05380952380952381
+   }
+  },
+  "30": {
+   "one factor at a time": {
+    "exact_configuration": 0.023333333333333334,
+    "factor_error_rate": 0.439047619047619
+   },
+   "greedy descent": {
+    "exact_configuration": 0.7666666666666667,
+    "factor_error_rate": 0.048095238095238094
+   },
+   "best fit, forced": {
+    "exact_configuration": 0.84,
+    "factor_error_rate": 0.022857142857142857
+   }
+  }
+ },
+ "outside_space": {
+  "n_cases": 100,
+  "kinds": [
+   "Fagan-Bradley true",
+   "Surya-siddhanta true",
+   "Yukteshwar true",
+   "station 0.5-2 deg off",
+   "clock 3-10 min off"
+  ],
+  "1": {
+   "empty": 91,
+   "confident_full_explanation": 0
+  },
+  "3": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  },
+  "10": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  },
+  "30": {
+   "empty": 100,
+   "confident_full_explanation": 0
+  }
+ },
+ "imd_saka1946": {
+  "1": {
+   "status": "partially_identified",
+   "n_consistent": 32,
+   "identified": {
+    "station": "central",
+    "time scale": "TT"
+   },
+   "undetermined": {
+    "solar altitude at sunrise": [
+     "-47'",
+     "-50'"
+    ],
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ],
+    "critical instant": [
+     "sunrise",
+     "midnight"
+    ],
+    "month naming": [
+     "amanta",
+     "purnimanta"
+    ]
+   }
+  },
+  "3": {
+   "status": "partially_identified",
+   "n_consistent": 8,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "time scale": "TT",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "solar position instant": [
+     "event",
+     "event + 5.5 h"
+    ],
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ],
+    "critical instant": [
+     "sunrise",
+     "midnight"
+    ]
+   }
+  },
+  "10": {
+   "status": "partially_identified",
+   "n_consistent": 2,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  "30": {
+   "status": "partially_identified",
+   "n_consistent": 2,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  "90": {
+   "status": "partially_identified",
+   "n_consistent": 2,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {
+    "ayanamsa": [
+     "Lahiri true",
+     "Lahiri mean"
+    ]
+   }
+  },
+  "365": {
+   "status": "identified",
+   "n_consistent": 1,
+   "identified": {
+    "solar altitude at sunrise": "-47'",
+    "station": "central",
+    "solar position instant": "event + 5.5 h",
+    "time scale": "TT",
+    "ayanamsa": "Lahiri true",
+    "critical instant": "sunrise",
+    "month naming": "amanta"
+   },
+   "undetermined": {}
+  }
+ }
+}

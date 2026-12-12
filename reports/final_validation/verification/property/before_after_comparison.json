@@ -1,0 +1,21 @@
+{
+ "original": {
+  "defects_detected": [],
+  "n": 13
+ },
+ "strengthened": {
+  "defects_detected": [
+   "vara_offset",
+   "month_modulo",
+   "sunrise_from_0h_ut",
+   "karana_local_clock",
+   "purnimanta_by_full_moon"
+  ],
+  "n": 13
+ },
+ "status_of_strengthened_suite": "development: written after the defects were known",
+ "checks_behaving_as_expected": 150,
+ "checks": 150,
+ "unexpected": [],
+ "cause": "frozen_property never reads an index. It tests elongation, lunar longitude and solar rate, which both defects leave unchanged."
+}

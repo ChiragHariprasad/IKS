@@ -1,0 +1,73 @@
+{
+ "kali_3600_arcsec": {
+  "arya_paksa_commentary_v1": {
+   "sun": 0.0,
+   "moon": 0.0,
+   "moon_apogee": 0.0,
+   "moon_node": 0.0,
+   "instant_jd": 1903396.789412037
+  },
+  "ardharatrike_paksa_v1": {
+   "sun": 0.0,
+   "moon": 0.0,
+   "moon_apogee": 0.0,
+   "moon_node": 0.0,
+   "instant_jd": 1903396.789412037
+  },
+  "saura_paksa_burgess_v1": {
+   "sun": 0.0,
+   "moon": 0.0,
+   "moon_apogee": -17280.00000000004,
+   "moon_node": -12959.999999999876,
+   "instant_jd": 1903396.8127453704
+  }
+ },
+ "vakyas_arcmin": {
+  "arya_paksa_commentary_v1": {
+   "max_abs": 1.1207986801139214,
+   "mean": -0.04216139548952924,
+   "rms": 0.45454080335728186,
+   "equal_after_rounding": 23,
+   "within_1_arcmin": 28
+  },
+  "ardharatrike_paksa_v1": {
+   "max_abs": 4.768502643906345,
+   "mean": 0.5733482751984411,
+   "rms": 3.3534424137794856,
+   "equal_after_rounding": 2,
+   "within_1_arcmin": 4
+  },
+  "saura_paksa_burgess_v1": {
+   "max_abs": 2.8766255582581834,
+   "mean": -0.3729723741161024,
+   "rms": 1.832802289206094,
+   "equal_after_rounding": 2,
+   "within_1_arcmin": 3
+  }
+ },
+ "n_vakyas": 30,
+ "khandakhadyaka_example_arcsec": {
+  "sun": 0.5035060761542809,
+  "moon": 0.3998637951440287,
+  "moon_apogee": -4.1870728627372955,
+  "moon_node": 8.942448332982167
+ },
+ "khandakhadyaka_equations": {
+  "ardharatrike_paksa_v1": {
+   "max_abs_arcmin": 0.6061580158044535,
+   "equal_after_rounding": 11,
+   "n": 12
+  },
+  "arya_paksa_commentary_v1": {
+   "max_abs_arcmin": 5.188007900687126,
+   "equal_after_rounding": 0,
+   "n": 12
+  },
+  "saura_paksa_burgess_v1": {
+   "max_abs_arcmin": 6.785717860511397,
+   "equal_after_rounding": 0,
+   "n": 12
+  }
+ },
+ "best_epicycle_deg": 31.45
+}

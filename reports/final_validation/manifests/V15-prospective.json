@@ -1,0 +1,62 @@
+{
+ "experiment_id": "V15-prospective",
+ "task": "1.5",
+ "research_question": "What does the frozen verifier detect among unseen fixes, run on the original programs?",
+ "started_utc": "2026-12-12T18:47:34+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "e258a9e89434435c2ab178186ba78841382e8a0e46f5d3c731f8c729ba8a0442",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "event_s": 12.769745662808418,
+  "horizon_s": {
+   "ujjain_saka1946": 0.13337284326553345,
+   "trondheim_saka1946": 0.20966492593288422
+  },
+  "golden_s": 60.0
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_s": 12.769745662808418,
+  "horizon_s": {
+   "ujjain_saka1946": 0.13337284326553345,
+   "trondheim_saka1946": 0.20966492593288422
+  },
+  "golden_s": 60.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "C:\\Users\\chira\\AppData\\Local\\uv\\cache\\builds-v0\\.tmp9vIWZm\\Scripts\\python.exe",
+  "scripts/final_validation/prospective.py"
+ ],
+ "outputs": [],
+ "known_limitations": [
+  "Commit subjects of all three projects had been listed on screen before the freeze, to learn whether a cohort existed. No diff, test or message body of a selected commit had been opened, and nothing in the verifier was written in response to them. This is weaker than a fully blind cohort.",
+  "One project supplies this cohort, and it also supplied five of the 13 development defects."
+ ],
+ "exit_status": "failed: OSError: [Errno 22] Invalid argument",
+ "runtime_s": 2.94
+}

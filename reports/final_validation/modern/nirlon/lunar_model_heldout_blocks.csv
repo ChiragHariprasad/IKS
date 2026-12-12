@@ -1,0 +1,13 @@
+data,sample,anchor,model,folds,heldout_rms_arcsec,heldout_mean_arcsec
+"Nirlon 0.0001 arcsec, 2025-12-29 on",all,before anchor,constant bias,four interleaved sets of 28-day blocks,0.021169257178690146,9.207668851584315e-05
+"Nirlon 0.0001 arcsec, 2025-12-29 on",all,before anchor,time shift (proportional to speed),four interleaved sets of 28-day blocks,0.021430567356975214,0.0011118226975166195
+"Nirlon 0.0001 arcsec, 2025-12-29 on",all,before anchor,bias and speed,four interleaved sets of 28-day blocks,0.017062733494258457,8.855922392189884e-05
+"Nirlon 0.0001 arcsec, 2025-12-29 on",all,after anchor,constant bias,four interleaved sets of 28-day blocks,0.021169257178690146,9.207668851591667e-05
+"Nirlon 0.0001 arcsec, 2025-12-29 on",all,after anchor,time shift (proportional to speed),four interleaved sets of 28-day blocks,0.02255923106185855,-0.0010957188243208252
+"Nirlon 0.0001 arcsec, 2025-12-29 on",all,after anchor,bias and speed,four interleaved sets of 28-day blocks,0.017062733494258457,8.855922392197793e-05
+"Saka 1946, 1 arcsec",all,before anchor,constant bias,four interleaved sets of 28-day blocks,0.2961487703825421,0.0015534809819999851
+"Saka 1946, 1 arcsec",all,before anchor,time shift (proportional to speed),four interleaved sets of 28-day blocks,0.2961684325903539,0.0014493122442174257
+"Saka 1946, 1 arcsec",all,before anchor,bias and speed,four interleaved sets of 28-day blocks,0.29643811109649076,0.0015600193200730286
+"Saka 1946, 1 arcsec",all,after anchor,constant bias,four interleaved sets of 28-day blocks,0.2961487703825421,0.0015534809820000337
+"Saka 1946, 1 arcsec",all,after anchor,time shift (proportional to speed),four interleaved sets of 28-day blocks,0.29760862342945366,-0.0006586601007944038
+"Saka 1946, 1 arcsec",all,after anchor,bias and speed,four interleaved sets of 28-day blocks,0.29643811109649076,0.0015600193200730882

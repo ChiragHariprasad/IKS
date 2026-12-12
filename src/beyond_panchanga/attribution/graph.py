@@ -254,7 +254,7 @@ def run_compatibility_attribution(
     raw_paths = enumerate_admissible_paths(registry.graph, profile_a_id, profile_b_id)
     if not raw_paths:
         blocked_msgs = [
-            f"{b['hybrid_id']}: {b['description']}" for b in registry.graph.blocked_hybrid_examples
+            f"{b.hybrid_id} [{b.state.value}]: {b.description}" for b in registry.graph.blocked_hybrid_examples
         ]
         ev_all = sorted({eid for d in diffs for eid in d.get("evidence_ids", [])})
         return AttributionResult(
@@ -272,8 +272,8 @@ def run_compatibility_attribution(
             blocked_hybrids_rejected=blocked_msgs,
             evidence_ids=ev_all,
             explanation_summary=(
-                "No source-documented admissible path links these profiles; intermediate hybrids violate "
-                "coupled parameter bundles or astronomical model compatibility. Reported as joint/compound difference."
+                "No admissible path was found in the configured graph within the search limit. "
+                "The available graph does not establish whether an unrepresented transition is incompatible."
             ),
         )
 
@@ -285,6 +285,7 @@ def run_compatibility_attribution(
         p_ids = [profile_a_id] + [nid for nid, _ in p_seq]
         edge_contribs: list[EdgeContribution] = []
         running_sum = 0.0
+        complete_path = True
         for idx, (nid, edge) in enumerate(p_seq):
             prev_id = p_ids[idx]
             v0, l0 = _evaluate_numeric_event(registry, root, prev_id, event_type, jd_anchor, location)
@@ -293,6 +294,8 @@ def run_compatibility_attribution(
             if d_sec is not None:
                 running_sum += d_sec
                 fg_deltas.setdefault(edge.factor_group.value, []).append(d_sec)
+            else:
+                complete_path = False
             all_ev.update(edge.evidence_ids)
             edge_contribs.append(
                 EdgeContribution(
@@ -307,13 +310,13 @@ def run_compatibility_attribution(
                     evidence_ids=edge.evidence_ids,
                 )
             )
-        residual = (total_delta - running_sum) if total_delta is not None else None
+        residual = (total_delta - running_sum) if total_delta is not None and complete_path else None
         path_attributions.append(
             PathAttribution(
                 path_profile_ids=p_ids,
                 edge_contributions=edge_contribs,
                 total_delta_seconds=total_delta,
-                sum_edge_deltas_seconds=running_sum,
+                sum_edge_deltas_seconds=running_sum if complete_path else None,
                 additivity_residual_seconds=residual,
             )
         )
@@ -335,7 +338,7 @@ def run_compatibility_attribution(
         factor_differences=diffs,
         admissible_paths=path_attributions,
         path_dispersion_by_factor_group=dispersion,
-        interaction_status="present" if len(raw_paths) > 1 or len(raw_paths[0]) > 1 else "none",
+        interaction_status="not_tested",
         classifications=_classify_factor_groups(diffs),
         evidence_ids=sorted(all_ev),
         explanation_summary=(
@@ -489,13 +492,24 @@ def run_heldout_bundle_attribution(
     # Within a single verified coupled bundle, isolate each changed factor group orthogonally
     v_a, l_a = _eval_profile_metric(prof_a, root, event_type, jd_anchor, location)
     v_b, l_b = _eval_profile_metric(prof_b, root, event_type, jd_anchor, location_b or location)
+    if v_a is None or v_b is None:
+        return {
+            "case_id": case_id, "identifiability_status": "event_unavailable",
+            "identified_factor_groups": identified_groups, "interaction_present": False,
+            "interaction_residual": None, "abstained": True, "false_hybrid_created": False,
+        }
     sum_single = 0.0
     label_flips_single = 0
     for fg in identified_groups:
         p_mid, loc_mid = _materialize_counterfactual_subset(prof_a, prof_b, {fg}, location, location_b)
         v_m, l_m = _eval_profile_metric(p_mid, root, event_type, jd_anchor, loc_mid)
-        if v_a is not None and v_m is not None:
-            sum_single += (v_m - v_a)
+        if v_m is None:
+            return {
+                "case_id": case_id, "identifiability_status": "event_unavailable",
+                "identified_factor_groups": identified_groups, "interaction_present": False,
+                "interaction_residual": None, "abstained": True, "false_hybrid_created": False,
+            }
+        sum_single += v_m - v_a
         if l_m != l_a:
             label_flips_single += 1
 
@@ -555,7 +569,14 @@ def run_exact_bundle_shapley(
             fs = frozenset(comb)
             p_sub, loc_sub = _materialize_counterfactual_subset(prof_a, prof_b, set(fs), location, location_b)
             val, lbl = _eval_profile_metric(p_sub, root, event_type, jd_anchor, loc_sub)
-            subset_cache[fs] = (float(val or 0.0), lbl)
+            if val is None:
+                return {
+                    "case_id": case_id, "identifiability_status": "event_unavailable",
+                    "identified_factor_groups": identified_groups, "shapley_values_sec": {},
+                    "shapley_label_flip_contrib": {}, "joint_delta": None,
+                    "efficiency_residual_sec": None, "abstained": True, "false_hybrid_created": False,
+                }
+            subset_cache[fs] = (float(val), lbl)
 
     v_empty, l_empty = subset_cache[frozenset()]
     v_full, l_full = subset_cache[frozenset(identified_groups)]

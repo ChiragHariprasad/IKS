@@ -1,0 +1,44 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "system": "Linux",
+  "machine": "x86_64",
+  "python_version": "3.13.12",
+  "runs": [
+    {
+      "engine_id": "siddhanta_exact",
+      "profile_id": "saura_paksa_burgess_v1",
+      "days_evaluated": 120,
+      "strict_sha256": "8e0eaf0ad178375670c3d329ae6f3410f0fa35a6e1aa9c4f63cc960c40ad2e23",
+      "quantized_sha256": "7046367b974c64865c91ace09fa547fd6defa76bfa7129dacc4e616ee7399c1f",
+      "median_day_ms": 14.416726000000324,
+      "p95_day_ms": 17.69675164999933,
+      "events_per_sec": 68.23401161792333,
+      "peak_rss_mb": 197.546875,
+      "peak_py_heap_mb": 0.6299381256103516
+    },
+    {
+      "engine_id": "skyfield_de440s",
+      "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "days_evaluated": 120,
+      "strict_sha256": "a16e87fb9b55e8d42bfe07b357474f78513cf9812e1a9fe7e193aba1cbe8fd5c",
+      "quantized_sha256": "b7e697b1d4911c9c203fb3c5c9702d3cb22f39d1c0f7e3f73f3aa351da02272a",
+      "median_day_ms": 628.1453979999937,
+      "p95_day_ms": 718.3902374499979,
+      "events_per_sec": 1.5790734443874561,
+      "peak_rss_mb": 192.55859375,
+      "peak_py_heap_mb": 1.6848182678222656
+    },
+    {
+      "engine_id": "astronomy_engine_vsop",
+      "profile_id": "imd_pac_variable_ayanamsa_de440_v1",
+      "days_evaluated": 120,
+      "strict_sha256": "99609b4b481ad0a9cf9080ad5f30c3abe1a35b21e481def0fa00695ee86f3fd0",
+      "quantized_sha256": "0f5492c3c5a73e0b7c1abb059da7985baaa91b76cafaa795fac1a6bea51665af",
+      "median_day_ms": 111.22250800000444,
+      "p95_day_ms": 134.9808233000104,
+      "events_per_sec": 8.902319114123486,
+      "peak_rss_mb": 186.34765625,
+      "peak_py_heap_mb": 1.2107877731323242
+    }
+  ]
+}

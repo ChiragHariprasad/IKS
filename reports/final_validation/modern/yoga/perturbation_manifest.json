@@ -1,0 +1,23 @@
+{
+ "cases_arcsec": {
+  "baseline": [
+   0.0,
+   0.0
+  ],
+  "anchor_only": [
+   0.29196563697269085,
+   0.0
+  ],
+  "lunar_only": [
+   0.0,
+   0.233
+  ],
+  "combined": [
+   0.29196563697269085,
+   0.233
+  ]
+ },
+ "correction_sign": "perturbations added to model longitudes",
+ "lunar_source": "The previously measured Moon minus Sun differential is approximately −0.233 arcsec; this experiment applies its opposite to lunar longitude alone.",
+ "interpretation": "Common ayanamsa cancels exactly in elongation and enters Yoga twice."
+}

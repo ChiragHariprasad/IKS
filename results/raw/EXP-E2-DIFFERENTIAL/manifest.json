@@ -1,6 +1,6 @@
 {
   "run_id": "EXP-E2-DIFFERENTIAL",
-  "created_at_utc": "2026-12-07T19:10:04.968867+00:00",
+  "created_at_utc": "2026-12-12T14:46:13.517583+00:00",
   "experiment_id": "E2_differential",
   "is_exploratory": false,
   "profile_ids_and_hashes": {
@@ -12,7 +12,7 @@
     "skyfield_de440s": "0.1.0 (skyfield 1.55 + de440s.bsp)",
     "astronomy_engine_vsop": "0.1.0 (astronomy-engine 2.1.19)"
   },
-  "code_git_commit": "ebf4427393016c8f9f4b7a2ce7e8cff9d65d3859",
+  "code_git_commit": "60d666e25a8196adafecc615f4d681282b6df16e",
   "lockfile_sha256": "ff3a62bd4d2162e4d3f54702d2488cd0c8e1a6794f57c79ad2a579c10a43034c",
   "python_version": "3.12.11",
   "ephemeris_manifest": {
@@ -26,13 +26,13 @@
     "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "verified_at_utc": "2026-12-03T19:16:39.270812+00:00"
   },
-  "dataset_version_hash": "e5658e262b8f85eedd9f6247874c218d5ec53ee83474373e474d0dd8fcea3190",
+  "dataset_version_hash": "15b3fcc54f6bfdbd364e4edfec49aec01540ac6bc123e3fb0e2ee84a2a250b33",
   "dataset_checksums": {
     "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "data/eop/finals2000A.all": "e39100e6c73bfac1c56ec81cf08152f39bad973947b320a21edaa6ae38a7c4cb",
     "data/eop/dut1_window.json": "3b2359f3967424a62e2a1580af4660ec8544f865c03fc2e4420bdf2d1dfb58d2",
     "data/benchmark/manifest.json": "e6cf6973e0447fcb21e89780b87077900be649e38b96f2be35d77c268ed51abe",
-    "data/benchmark/e4_heldout_scenarios.json": "31b22e13ec1d43aa3e05639b8edada380d5b6a211a6f02b1affdb00189bda5ab",
+    "data/benchmark/e4_heldout_scenarios.json": "025d923f5199b33b4856029a4ae5c4dffe170d09d6ae245199a92a62b3ee6ef7",
     "data/golden_vectors/imd_1948se_daily.json": "9293423d6f65899f223fc2ada2977bd52faf75099b8e6a106417610227d7dc9b",
     "data/golden_vectors/imd_1948se_transits.json": "26a660fc26d2888d8658fc1f5792952fa0f77f5848f37ce50c3221e5d65cf488",
     "data/golden_vectors/imd_1948se_longitudes.json": "59a99e8ed2aee01755ff15570ffcef5cc0b5cda9e9cbcf6d64158ebe315cfe92",
@@ -172,7 +172,8 @@
         "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
         "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
         "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
-        "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz / Time._nutation_angles_radians invokes iau2000a_radians (678+687 terms; Table VI benchmarks iau2000b_radians); AE v2.1.19 uses 5-term _iau2000b"
+        "celestial_pole_offsets_dx_dy": "Present in finals2000A.all; not applied by the configured Skyfield timescale or the astronomy-engine backend",
+        "theoretical_nutation_model": "Skyfield Time._nutation_angles_radians invokes iau2000a_radians; AE v2.1.19 uses 5-term _iau2000b. These theoretical models are not observed celestial pole offsets"
       },
       "jpl_horizons_eop": "eop.261202.p270228 (DATA-BASED 1962-JAN-20 TO 2026-DEC-02; PREDICTS-> 2027-FEB-27)"
     }
@@ -187,24 +188,24 @@
   },
   "seed": 20261204,
   "status": "completed",
-  "canonical_output_sha256": "98a2f05ba56149772b6c91a330a051e661dca7d1771cb372dfb1a2247800c914",
-  "content_addressed_id": "bdace8d17e842f27504d710e",
-  "ledger_chain_hash": "4cd70da7950f9a0edbd89e60aafe76d21eb4f8588ac1eb407127e8da6a72ed4d",
+  "canonical_output_sha256": "bab2c77771deeaec7a13f0f7f3aa13e9887bf311f2a3c26403c8daa26f51d970",
+  "content_addressed_id": "800a7a34b9daa0abc6f78fba",
+  "ledger_chain_hash": "4a7d8db40d7e4db7d3dd1dc520db930a8488854a0d091de8fbadd5719bdee49e",
   "output_artifacts": [
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/events.parquet",
       "format": "parquet",
-      "sha256": "eeba7cb19fb475418f2bc663d3b17962d0101ee94966881b1b789866f4f10270",
-      "size_bytes": 17918,
+      "sha256": "e3b7bc21d706f36c3883fcb111951db2ff515c6f0fa335e5edfc7f4c0cf3a115",
+      "size_bytes": 17924,
       "role": "event_results"
     },
     {
       "path": "results/raw/EXP-E2-DIFFERENTIAL/summary.json",
       "format": "json",
-      "sha256": "361902cefc754bab638fb78fef14caa7b19e2b78d1d7675faa5e88113f78f0b6",
-      "size_bytes": 6868,
+      "sha256": "cba0928ca48438b4dab53f0eae02bcc8b44cb8d8f9b6a845baba0b4b80db1ee3",
+      "size_bytes": 6869,
       "role": "run_summary"
     }
   ],
-  "manifest_sha256": "2dc984c7a5faccb5d75800c379230ca2d480065b458cd02535a767b9e74ce984"
+  "manifest_sha256": "3258d0be0b6f47415d3aaea549bf9d31e4bc4e65af510ad71a6cd138c34b4c36"
 }

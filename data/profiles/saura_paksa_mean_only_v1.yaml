@@ -2,7 +2,7 @@ profile_id: saura_paksa_mean_only_v1
 version: "1.0.0"
 tradition_label: "Saura-pakṣa (Madhyādhikāra Mean Motion Only)"
 profile_type: historical_candidate
-status: complete_with_disputed_variant
+status: complete
 source_bundle:
   - SRC-SS-BURGESS1860
   - SRC-DR-2007-CH9
@@ -32,7 +32,7 @@ constants:
 
 manda:
   correction_formula_type: { value: "mean_motion_only", unit: "algorithm", source_representation: "Madhyādhikāra (no epicyclic equation)", evidence_ids: [EV-SS-01], status: documented, factor_group: C_correction_formulae }
-  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "Unused in mean mode", evidence_ids: [EV-SS-05], status: disputed, factor_group: C_correction_formulae }
+  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77° 07′ 48″ at the Kali epoch, derived from SS 1.41 and 1.45–47", evidence_ids: [EV-SS-05], status: inferred, factor_group: C_correction_formulae }
   sun_apogee_rev_per_kalpa: { value: 387, unit: "rev/kalpa", source_representation: "387", evidence_ids: [EV-SS-05], status: documented, factor_group: C_correction_formulae }
   sun_epicycle_even_deg: { value: 0.0, unit: "deg", source_representation: "0° (mean only)", evidence_ids: [EV-SS-01], status: documented, factor_group: C_correction_formulae }
   sun_epicycle_odd_deg: { value: 0.0, unit: "deg", source_representation: "0° (mean only)", evidence_ids: [EV-SS-01], status: documented, factor_group: C_correction_formulae }

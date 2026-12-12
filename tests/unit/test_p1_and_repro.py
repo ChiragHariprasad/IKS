@@ -24,6 +24,15 @@ def test_tolerance_for_calibration():
     assert tolerance_for("skyfield_de440s", "astronomy_engine_vsop", "UT") == pytest.approx(6.0 / 3600.0)
 
 
+def test_sidereal_time_conversion_uses_epoch_specific_leap_seconds():
+    from beyond_panchanga.coordinates.sidereal import ayanamsa_deg
+    from beyond_panchanga.time import utc_to_tt_jd
+
+    profile = ProfileRegistry(ROOT / "data" / "profiles").get("imd_pac_variable_ayanamsa_de440_v1")
+    utc_jd = 2451545.0
+    assert ayanamsa_deg(profile, utc_jd, scale="UT") == ayanamsa_deg(profile, utc_to_tt_jd(utc_jd), scale="TT")
+
+
 def test_verifier_config_alignment_blocks_false_positives():
     reg = ProfileRegistry(ROOT / "data" / "profiles")
     locs = load_benchmark_locations(ROOT)
@@ -88,6 +97,46 @@ def test_quantize_value_preserves_structure():
     assert q["jd_ut"] == round(rec["jd_ut"], 9)
     assert q["angle"] == round(rec["angle"], 8)
     assert q["nested"][0]["sunrise_jd_ut"] == round(rec["nested"][0]["sunrise_jd_ut"], 9)
+
+
+def test_semantic_comparison_detects_boundary_and_label_differences():
+    from beyond_panchanga.benchmark.repro_runner import compare_records
+
+    left = [{"event": {"jd_ut": 2461121.5, "name": "Caturthī"}}]
+    near = [{"event": {"jd_ut": 2461121.500000005, "name": "Caturthī"}}]
+    assert compare_records(left, near, {"[0].event.jd_ut": 1e-8}) == []
+    near[0]["event"]["name"] = "Pañcamī"
+    assert compare_records(left, near, {"[0].event.jd_ut": 1e-8}) == ["[0].event.name"]
+    assert compare_records(left, near, {}) == ["[0].event.jd_ut", "[0].event.name"]
+
+
+def test_attribution_abstains_when_counterfactual_event_is_missing(monkeypatch):
+    from beyond_panchanga.attribution import graph
+
+    reg = ProfileRegistry(ROOT / "data" / "profiles")
+    profile = reg.get("imd_pac_variable_ayanamsa_de440_v1")
+    location = load_benchmark_locations(ROOT)["IMD_Central_Station"]
+    monkeypatch.setattr(graph, "_eval_profile_metric", lambda *args: (None, "NONE"))
+    args = (ROOT, "missing", profile, profile, "tithi_boundary", 2461122.0, location)
+    for result in (graph.run_heldout_bundle_attribution(*args), graph.run_exact_bundle_shapley(*args)):
+        assert result["abstained"]
+        assert result["identifiability_status"] == "event_unavailable"
+        assert result["interaction_residual" if "interaction_residual" in result else "efficiency_residual_sec"] is None
+
+
+def test_attribution_abstains_when_only_intermediate_event_is_missing(monkeypatch):
+    from beyond_panchanga.attribution import graph
+
+    reg = ProfileRegistry(ROOT / "data" / "profiles")
+    a = reg.get("imd_pac_variable_ayanamsa_de440_v1")
+    b = reg.get("modern_de440_purnimanta_v1")
+    location = load_benchmark_locations(ROOT)["IMD_Central_Station"]
+    args = (ROOT, "missing-intermediate", a, b, "tithi_boundary", 2461122.0, location)
+    results = iter([(1.0, "A"), (2.0, "B"), (None, "NONE")])
+    monkeypatch.setattr(graph, "_eval_profile_metric", lambda *args: next(results))
+    assert graph.run_heldout_bundle_attribution(*args)["identifiability_status"] == "event_unavailable"
+    results = iter([(1.0, "A"), (None, "NONE")])
+    assert graph.run_exact_bundle_shapley(*args)["identifiability_status"] == "event_unavailable"
 
 
 def test_uniform_normal_nll_bootstrap_and_binomial_tail():

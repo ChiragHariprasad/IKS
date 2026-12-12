@@ -1,0 +1,4 @@
+residuals_s,feasible_lower_s,feasible_upper_s,nll,passes
+"[0, 5]",-25.0,30.0,0.0,True
+"[-30, 30]",0.0,0.0,0.0,True
+"[0, 61]",31.0,30.0,inf,True

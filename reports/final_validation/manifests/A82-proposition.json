@@ -1,0 +1,66 @@
+{
+ "experiment_id": "A82-proposition",
+ "task": "8.2",
+ "research_question": "Does the set summary preserve ambiguity, joint constraints and abstention?",
+ "started_utc": "2026-12-12T18:00:48+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "aba0cf7b663f64c2822a47f9f6fb87943fef02438d240341aae4f6187b96156d",
+ "datasets": {
+  "tests/unit/test_identified_set.py": "c1c4dee5cb2de2cae5a19ab8d614c7ab298f32b3df3815f5d6ccc0e1f2c072fb",
+  "src/beyond_panchanga/attribution/identified_set.py": "283afb835c13216b4dd7f0829e5172a9e837da1eee2c177044c2f83f4ed18de0"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 20261213,
+ "frozen_parameters": {
+  "tests": "existing property tests and deterministic fixed-bound two-factor checks"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/attribution_audit.py"
+ ],
+ "outputs": [
+  "attribution/hidden_program/candidate_space.json",
+  "attribution/hidden_program/freeze_manifest.json",
+  "attribution/proposition_checks.json",
+  "attribution/proposition_tests.log",
+  "modern/clock_offset/parameter_estimates.json",
+  "modern/clock_offset/per_element_residuals.csv",
+  "modern/clock_offset/rounding_model_comparison.csv",
+  "modern/clock_offset/time_conversion_trace.csv",
+  "statistics/dependence/autocorrelation.csv",
+  "statistics/dependence/block_bootstrap_results.csv",
+  "statistics/dependence/block_length_sensitivity.csv",
+  "statistics/dependence/bootstrap_manifest.json",
+  "statistics/dependence/likelihood_ratio_results.json",
+  "statistics/dependence/original_vs_adjusted_inference.csv",
+  "statistics/likelihood/optimizer_diagnostics.json"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 9.53
+}

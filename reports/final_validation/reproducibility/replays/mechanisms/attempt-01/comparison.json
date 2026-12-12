@@ -1,0 +1,9 @@
+{
+ "experiment_id": "R-mechanisms-01",
+ "original": "baseline\\frozen_results\\results\\processed\\e1_residual_mechanisms.json",
+ "reproduced": "reproducibility\\replays\\mechanisms\\attempt-01\\e1_residual_mechanisms.json",
+ "equal": true,
+ "original_sha256": "59dd3b531d0a823cac2021d71695b21469e2bfea8103c2171adc0b00a00de7b1",
+ "reproduced_sha256": "59dd3b531d0a823cac2021d71695b21469e2bfea8103c2171adc0b00a00de7b1",
+ "different_top_level_keys": []
+}

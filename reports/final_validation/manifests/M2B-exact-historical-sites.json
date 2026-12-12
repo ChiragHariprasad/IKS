@@ -1,0 +1,68 @@
+{
+ "experiment_id": "M2B-exact-historical-sites",
+ "task": "2.3B",
+ "research_question": "Do current reference tests detect the exact historic 130 uncertainty mutations?",
+ "started_utc": "2026-12-12T18:25:38+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "d1ac21ebb4db0c3317aebe6fa3674f359b8c2bc389b337e9b4bc9d31abdb8ffb",
+ "datasets": {
+  "tmp/final_validation_cache/mut_fresh.json": "0fae0fd71ce43c06b3af15b99058608a664f4e6a2d1f1b653ec13e036009ee8d",
+  "tmp/final_validation_cache/analysis_original.py": "b5b92b972e6009f6c848af76710f494eb0fcbcc5cbeabff5b34ffe0568b1a999",
+  "scripts/run_ast_mutation.py": "fdbb94b1ac80fce65367a3c76770907d8506156cf392490a0288a306ef7c1c3e",
+  "tests/unit/test_uncertainty.py": "639697e3085735572f478313cf31988312e838cd1bbde11b48e41b6bd272eee5",
+  "tests/unit/test_uncertainty_reference.py": "02dab97bf2994d7fe8f4d42b56ad069558baa5b8ad3b09ff8856947fab9f40bc"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "cohort": "all 130 uncertainty sites, exact cached original source and legacy AST operator map",
+  "test_files": [
+   "tests/unit/test_uncertainty.py",
+   "tests/unit/test_uncertainty_reference.py"
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/historical_uncertainty_mutants.py"
+ ],
+ "outputs": [
+  "mutation/exact_historical_development_summary.json",
+  "reproducibility/platforms/windows/skyfield_de440s.json",
+  "reproducibility/platforms/windows/skyfield_de440s.stderr.log"
+ ],
+ "known_limitations": [
+  "Survivor-guided development because the sites were historically inspected."
+ ],
+ "exit_status": "failed: RuntimeError: The unmutated historical source did not pass the current suite",
+ "control": {
+  "status": "killed",
+  "test": "tests/unit/test_uncertainty_reference.py::test_zero_and_invalid_coordinate_uncertainty|call",
+  "seconds": 5.2
+ },
+ "runtime_s": 5.29
+}

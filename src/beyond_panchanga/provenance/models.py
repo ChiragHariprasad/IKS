@@ -98,7 +98,7 @@ class RunManifest(BaseModel):
 
 
 def _collect_skyfield_eop_metadata(root: Path | None = None) -> dict[str, Any]:
-    """Pin Skyfield bundled files AND USNO finals2000A EOP tables across all 5 EOP product categories."""
+    """Pin Skyfield bundled files AND USNO finals2000A EOP tables for time-scale and Earth orientation provenance."""
     out: dict[str, Any] = {}
     try:
         import numpy as np
@@ -143,7 +143,8 @@ def _collect_skyfield_eop_metadata(root: Path | None = None) -> dict[str, Any]:
                 "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
                 "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
                 "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
-                "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz / Time._nutation_angles_radians invokes iau2000a_radians (678+687 terms; Table VI benchmarks iau2000b_radians); AE v2.1.19 uses 5-term _iau2000b",
+                "celestial_pole_offsets_dx_dy": "Present in finals2000A.all; not applied by the configured Skyfield timescale or the astronomy-engine backend",
+                "theoretical_nutation_model": "Skyfield Time._nutation_angles_radians invokes iau2000a_radians; AE v2.1.19 uses 5-term _iau2000b. These theoretical models are not observed celestial pole offsets",
             }
     except Exception as exc:
         out["error"] = str(exc)

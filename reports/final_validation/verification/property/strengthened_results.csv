@@ -1,0 +1,15 @@
+program,suite,flagged_days,days,detected,rules
+unmodified,strengthened,0,365,False,{}
+vara_offset,strengthened,104,365,True,"{""vara:impossible_daily_step"": 104, ""vara:outside_0..6"": 52}"
+month_modulo,strengthened,40,365,True,"{""month:outside_1..12"": 40}"
+sunrise_from_0h_ut,strengthened,96,365,True,"{""karana:impossible_daily_step"": 2, ""horizon:not_in_order"": 95, ""horizon:sunrise_not_on_civil_day"": 95}"
+skipped_limb_missed,strengthened,0,365,False,{}
+karana_local_clock,strengthened,178,365,True,"{""karana_end:outside_panchanga_day"": 178}"
+skip_judged_24h_later,strengthened,0,365,False,{}
+purnimanta_by_full_moon,strengthened,2,365,True,"{""month:impossible_daily_step"": 2}"
+zero_elongation_index,strengthened,0,365,False,{}
+truncated_kali_day,strengthened,0,365,False,{}
+no_solar_aberration,strengthened,0,365,False,{}
+ayanamsa_base_low,strengthened,0,365,False,{}
+leap_second_frozen,strengthened,0,365,False,{}
+root_rtol_scaled,strengthened,0,365,False,{}

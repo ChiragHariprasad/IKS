@@ -1,0 +1,9 @@
+{
+ "experiment_id": "R-dependence-01",
+ "original": "baseline\\frozen_results\\results\\processed\\e1_block_bootstrap_sensitivity.json",
+ "reproduced": "reproducibility\\replays\\dependence\\attempt-01\\e1_block_bootstrap_sensitivity.json",
+ "equal": true,
+ "original_sha256": "977497b0851c452d0c6a4d8092902257d622ab66570078d2bed256251042e42e",
+ "reproduced_sha256": "977497b0851c452d0c6a4d8092902257d622ab66570078d2bed256251042e42e",
+ "different_top_level_keys": []
+}

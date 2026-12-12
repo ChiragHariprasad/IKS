@@ -1,0 +1,671 @@
+{
+ "1946": {
+  "shared_four_events": {
+   "initial_jitter_s": 40,
+   "bias_s": -2.5916853131244566,
+   "jitter_s": 2.0197806167059356,
+   "nll": 106.57673402556443,
+   "converged": true,
+   "iterations": 9,
+   "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "runs": [
+    {
+     "initial_jitter_s": 0.25,
+     "bias_s": -2.5916853859457634,
+     "jitter_s": 2.019780630308061,
+     "nll": 106.57673402556466,
+     "converged": true,
+     "iterations": 10,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    {
+     "initial_jitter_s": 2,
+     "bias_s": -2.5916845748367963,
+     "jitter_s": 2.019780898036105,
+     "nll": 106.57673402556966,
+     "converged": true,
+     "iterations": 4,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "initial_jitter_s": 15,
+     "bias_s": -2.591685016751336,
+     "jitter_s": 2.0197806821194764,
+     "nll": 106.5767340255646,
+     "converged": true,
+     "iterations": 8,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    {
+     "initial_jitter_s": 40,
+     "bias_s": -2.5916853131244566,
+     "jitter_s": 2.0197806167059356,
+     "nll": 106.57673402556443,
+     "converged": true,
+     "iterations": 9,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    }
+   ],
+   "bounds": {
+    "bias_s": [
+     -69.0458956360817,
+     59.75892126560211
+    ],
+    "jitter_s": [
+     0.001,
+     600
+    ]
+   }
+  },
+  "separate": {
+   "karana": {
+    "initial_jitter_s": 0.25,
+    "bias_s": -2.8770563259946234,
+    "jitter_s": 2.2590103268237853,
+    "nll": 45.49847515446143,
+    "converged": true,
+    "iterations": 14,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -2.8770563259946234,
+      "jitter_s": 2.2590103268237853,
+      "nll": 45.49847515446143,
+      "converged": true,
+      "iterations": 14,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -2.8770560103687464,
+      "jitter_s": 2.259010326636926,
+      "nll": 45.49847515446152,
+      "converged": true,
+      "iterations": 7,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -2.877056057755756,
+      "jitter_s": 2.2590102814221,
+      "nll": 45.498475154461474,
+      "converged": true,
+      "iterations": 8,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -2.877056065446021,
+      "jitter_s": 2.2590103686784624,
+      "nll": 45.49847515446143,
+      "converged": true,
+      "iterations": 10,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -69.0458956360817,
+      59.75892126560211
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "nakshatra": {
+    "initial_jitter_s": 0.25,
+    "bias_s": -2.4111520028559785,
+    "jitter_s": 2.0803186923100707,
+    "nll": 23.01502086717971,
+    "converged": true,
+    "iterations": 15,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -2.4111520028559785,
+      "jitter_s": 2.0803186923100707,
+      "nll": 23.01502086717971,
+      "converged": true,
+      "iterations": 15,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -2.4111520008042255,
+      "jitter_s": 2.080318694464403,
+      "nll": 23.015020867179715,
+      "converged": true,
+      "iterations": 6,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -2.4111520151818495,
+      "jitter_s": 2.080318796679373,
+      "nll": 23.01502086717973,
+      "converged": true,
+      "iterations": 7,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -2.4111557412395426,
+      "jitter_s": 2.0803208801367714,
+      "nll": 23.01502086723489,
+      "converged": true,
+      "iterations": 8,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -64.82833653688431,
+      59.410864412784576
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "sunrise": {
+    "bias_s": -2.8060197830200195,
+    "jitter_s": 0,
+    "nll": 0,
+    "identified_interval_s": [
+     -2.9462742805480957,
+     -2.6657652854919434
+    ],
+    "runs": []
+   },
+   "sunset": {
+    "bias_s": -2.6056990027427673,
+    "jitter_s": 0,
+    "nll": 0,
+    "identified_interval_s": [
+     -2.9396358132362366,
+     -2.271762192249298
+    ],
+    "runs": []
+   },
+   "tithi": {
+    "initial_jitter_s": 0.25,
+    "bias_s": -1.8058004176296392,
+    "jitter_s": 1.4347973923881305,
+    "nll": 10.497500584704081,
+    "converged": true,
+    "iterations": 9,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -1.8058004176296392,
+      "jitter_s": 1.4347973923881305,
+      "nll": 10.497500584704081,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -1.805800479938062,
+      "jitter_s": 1.434797283865388,
+      "nll": 10.497500584704081,
+      "converged": true,
+      "iterations": 6,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -1.8058008960825953,
+      "jitter_s": 1.4347974310720166,
+      "nll": 10.497500584704639,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -1.805800536944885,
+      "jitter_s": 1.4347973461783696,
+      "nll": 10.49750058470409,
+      "converged": true,
+      "iterations": 7,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -64.0944841504097,
+      59.75892126560211
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "yoga": {
+    "initial_jitter_s": 15,
+    "bias_s": -2.6967210452852686,
+    "jitter_s": 1.765778729845001,
+    "nll": 23.89456660441412,
+    "converged": true,
+    "iterations": 10,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -2.6967204216959986,
+      "jitter_s": 1.7657782216927127,
+      "nll": 23.894566604416497,
+      "converged": true,
+      "iterations": 14,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -2.696720183142145,
+      "jitter_s": 1.7657767669260809,
+      "nll": 23.894566604435195,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -2.6967210452852686,
+      "jitter_s": 1.765778729845001,
+      "nll": 23.89456660441412,
+      "converged": true,
+      "iterations": 10,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -2.696721118957013,
+      "jitter_s": 1.765778509108059,
+      "nll": 23.894566604414244,
+      "converged": true,
+      "iterations": 10,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -66.97509616613388,
+      59.57264184951782
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   }
+  },
+  "separate_nll": 102.90556321075934,
+  "twice_log_likelihood_gain_with_extra_bias_and_jitter": 7.342341629610189
+ },
+ "1948": {
+  "shared_four_events": {
+   "initial_jitter_s": 0.25,
+   "bias_s": -2.1430299253452647,
+   "jitter_s": 2.761128521716449,
+   "nll": 164.17176255488627,
+   "converged": true,
+   "iterations": 14,
+   "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "runs": [
+    {
+     "initial_jitter_s": 0.25,
+     "bias_s": -2.1430299253452647,
+     "jitter_s": 2.761128521716449,
+     "nll": 164.17176255488627,
+     "converged": true,
+     "iterations": 14,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    {
+     "initial_jitter_s": 2,
+     "bias_s": -2.1430288075382284,
+     "jitter_s": 2.7611288430859964,
+     "nll": 164.17176255489613,
+     "converged": true,
+     "iterations": 7,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "initial_jitter_s": 15,
+     "bias_s": -2.143026461747495,
+     "jitter_s": 2.7611305395048134,
+     "nll": 164.17176255504842,
+     "converged": true,
+     "iterations": 8,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "initial_jitter_s": 40,
+     "bias_s": -2.1430329649679725,
+     "jitter_s": 2.7611259281890224,
+     "nll": 164.17176255507945,
+     "converged": true,
+     "iterations": 10,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    }
+   ],
+   "bounds": {
+    "bias_s": [
+     -69.36961144208908,
+     62.60734677314758
+    ],
+    "jitter_s": [
+     0.001,
+     600
+    ]
+   }
+  },
+  "separate": {
+   "karana": {
+    "initial_jitter_s": 0.25,
+    "bias_s": -2.2416134591242463,
+    "jitter_s": 3.1975850825602583,
+    "nll": 75.30226537880804,
+    "converged": true,
+    "iterations": 14,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -2.2416134591242463,
+      "jitter_s": 3.1975850825602583,
+      "nll": 75.30226537880804,
+      "converged": true,
+      "iterations": 14,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -2.241616054985313,
+      "jitter_s": 3.1975821376988196,
+      "nll": 75.30226537886477,
+      "converged": true,
+      "iterations": 7,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -2.2416127718362997,
+      "jitter_s": 3.1975855427228432,
+      "nll": 75.30226537881052,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -2.241613324425829,
+      "jitter_s": 3.1975852272105345,
+      "nll": 75.3022653788082,
+      "converged": true,
+      "iterations": 11,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -69.36961144208908,
+      62.60734677314758
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "nakshatra": {
+    "initial_jitter_s": 15,
+    "bias_s": -1.390396114561174,
+    "jitter_s": 2.3137438364720353,
+    "nll": 28.828684224116458,
+    "converged": true,
+    "iterations": 9,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -1.3903962558327163,
+      "jitter_s": 2.3137437658293885,
+      "nll": 28.828684224116515,
+      "converged": true,
+      "iterations": 15,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -1.3904023493953686,
+      "jitter_s": 2.313748869614105,
+      "nll": 28.828684224306347,
+      "converged": true,
+      "iterations": 7,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -1.390396114561174,
+      "jitter_s": 2.3137438364720353,
+      "nll": 28.828684224116458,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -1.390396080801183,
+      "jitter_s": 2.3137439144393532,
+      "nll": 28.82868422411648,
+      "converged": true,
+      "iterations": 10,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -65.71125268936157,
+      60.53357005119324
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "sunrise": {
+    "bias_s": -2.5702938437461853,
+    "jitter_s": 0,
+    "nll": 0,
+    "identified_interval_s": [
+     -2.892804443836212,
+     -2.2477832436561584
+    ],
+    "runs": []
+   },
+   "sunset": {
+    "initial_jitter_s": 40,
+    "bias_s": -2.090104417195793,
+    "jitter_s": 0.24058286094585102,
+    "nll": 2.921907825723663,
+    "converged": true,
+    "iterations": 15,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -2.0901043867804665,
+      "jitter_s": 0.24058284933560464,
+      "nll": 2.9219078257236895,
+      "converged": true,
+      "iterations": 13,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -2.090104395369874,
+      "jitter_s": 0.24058285529944587,
+      "nll": 2.9219078257236744,
+      "converged": true,
+      "iterations": 11,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -2.090104833626094,
+      "jitter_s": 0.24058320091316687,
+      "nll": 2.921907825732385,
+      "converged": true,
+      "iterations": 12,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -2.090104417195793,
+      "jitter_s": 0.24058286094585102,
+      "nll": 2.921907825723663,
+      "converged": true,
+      "iterations": 15,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -62.26669281721115,
+      57.94577479362488
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "tithi": {
+    "initial_jitter_s": 15,
+    "bias_s": -1.7485098902411633,
+    "jitter_s": 2.211778277588908,
+    "nll": 24.740146598203083,
+    "converged": true,
+    "iterations": 9,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -1.7485109867837862,
+      "jitter_s": 2.211777886548708,
+      "nll": 24.740146598206245,
+      "converged": true,
+      "iterations": 14,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -1.7485102014425553,
+      "jitter_s": 2.2117782400953665,
+      "nll": 24.740146598203317,
+      "converged": true,
+      "iterations": 7,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -1.7485098902411633,
+      "jitter_s": 2.211778277588908,
+      "nll": 24.740146598203083,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -1.748509828442629,
+      "jitter_s": 2.2117783366729307,
+      "nll": 24.740146598203108,
+      "converged": true,
+      "iterations": 10,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -65.7668548822403,
+      59.97662276029587
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   },
+   "yoga": {
+    "initial_jitter_s": 0.25,
+    "bias_s": -2.9906220996404973,
+    "jitter_s": 2.5273593588761565,
+    "nll": 29.442638816419944,
+    "converged": true,
+    "iterations": 16,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "runs": [
+     {
+      "initial_jitter_s": 0.25,
+      "bias_s": -2.9906220996404973,
+      "jitter_s": 2.5273593588761565,
+      "nll": 29.442638816419944,
+      "converged": true,
+      "iterations": 16,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 2,
+      "bias_s": -2.9906222157405202,
+      "jitter_s": 2.5273597765542335,
+      "nll": 29.442638816420278,
+      "converged": true,
+      "iterations": 8,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 15,
+      "bias_s": -2.990623002407596,
+      "jitter_s": 2.527359953892916,
+      "nll": 29.442638816421045,
+      "converged": true,
+      "iterations": 9,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     },
+     {
+      "initial_jitter_s": 40,
+      "bias_s": -2.9906226898812127,
+      "jitter_s": 2.5273597389330607,
+      "nll": 29.442638816420164,
+      "converged": true,
+      "iterations": 11,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+     }
+    ],
+    "bounds": {
+     "bias_s": [
+      -64.0795174241066,
+      62.4166014790535
+     ],
+     "jitter_s": [
+      0.001,
+      600
+     ]
+    }
+   }
+  },
+  "separate_nll": 158.31373501754751,
+  "twice_log_likelihood_gain_with_extra_bias_and_jitter": 11.716055074677513
+ }
+}

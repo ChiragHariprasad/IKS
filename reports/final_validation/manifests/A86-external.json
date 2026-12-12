@@ -1,0 +1,83 @@
+{
+ "experiment_id": "A86-external",
+ "task": "8.6",
+ "research_question": "What does the frozen attributor infer from the two original applications?",
+ "started_utc": "2026-12-12T18:11:51+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "fc4c6bd526efc4418079472b9f6f0093e0fc7be6a0c4b8fa2a83a19e8cbbb975",
+ "datasets": {
+  "tmp\\external\\node_env\\node_modules\\.package-lock.json": "a40a877fd9c797cd01fc6dcdabec9288eb2e547101213d1850c2d561ff4cdd63",
+  "scripts/final_validation/upstream_runner.py": "c5dff5fdc6ab8f5a08ab28d1ceaba2404576c53f0d66ce41d4bc30104fef7684",
+  "scripts/final_validation/upstream_runner.mjs": "cc6040ffd4fdb3c84e11059c6a742bad8057ffaaf7bd93d91f0dd121b61b9a2f",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612143,
+ "frozen_parameters": {
+  "commit_shas": {
+   "surendrajat/panchang": "3945f8385d93adf62614373a73ee4cb50b229a09",
+   "webresh/drik-panchanga": "325c7f37c01131d1a159d9db1cc3a2e70822ee13"
+  },
+  "start": "2026-03-22",
+  "civil_dates_per_variant": 180,
+  "prefixes": [
+   1,
+   3,
+   10,
+   30
+  ],
+  "matching": "original estimator, unrounded observable timestamps",
+  "candidate_space": 1920
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_s": 40.0,
+  "sunrise_s": 36.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/external_attribution.py"
+ ],
+ "outputs": [
+  "attribution/external/blind_attribution_results.csv",
+  "attribution/external/factor_validation.csv",
+  "attribution/external/observable_outputs/group_0.json",
+  "attribution/external/observable_outputs/group_1.json",
+  "attribution/external/observable_outputs/group_2.json",
+  "attribution/external/observable_outputs/group_3.json",
+  "attribution/external/program_manifest.json",
+  "attribution/external/source_configuration_reference.json",
+  "attribution/external/summary.json",
+  "attribution/external/unexplained_discrepancies.csv",
+  "attribution/external/webresh_adapter_stderr.log",
+  "attribution/external/webresh_api_shim.md"
+ ],
+ "known_limitations": [
+  "Horizon semantics are independently documented but realized differently by the older Swiss and Astronomy Engine programs."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 7.74
+}

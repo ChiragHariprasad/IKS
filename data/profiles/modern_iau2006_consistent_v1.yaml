@@ -1,0 +1,72 @@
+profile_id: modern_iau2006_consistent_v1
+version: "1.0.0"
+tradition_label: "Modern DE440s with one precession-nutation model (IAU 2006/2000A)"
+profile_type: modern_reference
+status: complete
+source_bundle:
+  - SRC-IMD-1948SE
+  - SRC-JPL-DE440
+valid_year_range: [1900, 2100]
+default_engine: skyfield_de440s
+coupled_parameter_bundle_id: bundle_modern_de440_reference
+notes: "Physically consistent counterpart of imd_pac_variable_ayanamsa_de440_v1. The true ayanāṃśa uses the IAU 2006 precession and IAU 2000A nutation that also define the equinox of the longitudes, so nutation cancels in sidereal positions. Only the 24°13'30'' anchor comes from IMD."
+
+epoch: null
+constants: null
+manda: null
+
+sidereal:
+  ayanamsa_model:
+    value: "iau2006_2000a_anchored"
+    unit: "reference"
+    source_representation: "A_true(t) = 24°13'30'' + [p_A + Δψ]_IAU2006/2000A(t) - [p_A + Δψ]_IAU2006/2000A(t0), t0 = 22 Mar 2026 00:00 TT"
+    evidence_ids: [EV-IMD-03]
+    status: experimental_assumption
+    factor_group: A_sidereal_reference
+  ayanamsa_j2000_deg:
+    value: 23.8570917
+    unit: "deg"
+    source_representation: "J2000 inertial Chitrapakṣa baseline 23°51'25.53'' (note: benchmark runs anchor directly at IMD 1 Chaitra 1948 SE 24°13'30'' true / 24°13'24'' mean)"
+    evidence_ids: [EV-IMD-03]
+    status: documented
+    factor_group: A_sidereal_reference
+  ayanamsa_rate_arcsec_per_year:
+    value: 50.290966
+    unit: "arcsec/year"
+    source_representation: "IAU 1976 general precession constant at J2000 (Lieske et al. 1977: 5029.0966''/cy + 1.11113''*T^2)"
+    evidence_ids: [EV-IMD-03]
+    status: documented
+    factor_group: A_sidereal_reference
+
+observer:
+  sunrise_definition:
+    value: "upper_limb_47arcmin"
+    unit: "convention"
+    source_representation: "Upper limb apparent sunrise: horizontal refraction 31' + solar semidiameter 16' = 47'"
+    evidence_ids: [EV-IMD-02]
+    status: documented
+    factor_group: L_observer_and_sunrise
+  solar_depression_deg:
+    value: -0.7833333333333333
+    unit: "deg"
+    source_representation: "-47' (-0.783333°)"
+    evidence_ids: [EV-IMD-02]
+    status: documented
+    factor_group: L_observer_and_sunrise
+  centre_frame:
+    value: "geocentric_apparent"
+    unit: "frame"
+    source_representation: "Geocentric apparent ecliptic longitude of date (JPL DE440s)"
+    evidence_ids: [EV-IMD-01]
+    status: documented
+    factor_group: T_time_scale_and_frame
+
+calendar_rules:
+  civil_day_critical_instant: { value: "sunrise", unit: "rule", source_representation: "Sunrise at Central Station (IMD Explanation)", evidence_ids: [EV-IMD-01], status: documented, factor_group: R_critical_instant }
+  tithi_span_deg: { value: 12.0, unit: "deg", source_representation: "12°", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  nakshatra_span_deg: { value: 13.333333333333334, unit: "deg", source_representation: "13°20'", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  yoga_span_deg: { value: 13.333333333333334, unit: "deg", source_representation: "13°20'", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  karana_span_deg: { value: 6.0, unit: "deg", source_representation: "6°", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  karana_sequence_rule: { value: "surya_siddhanta_2_67_69", unit: "rule", source_representation: "7 movable x 8 + 4 sthira (IMD Explanation)", evidence_ids: [EV-IMD-01], status: documented, factor_group: D_calendar_assignment }
+  month_reckoning: { value: "amanta", unit: "rule", source_representation: "Amānta (New Moon to New Moon; Mala/Shuddha Jyaishtha 1948 SE)", evidence_ids: [EV-IMD-01], status: documented, factor_group: N_month_and_intercalation }
+  adhika_kshaya_rule: { value: "solar_ingress_count", unit: "rule", source_representation: "Zero solar ingresses -> Mala/Adhika month", evidence_ids: [EV-IMD-01], status: documented, factor_group: N_month_and_intercalation }

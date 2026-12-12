@@ -1,0 +1,68 @@
+{
+ "experiment_id": "S52-longitude-blocks",
+ "task": "4.6,5.2",
+ "research_question": "How sensitive are longitude biases and lunar-speed slopes to civil-day dependence and printed outliers?",
+ "started_utc": "2026-12-12T18:19:28+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "d74f4d716f88c7a0287ba11fa55755f83a7d034cf2d2237d1e77d80101b06616",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af",
+  "reports/final_validation/modern/nirlon/daily_angular_residuals.csv": "123a6409a840e98024be294131bceebf7ecd996a8de38e1f1b0c130b51edef9a",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1946_heldout.json": "retrospective printed 1 arcsec",
+  "modern/nirlon/daily_angular_residuals.csv": "independent wider-precision bulletin, retrospective"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 20261212,
+ "frozen_parameters": {
+  "block_lengths": [
+   7,
+   14,
+   28,
+   56
+  ],
+  "draws": 4000,
+  "outlier_sensitivity": "legacy 5 arcsec threshold, Saka 1946 only",
+  "acfs_through_days": 56,
+  "regression": "lunar sidereal residual on instantaneous lunar speed"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "Circular civil-day bootstrap with annual and source strata. Angular residual sign is model minus reference.",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/longitude_dependence.py"
+ ],
+ "outputs": [
+  "modern/nirlon/saka1946_longitude_checks.csv",
+  "statistics/dependence/longitude_autocorrelation.csv",
+  "statistics/dependence/longitude_block_bootstrap.csv"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 2.36
+}

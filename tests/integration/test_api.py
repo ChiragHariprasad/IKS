@@ -91,7 +91,7 @@ def test_api_core_endpoints():
     assert r_exports.status_code == 200
     exp_sum = r_exports.json()
     assert len(exp_sum["tables"]) == 12
-    assert len(exp_sum["figures"]) == 10
+    assert len(exp_sum["figures"]) == 13
 
     # Smoke-test POST /api/runs and clean up synthetic run record to preserve canonical archive
     root = Path(__file__).resolve().parents[2]

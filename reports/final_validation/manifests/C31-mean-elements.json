@@ -1,0 +1,77 @@
+{
+ "experiment_id": "C31-mean-elements",
+ "task": "3.1",
+ "research_question": "Which isolated arithmetic or time conventions can explain the mean Moon residual?",
+ "started_utc": "2026-12-12T18:27:20+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "40df3e373c542cc158b8189ee2ec72e2ecf6cc405466295e1ae9380be134111e",
+ "datasets": {
+  "tmp/pdfs/imd_1946_sanskrit.pdf": "6e24a62c9444ec018956b1a79c917315ca82b0a5c255173d03d4224d3c2264d9",
+  "data/profiles/saura_paksa_burgess_v1.yaml": "6833299daf95f58b40cff08b243c55dde86cc3db984f0adba7585e04ca5675d0"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "date_selected": "1946 Saka Chaitra 1, 21 March 2024 05:30 IST",
+  "diagnostic_only": true
+ },
+ "candidate_hypotheses": [
+  "header year",
+  "meridian and epoch",
+  "mean local time",
+  "daily motion rounding",
+  "printed precision"
+ ],
+ "tolerances": {
+  "printed_half_width_arcsec": 0.005
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/classical.py"
+ ],
+ "outputs": [
+  "classical/imd_mean_elements/current_computation_trace.json",
+  "classical/imd_mean_elements/equivalent_time_offsets.csv",
+  "classical/imd_mean_elements/findings.md",
+  "classical/imd_mean_elements/hypothesis_results.csv",
+  "classical/imd_mean_elements/reference_values.json",
+  "classical/imd_mean_elements/residuals_before_after.csv",
+  "classical/imd_mean_elements/source_page_extraction.txt"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "source_extraction_command": [
+  "pdftotext",
+  "-f",
+  "206",
+  "-l",
+  "206",
+  "-layout",
+  "E:\\IKS\\tmp\\pdfs\\imd_1946_sanskrit.pdf",
+  "-"
+ ],
+ "runtime_s": 0.06
+}

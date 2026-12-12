@@ -1,0 +1,15 @@
+{
+ "repo": "https://github.com/EdReingold/calendar-code2",
+ "commit": "9afc1f3277b839db1a70c2350d6c708ac83df78f",
+ "calendar_l_sha256": "b8b7d890d05b35f2c12e3195b35307878bf5dad50bd90340ca026f331dad3615",
+ "dates_l_sha256": "03d92f2398bea9ab0198a22afc07b44bc4a53da970fc489ed6bec7e5df0f2d73",
+ "license": "Apache-2.0",
+ "runtime": "SBCL unpacked from Fedora package; WSL",
+ "source_logic_modified": false,
+ "generated_dates": 2000,
+ "published_date_inputs": 33,
+ "max_same_formula_sun_arcsec": 0.1077089066257031,
+ "max_same_formula_moon_arcsec": 0.10227626919458999,
+ "max_saura_sun_arcsec": 0.1077089066257031,
+ "max_saura_moon_arcsec": 550.5590556357333
+}

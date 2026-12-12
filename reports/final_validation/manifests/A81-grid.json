@@ -1,0 +1,60 @@
+{
+ "experiment_id": "A81-grid",
+ "task": "8.1",
+ "research_question": "What candidate configurations and bounds does the benchmark actually use?",
+ "started_utc": "2026-12-12T18:00:46+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "aba0cf7b663f64c2822a47f9f6fb87943fef02438d240341aae4f6187b96156d",
+ "datasets": {
+  "scripts/run_blackbox_attribution.py": "4c2f0668da14a59354c823273d7b40b33eb173826f47d055dd8ad16a4839a330"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "candidate_order": "itertools.product over FACTORS insertion order",
+  "bounds_s": [
+   40.0,
+   36.0
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "ending_s": 40.0,
+  "sunrise_s": 36.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/attribution_audit.py"
+ ],
+ "outputs": [
+  "attribution/hidden_program/candidate_space.json",
+  "attribution/hidden_program/freeze_manifest.json",
+  "reproducibility/replays/pancanga/attempt-03/comparison.json"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 0.03
+}

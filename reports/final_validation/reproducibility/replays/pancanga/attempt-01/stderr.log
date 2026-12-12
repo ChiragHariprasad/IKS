@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "E:\IKS\tmp\final_validation_cache\replays\pancanga\attempt-01\scripts\compare_pancanga.py", line 112, in <module>
+    main()
+  File "E:\IKS\tmp\final_validation_cache\replays\pancanga\attempt-01\scripts\compare_pancanga.py", line 65, in main
+    path = Path(sys.argv[1]).resolve()
+                ~~~~~~~~^^^
+IndexError: list index out of range

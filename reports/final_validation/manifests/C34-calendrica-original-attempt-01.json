@@ -1,0 +1,85 @@
+{
+ "experiment_id": "C34-calendrica-original",
+ "task": "3.4",
+ "research_question": "How do the original Common Lisp calendar longitudes compare on aligned elapsed-day inputs?",
+ "started_utc": "2026-12-12T18:23:54+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "eebbda23673b6aa2c31580670297108f29741c8ba5168c686a39ac5d76eb013e",
+ "datasets": {
+  "tmp/final_validation_cache/sbcl/unpacked/usr/bin/sbcl": "f5d47888c4b3529c8e1e3c6a4da2a6d78d21ae1740035c57fa9f07b852d1fff6",
+  "tmp/final_validation_cache/sbcl/unpacked/usr/lib/sbcl/sbcl.core": "2c0980afe5dccb773ed6a0b6d1e0e9f91c6c358c84b18066bba6569b97107f35",
+  "scripts/final_validation/calendrica_adapter.lisp": "14520557c814db51754ffe0db062f379bfd23b0606644cccbe91d080196f06df",
+  "tmp/external/reingold_calendar-code2/calendar.l": "b8b7d890d05b35f2c12e3195b35307878bf5dad50bd90340ca026f331dad3615",
+  "tmp/external/reingold_calendar-code2/dates.l": "03d92f2398bea9ab0198a22afc07b44bc4a53da970fc489ed6bec7e5df0f2d73",
+  "tmp/external/reingold_calendar-code2/LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+  "data/profiles/saura_paksa_rsine_v1.yaml": "e446f661f077c6746cbdbe346aebd59dac74a27aaeec6605c4e70febae9975d7"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612146,
+ "frozen_parameters": {
+  "n_generated_rata_die_dates": 2000,
+  "fixed_day_range": [
+   182257,
+   766644
+  ],
+  "published_vectors": "read the dates constant as given by the authors",
+  "comparison_axis": "nominal elapsed days from each implementation's Kali epoch",
+  "reference": "unchanged published CALENDRICA 4.0"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "angle_numerical_arcsec": 1e-05
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/calendrica.py"
+ ],
+ "outputs": [
+  "classical/dershowitz_reingold/comparison_results.csv",
+  "classical/dershowitz_reingold/execution.log",
+  "classical/dershowitz_reingold/mismatch_classification.csv",
+  "classical/dershowitz_reingold/published_vectors.csv",
+  "classical/dershowitz_reingold/reference_manifest.json"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "reference_command": [
+  "wsl",
+  "-d",
+  "FedoraLinux-42",
+  "--",
+  "/mnt/e/IKS/tmp/final_validation_cache/sbcl/unpacked/usr/bin/sbcl",
+  "--core",
+  "/mnt/e/IKS/tmp/final_validation_cache/sbcl/unpacked/usr/lib/sbcl/sbcl.core",
+  "--script",
+  "/mnt/e/IKS/scripts/final_validation/calendrica_adapter.lisp",
+  "/mnt/e/IKS/tmp/external/reingold_calendar-code2/calendar.l",
+  "/mnt/e/IKS/tmp/external/reingold_calendar-code2/dates.l",
+  "/mnt/e/IKS/tmp/final_validation_cache/calendrica_sample_days.txt"
+ ],
+ "generated_dates_sha256": "462a82f70750b03d77bdca587f5c2823c0129bf544300c7a087227008bf6a49d",
+ "runtime_s": 3.72
+}

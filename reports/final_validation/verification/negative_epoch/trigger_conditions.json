@@ -1,0 +1,13 @@
+{
+ "faulty": "int(x)",
+ "corrected": "floor(x)",
+ "differ_iff": "x < 0 and x is not an integer",
+ "affected_outputs": {
+  "kali_day": "x = jd - 588465.5",
+  "kali, saka, vikrama year": "x = (jd - 588465.5 + (4 - month) * 30) / sidereal_year"
+ },
+ "kali_day_trigger": "JD < 588465.5 (before 18 February 3102 BCE, Julian) with a day fraction",
+ "year_trigger": "first negative for JD below 588465.5 + 240 days (month 12)",
+ "saka_1946_dates_triggering": 0,
+ "saka_1946_dates": 365
+}

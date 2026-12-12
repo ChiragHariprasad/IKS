@@ -1,0 +1,99 @@
+{
+ "program": "PANCANGA 3.14 (Yano and Fushimi)",
+ "sha256": "734a5de2c5264b063f5ef1c6adfb3fe5ae0b3167b7c34cfb5bfb8072b4ce90fd",
+ "n_random_days": 2000,
+ "span": "500-1900 CE",
+ "systems": {
+  "saura_paksa_burgess_v1": {
+   "mean_element_max_arcsec": {
+    "sun": 1.0796611604746431e-06,
+    "moon": 1.3880787719244836e-05,
+    "moon_apogee": 2.869001036742702e-07,
+    "moon_node": 2.216211214545183e-07
+   },
+   "true_longitude": {
+    "profile": {
+     "sun_max_arcsec": 95.59243455944397,
+     "moon_max_arcsec": 95.86652646351013,
+     "sun_rms_arcsec": 52.955189935591335,
+     "moon_rms_arcsec": 52.15893021313171,
+     "tithi_agreement_same_instant": 0.998
+    },
+    "same_rules": {
+     "sun_max_arcsec": 1.8533910406404175e-06,
+     "moon_max_arcsec": 2.3326902010012418e-05,
+     "sun_rms_arcsec": 5.929283617101298e-07,
+     "moon_rms_arcsec": 7.848118295594281e-06,
+     "tithi_agreement_same_instant": 1.0
+    }
+   },
+   "calendar": {
+    "lunations": 17315,
+    "profile": {
+     "month_name_agreement": 0.9994224660698816,
+     "intercalary_ours": 542,
+     "two_ingress_months": 26,
+     "intercalary_pancanga": 543,
+     "intercalary_in_both": 534,
+     "different_lunations": 19
+    },
+    "same_rules": {
+     "month_name_agreement": 1.0,
+     "intercalary_ours": 543,
+     "two_ingress_months": 27,
+     "intercalary_pancanga": 543,
+     "intercalary_in_both": 543,
+     "different_lunations": 0
+    }
+   }
+  },
+  "ardharatrike_paksa_v1": {
+   "mean_element_max_arcsec": {
+    "sun": 1.1163933777424973e-06,
+    "moon": 1.451761590942624e-05,
+    "moon_apogee": 2.8454678613343276e-07,
+    "moon_node": 2.1630057744914666e-07
+   },
+   "true_longitude": {
+    "profile": {
+     "sun_max_arcsec": 389.9194356068051,
+     "moon_max_arcsec": 479.2934438694033,
+     "sun_rms_arcsec": 276.49202378364987,
+     "moon_rms_arcsec": 336.6507197870305,
+     "tithi_agreement_same_instant": 0.987
+    },
+    "same_rules": {
+     "sun_max_arcsec": 1.8239234123029746e-06,
+     "moon_max_arcsec": 2.6519433049543295e-05,
+     "sun_rms_arcsec": 6.046208356785081e-07,
+     "moon_rms_arcsec": 7.90604320439455e-06,
+     "tithi_agreement_same_instant": 1.0
+    }
+   },
+   "calendar": {
+    "lunations": 17315,
+    "profile": {
+     "month_name_agreement": 0.9975166041004909,
+     "intercalary_ours": 543,
+     "two_ingress_months": 27,
+     "intercalary_pancanga": 544,
+     "intercalary_in_both": 510,
+     "different_lunations": 76
+    },
+    "same_rules": {
+     "month_name_agreement": 1.0,
+     "intercalary_ours": 544,
+     "two_ingress_months": 28,
+     "intercalary_pancanga": 544,
+     "intercalary_in_both": 544,
+     "different_lunations": 0
+    }
+   }
+  }
+ },
+ "cross_check_ardharatrika_profile_vs_surya_mode_max_arcsec": {
+  "sun": 114.99323968503177,
+  "moon": 1537.324811481085,
+  "moon_apogee": 24014.302604089255
+ }
+}

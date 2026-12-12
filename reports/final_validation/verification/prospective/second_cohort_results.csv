@@ -1,0 +1,13 @@
+commit,subject,setting,kind,days,days_with_different_limbs,days_with_different_solar_sign,crashed_days_before,crashed_days_after,detected_days_property,detected_days_structural,detected_days_structural_applicable_rules
+40d9b1f,fix(engine): bisect sankranti transit into Mesha (0deg seam),ujjain,default,365,0,0,0,0,0,0,0
+40d9b1f,fix(engine): bisect sankranti transit into Mesha (0deg seam),ujjain_purnimanta,default,365,0,0,0,0,0,0,0
+40d9b1f,fix(engine): bisect sankranti transit into Mesha (0deg seam),trondheim,default,365,0,0,0,0,0,0,0
+40d9b1f,fix(engine): bisect sankranti transit into Mesha (0deg seam),Mesha ingress month,targeted,30,0,0,0,0,0,0,0
+0b669ac,fix(engine): do not crash on the DST-spring-forward-at-midnight day,ujjain,default,365,0,0,0,0,0,0,0
+0b669ac,fix(engine): do not crash on the DST-spring-forward-at-midnight day,ujjain_purnimanta,default,365,0,0,0,0,0,0,0
+0b669ac,fix(engine): do not crash on the DST-spring-forward-at-midnight day,trondheim,default,365,0,0,0,0,0,0,0
+0b669ac,fix(engine): do not crash on the DST-spring-forward-at-midnight day,"DST starts at midnight (Havana, 10 March 2024)",targeted,20,2,1,1,0,0,1,1
+183c036,fix(engine): re-pin KP/Raman/Yukteshwar ayanamsas to Swiss Ephemeris,ujjain,default,365,0,0,0,0,0,0,0
+183c036,fix(engine): re-pin KP/Raman/Yukteshwar ayanamsas to Swiss Ephemeris,ujjain_purnimanta,default,365,0,0,0,0,0,0,0
+183c036,fix(engine): re-pin KP/Raman/Yukteshwar ayanamsas to Swiss Ephemeris,trondheim,default,365,0,0,0,0,0,0,0
+183c036,fix(engine): re-pin KP/Raman/Yukteshwar ayanamsas to Swiss Ephemeris,Raman ayanamsa,targeted,365,365,2,0,0,0,3,0

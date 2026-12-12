@@ -682,7 +682,11 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
 
 
 def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveStore) -> dict[str, Any]:
-    """E3: Fault injection (13 fault classes x 2 profiles) + LOO verifier ablations + 12 legit variations."""
+    """E3: regression check with seeded faults.
+
+    The differential layer compares a faulty engine with its own unmodified original, so full recall follows from the
+    design. Evidence on real defects comes from scripts/run_fault_study.py.
+    """
     locs = load_benchmark_locations(root)
     central = locs["IMD_Central_Station"]
     de440 = get_engine("skyfield_de440s", root)
@@ -884,7 +888,11 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
 
 
 def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore) -> dict[str, Any]:
-    """E4: Compare B0..B4 attribution baselines across single-factor, multi-hop, compound/blocked, and unresolved cases."""
+    """E4: regression check of the attribution bookkeeping on constructed profile pairs.
+
+    Not evidence of attribution performance: the B0-B3 and ablation outcomes are assigned by rule from the expected
+    answer, and B4/B5 are scored on listing the fields a scenario changed. See scripts/run_blackbox_attribution.py.
+    """
     locs = load_benchmark_locations(root)
     central = locs["IMD_Central_Station"]
 
@@ -1014,7 +1022,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
             pb.manda.sine_method = reg.get(ov["manda.sine_method"]).manda.sine_method.model_copy(deep=True)
         if "manda.sun_apogee_val" in ov and pb.manda is not None:
             pb.manda.sun_apogee_deg = pb.manda.sun_apogee_deg.model_copy(
-                update={"value": ov["manda.sun_apogee_val"], "status": EvidenceStatus.DISPUTED}
+                update={"value": ov["manda.sun_apogee_val"], "status": EvidenceStatus.EXPERIMENTAL_ASSUMPTION}
             )
         return pa, pb
 
@@ -1220,7 +1228,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
     }
     manifest = _base_manifest(
         root,
-        "EXP-E4-ATTRIBUTION",
+        "EXP-E4-ATTRIBUTION-V3",
         "E4_attribution",
         reg.list_profiles(),
         list_engines(root),
@@ -1360,6 +1368,7 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
 
     summary = {
         "experiment_id": "E5_boundary_sensitivity",
+        "run_id": "EXP-E5-UNCERTAINTY-V2",
         "n_boundaries": len(boundaries),
         "n_samples": len(df),
         "mc_samples_solstice": 20000,
@@ -1386,9 +1395,9 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
     }
     manifest = _base_manifest(
         root,
-        "EXP-E5-UNCERTAINTY",
+        summary["run_id"],
         "E5_boundary_sensitivity",
-        [imd_prof, gen_prof, saura_prof],
+        [imd_prof, gen_prof, saura_prof, ard_prof],
         [de440, sid],
         {"perturbation_sec": [60, 180], "coord_sigma_arcmin": 1.0},
         {"n_boundaries": len(boundaries), "n_samples": len(df)},

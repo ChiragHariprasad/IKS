@@ -1,0 +1,74 @@
+{
+ "imd_surya_siddhanta_2024": {
+  "saura_paksa_burgess_v1": {
+   "sun": 0.5007830470049157,
+   "sun_apogee": -0.22573769899736362,
+   "moon": 8.610295144649172,
+   "moon_apogee": -0.1504413991142428,
+   "moon_node": -0.6917599243251971
+  },
+  "ardharatrike_paksa_v1": {
+   "sun": 118.36080417124322,
+   "sun_apogee": 9736.769999999979,
+   "moon": 1584.2606194384189,
+   "moon_apogee": 24612.828773949535,
+   "moon_node": 18442.717122071805
+  },
+  "arya_paksa_commentary_v1": {
+   "sun": 494.10443376216335,
+   "sun_apogee": 2536.7699999999786,
+   "moon": 6607.512492038279,
+   "moon_apogee": 24655.292935777037,
+   "moon_node": 18422.518640561317
+  }
+ },
+ "dershowitz_reingold_true_longitudes": {
+  "n": 2000,
+  "moon_apogee_revs_488203": {
+   "sun_max_arcsec": 2.0463630789890885e-10,
+   "moon_max_arcsec": 2.0463630789890885e-10,
+   "moon_mean_abs_arcsec": 2.916067387559451e-12,
+   "tithi_agreement": 1.0
+  },
+  "moon_apogee_revs_488199": {
+   "sun_max_arcsec": 2.0463630789890885e-10,
+   "moon_max_arcsec": 553.5084763834561,
+   "moon_mean_abs_arcsec": 291.14480539120103,
+   "tithi_agreement": 0.994
+  }
+ },
+ "saka1948_month_labels": {
+  "n": 365,
+  "unreadable": [],
+  "mismatch": [
+   [
+    "2026-12-08",
+    "Margasirsa Krishna",
+    "Kārttika",
+    "shuddha"
+   ]
+  ],
+  "printed_adhika_days": 30,
+  "repeated_tithi_days": 11,
+  "skipped_tithi_days": 17
+ },
+ "intercalation_1900_2050": {
+  "lunations": 1867,
+  "adhika": 58,
+  "kshaya": 2,
+  "engines_agree": true,
+  "kshaya_new_moon_jd": [
+   2438350,
+   2445349
+  ],
+  "closest_ingress_hours": 0.5510967671871185
+ },
+ "root_accuracy": {
+  "n": 187,
+  "max_abs_ms": 0.04023313522338867,
+  "rms_ms": 0.025984261305157644,
+  "brent_xtol_us": 86.4,
+  "jd_float64_spacing_us": 40.23313522338867
+ },
+ "float64_vs_rational_mean_moon_max_arcsec": 1.9576532395149115e-05
+}

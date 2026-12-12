@@ -1,0 +1,90 @@
+{
+ "experiment_id": "M44-event-grid",
+ "task": "4.4,4.2",
+ "research_question": "Can a fixed time-grid interpolation method predict the minute residual pattern?",
+ "started_utc": "2026-12-12T18:14:30+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "91f8a5f2ba07439a1dd493754033a20fbe26982d379d26f79040777b0d78878b",
+ "datasets": {
+  "reports/final_validation/modern/residuals/all_events.parquet": "544eeafebef75fa90c6faa15b86d2f357b42a0d258b29b1078a7bcfdb9aef7ac",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "hours": [
+   0.5,
+   1,
+   2,
+   6,
+   12,
+   24
+  ],
+  "evaluation": "Saka 1946, retrospective",
+  "development": "Saka 1948",
+  "origin": "00:00 TT on a civil Julian date",
+  "polynomial_nodes": {
+   "1": [
+    0,
+    1
+   ],
+   "2": [
+    -1,
+    0,
+    1
+   ],
+   "3": [
+    -1,
+    0,
+    1,
+    2
+   ]
+  },
+  "clock_model": "fit common minute-interval bias and scatter across five angular types per hypothesis on development"
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {},
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/interpolation.py"
+ ],
+ "outputs": [
+  "modern/interpolation/candidate_manifest.json",
+  "modern/interpolation/heldout_results.csv",
+  "modern/interpolation/model_comparison.csv",
+  "modern/interpolation/residual_vs_interval_phase.csv",
+  "modern/nirlon/interpolation_error_summary.json",
+  "modern/nirlon/original_vs_corrected_events.csv",
+  "modern/nirlon/reconstructed_event_roots.csv"
+ ],
+ "known_limitations": [
+  "Phase calculation uses the local DE440 3-hour spline cache for efficient grid evaluation.",
+  "Only one preregistered grid origin and quadratic stencil tested."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 2.1
+}

@@ -1,0 +1,21 @@
+{
+  "source": "results/raw/EXP-E3-FAULT-INJECTION/events.parquet",
+  "source_sha256": "4c3bdfafe10d493b5e0f8a988eb35caaf6625ce60e1fb6d0f030bcbc99e7d7b5",
+  "limitations": "Exploratory unadjusted paired tests; fault types repeat across profiles and cases are author-constructed.",
+  "detectable_defects": {
+    "n": 25,
+    "example_correct": 18,
+    "hybrid_correct": 25,
+    "hybrid_only_correct": 7,
+    "example_only_correct": 0,
+    "exact_mcnemar_two_sided_p": 0.015625
+  },
+  "legitimate_variations": {
+    "n": 12,
+    "example_correct": 10,
+    "hybrid_correct": 12,
+    "hybrid_only_correct": 2,
+    "example_only_correct": 0,
+    "exact_mcnemar_two_sided_p": 0.5
+  }
+}

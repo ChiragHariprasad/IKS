@@ -1,0 +1,73 @@
+{
+ "experiment_id": "C36-profile-audit",
+ "task": "3.6",
+ "research_question": "Are the declared registry evidence statuses internally consistent?",
+ "started_utc": "2026-12-12T17:54:34+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "7fa86354ff4fd69e6fbe6e906922a591a64a3a5c5d99aef1b3a7366d72aa901c",
+ "datasets": {
+  "research/source_register/evidence_ledger.csv": "c241adb9ff60edf1bb156f2c1c8f62a92c5717e5daea9b16b2b02b9239bbba46",
+  "research/source_register/profile_completeness.csv": "baa781e976e27e57ef27a9525517992baaaa53fa0f9b2293004a209c53eef4a5",
+  "data/profiles/ardharatrike_paksa_v1.yaml": "52883b0c6a672447878cf249fdde352cfabe43b92a61f5159cd0fbb7cf41a101",
+  "data/profiles/arya_paksa_commentary_v1.yaml": "16b4a493692b94754c01a20018e095aa3c696b8e31540a448ab8499521fef49d",
+  "data/profiles/arya_paksa_strict_v1.yaml": "2aec6f9d651b2d3973558869fff05ab2fb57b1d2591463e06b776fc5659b4fea",
+  "data/profiles/compatibility_graph.yaml": "9b46ef774f0f2758f8298ee3cdf9840a42153e406d006e23edcb27c8b30dc184",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34",
+  "data/profiles/modern_de440_generic_0833_v1.yaml": "a19fa77114276346a74e44b4b149c2bef15a72c1e7ec79c31f429506c8173b9b",
+  "data/profiles/modern_de440_purnimanta_v1.yaml": "fde42ab1424328f6251e317612d5bf06a9d79042e0fe92070fab8013052b51d1",
+  "data/profiles/modern_de440_sayana_v1.yaml": "7b309bf3bb2d002c56a5c568b5f8c58e57836cf002838cd3423cb9b1c52a103e",
+  "data/profiles/modern_iau2006_consistent_v1.yaml": "011031de35abfc53002a1cec715c7a01bf1d6d7f30bd7ade90dbacc1252a220f",
+  "data/profiles/saura_paksa_burgess_v1.yaml": "6833299daf95f58b40cff08b243c55dde86cc3db984f0adba7585e04ca5675d0",
+  "data/profiles/saura_paksa_mean_only_v1.yaml": "ed90f4224c8a39e08f74001e4cd21b6d131594f0d389622c3a74c551b0a619ca",
+  "data/profiles/saura_paksa_midnight_assign_v1.yaml": "51e70bc6bbee0838c3fb8c6e4cab72c9b59233a5f19a37273c90f80d6e7dba9e",
+  "data/profiles/saura_paksa_rsine_midnight_v1.yaml": "f8ab75014a37636024e26bd39be136aaa482d9c3ecf5499d34f4390be409c396",
+  "data/profiles/saura_paksa_rsine_v1.yaml": "e446f661f077c6746cbdbe346aebd59dac74a27aaeec6605c4e70febae9975d7"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "profiles": "all current registry entries",
+  "apsis_trajectory_days": [
+   0,
+   1811945,
+   1871948
+  ]
+ },
+ "candidate_hypotheses": [
+  "stale mean-only solar mandocca evidence status"
+ ],
+ "tolerances": {
+  "apsis_deg": 1e-12
+ },
+ "statistical_method": "none",
+ "command": "python scripts/final_validation/run.py 3.6",
+ "outputs": [
+  "classical/profile_audit/disputed_fields.csv",
+  "classical/profile_audit/mandocca_regression_results.csv",
+  "classical/profile_audit/profile_partition_counts.csv",
+  "classical/profile_audit/source_ledger_consistency.csv"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 0.12
+}

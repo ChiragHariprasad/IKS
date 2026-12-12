@@ -1,0 +1,16 @@
+{
+ "legacy": "reproducibility/replays/budget/attempt-01/e5_uncertainty_budget.json",
+ "temperature_range_c": {
+  "Leh": [
+   -15,
+   20
+  ],
+  "others": [
+   5,
+   45
+  ]
+ },
+ "height_distribution_distinction": "Historical budget approximates dip as uniform between endpoints. This sensitivity uses uniform physical observer height, leading to a nonuniform dip.",
+ "printing": "minute rounding is reported separately",
+ "47_vs_50": "deterministic comparison, outside quadrature"
+}

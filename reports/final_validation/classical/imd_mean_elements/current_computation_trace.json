@@ -1,0 +1,57 @@
+{
+ "jd_utc": 2460390.5,
+ "engine_scale": "UT equivalent",
+ "civil_date_interpretation": "Gregorian modern date; source-defined Kali epoch in JD",
+ "epoch_source": "Midnight (00:00 LMT) at Laṅkā (75°46'06'' E) on 17/18 Feb -3101 Julian (6h before Ārya sunrise)",
+ "epoch_jd": "483808611952053/822153185",
+ "reference_meridian_east_deg": 75.7683333333,
+ "elapsed_days": "3078018547933379/1644306370",
+ "civil_days_per_mahayuga": 1577917828,
+ "elements": [
+  {
+   "element": "sun",
+   "initial_deg": 0.0,
+   "revolutions": 4320000,
+   "period_days": 1577917828,
+   "daily_motion_deg_per_day": "388800000/394479457",
+   "unwrapped_deg": "119673361143649775520000/64864508397924109",
+   "normalized_deg": 334.4567474397353
+  },
+  {
+   "element": "moon",
+   "initial_deg": 0.0,
+   "revolutions": 57753336,
+   "period_days": 1577917828,
+   "daily_motion_deg_per_day": "5197800240/394479457",
+   "unwrapped_deg": "1599892554717256887021096/64864508397924109",
+   "normalized_deg": 105.76665563754017
+  },
+  {
+   "element": "sun_apogee",
+   "initial_deg": 77.13,
+   "revolutions": 387,
+   "period_days": 1577917828000,
+   "daily_motion_deg_per_day": "3483/39447945700",
+   "unwrapped_deg": "5013720271334338486227/64864508397924109000",
+   "normalized_deg": 77.29527896175028
+  },
+  {
+   "element": "moon_apogee",
+   "initial_deg": 90.0,
+   "revolutions": 488203,
+   "period_days": 1577917828,
+   "daily_motion_deg_per_day": "43938270/394479457",
+   "unwrapped_deg": "13530118808166288021243/64864508397924109",
+   "normalized_deg": 150.4779415440558
+  },
+  {
+   "element": "moon_node",
+   "initial_deg": 180.0,
+   "revolutions": -232238,
+   "period_days": 1577917828,
+   "daily_motion_deg_per_day": "-20901420/394479457",
+   "unwrapped_deg": "-6421820232302942310198/64864508397924109",
+   "normalized_deg": 356.3940078444655
+  }
+ ]
+}

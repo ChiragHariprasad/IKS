@@ -1,0 +1,14 @@
+profile_id,declared_status,fields,documented,inferred,experimental_assumption,unresolved,disputed,old_disputed_count,coverage,dispute_status_without_disputed_field
+ardharatrike_paksa_v1,complete_with_commentary,36,27,8,0,0,1,1,1.0,False
+arya_paksa_commentary_v1,complete_with_commentary,36,28,8,0,0,0,0,1.0,False
+arya_paksa_strict_v1,partial_unresolved,36,29,3,0,4,0,0,0.8889,False
+imd_pac_variable_ayanamsa_de440_v1,complete,14,14,0,0,0,0,0,1.0,False
+modern_de440_generic_0833_v1,complete,14,12,0,2,0,0,0,1.0,False
+modern_de440_purnimanta_v1,complete,14,14,0,0,0,0,0,1.0,False
+modern_de440_sayana_v1,complete,14,14,0,0,0,0,0,1.0,False
+modern_iau2006_consistent_v1,complete,14,13,0,1,0,0,0,1.0,False
+saura_paksa_burgess_v1,complete_with_disputed_variant,36,33,3,0,0,0,0,1.0,True
+saura_paksa_mean_only_v1,complete,36,33,3,0,0,0,1,1.0,False
+saura_paksa_midnight_assign_v1,complete_with_disputed_variant,36,32,4,0,0,0,0,1.0,True
+saura_paksa_rsine_midnight_v1,complete_with_disputed_variant,36,32,4,0,0,0,0,1.0,True
+saura_paksa_rsine_v1,complete_with_disputed_variant,36,33,3,0,0,0,0,1.0,True

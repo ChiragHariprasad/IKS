@@ -1,0 +1,74 @@
+{
+ "experiment_id": "M43-nirlon-interpolation",
+ "task": "4.3,4.6",
+ "research_question": "Can daily Nirlon longitude differences explain printed event residuals?",
+ "started_utc": "2026-12-12T18:13:56+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "91f8a5f2ba07439a1dd493754033a20fbe26982d379d26f79040777b0d78878b",
+ "datasets": {
+  "data/golden_vectors/imd_1946_heldout.json": "731c776b81c6af10b5501100183f8ad53004cff68cf72c2f2eca0ee6e616a7af",
+  "data/golden_vectors/imd_1947_1948_out_of_sample.json": "8f2b8d1e9676afa39e472aa768616b2a3db7fbecc7b0e2ce8e437a1aaffea153",
+  "reports/final_validation/modern/residuals/all_events.parquet": "544eeafebef75fa90c6faa15b86d2f357b42a0d258b29b1078a7bcfdb9aef7ac",
+  "data/profiles/imd_pac_variable_ayanamsa_de440_v1.yaml": "28e25d4a60cb2379130565df2b96632855ac08517dbafbbe46cde3b91bc09f34",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {
+  "data/golden_vectors/imd_1947_1948_out_of_sample.json": "published longitude reference for diagnostic correction; retrospective"
+ },
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "not installed",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": null,
+ "frozen_parameters": {
+  "methods": [
+   "linear",
+   "cubic spline",
+   "shape preserving"
+  ],
+  "withheld": [
+   "every third interior epoch",
+   "five interior contiguous 7-epoch blocks"
+  ],
+  "perturbation": "subtract sidereal model-minus-reference longitude residual once",
+  "no_extrapolation": true
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "root_bracket_s": 10,
+  "root_xtol_s": 1e-05
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/interpolation.py"
+ ],
+ "outputs": [
+  "modern/nirlon/daily_angular_residuals.csv",
+  "modern/nirlon/interpolation_error_summary.json",
+  "modern/nirlon/interpolation_validation.csv",
+  "modern/nirlon/original_vs_corrected_events.csv",
+  "modern/nirlon/reconstructed_event_roots.csv"
+ ],
+ "known_limitations": [],
+ "exit_status": "ok",
+ "runtime_s": 33.05
+}

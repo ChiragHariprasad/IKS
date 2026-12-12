@@ -1,0 +1,13 @@
+suite,removed,expected_detected,reliably_detected_p95,never_detected,n_defects
+original,none,7.5541965685330394,6,5,13
+original,golden,7.5541965685330394,6,5,13
+original,property,7.5541965685330394,6,5,13
+original,metamorphic,7.530498814232109,6,5,13
+original,differential,6.649603091655136,5,5,13
+original,structural,7.417451075724612,5,5,13
+strengthened,none,7.5541965685330394,6,5,13
+strengthened,golden,7.5541965685330394,6,5,13
+strengthened,property_strengthened,7.5541965685330394,6,5,13
+strengthened,metamorphic,7.530498814232109,6,5,13
+strengthened,differential,6.6498736266830445,5,5,13
+strengthened,structural,7.55419653666621,6,5,13

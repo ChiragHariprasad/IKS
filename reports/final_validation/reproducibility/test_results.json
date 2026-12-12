@@ -1,0 +1,10 @@
+{
+ "tests": 84,
+ "failures": 0,
+ "errors": 0,
+ "skipped": 0,
+ "suite_duration_s": 87.902,
+ "timestamp": "2026-12-12T23:26:34.406619+05:30",
+ "exit_code": 0,
+ "exit_code_inferred_from_junit": true
+}

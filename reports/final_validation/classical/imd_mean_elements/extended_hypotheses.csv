@@ -1,0 +1,37 @@
+family,case,sun_residual_arcsec,moon_residual_arcsec,sun_apogee_residual_arcsec,moon_apogee_residual_arcsec,moon_node_residual_arcsec,max_abs_arcsec,all_five_within_0.75_arcsec,moon_removed,source_support,note
+declared model,exact fractions,0.501,8.61,-0.226,-0.15,-0.692,8.61,False,False,profile,
+daily motion rounded,0 sexagesimal places after the arcsecond,-317396.624,247612.89,-595.23,40288.706,-476734.342,476734.342,False,False,IMD does not state its digits,one unit is worth 1.87e+06 arcsec over 1871925.2 days
+daily motion rounded,1 sexagesimal places after the arcsecond,-5409.089,-1977.138,-595.23,9089.952,-8753.04,9089.952,False,False,IMD does not state its digits,one unit is worth 3.12e+04 arcsec over 1871925.2 days
+daily motion rounded,2 sexagesimal places after the arcsecond,-209.297,102.779,-75.251,250.305,86.607,250.305,False,False,IMD does not state its digits,one unit is worth 520 arcsec over 1871925.2 days
+daily motion rounded,3 sexagesimal places after the arcsecond,-1.305,7.449,2.746,-1.018,-0.056,7.449,False,False,IMD does not state its digits,one unit is worth 8.67 arcsec over 1871925.2 days
+daily motion rounded,4 sexagesimal places after the arcsecond,0.573,8.605,-0.287,-0.151,-0.634,8.605,False,False,IMD does not state its digits,one unit is worth 0.144 arcsec over 1871925.2 days
+daily motion rounded,5 sexagesimal places after the arcsecond,0.501,8.61,-0.227,-0.151,-0.692,8.61,False,False,IMD does not state its digits,one unit is worth 0.00241 arcsec over 1871925.2 days
+daily motion rounded,6 sexagesimal places after the arcsecond,0.501,8.61,-0.226,-0.15,-0.692,8.61,False,False,IMD does not state its digits,one unit is worth 4.01e-05 arcsec over 1871925.2 days
+daily motion rounded,7 sexagesimal places after the arcsecond,0.501,8.61,-0.226,-0.15,-0.692,8.61,False,False,IMD does not state its digits,one unit is worth 6.69e-07 arcsec over 1871925.2 days
+daily motion rounded (decimal degrees),6 decimals of a degree,2328.202,-978.778,-595.23,603.891,-1265.339,2328.202,False,False,IMD does not state its digits,
+daily motion rounded (decimal degrees),7 decimals of a degree,306.523,-304.885,78.663,-70.002,82.447,306.523,False,False,IMD does not state its digits,
+daily motion rounded (decimal degrees),8 decimals of a degree,-30.424,32.062,11.274,-2.612,15.058,32.062,False,False,IMD does not state its digits,
+daily motion rounded (decimal degrees),9 decimals of a degree,3.271,11.845,-2.204,-2.612,1.58,11.845,False,False,IMD does not state its digits,
+daily motion rounded (decimal degrees),10 decimals of a degree,0.575,8.475,-0.182,0.083,-0.442,8.475,False,False,IMD does not state its digits,
+daily motion rounded (decimal degrees),11 decimals of a degree,0.508,8.61,-0.25,-0.119,-0.711,8.61,False,False,IMD does not state its digits,
+daily motion rounded (decimal degrees),12 decimals of a degree,0.501,8.61,-0.223,-0.153,-0.691,8.61,False,False,IMD does not state its digits,
+daily motion truncated,0 sexagesimal places after the arcsecond,-317396.624,-328312.321,-595.23,-535636.505,99190.868,535636.505,False,False,IMD does not state its digits,one unit is worth 1.87e+06 arcsec over 1871925.2 days
+daily motion truncated,1 sexagesimal places after the arcsecond,-5409.089,-1977.138,-595.23,-22108.801,22445.714,22445.714,False,False,IMD does not state its digits,one unit is worth 3.12e+04 arcsec over 1871925.2 days
+daily motion truncated,2 sexagesimal places after the arcsecond,-209.297,-417.2,-75.251,-269.674,86.607,417.2,False,False,IMD does not state its digits,one unit is worth 520 arcsec over 1871925.2 days
+daily motion truncated,3 sexagesimal places after the arcsecond,-1.305,7.449,-5.92,-1.018,-0.056,7.449,False,False,IMD does not state its digits,one unit is worth 8.67 arcsec over 1871925.2 days
+daily motion truncated,4 sexagesimal places after the arcsecond,0.428,8.605,-0.287,-0.151,-0.634,8.605,False,False,IMD does not state its digits,one unit is worth 0.144 arcsec over 1871925.2 days
+daily motion truncated,5 sexagesimal places after the arcsecond,0.501,8.61,-0.227,-0.151,-0.692,8.61,False,False,IMD does not state its digits,one unit is worth 0.00241 arcsec over 1871925.2 days
+daily motion truncated,6 sexagesimal places after the arcsecond,0.501,8.61,-0.226,-0.15,-0.692,8.61,False,False,IMD does not state its digits,one unit is worth 4.01e-05 arcsec over 1871925.2 days
+daily motion truncated,7 sexagesimal places after the arcsecond,0.501,8.61,-0.226,-0.15,-0.692,8.61,False,False,IMD does not state its digits,one unit is worth 6.69e-07 arcsec over 1871925.2 days
+daily motion truncated (decimal degrees),6 decimals of a degree,-4410.729,-978.778,-595.23,-6135.039,5473.592,6135.039,False,False,IMD does not state its digits,
+daily motion truncated (decimal degrees),7 decimals of a degree,-367.37,-304.885,-595.23,-70.002,82.447,595.23,False,False,IMD does not state its digits,
+daily motion truncated (decimal degrees),8 decimals of a degree,-30.424,-35.328,-56.116,-2.612,15.058,56.116,False,False,IMD does not state its digits,
+daily motion truncated (decimal degrees),9 decimals of a degree,-3.468,5.106,-2.204,-2.612,1.58,5.106,False,False,IMD does not state its digits,
+daily motion truncated (decimal degrees),10 decimals of a degree,-0.099,8.475,-0.856,-0.591,-0.442,8.475,False,False,IMD does not state its digits,
+daily motion truncated (decimal degrees),11 decimals of a degree,0.441,8.61,-0.25,-0.186,-0.644,8.61,False,False,IMD does not state its digits,
+daily motion truncated (decimal degrees),12 decimals of a degree,0.495,8.61,-0.23,-0.153,-0.691,8.61,False,False,IMD does not state its digits,
+Moon revolutions,57753336 -1,0.501,-1528.868,-0.226,-0.15,-0.692,1528.868,False,False,no source checked has this value,
+civil days per mahayuga,1577917828 -1,4.71,64.884,-0.226,0.325,-0.918,64.884,False,False,no source checked has this value,
+Moon revolutions,57753336 +1,0.501,1546.089,-0.226,-0.15,-0.692,1546.089,False,False,no source checked has this value,
+civil days per mahayuga,1577917828 +1,-3.709,-47.663,-0.226,-0.626,-0.465,47.663,False,False,no source checked has this value,
+civil days per mahayuga,1577917800 (Paitamaha/Ardharatrika 1577917800),118.361,1584.261,-0.226,13.169,-7.028,1584.261,False,False,"Ardharatrika school, another canon",

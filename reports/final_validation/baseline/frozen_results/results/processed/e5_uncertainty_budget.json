@@ -1,0 +1,205 @@
+{
+ "sunrise": {
+  "IMD_Central_Station, equinox": {
+   "seconds_per_arcmin_altitude": 4.349040985107422,
+   "station_coordinates_0.5arcmin": 1.1541200474606619,
+   "temperature_range": 5.483420407930592,
+   "observer_height_0_10m_dip": 6.98739902976962,
+   "solar_semidiameter_annual": 0.6779483955364911,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 8.982385634245293,
+   "convention_47_vs_50_arcmin": 13.047122955322266
+  },
+  "IMD_Central_Station, June solstice": {
+   "seconds_per_arcmin_altitude": 4.843787848949432,
+   "station_coordinates_0.5arcmin": 1.3078883211490524,
+   "temperature_range": 6.107214264838548,
+   "observer_height_0_10m_dip": 7.782285481341158,
+   "solar_semidiameter_annual": 0.7550717989918663,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 10.007134388623534,
+   "convention_47_vs_50_arcmin": 14.531363546848297
+  },
+  "IMD_Central_Station, December solstice": {
+   "seconds_per_arcmin_altitude": 4.812325537204742,
+   "station_coordinates_0.5arcmin": 1.2982138337547737,
+   "temperature_range": 6.067545500416167,
+   "observer_height_0_10m_dip": 7.731736468969934,
+   "solar_semidiameter_annual": 0.7501673099699826,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 9.94198005310411,
+   "convention_47_vs_50_arcmin": 14.436976611614227
+  },
+  "Chennai, equinox": {
+   "seconds_per_arcmin_altitude": 4.104825854301453,
+   "station_coordinates_0.5arcmin": 1.1542690535606668,
+   "temperature_range": 5.175505574114922,
+   "observer_height_0_10m_dip": 6.595030097425207,
+   "solar_semidiameter_annual": 0.6398790242285195,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 8.486581299162486,
+   "convention_47_vs_50_arcmin": 12.314477562904358
+  },
+  "Chennai, June solstice": {
+   "seconds_per_arcmin_altitude": 4.5067548751831055,
+   "station_coordinates_0.5arcmin": 1.2730655010204015,
+   "temperature_range": 5.682271503244831,
+   "observer_height_0_10m_dip": 7.240790498433556,
+   "solar_semidiameter_annual": 0.7025335578968287,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 9.318342430317392,
+   "convention_47_vs_50_arcmin": 13.520264625549316
+  },
+  "Chennai, December solstice": {
+   "seconds_per_arcmin_altitude": 4.492552578449249,
+   "station_coordinates_0.5arcmin": 1.2689063761033441,
+   "temperature_range": 5.664364759202503,
+   "observer_height_0_10m_dip": 7.2179723381176455,
+   "solar_semidiameter_annual": 0.7003196389393799,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 9.288957088237982,
+   "convention_47_vs_50_arcmin": 13.477657735347748
+  },
+  "Delhi, equinox": {
+   "seconds_per_arcmin_altitude": 4.555235803127289,
+   "station_coordinates_0.5arcmin": 1.1540625772206043,
+   "temperature_range": 5.7433979241258655,
+   "observer_height_0_10m_dip": 7.318682518775404,
+   "solar_semidiameter_annual": 0.7100909866325957,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 9.401373472366679,
+   "convention_47_vs_50_arcmin": 13.665707409381866
+  },
+  "Delhi, June solstice": {
+   "seconds_per_arcmin_altitude": 5.138133466243744,
+   "station_coordinates_0.5arcmin": 1.3423160637829714,
+   "temperature_range": 6.478335339664816,
+   "observer_height_0_10m_dip": 8.255196701939465,
+   "solar_semidiameter_annual": 0.8009557397643737,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 10.609450686676174,
+   "convention_47_vs_50_arcmin": 15.414400398731232
+  },
+  "Delhi, December solstice": {
+   "seconds_per_arcmin_altitude": 5.092227458953857,
+   "station_coordinates_0.5arcmin": 1.3277479606925378,
+   "temperature_range": 6.420455467278708,
+   "observer_height_0_10m_dip": 8.18144168516764,
+   "solar_semidiameter_annual": 0.7937997014344899,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 10.51433635890675,
+   "convention_47_vs_50_arcmin": 15.276682376861572
+  },
+  "Leh, equinox": {
+   "seconds_per_arcmin_altitude": 4.82998788356781,
+   "station_coordinates_0.5arcmin": 1.1539995158095746,
+   "temperature_range": 4.1080970359655185,
+   "observer_height_0_10m_dip": 7.760113727833064,
+   "solar_semidiameter_annual": 0.7529205972853368,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 8.887881110485056,
+   "convention_47_vs_50_arcmin": 14.48996365070343,
+   "mean_refraction_arcmin": 23.192033728168106,
+   "shift_from_sea_level_refraction": 52.20234613895761
+  },
+  "Leh, June solstice": {
+   "seconds_per_arcmin_altitude": 5.547747015953064,
+   "station_coordinates_0.5arcmin": 1.39676702451608,
+   "temperature_range": 4.718579760843693,
+   "observer_height_0_10m_dip": 8.913303472977102,
+   "solar_semidiameter_annual": 0.8648081729252401,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 10.218161530214875,
+   "convention_47_vs_50_arcmin": 16.643241047859192,
+   "mean_refraction_arcmin": 23.192033728168106,
+   "shift_from_sea_level_refraction": 59.95986263307675
+  },
+  "Leh, December solstice": {
+   "seconds_per_arcmin_altitude": 5.480115115642548,
+   "station_coordinates_0.5arcmin": 1.3744395776848064,
+   "temperature_range": 4.661056136375071,
+   "observer_height_0_10m_dip": 8.804642488583205,
+   "solar_semidiameter_annual": 0.8542654030457179,
+   "printing_to_one_minute": 17.320508075688775,
+   "combined_physical": 10.092870116560086,
+   "convention_47_vs_50_arcmin": 16.440345346927643,
+   "mean_refraction_arcmin": 23.192033728168106,
+   "shift_from_sea_level_refraction": 59.228899335620795
+  }
+ },
+ "events": {
+  "tithi": {
+   "anchor_rounding_0.5arcsec_s": 0.0,
+   "anchor_after_24_printed_values_s": 0.0,
+   "lunar_ephemeris_0.23arcsec_s": 0.4587517227800748,
+   "printing_to_one_minute_s": 17.320508075688775
+  },
+  "nakshatra": {
+   "anchor_rounding_0.5arcsec_s": 0.5258199172947412,
+   "anchor_after_24_printed_values_s": 0.065546735207052,
+   "lunar_ephemeris_0.23arcsec_s": 0.424408014571949,
+   "printing_to_one_minute_s": 17.320508075688775
+  },
+  "yoga": {
+   "anchor_rounding_0.5arcsec_s": 0.9783939488046532,
+   "anchor_after_24_printed_values_s": 0.12196291350168294,
+   "lunar_ephemeris_0.23arcsec_s": 0.39484833079139137,
+   "printing_to_one_minute_s": 17.320508075688775
+  }
+ },
+ "margin_risk": {
+  "instants": 2000000,
+  "engine_difference_rms_arcsec_1948": 3.7252267831366535,
+  "observed_disagreements": 127,
+  "predicted_disagreements": 176.34685,
+  "instants_with_nonzero_risk": 304,
+  "disagreements_outside_risk_set": 0,
+  "bins": [
+   {
+    "risk": [
+     0,
+     0.1
+    ],
+    "n": 58,
+    "mean_predicted": 0.03647931034482759,
+    "observed": 0.0
+   },
+   {
+    "risk": [
+     0.1,
+     0.3
+    ],
+    "n": 48,
+    "mean_predicted": 0.20896354166666664,
+    "observed": 0.0
+   },
+   {
+    "risk": [
+     0.3,
+     0.6
+    ],
+    "n": 38,
+    "mean_predicted": 0.392178947368421,
+    "observed": 0.07894736842105263
+   },
+   {
+    "risk": [
+     0.6,
+     0.9
+    ],
+    "n": 32,
+    "mean_predicted": 0.7270296875,
+    "observed": 0.15625
+   },
+   {
+    "risk": [
+     0.9,
+     1
+    ],
+    "n": 128,
+    "mean_predicted": 0.984633203125,
+    "observed": 0.9296875
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "experiment_id": "A87-outliers",
+ "task": "8.7",
+ "research_question": "How does strict attribution respond to timestamp and label errors in a fixed cohort?",
+ "started_utc": "2026-12-12T18:20:17+00:00",
+ "code_revision": "60d666e25a8196adafecc615f4d681282b6df16e",
+ "working_tree_patch_sha256": "7f5cbc6681c3cc6fb375ee93fad5aa4c284a4b483a48f6df0d501c951c998c35",
+ "source_sha256": "b35b1478ddbeb8dca604e426b72c3345a34a15dd4c865b02c32fc2608384619a",
+ "datasets": {
+  "reports/final_validation/attribution/hidden_program/raw_observations.parquet": "db2c8fbaf9e82c50b4f60049b6c0c1bd65d3c3bfc6f9183b9cd14a7fdc259713",
+  "reports/final_validation/attribution/hidden_program/per_configuration_results.csv": "30588340396991278d5dec21cbebdf3951f03452002208a512ac83e4acfd93c3",
+  "data/ephemerides/de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+ },
+ "input_roles": {},
+ "dependencies": {
+  "python": "3.12.11",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "skyfield": "1.55",
+  "jplephem": "2.24",
+  "astropy": "8.0.3",
+  "pyerfa": "2.0.1.5",
+  "astronomy-engine": "2.1.19",
+  "pandas": "3.1.2",
+  "pyarrow": "26.0.1",
+  "pydantic": "2.14.4",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "hypothesis": "6.170.27",
+  "pyswisseph": "2.10.3.2",
+  "coverage": "not installed"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "random_seed": 202612144,
+ "frozen_parameters": {
+  "configuration_subsample": 36,
+  "prefixes": [
+   1,
+   3,
+   10,
+   30
+  ],
+  "timestamp_offsets_s": [
+   30,
+   60,
+   120,
+   300
+  ],
+  "corruption_positions": [
+   1,
+   3,
+   5
+  ],
+  "robust_day_counts": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "candidate_hypotheses": [],
+ "tolerances": {
+  "event_s": 40.0,
+  "sunrise_s": 36.0
+ },
+ "statistical_method": "none",
+ "command": [
+  "E:\\IKS\\.venv\\Scripts\\python.exe",
+  "-X",
+  "utf8",
+  "scripts/final_validation/outliers.py"
+ ],
+ "outputs": [
+  "attribution/outliers/retention_vs_corruption.csv",
+  "attribution/outliers/robust_day_results.csv",
+  "attribution/outliers/strict_results.csv",
+  "attribution/outliers/summary.json"
+ ],
+ "known_limitations": [
+  "Optional robustness counts whole failed days. Observation-level robustness and real application corruption are outside this run."
+ ],
+ "exit_status": "ok",
+ "runtime_s": 13.16
+}

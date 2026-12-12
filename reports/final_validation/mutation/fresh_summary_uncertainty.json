@@ -1,0 +1,7 @@
+{
+ "killed": 70,
+ "survived": 69,
+ "timeout": 1,
+ "mutants": 140,
+ "score_killed_over_killed_plus_survived": 0.5035971223021583
+}

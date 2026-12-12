@@ -258,6 +258,16 @@ class CalendarProfile(BaseModel):
         return self
 
 
+class CompatibilityState(StrEnum):
+    """What is known about a combination. Absence of evidence is `undocumented`, never `incompatible`."""
+
+    DOCUMENTED = "documented"  # a cited source describes the combination or transition
+    COMPUTATIONAL = "computational"  # executable and well defined, no claim of historical use
+    UNDOCUMENTED = "undocumented"  # no source found so far
+    DISPUTED = "disputed"  # sources or readings conflict
+    INCOMPATIBLE = "incompatible"  # shown to be contradictory, with the reason recorded
+
+
 class CompatibilityEdge(BaseModel):
     edge_id: str
     from_profile_id: str
@@ -265,14 +275,23 @@ class CompatibilityEdge(BaseModel):
     factor_group: FactorGroup
     changed_fields: list[str]
     is_admissible: bool
+    state: CompatibilityState = CompatibilityState.COMPUTATIONAL
     reason: str
     evidence_ids: list[str] = Field(default_factory=list)
+
+
+class BlockedCombination(BaseModel):
+    hybrid_id: str
+    description: str
+    violated_constraint: str
+    state: CompatibilityState
+    reason: str
 
 
 class ProfileCompatibilityGraph(BaseModel):
     graph_version: str
     edges: list[CompatibilityEdge]
-    blocked_hybrid_examples: list[dict[str, Any]] = Field(default_factory=list)
+    blocked_hybrid_examples: list[BlockedCombination] = Field(default_factory=list)
 
 
 def load_profile(path: Path) -> CalendarProfile:

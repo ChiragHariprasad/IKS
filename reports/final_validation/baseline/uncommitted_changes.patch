@@ -1,0 +1,1419 @@
+diff --git a/.gitignore b/.gitignore
+index 467d4fb..8de9b6a 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -20,3 +20,7 @@ manuscript/*.bbl
+ manuscript/*.blg
+ manuscript/*.log
+ manuscript/*.out
++
++# IMD publications: redistribution permission not established; scripts record URL and hash
++data/external_manifests/*.zip
++tmp/
+diff --git a/README.md b/README.md
+index 3074859..c1d01fa 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Beyond Panchanga Calculation
+ 
+-**A Variant-Aware, Source-Grounded Framework for Reproducible Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars**
++**A Variant-Aware, Source-Traceable Framework for Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars**
+ 
+ > *Core Principle:* A difference between two Indian calendrical outputs is a question to investigate, not a defect to assume.
+ 
+@@ -33,9 +33,22 @@ uv run pytest
+ # 4. Run reproducible experiment suite E1-E7 (generates results/raw, results/processed, tables, figures)
+ uv run python scripts/run_all_experiments.py
+ 
+-# 5. Regenerate Paper-as-Code macros & supplementary LaTeX tables and run AST mutation sweep
+-uv run python scripts/build_paper_numbers.py
+-uv run python scripts/run_ast_mutation.py
++# 5. Studies behind the paper (each writes one file in results/processed/)
++uv run python scripts/parse_imd_1946.py data/external_manifests/SanskritRP2425.zip   # needs Poppler; the zip is IMD's, not redistributed
++uv run python scripts/evaluate_saka1946_heldout.py        # RQ1, protocol in research/heldout_saka1946_protocol.md
++uv run python scripts/analyze_residual_mechanisms.py      # RQ1, where the residuals come from
++uv run python scripts/validate_classical_engine.py        # RQ1, classical engine, month rule, root solver
++uv run python scripts/validate_arya_external.py           # RQ1, published tables for the Arya and Ardharatrika traditions
++uv run python scripts/compare_pancanga.py PATH            # RQ1, PANCANGA 3.14 from its authors' server (needs Perl; not redistributed)
++uv run python scripts/reproduce_city_tables.py            # RQ1 and RQ3, the algorithm behind the city sunrise tables
++uv run python scripts/build_review_packet.py              # form for an independent specialist
++uv run python scripts/compare_horizons_frames.py          # RQ1, ephemeris versus reference frame
++uv run python scripts/run_fault_study.py                  # RQ2, published defects
++uv run python scripts/run_ast_mutation.py --pre-hardening --held-out   # RQ2, about an hour
++uv run --with pyswisseph python scripts/run_blackbox_attribution.py    # RQ3
++uv run --with pyswisseph python scripts/check_lahiri_definition.py     # RQ1
++uv run python scripts/analyze_uncertainty_budget.py       # supporting
++uv run python scripts/build_paper_numbers.py              # macros, tables and figures of the manuscript
+ 
+ # 6. Start API backend + Research Workbench UI
+ uv run uvicorn beyond_panchanga.api.app:app --reload --port 8000
+diff --git a/data/benchmark/e4_heldout_scenarios.json b/data/benchmark/e4_heldout_scenarios.json
+index db0d1f2..2e96b20 100644
+--- a/data/benchmark/e4_heldout_scenarios.json
++++ b/data/benchmark/e4_heldout_scenarios.json
+@@ -170,7 +170,7 @@
+     },
+     {
+       "ho_id": "HO12",
+-      "description": "Saura-paksa: commentary mandocca (77.2833°) + midnight assignment",
++      "description": "Saura-paksa: synthetic epoch-apogee perturbation (77.2833°) + midnight assignment",
+       "base_profile_a_id": "saura_paksa_burgess_v1",
+       "base_profile_b_id": null,
+       "overrides_b": {
+@@ -184,7 +184,7 @@
+     },
+     {
+       "ho_id": "HO13",
+-      "description": "Saura-paksa: commentary mandocca (77.2833°) + Purnimanta on Tithi boundary",
++      "description": "Saura-paksa: synthetic epoch-apogee perturbation (77.2833°) + Purnimanta on Tithi boundary",
+       "base_profile_a_id": "saura_paksa_burgess_v1",
+       "base_profile_b_id": null,
+       "overrides_b": {
+@@ -198,7 +198,7 @@
+     },
+     {
+       "ho_id": "HO14",
+-      "description": "Saura-paksa Rsine: commentary mandocca (77.2833°) + midnight assignment",
++      "description": "Saura-paksa Rsine: synthetic epoch-apogee perturbation (77.2833°) + midnight assignment",
+       "base_profile_a_id": "saura_paksa_rsine_v1",
+       "base_profile_b_id": null,
+       "overrides_b": {
+diff --git a/data/profiles/compatibility_graph.yaml b/data/profiles/compatibility_graph.yaml
+index 70f912f..0300698 100644
+--- a/data/profiles/compatibility_graph.yaml
++++ b/data/profiles/compatibility_graph.yaml
+@@ -12,6 +12,7 @@ edges:
+       - manda.sun_epicycle_even_deg
+       - manda.moon_epicycle_even_deg
+     is_admissible: true
++    state: documented
+     reason: "Documented transition within Āryabhaṭa tradition: sunrise (1,577,917,500) to midnight Ārdharātrika (1,577,917,800) preserving Moon apogee/node revolutions."
+     evidence_ids: [EV-ARD-01]
+ 
+@@ -30,6 +31,7 @@ edges:
+       - manda.moon_epicycle_even_deg
+       - manda.moon_epicycle_odd_deg
+     is_admissible: true
++    state: computational
+     reason: "Admissible historical midnight-school parameter & pulsating-epicycle transition from Ārdharātrika-pakṣa to Saura-pakṣa."
+     evidence_ids: [EV-SS-01, EV-SS-03, EV-SS-06]
+ 
+@@ -44,6 +46,7 @@ edges:
+       - manda.moon_epicycle_even_deg
+       - manda.moon_epicycle_odd_deg
+     is_admissible: true
++    state: documented
+     reason: "SS Ch. 1 Madhyādhikāra (mean) to SS Ch. 2 Spaṣṭādhikāra (pulsating manda epicycles)."
+     evidence_ids: [EV-SS-01, EV-SS-06]
+ 
+@@ -54,6 +57,7 @@ edges:
+     changed_fields:
+       - manda.sine_method
+     is_admissible: true
++    state: computational
+     reason: "Continuous trig vs classical 24-entry Rsine table (SS 2.15-22, R=3438')."
+     evidence_ids: [EV-SS-06]
+ 
+@@ -64,6 +68,7 @@ edges:
+     changed_fields:
+       - calendar_rules.civil_day_critical_instant
+     is_admissible: true
++    state: computational
+     reason: "Sunrise civil day assignment (SS 1.36) vs midnight assignment."
+     evidence_ids: [EV-SS-04, EV-SS-09]
+ 
+@@ -74,6 +79,7 @@ edges:
+     changed_fields:
+       - calendar_rules.civil_day_critical_instant
+     is_admissible: true
++    state: computational
+     reason: "Sunrise vs midnight civil assignment under 24-entry Rsine table."
+     evidence_ids: [EV-SS-04, EV-SS-09]
+ 
+@@ -84,6 +90,7 @@ edges:
+     changed_fields:
+       - manda.sine_method
+     is_admissible: true
++    state: computational
+     reason: "Continuous trig vs 24-entry Rsine table under midnight assignment."
+     evidence_ids: [EV-SS-06]
+ 
+@@ -95,6 +102,7 @@ edges:
+       - observer.sunrise_definition
+       - observer.solar_depression_deg
+     is_admissible: true
++    state: computational
+     reason: "IMD 47' upper-limb sunrise vs standard -0.833° (50') sunrise convention."
+     evidence_ids: [EV-IMD-02]
+ 
+@@ -105,6 +113,7 @@ edges:
+     changed_fields:
+       - calendar_rules.month_reckoning
+     is_admissible: true
++    state: documented
+     reason: "Amānta vs Pūrṇimānta month reckoning convention under identical DE440s astrometry."
+     evidence_ids: [EV-IMD-01]
+ 
+@@ -117,19 +126,23 @@ edges:
+       - sidereal.ayanamsa_j2000_deg
+       - sidereal.ayanamsa_rate_arcsec_per_year
+     is_admissible: true
++    state: computational
+     reason: "Lahiri sidereal reference vs Sāyana tropical reference (tests exact Tithi cancellation)."
+     evidence_ids: [EV-IMD-03]
+ 
+ blocked_hybrid_examples:
+   - hybrid_id: HYB-01
+     description: "Ārya civil days (1,577,917,500) combined with Saura Moon apogee revolutions (488,203)"
++    state: undocumented
+     violated_constraint: "Coupled yuga parameter bundle mismatch (bundle_arya_paksa_1577917500 vs bundle_saura_paksa_1577917828)"
+-    reason: "No primary Sanskrit astronomical text combines Āryabhaṭa's civil-day count with Saura apogee revolution counts."
++    reason: "None of the sources audited for this project combines Āryabhaṭa's civil-day count with Saura apogee revolution counts. This is an absence of evidence, not a proof of impossibility."
+   - hybrid_id: HYB-02
+     description: "Saura midnight epoch combined with Ārya constant 13.5°/31.5° epicycles and 1,577,917,500 days"
++    state: undocumented
+     violated_constraint: "Epoch/epicycle cross-pakṣa contamination"
+     reason: "Midnight epoch in Ārya tradition is Ārdharātrika (1,577,917,800 days, 14°/31°), not 1,577,917,500."
+   - hybrid_id: HYB-03
+     description: "JPL DE440 solar longitude combined with Siddhāntic Kaliyuga ahargaṇa lunar longitude"
++    state: undocumented
+     violated_constraint: "Disjoint astronomical model families (numerical ephemeris vs Siddhāntic epicycle)"
+-    reason: "Combining modern DE440 Sun with historical epicycle Moon yields non-physical phase drift unsupported by any tradition."
++    reason: "Combining modern DE440 Sun with historical epicycle Moon mixes two lunisolar phase models. No audited source does this."
+diff --git a/data/profiles/saura_paksa_burgess_v1.yaml b/data/profiles/saura_paksa_burgess_v1.yaml
+index 7c20f17..465967a 100644
+--- a/data/profiles/saura_paksa_burgess_v1.yaml
++++ b/data/profiles/saura_paksa_burgess_v1.yaml
+@@ -126,12 +126,11 @@ manda:
+   sun_apogee_deg:
+     value: 77.13
+     unit: "deg"
+-    source_representation: "77° 07' 48'' at Kaliyuga start via 387 rev/kalpa * 1,955,880,000 yr (variant 77°17')"
++    source_representation: "77° 07' 48'' at Kaliyuga start via 387 rev/kalpa * 1,955,880,000 yr"
+     evidence_ids: [EV-SS-05]
+-    status: disputed
++    status: inferred
+     factor_group: C_correction_formulae
+-    discrete_variants: [77.13, 77.283333]
+-    notes: "Two discrete historical/commentary readings: SS 1.41+45-47 kalpa equation (77.13 deg) vs Burgess/D&R commentary reading (77°17' = 77.283333 deg); modeled as separate deterministic branches, not a continuous distribution."
++    notes: "Epoch value derived from SS 1.41, 45–47. Burgess p. 210 gives the advanced apsis for 1860."
+   sun_apogee_rev_per_kalpa:
+     value: 387
+     unit: "rev/kalpa"
+diff --git a/data/profiles/saura_paksa_midnight_assign_v1.yaml b/data/profiles/saura_paksa_midnight_assign_v1.yaml
+index 1eb66cf..a073a2f 100644
+--- a/data/profiles/saura_paksa_midnight_assign_v1.yaml
++++ b/data/profiles/saura_paksa_midnight_assign_v1.yaml
+@@ -31,7 +31,7 @@ constants:
+ 
+ manda:
+   correction_formula_type: { value: "surya_pulsating_epicycle", unit: "algorithm", source_representation: "SS 2.34, 2.38-39", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+-  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48''", evidence_ids: [EV-SS-05], status: disputed, factor_group: C_correction_formulae, interval_bounds: [77.13, 77.283333] }
++  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48''", evidence_ids: [EV-SS-05], status: inferred, factor_group: C_correction_formulae }
+   sun_apogee_rev_per_kalpa: { value: 387, unit: "rev/kalpa", source_representation: "387", evidence_ids: [EV-SS-05], status: documented, factor_group: C_correction_formulae }
+   sun_epicycle_even_deg: { value: 14.0, unit: "deg", source_representation: "14°", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+   sun_epicycle_odd_deg: { value: 13.666666666666666, unit: "deg", source_representation: "13°40'", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+diff --git a/data/profiles/saura_paksa_rsine_midnight_v1.yaml b/data/profiles/saura_paksa_rsine_midnight_v1.yaml
+index 04640aa..8040aaf 100644
+--- a/data/profiles/saura_paksa_rsine_midnight_v1.yaml
++++ b/data/profiles/saura_paksa_rsine_midnight_v1.yaml
+@@ -31,7 +31,7 @@ constants:
+ 
+ manda:
+   correction_formula_type: { value: "surya_pulsating_epicycle", unit: "algorithm", source_representation: "SS 2.34, 2.38-39", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+-  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48''", evidence_ids: [EV-SS-05], status: disputed, factor_group: C_correction_formulae, interval_bounds: [77.13, 77.283333] }
++  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48''", evidence_ids: [EV-SS-05], status: inferred, factor_group: C_correction_formulae }
+   sun_apogee_rev_per_kalpa: { value: 387, unit: "rev/kalpa", source_representation: "387", evidence_ids: [EV-SS-05], status: documented, factor_group: C_correction_formulae }
+   sun_epicycle_even_deg: { value: 14.0, unit: "deg", source_representation: "14°", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+   sun_epicycle_odd_deg: { value: 13.666666666666666, unit: "deg", source_representation: "13°40'", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+diff --git a/data/profiles/saura_paksa_rsine_v1.yaml b/data/profiles/saura_paksa_rsine_v1.yaml
+index 6d9a3ed..d2d02ba 100644
+--- a/data/profiles/saura_paksa_rsine_v1.yaml
++++ b/data/profiles/saura_paksa_rsine_v1.yaml
+@@ -56,7 +56,7 @@ constants:
+ 
+ manda:
+   correction_formula_type: { value: "surya_pulsating_epicycle", unit: "algorithm", source_representation: "SS 2.34, 2.38-39", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+-  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48'' (interval 77.13..77.2833)", evidence_ids: [EV-SS-05], status: disputed, factor_group: C_correction_formulae, interval_bounds: [77.13, 77.283333] }
++  sun_apogee_deg: { value: 77.13, unit: "deg", source_representation: "77°07'48''", evidence_ids: [EV-SS-05], status: inferred, factor_group: C_correction_formulae }
+   sun_apogee_rev_per_kalpa: { value: 387, unit: "rev/kalpa", source_representation: "387", evidence_ids: [EV-SS-05], status: documented, factor_group: C_correction_formulae }
+   sun_epicycle_even_deg: { value: 14.0, unit: "deg", source_representation: "14°", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+   sun_epicycle_odd_deg: { value: 13.666666666666666, unit: "deg", source_representation: "13°40'", evidence_ids: [EV-SS-06], status: documented, factor_group: C_correction_formulae }
+diff --git a/docs/claims_ledger.csv b/docs/claims_ledger.csv
+index ebab8cb..a20ee91 100644
+--- a/docs/claims_ledger.csv
++++ b/docs/claims_ledger.csv
+@@ -1,14 +1,24 @@
+ claim_id,manuscript_section,claim_summary,evidence_source_path,metric_key_or_macro
+-C01,Abstract & Sec II-C,USNO finals2000A (2026-12-03) DUT1 range +0.056s to -0.207s (225 Bul B + 32 Bul A rapid + 108 pred) and dT 69.13..69.39s,data/eop/dut1_window.json,NumDutMinS/NumDutMaxS/NumDtMinS/NumDtMaxS/NumIersBulBDays
+-C02,Sec II-C & Tab IV,4-way timestamp test confirms 00:00 TT (5h-29m IST) at 0.247 arcsec Moon MAE vs 38.004 arcsec UTC,results/processed/all_experiments_summary.json,NumDeMoonTtMaeAs/NumDeMoonUtBiasAs
+-C03,Sec VI-A & Tabs IX-XII,Exploratory IMD residual diagnostics plus Yoga (+1.17 arcsec implied dA) bootstrap NLL / binomial tail / shared-dT tests and +5.5h IST-as-UT sunrise jitter collapse (0.031s) with 50k-km perigee span CI [-2.20 to +2.08]s,results/processed/all_experiments_summary.json,NumSunriseSdS/NumSrDhFiveJitterS/NumCorrDeclR/NumYogaSplineMeanS/NumNllNakShiftS/NumPerigeeSpanCiLoS/NumPerigeeSpanCiHiS
+-C04,Sec VI-A & Tab X,Anchored IMD Eq. (5) constrains mean ayanamsa offset to +-0.17 arcsec across 13 transits (MAE 11.75s vs 74.73s no nutation),results/processed/all_experiments_summary.json,NumTransitEqFiveMaeS/NumTransitNoNutMaeS
+-C05,Sec VI-A & Tab XIII,Canonical Eq.(5) 14-term vs IAU2000A out-of-sample Saka 1947 Nirlon validation (n=83) and 5-city SMRS 50 arcmin sunrise seasonal harmonics exceeding +0.03deg coordinate shifts,results/processed/all_experiments_summary.json,NumOosFortySevenN/NumOosFortySevenMoonMaeAs/NumOosFortySevenMoonIauTwoAMaeAs/NumSmrsChennaiAmpS/NumSmrsCoordMaxAmpS
+-C06,Sec VI-A & Tab XIV,External Panchanga comparison against unaligned vs fair Eq.(5)-aligned pyswisseph FLG_MOSEPH fallback plus executed surendrajat/panchang (default conventions) & drik-panchanga,results/processed/external_baselines_summary.json,NumSwLahAyaOffsetAs/NumSwAlNakMaeS/NumSwLahYogaMaeS/NumSjNakMaeS/NumDrikShimSrMeanS
+-C07,Sec III-D & Tab VII,CoverageSummary partition invariance separates documented inferred disputed experimental_assumption and unresolved,research/source_register/profile_completeness.csv,NumGenCovRatio/NumGenPrimDocPct
+-C08,Sec II-B & Sec VI-B,Horizons DE441 365-day parity stratified across 256 measured / 87 predicted / 22 beyond-EOP epochs (DE440s flat 0.047 arcsec),results/processed/all_experiments_summary.json,NumHorMeasuredN/NumHorPredN/NumHorHeldN
+-C09,Sec VI-B & Tab XV,Alignment plumbing check shows raw 49.17% differential difference equals 59/120 Krishna-paksa days with 0.00% post-alignment diff,results/processed/all_experiments_summary.json,NumEtwoRawDisagreePct/NumEtwoAlignedDisagreePct
+-C10,Sec VI-C & Tabs XVIII-XIX,Hybrid verifier achieves 1.000 detectable recall & 0.000 unseen-date FPR (McNemar p=0.0039) + 60s pre- vs post-hardening AST (294 mutants) and zero-shot held-out unseen module check (126 mutants),results/processed/ast_mutation_report.json,NumHybDetRecall/NumAstPreScorePct/NumAstScorePct/NumAstAdjScorePct/NumAstHoScorePct/NumAstSidScorePct/NumAstSolverScorePct
+-C11,Sec VI-D & Tab XIX,B4 & B5 Shapley attribution with explicit coverage selective accuracy and 0% invalid hybrids across graph held-out and 12 regional cases,results/processed/all_experiments_summary.json,NumEfourHoBfourAccPct/NumEfourHoBfourCovPct/NumEfourHoBfourSelPct/NumEfourRealBfourAccPct/NumEfourRealBthreeHybPct
+-C12,Sec VI-E & Tab XXI,Boundary geometry vs 21-pt grid flip fraction across 96 cusp samples; 64.5N stress test shows 1.6% sigma diff & skewed quantiles,results/processed/all_experiments_summary.json,NumEfiveGeomSixtyAccPct/NumEfiveStressGumS/NumEfiveStressMcS
+-C13,Sec VI-F & Tab XXIII,N=10 Windows subprocesses + Linux WSL x86_64 confirm identical quantized SHA-256 hashes and process peak RSS,results/processed/all_experiments_summary.json,NumEsevenSubprocesses/NumEsevenDeRssMb
++C01,Sec. Data,UT1-UTC range over the 1948 year from the pinned USNO snapshot,data/eop/dut1_window.json,NumDutMinS/NumDutStartS
++C02,RQ1 classical,Saura mean elements agree with IMD's own Surya-siddhanta page,results/processed/e1_classical_validation.json,RevSsSun/RevSsMoon/RevSsRestMax
++C03,RQ1 classical,Separate Dershowitz-Reingold formulation gives the same true longitudes; 488199 apogee revolutions do not,results/processed/e1_classical_validation.json,RevDrN/RevDrOtherMax/RevDrOtherTithi
++C04,RQ1 held-out year,All printed Saka 1946 endings matched at the rounding floor; labels and months complete,results/processed/e1_saka1946_heldout.json,RevHeldEndings/RevHeldMatched/RevRepeat/RevSkip
++C05,RQ1 held-out year,Yoga minus Tithi offset not robust under simultaneous inference,results/processed/e1_saka1946_heldout.json,RevYtEst/RevYtCi/RevYtCiSim
++C06,RQ1 residuals,Solar bias lies inside the anchor interval allowed by 24 printed ayanamsas,results/processed/e1_residual_mechanisms.json,RevAnchorLo/RevAnchorHi/RevAnchorN/RevSunBias
++C07,RQ1 residuals,Swiss Ephemeris Lahiri with nutation exceeds the anchor by the same amount,results/processed/e1_lahiri_definition.json,RevLahTrue/RevLahMean
++C08,RQ1 residuals,Central-station rise and set tables use the Sun's place 5.5 h after the event,results/processed/e1_residual_mechanisms.json,RevSrLo/RevSrHi/RevSrEventMiss/RevSrNoonMiss
++C09,RQ1 frame,DE440 and DE441 agree in inertial coordinates; the of-date offset is a frame effect,results/processed/e2_horizons_frames.json,RevHorSunVec/RevHorMoonVec/RevHorSunDate/RevHorMoonDate
++C10,RQ1 month rule,Adhika days of Saka 1948 and intercalations 1900-2050,results/processed/e1_classical_validation.json,RevAdhikaDays/RevMonthOkFortyEight/RevAdhikaN/RevKshayaN
++C11,RQ2,Published defects exposed by each layer and by their union,results/processed/e3_real_defects.json,RevBugN/RevBugFrozen/RevBugFull/RevBugNever
++C12,RQ2,False alarms on legitimate variants with and without aligned conventions,results/processed/e3_real_defects.json,RevFpAligned/RevFpRaw/RevFpN
++C13,RQ2,Mutation scores before and after targeted tests and on modules never targeted,results/processed/ast_mutation_report.json,RevMutPre/RevMutPost/RevMutFresh
++C14,RQ3,No reported factor wrong; coverage grows with observed days; foreign programs rejected,results/processed/e4_blackbox_attribution.json,RevBoxWrong/RevBoxCovOne/RevBoxCov/RevBoxOut
++C15,RQ3,Development run excluded the truth only for the True Citra candidate,results/processed/e4_blackbox_attribution_development.json,RevDevExcl/RevDevWrong
++C16,Supporting,Sunrise uncertainty budget and margin-based risk of label disagreement,results/processed/e5_uncertainty_budget.json,RevUncCoord/RevUncPhys/RevRiskObs/RevRiskPred/RevRiskSet
++C17,Supporting,Field-by-field agreement between Windows and Linux,results/processed/e7_cross_platform_fields.json,RevPlatFields/RevPlatLabels/RevPlatAngle
++C18,RQ1 classical,Arya profile reproduces Vararuci's Moon sentences; other traditions do not,results/processed/e1_arya_external.json,RevVakRms/RevVakN/RevVakWithin/RevVakOther
++C19,RQ1 classical,Ardharatrika profile reproduces the Khandakhadyaka corrections and Prthudaka's example,results/processed/e1_arya_external.json,RevKkhEqual/RevKkhMax/RevKkhSun/RevKkhMoon
++C20,RQ1 classical,PANCANGA 3.14 agrees in mean elements and (with its simplifications) in every month 500-1900,results/processed/e1_pancanga.json,RevPanDays/RevPanLun/RevPanSaura/RevPanMid
++C21,RQ1 residuals,City sunrise tables follow the textbook parabola algorithm exactly; unseen dates predicted,results/processed/e1_city_tables.json,RevCityN/RevCityExact/RevCityPara/RevCityFull/RevCityNew
++C22,RQ2,Covering suites expose every detectable defect with the same number of days,results/processed/e3_real_defects.json,RevCovCases/RevCovReliable/RevCovPlain
++C23,RQ3,Days needed to identify the algorithm of the city tables,results/processed/e1_city_tables.json,RevAlgRoot/RevAlgAll
+diff --git a/docs/source_audit.csv b/docs/source_audit.csv
+index afa953c..c1c504b 100644
+--- a/docs/source_audit.csv
++++ b/docs/source_audit.csv
+@@ -14,6 +14,6 @@ Ardharatrika-paksa,C_correction_formulae,manda_epicycles,"KKh Ch. 1; MBh Ch. 7",
+ Ardharatrika-paksa,D_calendar_assignment,yoga_karana_month_naming,"Downstream Panchanga commentary conventions","Surya-siddhanta 2.65-69 & Dharmasastra",SS 2.67-69 karana; continuous trig; Amanta,inferred,pending_external_domain_scholar,"Explicitly marked status: inferred (8 fields of 36)"
+ Saura-paksa,EK_epoch_and_parameters,mahayuga_constants,"Surya-siddhanta 1.29-34","Burgess 1860 (JAOS 6)",civil_days=1577917828; Moon=57753336; Apogee=488203; Node=-232238,documented,pending_external_domain_scholar,"Also verified against Cidambi et al. 2024 Table 1"
+ Saura-paksa,EK_epoch_and_parameters,ahargana_midnight_vs_civil_sunrise,"Surya-siddhanta 1.50 & 1.36","Burgess 1860",Midnight Lanka ahargana base (1.50); Sunrise-to-sunrise civil day (1.36),documented,pending_external_domain_scholar,"Profile explicitly decouples epoch_moment from civil_day_critical_instant"
+-Saura-paksa,C_correction_formulae,sun_apogee_disputed,"Surya-siddhanta 1.41 & 1.45-47","Burgess 1860 commentary",77.1300 deg (SS calc) vs 77.2833 deg (499 CE / Burgess note),disputed,pending_external_domain_scholar,"Represented as discrete textual witness branch"
++Saura-paksa,C_correction_formulae,sun_apogee_epoch,"Surya-siddhanta 1.41 & 1.45-47","Burgess pp. 173 and 210",77.1300 deg at Kali epoch,inferred,pending_external_domain_scholar,"1860 example gives 77 deg 17 min 24 sec after secular advance"
+ Saura-paksa,C_correction_formulae,pulsating_epicycles_and_rsine,"Surya-siddhanta 2.34, 2.38-39, 2.15-22","Burgess 1860",Sun 14d..13d40m; Moon 32d..31d40m; R=3438' 24-entry table,documented,pending_external_domain_scholar,"Both continuous trig and 24-entry Rsine piecewise forms implemented"
+ Saura-paksa,D_calendar_assignment,tithi_nakshatra_yoga_karana_month,"Surya-siddhanta 2.64-69; 14.15-17","Burgess 1860",12d Tithi; 800m Nakshatra/Yoga; SS 2.67-69 Karana; Purnima-named months,documented,pending_external_domain_scholar,"Explicit primary-source Panchanga rules"
+diff --git a/research/experimental_protocol.md b/research/experimental_protocol.md
+index 70ec2b2..a3bbfeb 100644
+--- a/research/experimental_protocol.md
++++ b/research/experimental_protocol.md
+@@ -10,7 +10,7 @@
+ - **E2 (Differential Engine Comparison):** Align `skyfield_de440s` (`DE440s`) and `astronomy_engine_vsop` (`astronomy-engine 2.1.19`) under matched `imd_modern_de440_lahiri_v1` settings, and contrast with unaligned generic settings (`-0.833°` vs `-0.7833°` sunrise, Pūrṇimānta vs Amānta, Lahiri J2000 `23.85709°` vs IMD). Report capability matrix unsupported fields, false mismatch rate before vs after alignment (**H1**).
+ - **E3 (Fault Injection & Legitimate Variation):** Inject 13 distinct seeded fault classes (`deg_rad_error`, `sign_inversion_elongation`, `missing_mod360`, `wrong_tithi_sector_13`, `wrong_epoch_offset`, `wrong_civil_day_divisor`, `tz_sign_error`, `utc_tt_conflation`, `ayanamsa_sign_error`, `body_swap_sun_moon`, `broken_bracket_root`, `wrong_karana_slot_map`, `wrong_critical_instant`) alongside legitimate convention transitions (sunrise vs midnight, `-0.7833°` vs `-0.833°`, Ārya vs Saura pakṣa). Compare Example-Only vs Hybrid Suite (Source + Property + Metamorphic + Differential) (**H2**). Report precision, recall, F1, false-positive rate on legitimate variations.
+ - **E4 (Discrepancy Attribution):** Compare `B0` (raw label), `B1` (aligned comparison), `B2` (OFAT), `B3` (unconstrained substitution), and `B4` (proposed compatibility-constrained graph/path attribution) across single-factor, coupled-group, multi-factor, and non-identifiable scenarios (**H3**). Metrics: primary-factor accuracy, multi-factor set accuracy, false historical hybrid rate, interaction residual, unresolved/non-identifiable fraction.
+-- **E5 (Boundary Sensitivity & Uncertainty):** Stratify dense windows by boundary distance $m(t) \in \{0.05^\circ, 0.2^\circ, 0.5^\circ, 1^\circ, 3^\circ, 6^\circ\}$, sweep timestamp precision ($\pm 1\,\text{s}, \pm 30\,\text{s}, \pm 60\,\text{s}$), coordinate precision ($\pm 1', \pm 5'$), solver tolerance ($10^{-3}\,\text{s}$ to $10^1\,\text{s}$), and *Sūrya-siddhānta* Sun *mandocca* interval $[77.13^\circ, 77.283^\circ]$, keeping discrete conventions as separate scenario branches (**H4**).
++- **E5 (Boundary Sensitivity & Uncertainty):** Stratify dense windows by boundary distance $m(t) \in \{0.05^\circ, 0.2^\circ, 0.5^\circ, 1^\circ, 3^\circ, 6^\circ\}$, sweep timestamp precision ($\pm 1\,\text{s}, \pm 30\,\text{s}, \pm 60\,\text{s}$), coordinate precision ($\pm 1', \pm 5'$), solver tolerance ($10^{-3}\,\text{s}$ to $10^1\,\text{s}$), and the remaining attested parameter scenarios, keeping discrete conventions as separate scenario branches (**H4**).
+ - **E6 (Profile Extensibility):** Add `ardharatrike_paksa_v1` after stabilization of Ārya and Saura profiles; log lines added in declarative YAML vs Python core, duplicated logic, and test reuse (**H5**).
+ - **E7 (Reproducibility & Performance):** Re-execute full benchmark deterministically across independent runs, verify SHA-256 artifact/manifest equality and tolerance compliance, and record median/p95 runtime, peak RSS memory, and events/sec (**H6**).
+ 
+@@ -19,3 +19,14 @@
+ - Primary unit of clustering for bootstrap 95% CIs (`n_boot = 2000`, fixed seed `20261204`): **event boundary / lunation** (never treating correlated sub-hourly samples around a single boundary as independent).
+ - Paired exact differences reported for `B4` vs `B0–B3` and Aligned vs Unaligned comparisons.
+ - All experiment seeds and configurations stored alongside raw Parquet tables in `results/raw/`.
++
++## Amendment, 2026-12-12: what E3 and E4 can and cannot show
++
++- **E3 (`run_e3_fault_injection`).** The differential layer compares each faulty engine with the unmodified original of the
++  same engine, so full recall follows from the design. It remains a regression test. Evidence for the paper comes from
++  `scripts/run_fault_study.py` (published defects, independent reference engine, bounds frozen on Saka 1948).
++- **E4 (`run_e4_attribution`).** The outcomes of baselines B0-B3 and of the three ablations are assigned by rule from the
++  expected answer; those methods are never run. B4 and B5 are scored on whether a configuration diff lists the fields that
++  the scenario changed. None of this is attribution from outputs, and none of it is reported in the paper. Evidence comes
++  from `scripts/run_blackbox_attribution.py`, where the configuration of an independent program is hidden from the method.
++- **Held-out data.** Saka 1946 was evaluated under `research/heldout_saka1946_protocol.md`.
+diff --git a/research/research_questions.md b/research/research_questions.md
+index 778b925..7d3b9dd 100644
+--- a/research/research_questions.md
++++ b/research/research_questions.md
+@@ -1,3 +1,15 @@
++# Research Questions (revised 2026-12-12)
++
++The paper asks three questions. The six earlier questions and hypotheses are kept below as a record.
++
++- **RQ1 (Reconstruction):** Do executable profiles of historical and modern conventions reproduce results that were computed independently of this project?
++- **RQ2 (Verification):** Which kinds of check expose real defects in calendar software, and does aligning conventions first prevent legitimate variation from being reported as a defect?
++- **RQ3 (Attribution):** Under what conditions do the printed outputs of a program determine the conventions it used, and can a method recognize when they do not?
++
++Uncertainty, portability and extension are supporting analyses.
++
++# Earlier version
++
+ # Research Questions and Testable Hypotheses
+ 
+ ## Research Questions
+diff --git a/research/source_register/bibliography.bib b/research/source_register/bibliography.bib
+index 0dc195d..d5fd286 100644
+--- a/research/source_register/bibliography.bib
++++ b/research/source_register/bibliography.bib
+@@ -456,3 +456,10 @@
+   year         = {2026},
+   note         = {Kolkata; declares Terrestrial Time (TT) as ephemeris argument}
+ }
++
++@misc{jplhorizonsmanual,
++  author = {{NASA Jet Propulsion Laboratory}},
++  title = {Horizons System Manual},
++  howpublished = {\url{https://ssd.jpl.nasa.gov/horizons/manual.html}},
++  note = {Reference frame definitions, accessed December 2026}
++}
+diff --git a/research/source_register/evidence_ledger.csv b/research/source_register/evidence_ledger.csv
+index 4d80ed9..0dd3f5b 100644
+--- a/research/source_register/evidence_ledger.csv
++++ b/research/source_register/evidence_ledger.csv
+@@ -13,7 +13,7 @@ EV-SS-01,SRC-SS-BURGESS1860,"Ch. 1, vv. 29-34",saura_paksa_burgess_v1,constants.
+ EV-SS-02,SRC-SS-BURGESS1860,"Ch. 1, vv. 29-34",saura_paksa_burgess_v1,constants.moon_revolutions,57753336,rev/mahayuga,documented,audit_2026,"Matches Arya count"
+ EV-SS-03,SRC-SS-BURGESS1860,"Ch. 1, vv. 29-34",saura_paksa_burgess_v1,constants.moon_apogee_node,"apogee=488203; node=-232238",rev/mahayuga,documented,audit_2026,"Also Cidambi et al. 2024 Table 1"
+ EV-SS-04,SRC-SS-BURGESS1860,"Ch. 1, v. 50 & vv. 57-58",saura_paksa_burgess_v1,epoch.definition,"17/18 Feb 3102 BCE (-3101-02-18) 00:00 LMT Lanka (midnight); Sun=0, Moon=0, Apogee=90, Node=180",instant/convention,documented,audit_2026,"laṅkāyāṃ ārdharātrikaḥ; 0.5 mahayuga after Krita end"
+-EV-SS-05,SRC-SS-BURGESS1860,"Ch. 1, vv. 41, 45-47",saura_paksa_burgess_v1,manda.sun_apogee_deg,"77.1300 (SS 1.41+45-47) | 77.2833 (Burgess/D&R commentary)",degrees,disputed,audit_2026,"Two discrete textual/commentary readings (77°07'48'' vs 77°15'-77°17'); modeled as discrete variant branches rather than continuous range"
++EV-SS-05,SRC-SS-BURGESS1860,"Ch. 1 vv. 41 and 45-47; ch. 2 worked example p. 210",saura_paksa_burgess_v1,manda.sun_apogee_deg,77.1300 at Kali epoch,degrees,inferred,audit_2026,"Later worked example for 1860 has 77 deg 17 min 24 sec"
+ EV-SS-06,SRC-SS-BURGESS1860,"Ch. 2, vv. 34, 38-39",saura_paksa_burgess_v1,manda.epicycles_deg,"Sun: 14° (even) / 13°40' (odd); Moon: 32° (even) / 31°40' (odd)",degrees,documented,audit_2026,"Pulsating epicycle interpolated by |sin(anomaly)|"
+ EV-SS-07,SRC-SS-BURGESS1860,"Ch. 2, vv. 64-66; Ch. 14, v. 12",saura_paksa_burgess_v1,calendar.tithi_nakshatra_yoga,"Tithi=720' (12°); Nakshatra=800' (13°20'); Yoga=800' on Sun+Moon",arcminutes,documented,audit_2026,"Explicit mathematical definitions"
+ EV-SS-08,SRC-SS-BURGESS1860,"Ch. 2, vv. 67-69",saura_paksa_burgess_v1,calendar.karana_sequence,"4 fixed (Sakuni, Chatuspada, Naga, Kimstughna at slots 57..60) + 7 movable x 8 (slots 1..56)",sequence,documented,audit_2026,"1-indexed: slot 1=Kimstughna; slots 2..57=7 movable x8; slots 58..60=Sakuni, Chatuspada, Naga"
+diff --git a/research/source_register/interpretation_reviews/review_record.md b/research/source_register/interpretation_reviews/review_record.md
+index 8a2c6fa..5ed58d8 100644
+--- a/research/source_register/interpretation_reviews/review_record.md
++++ b/research/source_register/interpretation_reviews/review_record.md
+@@ -12,7 +12,7 @@
+ 2. **Epoch vs. Civil Day Boundary Separation in *Sūrya-siddhānta* (`saura_paksa_burgess_v1`):**
+    - `SS 1.50` explicitly computes *ahargaṇa* at **midnight** at Laṅkā (`laṅkāyāṃ ārdharātrikaḥ`), whereas `SS 1.36` defines terrestrial civil days from **sunrise to sunrise** (`udayād udayaṃ bhānor`).
+    - Our framework separates `epoch_moment: midnight` (astronomical mean-motion base) from `civil_day_critical_instant: sunrise` vs. `midnight` scenario branches, preventing historical conflation.
+-   - `SS 1.41` + `1.45–47` yields Sun *mandocca* `77°07'48"` at Kaliyuga start (`387` revs/kalpa over `1,955,880,000` years); Burgess/commentary notes around `77°15'`–`77°17'` are recorded as an explicit `disputed` / documented variant interval rather than silently overwritten.
++   - `SS 1.41` + `1.45–47` yields Sun *mandocca* `77°07'48"` at Kaliyuga start (`387` revs/kalpa over `1,955,880,000` years); the 1860 example on p. 210 checks secular advance to a later epoch.
+ 
+ 3. **IMD 1948 SE Sunrise Definition (`imd_modern_de440_lahiri_v1`):**
+    - Official PAC explanation (`en/explanation`) specifies upper-limb sunrise with horizontal refraction `31'` + solar semidiameter `16'` = `47'` (`-0.783333°`). This differs by `3'` (`-0.05°`) from the common textbook approximation `-0.833°` (`50'`). Both are modeled explicitly as separate observer/sunrise-definition factors.
+diff --git a/research/source_register/profile_completeness.csv b/research/source_register/profile_completeness.csv
+index 208e44b..d56c43e 100644
+--- a/research/source_register/profile_completeness.csv
++++ b/research/source_register/profile_completeness.csv
+@@ -6,8 +6,9 @@ imd_pac_variable_ayanamsa_de440_v1,1.0.0,modern_reference,14,14,0,0,0,0,1.0,1.0,
+ modern_de440_generic_0833_v1,1.0.0,modern_reference,14,12,0,0,2,0,1.0,0.8571,complete,
+ modern_de440_purnimanta_v1,1.0.0,modern_reference,14,14,0,0,0,0,1.0,1.0,complete,
+ modern_de440_sayana_v1,1.0.0,modern_reference,14,14,0,0,0,0,1.0,1.0,complete,
+-saura_paksa_burgess_v1,1.0.0,historical_candidate,36,33,2,1,0,0,1.0,0.9167,complete_with_disputed_variant,
++modern_iau2006_consistent_v1,1.0.0,modern_reference,14,13,0,0,1,0,1.0,0.9286,complete,
++saura_paksa_burgess_v1,1.0.0,historical_candidate,36,33,3,0,0,0,1.0,0.9167,complete_with_disputed_variant,
+ saura_paksa_mean_only_v1,1.0.0,historical_candidate,36,33,2,1,0,0,1.0,0.9167,complete_with_disputed_variant,
+-saura_paksa_midnight_assign_v1,1.0.0,historical_candidate,36,32,3,1,0,0,1.0,0.8889,complete_with_disputed_variant,
+-saura_paksa_rsine_midnight_v1,1.0.0,historical_candidate,36,32,3,1,0,0,1.0,0.8889,complete_with_disputed_variant,
+-saura_paksa_rsine_v1,1.0.0,historical_candidate,36,33,2,1,0,0,1.0,0.9167,complete_with_disputed_variant,
++saura_paksa_midnight_assign_v1,1.0.0,historical_candidate,36,32,4,0,0,0,1.0,0.8889,complete_with_disputed_variant,
++saura_paksa_rsine_midnight_v1,1.0.0,historical_candidate,36,32,4,0,0,0,1.0,0.8889,complete_with_disputed_variant,
++saura_paksa_rsine_v1,1.0.0,historical_candidate,36,33,3,0,0,0,1.0,0.9167,complete_with_disputed_variant,
+diff --git a/research/source_register/source_passages/surya_siddhanta_passages.md b/research/source_register/source_passages/surya_siddhanta_passages.md
+index 707177a..095ba95 100644
+--- a/research/source_register/source_passages/surya_siddhanta_passages.md
++++ b/research/source_register/source_passages/surya_siddhanta_passages.md
+@@ -8,7 +8,7 @@
+   - **1.35–36:** *"udayādudayaṃ bhānorbhūmisāvanavāsaraḥ"* — Civil days (*sāvana*) run from sunrise to sunrise; lunar minus solar months give intercalary (*adhimāsa*) months; lunar minus civil days give omitted lunar days (*tithikṣaya*).
+   - **1.50:** *"labdhonarātrirahitā laṅkāyāṃ ārdharātrikaḥ"* — *Ahargaṇa* calculation epoch is **midnight** on the meridian of Laṅkā.
+   - **1.57–58:** At the end of Kṛtayuga, mean planets are at $0^\circ$ Aries, Moon's apsis at $0^\circ$ Capricorn ($270^\circ$), Moon's node at $0^\circ$ Libra ($180^\circ$). Advancing $0.5$ Mahāyuga (Treta + Dvāpara) to Kaliyuga start gives Sun $0^\circ$, Moon $0^\circ$, Moon apogee $90^\circ$, Moon node $180^\circ$.
+-  - **1.41, 45–47:** Sun's apsis completes $387$ revolutions in a Kalpa ($4{,}320{,}000{,}000$ years). At Kaliyuga start ($1{,}955{,}880{,}000$ years post-creation), mean solar *mandocca* $= 77^\circ 07' 48''$ ($77.130^\circ$); alternative commentary/499 CE readings around $77^\circ 15'$–$77^\circ 17'$ are preserved as a `disputed` interval.
++  - **1.41, 45–47:** Sun's apsis completes $387$ revolutions in a Kalpa ($4{,}320{,}000{,}000$ years). At Kaliyuga start ($1{,}955{,}880{,}000$ years post-creation), mean solar *mandocca* $= 77^\circ 07' 48''$ ($77.130^\circ$). Burgess gives 1,811,945 elapsed days at Ujjayinī on January 1, 1860. At the resolution of the apsis table, the meridian shift to Washington leaves the same rounded second. The printed apsis in the Washington calculation is two signs plus 17°17′24″, or 77°17′24″. [Burgess, pp. 173–178 and 210](https://archive.org/details/jstor-592174/page/n69/mode/2up).
+ 
+ ## Passage SS-P2: Pulsating *Manda* Epicycles & True Place (Ch. 2, vv. 34, 38–39)
+ 
+diff --git a/scripts/build_paper_numbers.py b/scripts/build_paper_numbers.py
+index 40ddbde..e566969 100644
+--- a/scripts/build_paper_numbers.py
++++ b/scripts/build_paper_numbers.py
+@@ -39,6 +39,8 @@ def build_all() -> dict[str, str]:
+     e6 = summary["E6"]
+     e7 = summary["E7"]
+     rr = e1["residual_reports"]
++    e1_block = json.loads((ROOT / "results/processed/e1_block_bootstrap_sensitivity.json").read_text(encoding="utf-8"))
++    e3_strata = json.loads((ROOT / "results/processed/e3_stratified_mcnemar.json").read_text(encoding="utf-8"))
+     srs = e1["sunrise_sunset_systematics"]
+     sw = e1["event_matching_sweep"]
+     ing = e1["ingress_baselines"]["models"]
+@@ -58,7 +60,6 @@ def build_all() -> dict[str, str]:
+     cent_jun_10 = next(g for g in gum_10 if g["date_iso"] == "2026-06-21" and "Central" in g["case_id"])
+     stress = e5["high_latitude_stress_test"]
+     mc_diffs = [abs(g["mc_sigma_seconds"] - g["half_width_seconds"]) for g in gum_10 if g.get("mc_sigma_seconds") is not None]
+-    saura_var = next(h for h in e5["historical_discrete_variants"] if "saura" in h["case_id"] and abs(h["nominal_value"]) > 1e-6)
+     ard_var = next(h for h in e5["historical_discrete_variants"] if "ardharatrike" in h["case_id"] and abs(h["nominal_value"]) > 1e-6)
+     sunrise_var = next(s for s in e5["sunrise_convention_shifts"] if abs(s["nominal_value"]) > 1e-6)
+ 
+@@ -143,6 +144,11 @@ def build_all() -> dict[str, str]:
+         _macro("NumNakEventsTot", str(sw["nakshatra"]["table_events_total"])),
+         _macro("NumYogaEventsTot", str(sw["yoga"]["table_events_total"])),
+         _macro("NumTithiMaeS", _fmt_float(rr["tithi"]["mae_s"])),
++        _macro("NumTithiBlockLoS", _fmt_float(e1_block["results"]["tithi"]["28"]["ci95_s"][0])),
++        _macro("NumTithiBlockHiS", _fmt_float(e1_block["results"]["tithi"]["28"]["ci95_s"][1])),
++        _macro("NumEthreeDefectStratumP", _fmt_float(e3_strata["detectable_defects"]["exact_mcnemar_two_sided_p"], 6)),
++        _macro("NumEthreeLegitStratumP", _fmt_float(e3_strata["legitimate_variations"]["exact_mcnemar_two_sided_p"], 6)),
++        _macro("NumEthreeFprUpper", _fmt_float(e3["hybrid_full"]["fpr_ci95"][1], 3)),
+         _macro("NumTithiCiLoS", _fmt_float(rr["tithi"]["mae_ci95"][0])),
+         _macro("NumTithiCiHiS", _fmt_float(rr["tithi"]["mae_ci95"][1])),
+         _macro("NumTithiMeanS", f"{rr['tithi']['signed_mean_s']:+.2f}"),
+@@ -496,7 +502,6 @@ def build_all() -> dict[str, str]:
+         _macro("NumEfiveStressQlowS", _fmt_float(stress["mc_q025_seconds"], 1)),
+         _macro("NumEfiveStressQhighS", _fmt_float(stress["mc_q975_seconds"], 1)),
+         _macro("NumEfiveStressSigmaDiffPct", _fmt_pct(stress_diff_pct, 1)),
+-        _macro("NumEfiveSauraVarS", _fmt_float(abs(saura_var["nominal_value"]), 2)),
+         _macro("NumEfiveArdVarS", _fmt_float(abs(ard_var["nominal_value"]), 2)),
+         _macro("NumEfiveSunriseScenS", _fmt_float(abs(sunrise_var["nominal_value"]), 2)),
+         # E6 & E7
+@@ -738,23 +743,24 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural dem
+     (GEN_DIR / "table_e1_outliers.tex").write_text(t_out, encoding="utf-8")
+ 
+     # Supplementary External Panchanga Baselines Table (FAIR aligned SwissEph FLG_MOSEPH + real tools)
++    every = json.loads((ROOT / "results/processed/e1_residual_mechanisms.json").read_text(encoding="utf-8"))["events"]["1948"]
+     ext_rows = [
+-        f"Beyond Panchanga (DE440s Eq.~(5)) & $0.00''$ & {dl_de_sun['mae_arcsec']:.2f}'' & {dl_de_moon['mae_arcsec']:.2f}'' & {rr['tithi']['mae_s']:.2f} s ({rr['tithi']['n_exceed_30s']}) & {rr['nakshatra']['mae_s']:.2f} s ({rr['nakshatra']['n_exceed_30s']}) & {rr['yoga']['mae_s']:.2f} s ({rr['yoga']['n_exceed_30s']}) \\\\",
+-        f"SwissEph (\\texttt{{SE\\_SIDM\\_LAHIRI}}, \\texttt{{MOSEPH}}*) & ${sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_lah.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+-        f"SwissEph (Fair Eq.~(5)-Aligned \\texttt{{MOSEPH}}*) & $0.00''$ & {sw_al.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+-        f"SwissEph (\\texttt{{SE\\_SIDM\\_TRUE\\_CITRA}}, \\texttt{{MOSEPH}}*) & ${sw_tc.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_tc.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_tc.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & --- & --- & --- \\\\",
+-        f"Astronomy Engine 2.1.19 (Eq.~(5)-Aligned) & $0.00''$ & {e1['vsop_0h_tt_sun_mae_arcsec']:.2f}'' & {e1['vsop_0h_tt_moon_mae_arcsec']:.2f}'' & {ae_ext.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+-        f"\\texttt{{surendrajat/panchang}} (Default Node 22**) & Mean IAU06 & --- & --- & {sj_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+-        f"\\texttt{{webresh/drik-panchanga}} (Shimmed\\dag) & \\texttt{{SIDM\\_LAHIRI}} & --- & --- & {drik_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
++        # All programs are scored on every printed ending, so this row uses the all-endings statistics too.
++        f"This work (DE440) & $0.00''$ & {dl_de_sun['mae_arcsec']:.2f}'' & {dl_de_moon['mae_arcsec']:.2f}'' & " + " & ".join(f"{every[k]['mae_s']:.2f} s ({every[k]['n_over_30s']})" for k in ("tithi", "nakshatra", "yoga")) + " \\\\",
++        f"Swiss Ephemeris, mean Lahiri (no nutation) & ${sw_lah.get('longitudes_0h_tt', {}).get('ayanamsa_minus_imd_eq5_mean_arcsec', 0.0):+.2f}''$ & {sw_lah.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_lah.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_lah.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_lah.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
++        f"Swiss Ephemeris, our ayan\\={{a}}\\d{{m}}\\'{{s}}a & $0.00''$ & {sw_al.get('longitudes_0h_tt', {}).get('sun_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('longitudes_0h_tt', {}).get('moon_1arcsec_mae_arcsec', 0.0):.2f}'' & {sw_al.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sw_al.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sw_al.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
++        f"Astronomy Engine, our ayan\\={{a}}\\d{{m}}\\'{{s}}a & $0.00''$ & {e1['vsop_0h_tt_sun_mae_arcsec']:.2f}'' & {e1['vsop_0h_tt_moon_mae_arcsec']:.2f}'' & {ae_ext.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {ae_ext.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({ae_ext.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
++        f"\\texttt{{surendrajat/panchang}} (defaults) & mean Lahiri & --- & --- & {sj_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {sj_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({sj_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
++        f"\\texttt{{webresh/drik-panchanga}} (adapted) & mean Lahiri & --- & --- & {drik_act.get('tithi_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('tithi_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('nakshatra_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('nakshatra_events', {}).get('n_exceed_30s', 0)}) & {drik_act.get('yoga_events', {}).get('mae_s', 0.0):.2f} s ({drik_act.get('yoga_events', {}).get('n_exceed_30s', 0)}) \\\\",
+     ]
+     t_ext = (
+         "\\begin{table*}[t]\n\\centering\n"
+-        "\\caption{Comparison Against Unaligned vs.\\ Fair Eq.~(5)-Aligned {\\normalfont\\ttfamily pyswisseph} 2.10, Aligned {\\normalfont\\ttfamily astronomy-engine}, and Executed External Panchanga Repositories Over Saka 1948.}\n"
++        "\\caption{Other Programs Against the Saka~1948 Almanac, All Endings That the Program Outputs (Number of Residuals Above 30\\,s in Parentheses).}\n"
+         "\\label{tab:external_baselines}\n\\scriptsize\n\\resizebox{\\textwidth}{!}{\n\\begin{tabular}{lrrrrrr}\n\\toprule\n"
+-        "Backend / External Tool & $\\Delta A$ vs.\\ Eq.~(5) & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\\\\n\\midrule\n"
++        "Program & Ayan\\={a}\\d{m}\\'{s}a offset & Sun $1''$ MAE & Moon $1''$ MAE & Tithi MAE ($>30$ s) & Nak\\d{s}atra MAE ($>30$ s) & Yoga MAE ($>30$ s) \\\\\n\\midrule\n"
+         + "\n".join(ext_rows)
+         + "\n\\bottomrule\n\\end{tabular}\n}\n"
+-        + "\\\\[2pt]\\raggedright\\scriptsize*PyPI \\texttt{pyswisseph} 2.10 ships without external \\texttt{.se1} JPL ephemeris files, so \\texttt{FLG\\_SWIEPH} falls back silently to built-in analytical Moshier series (\\texttt{FLG\\_MOSEPH}, return flag 4; $0.58''$ TT Moon MAE). Once Eq.~(5)-aligned, SwissEph matches our solver accuracy closely (15.31 vs.\\ 15.19 s Yoga MAE). **Differs under legitimate default settings ($-50'$ sunrise, IAU-2006 mean Lahiri, Espenak--Meeus $\\Delta T$), not software bugs. \\dag{}Unmodified repo raises \\texttt{TypeError} under \\texttt{pyswisseph} 2.10; row reports API-shimmed run (\\texttt{BIT\\_DISC\\_CENTER} $+44.04$\\,s sunrise offset).\n"
++        + "\\\\[2pt]\\raggedright\\scriptsize The Swiss Ephemeris runs use its built-in Moshier theory. \\texttt{surendrajat/panchang} differs through its documented defaults ($-50'$ sunrise, mean Lahiri, another $\\Delta T$ model), not through defects. \\texttt{webresh/drik-panchanga} no longer runs with the current Swiss Ephemeris binding, so two call signatures were adapted.\n"
+         + "\\end{table*}\n"
+     )
+     (GEN_DIR / "table_external_baselines.tex").write_text(t_ext, encoding="utf-8")
+@@ -805,5 +811,8 @@ RQ6 & Declarative extensibility & VC6 & E6 (3rd school YAML) & Architectural dem
+ 
+ 
+ if __name__ == "__main__":
++    from paper_revision_tables import write_all
++
+     out = build_all()
++    print(write_all(), "revision macros")
+     print("Generated Paper-as-Code artifacts:", out)
+diff --git a/scripts/run_ast_mutation.py b/scripts/run_ast_mutation.py
+index 6a32943..72f46ef 100644
+--- a/scripts/run_ast_mutation.py
++++ b/scripts/run_ast_mutation.py
+@@ -13,6 +13,7 @@ from pathlib import Path
+ from typing import Any
+ 
+ ROOT = Path(__file__).resolve().parents[1]
++MUTANT_TIMEOUT_S = 180  # the suite needs 25-60 s under load; a short limit would count slow runs as kills
+ TARGETS = [
+     Path("src/beyond_panchanga/calendar/assignment.py"),
+     Path("src/beyond_panchanga/coordinates/sidereal.py"),
+@@ -24,6 +25,15 @@ HELD_OUT_TARGETS = [
+     Path("src/beyond_panchanga/attribution/graph.py"),
+ ]
+ 
++# Added 2026-12-12 and never used to write or choose a test. graph.py and scales.py gained tests during revision,
++# so HELD_OUT_TARGETS is no longer a zero-shot cohort; this one is.
++FRESH_TARGETS = [
++    Path("src/beyond_panchanga/uncertainty/analysis.py"),
++    Path("src/beyond_panchanga/profiles/models.py"),
++    Path("src/beyond_panchanga/profiles/registry.py"),
++    Path("src/beyond_panchanga/astronomy/de440.py"),
++]
++
+ _BINOP_SWAP = {
+     ast.Add: ast.Sub,
+     ast.Sub: ast.Add,
+@@ -247,6 +257,13 @@ def _apply_mutation(source: str, target_idx: int) -> str:
+     return ast.unparse(tree)
+ 
+ 
++def _run_harness(src_dir: Path, mode: str) -> subprocess.CompletedProcess:
++    return subprocess.run(
++        [sys.executable, "-c", _MUTANT_HARNESS, str(src_dir), str(ROOT / "src"), mode],
++        cwd=ROOT, env=os.environ | {"PYTHONPATH": str(src_dir)}, capture_output=True, text=True, timeout=MUTANT_TIMEOUT_S,
++    )
++
++
+ def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str], mode: str = "post_hardening") -> dict[str, Any]:
+     rel_file = site["file"]
+     mut_src = _apply_mutation(orig_sources[rel_file], site["index_in_ast"])
+@@ -256,17 +273,8 @@ def _eval_single_mutant(site: dict[str, Any], orig_sources: dict[str, str], mode
+         shutil.copytree(ROOT / "src", tmp_src, ignore=shutil.ignore_patterns("__pycache__"))
+         (tmp_root / rel_file).write_text(mut_src, encoding="utf-8")
+ 
+-        env = os.environ.copy()
+-        env["PYTHONPATH"] = str(tmp_src)
+         try:
+-            res = subprocess.run(
+-                [sys.executable, "-c", _MUTANT_HARNESS, str(tmp_src), str(ROOT / "src"), mode],
+-                cwd=ROOT,
+-                env=env,
+-                capture_output=True,
+-                text=True,
+-                timeout=60,
+-            )
++            res = _run_harness(tmp_src, mode)
+             if res.returncode == 0:
+                 status = "survived"
+                 killed_by = None
+@@ -311,6 +319,9 @@ def _run_target_group(target_paths: list[Path], mode: str, max_workers: int = 6)
+         for fut in as_completed(futs):
+             results.append(fut.result())
+     results.sort(key=lambda r: r["id"])
++    control = _run_harness(ROOT / "src", mode)
++    if control.returncode != 0:
++        raise RuntimeError(f"The unmutated code fails the {mode} suite, so mutant kills mean nothing: {control.stdout[-800:]}")
+     return results, orig_sources
+ 
+ 
+@@ -336,7 +347,7 @@ def run_ast_mutation_benchmark(
+     out_path = ROOT / "results" / "processed" / "ast_mutation_report.json"
+     prev = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+ 
+-    if not include_pre_hardening and prev.get("total_mutants") == 294 and prev.get("by_file"):
++    if not include_pre_hardening and not include_held_out and prev.get("by_file"):
+         results = prev.get("all_mutants", [])
+         orig_sources = {str(p).replace("\\", "/"): (ROOT / p).read_text(encoding="utf-8") for p in TARGETS}
+     else:
+@@ -364,8 +375,8 @@ def run_ast_mutation_benchmark(
+         pre_res, pre_src = _run_target_group(TARGETS, "pre_hardening", max_workers=max_workers)
+         pre_k = [r for r in pre_res if r["status"] == "killed"]
+         pre_summary = {
+-            "timeout_s": 60,
+-            "note": "Exact pre-hardening suite (omitting test_mutation_hardening.py) run at 60s timeout to eliminate 20s timeout artifacts.",
++            "timeout_s": MUTANT_TIMEOUT_S,
++            "note": "Exact pre-hardening suite (omitting test_mutation_hardening.py) run with the same timeout as every other cohort.",
+             "total_mutants": len(pre_res),
+             "killed_count": len(pre_k),
+             "raw_mutation_score": len(pre_k) / len(pre_res) if pre_res else 0.0,
+@@ -383,10 +394,25 @@ def run_ast_mutation_benchmark(
+             "total_mutants": len(ho_res),
+             "killed_count": len(ho_k),
+             "survived_count": len(ho_res) - len(ho_k),
++            "timeout_count": sum(1 for r in ho_k if r["killed_by"] == "timeout"),
+             "raw_mutation_score": len(ho_k) / len(ho_res) if ho_res else 0.0,
+             "by_file": ho_by_file,
+         }
+ 
++    fresh_summary = prev.get("fresh_untouched_modules")
++    if include_held_out:
++        fr_res, fr_src = _run_target_group(FRESH_TARGETS, "held_out", max_workers=max_workers)
++        fr_k = [r for r in fr_res if r["status"] == "killed"]
++        fresh_summary = {
++            "target_files": [str(p).replace("\\", "/") for p in FRESH_TARGETS],
++            "note": "Modules that were never targeted by mutation testing before this run; suite frozen beforehand.",
++            "total_mutants": len(fr_res),
++            "killed_count": len(fr_k),
++            "timeout_count": sum(1 for r in fr_k if r["killed_by"] == "timeout"),
++            "raw_mutation_score": len(fr_k) / len(fr_res) if fr_res else 0.0,
++            "by_file": _by_file_stats(fr_res, fr_src),
++        }
++
+     report = {
+         "target_files": [str(p).replace("\\", "/") for p in TARGETS],
+         "executed_test_suite": [
+@@ -408,6 +434,7 @@ def run_ast_mutation_benchmark(
+         "by_file": _by_file_stats(results, orig_sources),
+         "pre_hardening_baseline_timeout60": pre_summary,
+         "held_out_unseen_modules": held_out_summary,
++        "fresh_untouched_modules": fresh_summary,
+         "survivors": survived,
+         "all_mutants": results,
+     }
+@@ -432,7 +459,7 @@ if __name__ == "__main__":
+         print(f"  {f}: {d['killed']}/{d['total']} ({d['score']*100:.1f}%)")
+     if rep.get("pre_hardening_baseline_timeout60"):
+         pb = rep["pre_hardening_baseline_timeout60"]
+-        print(f"Pre-hardening (60s): {pb['killed_count']}/{pb['total_mutants']} ({pb['raw_mutation_score']*100:.1f}%) -> {pb['by_file']}")
++        print(f"Pre-hardening: {pb['killed_count']}/{pb['total_mutants']} ({pb['raw_mutation_score']*100:.1f}%) -> {pb['by_file']}")
+     if rep.get("held_out_unseen_modules"):
+         ho = rep["held_out_unseen_modules"]
+         print(f"Held-out unseen: {ho['killed_count']}/{ho['total_mutants']} ({ho['raw_mutation_score']*100:.1f}%) -> {ho['by_file']}")
+diff --git a/src/beyond_panchanga/attribution/graph.py b/src/beyond_panchanga/attribution/graph.py
+index bbabf5d..51c7050 100644
+--- a/src/beyond_panchanga/attribution/graph.py
++++ b/src/beyond_panchanga/attribution/graph.py
+@@ -254,7 +254,7 @@ def run_compatibility_attribution(
+     raw_paths = enumerate_admissible_paths(registry.graph, profile_a_id, profile_b_id)
+     if not raw_paths:
+         blocked_msgs = [
+-            f"{b['hybrid_id']}: {b['description']}" for b in registry.graph.blocked_hybrid_examples
++            f"{b.hybrid_id} [{b.state.value}]: {b.description}" for b in registry.graph.blocked_hybrid_examples
+         ]
+         ev_all = sorted({eid for d in diffs for eid in d.get("evidence_ids", [])})
+         return AttributionResult(
+@@ -272,8 +272,8 @@ def run_compatibility_attribution(
+             blocked_hybrids_rejected=blocked_msgs,
+             evidence_ids=ev_all,
+             explanation_summary=(
+-                "No source-documented admissible path links these profiles; intermediate hybrids violate "
+-                "coupled parameter bundles or astronomical model compatibility. Reported as joint/compound difference."
++                "No admissible path was found in the configured graph within the search limit. "
++                "The available graph does not establish whether an unrepresented transition is incompatible."
+             ),
+         )
+ 
+@@ -285,6 +285,7 @@ def run_compatibility_attribution(
+         p_ids = [profile_a_id] + [nid for nid, _ in p_seq]
+         edge_contribs: list[EdgeContribution] = []
+         running_sum = 0.0
++        complete_path = True
+         for idx, (nid, edge) in enumerate(p_seq):
+             prev_id = p_ids[idx]
+             v0, l0 = _evaluate_numeric_event(registry, root, prev_id, event_type, jd_anchor, location)
+@@ -293,6 +294,8 @@ def run_compatibility_attribution(
+             if d_sec is not None:
+                 running_sum += d_sec
+                 fg_deltas.setdefault(edge.factor_group.value, []).append(d_sec)
++            else:
++                complete_path = False
+             all_ev.update(edge.evidence_ids)
+             edge_contribs.append(
+                 EdgeContribution(
+@@ -307,13 +310,13 @@ def run_compatibility_attribution(
+                     evidence_ids=edge.evidence_ids,
+                 )
+             )
+-        residual = (total_delta - running_sum) if total_delta is not None else None
++        residual = (total_delta - running_sum) if total_delta is not None and complete_path else None
+         path_attributions.append(
+             PathAttribution(
+                 path_profile_ids=p_ids,
+                 edge_contributions=edge_contribs,
+                 total_delta_seconds=total_delta,
+-                sum_edge_deltas_seconds=running_sum,
++                sum_edge_deltas_seconds=running_sum if complete_path else None,
+                 additivity_residual_seconds=residual,
+             )
+         )
+@@ -335,7 +338,7 @@ def run_compatibility_attribution(
+         factor_differences=diffs,
+         admissible_paths=path_attributions,
+         path_dispersion_by_factor_group=dispersion,
+-        interaction_status="present" if len(raw_paths) > 1 or len(raw_paths[0]) > 1 else "none",
++        interaction_status="not_tested",
+         classifications=_classify_factor_groups(diffs),
+         evidence_ids=sorted(all_ev),
+         explanation_summary=(
+@@ -489,13 +492,24 @@ def run_heldout_bundle_attribution(
+     # Within a single verified coupled bundle, isolate each changed factor group orthogonally
+     v_a, l_a = _eval_profile_metric(prof_a, root, event_type, jd_anchor, location)
+     v_b, l_b = _eval_profile_metric(prof_b, root, event_type, jd_anchor, location_b or location)
++    if v_a is None or v_b is None:
++        return {
++            "case_id": case_id, "identifiability_status": "event_unavailable",
++            "identified_factor_groups": identified_groups, "interaction_present": False,
++            "interaction_residual": None, "abstained": True, "false_hybrid_created": False,
++        }
+     sum_single = 0.0
+     label_flips_single = 0
+     for fg in identified_groups:
+         p_mid, loc_mid = _materialize_counterfactual_subset(prof_a, prof_b, {fg}, location, location_b)
+         v_m, l_m = _eval_profile_metric(p_mid, root, event_type, jd_anchor, loc_mid)
+-        if v_a is not None and v_m is not None:
+-            sum_single += (v_m - v_a)
++        if v_m is None:
++            return {
++                "case_id": case_id, "identifiability_status": "event_unavailable",
++                "identified_factor_groups": identified_groups, "interaction_present": False,
++                "interaction_residual": None, "abstained": True, "false_hybrid_created": False,
++            }
++        sum_single += v_m - v_a
+         if l_m != l_a:
+             label_flips_single += 1
+ 
+@@ -555,7 +569,14 @@ def run_exact_bundle_shapley(
+             fs = frozenset(comb)
+             p_sub, loc_sub = _materialize_counterfactual_subset(prof_a, prof_b, set(fs), location, location_b)
+             val, lbl = _eval_profile_metric(p_sub, root, event_type, jd_anchor, loc_sub)
+-            subset_cache[fs] = (float(val or 0.0), lbl)
++            if val is None:
++                return {
++                    "case_id": case_id, "identifiability_status": "event_unavailable",
++                    "identified_factor_groups": identified_groups, "shapley_values_sec": {},
++                    "shapley_label_flip_contrib": {}, "joint_delta": None,
++                    "efficiency_residual_sec": None, "abstained": True, "false_hybrid_created": False,
++                }
++            subset_cache[fs] = (float(val), lbl)
+ 
+     v_empty, l_empty = subset_cache[frozenset()]
+     v_full, l_full = subset_cache[frozenset(identified_groups)]
+diff --git a/src/beyond_panchanga/benchmark/experiments.py b/src/beyond_panchanga/benchmark/experiments.py
+index 3bb1d28..91721d2 100644
+--- a/src/beyond_panchanga/benchmark/experiments.py
++++ b/src/beyond_panchanga/benchmark/experiments.py
+@@ -682,7 +682,11 @@ def run_e2_differential(root: Path, reg: ProfileRegistry, store: RunArchiveStore
+ 
+ 
+ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveStore) -> dict[str, Any]:
+-    """E3: Fault injection (13 fault classes x 2 profiles) + LOO verifier ablations + 12 legit variations."""
++    """E3: regression check with seeded faults.
++
++    The differential layer compares a faulty engine with its own unmodified original, so full recall follows from the
++    design. Evidence on real defects comes from scripts/run_fault_study.py.
++    """
+     locs = load_benchmark_locations(root)
+     central = locs["IMD_Central_Station"]
+     de440 = get_engine("skyfield_de440s", root)
+@@ -884,7 +888,11 @@ def run_e3_fault_injection(root: Path, reg: ProfileRegistry, store: RunArchiveSt
+ 
+ 
+ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore) -> dict[str, Any]:
+-    """E4: Compare B0..B4 attribution baselines across single-factor, multi-hop, compound/blocked, and unresolved cases."""
++    """E4: regression check of the attribution bookkeeping on constructed profile pairs.
++
++    Not evidence of attribution performance: the B0-B3 and ablation outcomes are assigned by rule from the expected
++    answer, and B4/B5 are scored on listing the fields a scenario changed. See scripts/run_blackbox_attribution.py.
++    """
+     locs = load_benchmark_locations(root)
+     central = locs["IMD_Central_Station"]
+ 
+@@ -1014,7 +1022,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
+             pb.manda.sine_method = reg.get(ov["manda.sine_method"]).manda.sine_method.model_copy(deep=True)
+         if "manda.sun_apogee_val" in ov and pb.manda is not None:
+             pb.manda.sun_apogee_deg = pb.manda.sun_apogee_deg.model_copy(
+-                update={"value": ov["manda.sun_apogee_val"], "status": EvidenceStatus.DISPUTED}
++                update={"value": ov["manda.sun_apogee_val"], "status": EvidenceStatus.EXPERIMENTAL_ASSUMPTION}
+             )
+         return pa, pb
+ 
+@@ -1220,7 +1228,7 @@ def run_e4_attribution(root: Path, reg: ProfileRegistry, store: RunArchiveStore)
+     }
+     manifest = _base_manifest(
+         root,
+-        "EXP-E4-ATTRIBUTION",
++        "EXP-E4-ATTRIBUTION-V3",
+         "E4_attribution",
+         reg.list_profiles(),
+         list_engines(root),
+@@ -1360,6 +1368,7 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
+ 
+     summary = {
+         "experiment_id": "E5_boundary_sensitivity",
++        "run_id": "EXP-E5-UNCERTAINTY-V2",
+         "n_boundaries": len(boundaries),
+         "n_samples": len(df),
+         "mc_samples_solstice": 20000,
+@@ -1386,9 +1395,9 @@ def run_e5_boundary_sensitivity(root: Path, reg: ProfileRegistry, store: RunArch
+     }
+     manifest = _base_manifest(
+         root,
+-        "EXP-E5-UNCERTAINTY",
++        summary["run_id"],
+         "E5_boundary_sensitivity",
+-        [imd_prof, gen_prof, saura_prof],
++        [imd_prof, gen_prof, saura_prof, ard_prof],
+         [de440, sid],
+         {"perturbation_sec": [60, 180], "coord_sigma_arcmin": 1.0},
+         {"n_boundaries": len(boundaries), "n_samples": len(df)},
+diff --git a/src/beyond_panchanga/benchmark/repro_runner.py b/src/beyond_panchanga/benchmark/repro_runner.py
+index 1cee42b..f3d05f3 100644
+--- a/src/beyond_panchanga/benchmark/repro_runner.py
++++ b/src/beyond_panchanga/benchmark/repro_runner.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import json
++import math
+ import os
+ import platform
+ import sys
+@@ -22,6 +23,39 @@ from beyond_panchanga.provenance import sha256_json
+ from beyond_panchanga.time import gregorian_to_jd, load_benchmark_locations
+ 
+ 
++def compare_records(left: Any, right: Any, tolerances: dict[str, float]) -> list[str]:
++    """Return differing paths; numeric tolerances use the units of each named field."""
++    if any(not math.isfinite(value) or value < 0 for value in tolerances.values()):
++        raise ValueError("Tolerances must be finite and non-negative")
++    differences: list[str] = []
++
++    def visit(a: Any, b: Any, path: str) -> None:
++        if type(a) is not type(b):
++            differences.append(path)
++        elif isinstance(a, dict):
++            for key in sorted(a.keys() | b.keys()):
++                child = f"{path}.{key}" if path else key
++                if key not in a or key not in b:
++                    differences.append(child)
++                else:
++                    visit(a[key], b[key], child)
++        elif isinstance(a, list):
++            for i in range(max(len(a), len(b))):
++                child = f"{path}[{i}]"
++                if i >= len(a) or i >= len(b):
++                    differences.append(child)
++                else:
++                    visit(a[i], b[i], child)
++        elif isinstance(a, float) and path in tolerances:
++            if not math.isfinite(a) or not math.isfinite(b) or abs(a - b) > tolerances[path]:
++                differences.append(path)
++        elif a != b:
++            differences.append(path)
++
++    visit(left, right, "")
++    return differences
++
++
+ def quantize_value(obj: Any) -> Any:
+     """Round continuous JDs to 1e-9 d (~0.09 ms) and other floats to 1e-8 for cross-platform hash checks."""
+     if isinstance(obj, dict):
+@@ -37,7 +71,9 @@ def quantize_value(obj: Any) -> Any:
+     return obj
+ 
+ 
+-def run_single_isolated(root: Path, engine_id: str, profile_id: str, n_days: int = 120) -> dict[str, Any]:
++def run_single_isolated(
++    root: Path, engine_id: str, profile_id: str, n_days: int = 120, include_records: bool = False
++) -> dict[str, Any]:
+     reg = ProfileRegistry(root / "data" / "profiles")
+     locs = load_benchmark_locations(root)
+     central = locs["IMD_Central_Station"]
+@@ -76,7 +112,7 @@ def run_single_isolated(root: Path, engine_id: str, profile_id: str, n_days: int
+     total_sec = sum(latencies_ms) / 1000.0
+     strict_hash = sha256_json(out_records)
+     quant_hash = sha256_json(quantize_value(out_records))
+-    return {
++    result = {
+         "engine_id": engine_id,
+         "profile_id": profile_id,
+         "days_evaluated": n_days,
+@@ -88,6 +124,9 @@ def run_single_isolated(root: Path, engine_id: str, profile_id: str, n_days: int
+         "peak_rss_mb": float(peak_rss_bytes / (1024.0 * 1024.0)),
+         "peak_py_heap_mb": float(peak_py_bytes / (1024.0 * 1024.0)),
+     }
++    if include_records:
++        result["records"] = out_records
++    return result
+ 
+ 
+ if __name__ == "__main__":
+@@ -95,4 +134,4 @@ if __name__ == "__main__":
+     eng_id = sys.argv[2]
+     prof_id = sys.argv[3]
+     days = int(sys.argv[4]) if len(sys.argv) > 4 else 120
+-    print(json.dumps(run_single_isolated(root_path, eng_id, prof_id, days)))
++    print(json.dumps(run_single_isolated(root_path, eng_id, prof_id, days, "--include-records" in sys.argv[5:])))
+diff --git a/src/beyond_panchanga/coordinates/sidereal.py b/src/beyond_panchanga/coordinates/sidereal.py
+index 60b379b..012ae51 100644
+--- a/src/beyond_panchanga/coordinates/sidereal.py
++++ b/src/beyond_panchanga/coordinates/sidereal.py
+@@ -3,8 +3,10 @@ from __future__ import annotations
+ 
+ import math
+ 
++import erfa
++
+ from beyond_panchanga.profiles.models import CalendarProfile
+-from beyond_panchanga.time.scales import wrap_360
++from beyond_panchanga.time.scales import utc_to_tt_jd, wrap_360
+ 
+ # J2000.0 epoch: JD 2451545.0 TT (2000-01-01 12:00 TT)
+ J2000_JD = 2451545.0
+@@ -63,14 +65,22 @@ _P_IMD_REF_DEG = lieske1977_general_precession_deg(IMD_REF_JD)
+ _DPSI_IMD_REF_DEG = iau_nutation_dpsi_deg(IMD_REF_JD)
+ 
+ 
++def iau2006_2000a_true_precession_deg(jd_tt: float) -> float:
++    """IAU 2006 general precession plus IAU 2000A (P03-adjusted) nutation in longitude, in degrees."""
++    d = jd_tt - 2400000.5
++    return math.degrees(erfa.p06e(2400000.5, d)[12] + erfa.nut06a(2400000.5, d)[0])
++
++
++_P_DPSI_2006_IMD_REF_DEG = iau2006_2000a_true_precession_deg(IMD_REF_JD)
++
++
+ def ayanamsa_deg(profile: CalendarProfile, jd_val: float, scale: str = "UT") -> float:
+     """Return profile-defined sidereal offset A_p(t) relative to the true equinox of date."""
+     model = profile.sidereal.ayanamsa_model.value
+     if model in ("siddhantic_zero", "tropical_zero"):
+         return 0.0
+-    # Precession/nutation depend on TT. When scale="UT" (UTC proxy jd_val), TT - UTC = 69.184 s
+-    # (TAI - UTC = 37 s + 32.184 s; distinct from TT - UT1 = TT - UTC - DUT1 ~ 69.09..69.15 s), < 0.0001" shift.
+-    jd_tt = jd_val if scale == "TT" else (jd_val + 69.184 / 86400.0)
++    # The engine treats UT input as UTC; leap seconds vary with the epoch.
++    jd_tt = jd_val if scale == "TT" else utc_to_tt_jd(jd_val)
+     rate = float(profile.sidereal.ayanamsa_rate_arcsec_per_year.value or 50.290966)
+     if model == "lahiri_imd_1948":
+         years_since_imd = (jd_tt - IMD_REF_JD) / 365.25
+@@ -82,6 +92,9 @@ def ayanamsa_deg(profile: CalendarProfile, jd_val: float, scale: str = "UT") ->
+         delta_p = lieske1977_general_precession_deg(jd_tt) - _P_IMD_REF_DEG
+         delta_nut = iau_nutation_dpsi_deg(jd_tt) - _DPSI_IMD_REF_DEG
+         return IMD_REF_AYANAMSA_DEG + delta_p + delta_nut
++    if model == "iau2006_2000a_anchored":
++        # Same anchor, but the precession-nutation model that Skyfield applies to the longitudes.
++        return IMD_REF_AYANAMSA_DEG + iau2006_2000a_true_precession_deg(jd_tt) - _P_DPSI_2006_IMD_REF_DEG
+     if model == "lahiri_j2000_linear":
+         base = float(profile.sidereal.ayanamsa_j2000_deg.value or CHITRAPAKSA_J2000_BASELINE_DEG)
+         years_since_j2000 = (jd_tt - J2000_JD) / 365.25
+diff --git a/src/beyond_panchanga/events/solver.py b/src/beyond_panchanga/events/solver.py
+index 20e9eb1..0ccf75b 100644
+--- a/src/beyond_panchanga/events/solver.py
++++ b/src/beyond_panchanga/events/solver.py
+@@ -65,8 +65,10 @@ def _bracketed_solve(
+         return a, 0.0, 0
+     if fb == 0.0:
+         return b, 0.0, 0
+-    root, res = brentq(fn, a, b, xtol=xtol_days, rtol=1e-13, maxiter=100, full_output=True)
+-    return float(root), float(fn(root)), int(res.iterations)
++    # Solve for days since `a`: brentq's rtol scales with the root, and rtol * JD would be ~20 ms.
++    offset, res = brentq(lambda dt: fn(a + dt), 0.0, b - a, xtol=xtol_days, rtol=1e-13, maxiter=100, full_output=True)
++    root = a + float(offset)
++    return root, float(fn(root)), int(res.iterations)
+ 
+ 
+ def _find_angular_crossings(
+diff --git a/src/beyond_panchanga/profiles/models.py b/src/beyond_panchanga/profiles/models.py
+index feb79f4..ad68ac2 100644
+--- a/src/beyond_panchanga/profiles/models.py
++++ b/src/beyond_panchanga/profiles/models.py
+@@ -258,6 +258,16 @@ class CalendarProfile(BaseModel):
+         return self
+ 
+ 
++class CompatibilityState(StrEnum):
++    """What is known about a combination. Absence of evidence is `undocumented`, never `incompatible`."""
++
++    DOCUMENTED = "documented"  # a cited source describes the combination or transition
++    COMPUTATIONAL = "computational"  # executable and well defined, no claim of historical use
++    UNDOCUMENTED = "undocumented"  # no source found so far
++    DISPUTED = "disputed"  # sources or readings conflict
++    INCOMPATIBLE = "incompatible"  # shown to be contradictory, with the reason recorded
++
++
+ class CompatibilityEdge(BaseModel):
+     edge_id: str
+     from_profile_id: str
+@@ -265,14 +275,23 @@ class CompatibilityEdge(BaseModel):
+     factor_group: FactorGroup
+     changed_fields: list[str]
+     is_admissible: bool
++    state: CompatibilityState = CompatibilityState.COMPUTATIONAL
+     reason: str
+     evidence_ids: list[str] = Field(default_factory=list)
+ 
+ 
++class BlockedCombination(BaseModel):
++    hybrid_id: str
++    description: str
++    violated_constraint: str
++    state: CompatibilityState
++    reason: str
++
++
+ class ProfileCompatibilityGraph(BaseModel):
+     graph_version: str
+     edges: list[CompatibilityEdge]
+-    blocked_hybrid_examples: list[dict[str, Any]] = Field(default_factory=list)
++    blocked_hybrid_examples: list[BlockedCombination] = Field(default_factory=list)
+ 
+ 
+ def load_profile(path: Path) -> CalendarProfile:
+diff --git a/src/beyond_panchanga/provenance/models.py b/src/beyond_panchanga/provenance/models.py
+index c081e41..9939a74 100644
+--- a/src/beyond_panchanga/provenance/models.py
++++ b/src/beyond_panchanga/provenance/models.py
+@@ -98,7 +98,7 @@ class RunManifest(BaseModel):
+ 
+ 
+ def _collect_skyfield_eop_metadata(root: Path | None = None) -> dict[str, Any]:
+-    """Pin Skyfield bundled files AND USNO finals2000A EOP tables across all 5 EOP product categories."""
++    """Pin Skyfield bundled files AND USNO finals2000A EOP tables for time-scale and Earth orientation provenance."""
+     out: dict[str, Any] = {}
+     try:
+         import numpy as np
+@@ -143,7 +143,8 @@ def _collect_skyfield_eop_metadata(root: Path | None = None) -> dict[str, Any]:
+                 "delta_t_tt_minus_ut1": "Skyfield uses TT - UTC - DUT1 from pinned finals2000A.all; AE uses Espenak-Meeus spline",
+                 "ut1_minus_utc_dut1": "Parsed from finals2000A.all (+0.0556 s on 2026-03-22 to -0.2071 s on 2027-03-21); affects only local horizon/sunrise (~0.3 s max difference vs stale Skyfield builtin)",
+                 "polar_motion_xp_yp": "Present in finals2000A.all; unused in geocentric ecliptic longitudes and scalar horizon altitude",
+-                "celestial_pole_offsets_dx_dy": "Skyfield nutation.npz / Time._nutation_angles_radians invokes iau2000a_radians (678+687 terms; Table VI benchmarks iau2000b_radians); AE v2.1.19 uses 5-term _iau2000b",
++                "celestial_pole_offsets_dx_dy": "Present in finals2000A.all; not applied by the configured Skyfield timescale or the astronomy-engine backend",
++                "theoretical_nutation_model": "Skyfield Time._nutation_angles_radians invokes iau2000a_radians; AE v2.1.19 uses 5-term _iau2000b. These theoretical models are not observed celestial pole offsets",
+             }
+     except Exception as exc:
+         out["error"] = str(exc)
+diff --git a/src/beyond_panchanga/provenance/store.py b/src/beyond_panchanga/provenance/store.py
+index 2ba58c4..ff15290 100644
+--- a/src/beyond_panchanga/provenance/store.py
++++ b/src/beyond_panchanga/provenance/store.py
+@@ -67,6 +67,34 @@ class RunArchiveStore:
+         events_df: pd.DataFrame | None = None,
+         extra_json: dict[str, Any] | None = None,
+     ) -> RunManifest:
++        with self._connect() as conn:
++            conn.execute("BEGIN IMMEDIATE")
++            if conn.execute("SELECT 1 FROM runs WHERE run_id = ?", (manifest.run_id,)).fetchone():
++                raise ValueError(f"Immutable run violation: run_id '{manifest.run_id}' already exists.")
++            self._write_run_artifacts(manifest, events_df, extra_json)
++            conn.execute(
++                """
++                INSERT INTO runs (run_id, created_at_utc, experiment_id, is_exploratory, status, manifest_sha256, manifest_json)
++                VALUES (?, ?, ?, ?, ?, ?, ?)
++                """,
++                (
++                    manifest.run_id,
++                    manifest.created_at_utc,
++                    manifest.experiment_id,
++                    1 if manifest.is_exploratory else 0,
++                    manifest.status,
++                    manifest.manifest_sha256,
++                    manifest.model_dump_json(),
++                ),
++            )
++        return manifest
++
++    def _write_run_artifacts(
++        self,
++        manifest: RunManifest,
++        events_df: pd.DataFrame | None,
++        extra_json: dict[str, Any] | None,
++    ) -> None:
+         run_dir = self.raw_dir / manifest.run_id
+         run_dir.mkdir(parents=True, exist_ok=True)
+         artifacts: list[ArtifactRecord] = list(manifest.output_artifacts)
+@@ -137,28 +165,6 @@ class RunArchiveStore:
+         manifest_path = run_dir / "manifest.json"
+         manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+ 
+-        with self._connect() as conn:
+-            existing = conn.execute(
+-                "SELECT run_id FROM runs WHERE run_id = ?", (manifest.run_id,)
+-            ).fetchone()
+-            if existing is not None:
+-                raise ValueError(f"Immutable run violation: run_id '{manifest.run_id}' already exists.")
+-            conn.execute(
+-                """
+-                INSERT INTO runs (run_id, created_at_utc, experiment_id, is_exploratory, status, manifest_sha256, manifest_json)
+-                VALUES (?, ?, ?, ?, ?, ?, ?)
+-                """,
+-                (
+-                    manifest.run_id,
+-                    manifest.created_at_utc,
+-                    manifest.experiment_id,
+-                    1 if manifest.is_exploratory else 0,
+-                    manifest.status,
+-                    manifest.manifest_sha256,
+-                    manifest.model_dump_json(),
+-                ),
+-            )
+-        return manifest
+ 
+     def list_runs(self, limit: int = 100) -> list[RunManifest]:
+         with self._connect() as conn:
+diff --git a/src/beyond_panchanga/reporting/tables_and_figures.py b/src/beyond_panchanga/reporting/tables_and_figures.py
+index 0363b59..9e6bdde 100644
+--- a/src/beyond_panchanga/reporting/tables_and_figures.py
++++ b/src/beyond_panchanga/reporting/tables_and_figures.py
+@@ -72,6 +72,12 @@ def _save_fig(fig: plt.Figure, fig_dir: Path, stem: str, df_data: pd.DataFrame |
+         df_data.to_csv(fig_dir / f"{stem}_data.csv", index=False)
+ 
+ 
++def _matched_event_count(sweep: dict[str, Any], window_days: float = 0.2) -> str:
++    """Use the recorded event-matching result for the stated window."""
++    entry = next(item for item in sweep["sweep"] if item["w_days"] == window_days)
++    return f"{entry['matched_events']}/{entry['table_events']}"
++
++
+ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+     proc_path = root / "results" / "processed" / "all_experiments_summary.json"
+     summary: dict[str, Any] = json.loads(proc_path.read_text(encoding="utf-8"))
+@@ -126,7 +132,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+             "Moon Epi E/O": f"{p.manda.moon_epicycle_even_deg.value:.2f}° / {p.manda.moon_epicycle_odd_deg.value:.2f}°",
+         })
+     _save_table(pd.DataFrame(t1_rows), tables_dir, "table01_historical_profiles",
+-                "Source-grounded classical astronomical profile parameters (per Mahayuga = 4,320,000 years; exposing both even- and odd-quadrant epicycles).",
++                "Constants of the classical profiles per mah\\={a}yuga of 4,320,000 years, as transcribed from the cited editions; epicycles at even and odd quadrants.",
+                 "tab:hist_profiles")
+ 
+     # --- TABLE 2: Profile evidence coverage (compact legible columns, VC1) ---
+@@ -154,7 +160,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+         t2_df,
+         tables_dir,
+         "table02_profile_completeness",
+-        "Profile evidence-status partition (Req = Doc + Inf + Disp + Exp + Unres + Miss, with Miss = 0 across all 12 profiles) alongside resolved coverage ratio (Cov) and primary-documented fraction (Prim.Doc).",
++        "Evidence status of the profile fields: required, documented, inferred, disputed, experimental, unresolved; share resolved (Cov) and share documented (Prim.Doc). These are measures of documentation, not of correctness.",
+         "tab:profile_completeness",
+     )
+ 
+@@ -205,7 +211,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+         {
+             "Benchmark Target": "Tithi Boundary",
+             "Matched Days": rr["tithi"]["n"],
+-            "Events": f"{sw_e1['tithi']['table_events_total']}/{sw_e1['tithi']['table_events_total']}",
++            "Events": _matched_event_count(sw_e1["tithi"]),
+             "Mean ± SD": f"{rr['tithi']['signed_mean_s']:+.2f} ± {rr['tithi']['sd_s']:.2f} s",
+             "MAE [95% CI]": f"{rr['tithi']['mae_s']:.2f} [{rr['tithi']['mae_ci95'][0]:.2f}, {rr['tithi']['mae_ci95'][1]:.2f}] s",
+             "p95": f"{rr['tithi']['p95_abs_s']:.2f} s",
+@@ -215,7 +221,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+         {
+             "Benchmark Target": "Nakshatra Boundary",
+             "Matched Days": rr["nakshatra"]["n"],
+-            "Events": f"{sw_e1['nakshatra']['table_events_total']}/{sw_e1['nakshatra']['table_events_total']}",
++            "Events": _matched_event_count(sw_e1["nakshatra"]),
+             "Mean ± SD": f"{rr['nakshatra']['signed_mean_s']:+.2f} ± {rr['nakshatra']['sd_s']:.2f} s",
+             "MAE [95% CI]": f"{rr['nakshatra']['mae_s']:.2f} [{rr['nakshatra']['mae_ci95'][0]:.2f}, {rr['nakshatra']['mae_ci95'][1]:.2f}] s",
+             "p95": f"{rr['nakshatra']['p95_abs_s']:.2f} s",
+@@ -225,7 +231,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+         {
+             "Benchmark Target": "Yoga Boundary",
+             "Matched Days": rr["yoga"]["n"],
+-            "Events": f"{sw_e1['yoga']['table_events_total']}/{sw_e1['yoga']['table_events_total']}",
++            "Events": _matched_event_count(sw_e1["yoga"]),
+             "Mean ± SD": f"{rr['yoga']['signed_mean_s']:+.2f} ± {rr['yoga']['sd_s']:.2f} s",
+             "MAE [95% CI]": f"{rr['yoga']['mae_s']:.2f} [{rr['yoga']['mae_ci95'][0]:.2f}, {rr['yoga']['mae_ci95'][1]:.2f}] s",
+             "p95": f"{rr['yoga']['p95_abs_s']:.2f} s",
+@@ -274,7 +280,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+         },
+     ]
+     _save_table(pd.DataFrame(t5_rows), tables_dir, "table05_source_conformance_e1",
+-                "Experiment E1: DE440s residual distributions against IMD 1948 SE nearest-minute rounded tables (Uniform[-30,+30]s baseline MAE=15.00 s, SD=17.32 s) and 1-arcsec 00:00 TT (5h-29m IST) longitudes (Uniform[-0.5,+0.5]'' baseline MAE=0.25'', SD=0.29'').",
++                "E1: Residual statistics and >30 s fractions use the first printed ending per matched day. Event counts separately include all printed endings matched within 0.2 d. Confidence intervals use an independent-observation bootstrap. Minute rounding baseline MAE=15.00 s and SD=17.32 s; 1-arcsec longitude rounding baseline MAE=0.25'' and SD=0.29''.",
+                 "tab:e1_conformance")
+ 
+     # --- TABLE 6: E2 Per-element disagreement before vs after alignment ---
+@@ -417,7 +423,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+     })
+     for h in e5["historical_discrete_variants"]:
+         if abs(h["nominal_value"]) > 1e-6:
+-            h_lbl = "Saura Mandocca 77.28°" if "saura" in h["case_id"] else ("Ārdharātrika Mandocca 77.00°" if "ardharatrike" in h["case_id"] else h["case_id"].replace("TEXT-VAR-", ""))
++            h_lbl = ("Ārdharātrika Mandocca 77.00°" if "ardharatrike" in h["case_id"] else h["case_id"].replace("TEXT-VAR-", ""))
+             t9_rows.append({"Quantity": f"Tithi Shift: {h_lbl}", "Class": "Discrete", "Estimate": f"{h['nominal_value']:.2f} s", "Detail / 95% CI": "Textual mandocca branch"})
+     for sc in e5["sunrise_convention_shifts"]:
+         if abs(sc["nominal_value"]) > 1e-6:
+@@ -500,13 +506,13 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+     ax.axis("off")
+     pad1 = 0.012
+     boxes = [
+-        (0.03, 0.72, 0.25, 0.18, "1. Source & Evidence Ledger\n(Primary Texts, IMD 1948 SE,\nJPL DE440s, PROV-DM)"),
++        (0.03, 0.72, 0.25, 0.18, "1. Source & Evidence Ledger\n(Primary Texts, IMD 1946-48 SE,\nJPL DE440s, PROV-DM)"),
+         (0.375, 0.72, 0.25, 0.18, "2. Versioned Profile Registry\n(Typed Units, Completeness Gate,\nCompatibility Graph G=(V,E))"),
+         (0.72, 0.72, 0.25, 0.18, "3. Pluggable Engines\n(Siddhanta Exact, DE440s,\nVSOP87/ILE-54 + Cap. Matrix)"),
+         (0.03, 0.38, 0.25, 0.18, "4. Astronomical Event Layer\n(Unwrapped Phase, Brent Roots,\nConjunction, Ingress, Sunrise)"),
+         (0.375, 0.38, 0.25, 0.18, "5. Calendrical Assignment\n(Critical Instant C_p, Vāra,\nTithi/Nakṣatra/Karaṇa, Māsa)"),
+-        (0.72, 0.38, 0.25, 0.18, "6. Hybrid Verification\n(Golden, Property, Metamorphic,\nDifferential, 13 Fault Mutators)"),
+-        (0.17, 0.05, 0.28, 0.18, "7. Discrepancy Attribution\n(Admissible Path Enumeration,\nInteraction & Unresolved Status)"),
++        (0.72, 0.38, 0.25, 0.18, "6. Hybrid Verification\n(Golden, Property, Metamorphic,\nDifferential, Structural)"),
++        (0.17, 0.05, 0.28, 0.18, "7. Discrepancy Attribution\n(Identified Sets, Interactions,\nExplicit Abstention)"),
+         (0.55, 0.05, 0.28, 0.18, "8. Uncertainty & Workbench\n(GUM, Intervals, Scenarios,\nImmutable SQLite/Parquet Runs)"),
+     ]
+     for x, y, w, h, txt in boxes:
+@@ -662,7 +668,7 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+     _save_fig(fig, fig_dir, "fig06_attribution_paths", fig6_df)
+ 
+     # FIG 7: Boundary distance vs Label Instability (E5)
+-    e5_df = pd.read_parquet(raw_dir / "EXP-E5-UNCERTAINTY" / "events.parquet")
++    e5_df = pd.read_parquet(raw_dir / e5.get("run_id", "EXP-E5-UNCERTAINTY") / "events.parquet")
+     grp = e5_df.groupby("offset_minutes", as_index=False).agg(
+         mean_margin=("angular_margin_deg", "mean"),
+         instab_60=("instability_60s", "mean"),
+@@ -679,14 +685,14 @@ def generate_all_tables_and_figures(root: Path) -> dict[str, list[str]]:
+     _save_fig(fig, fig_dir, "fig07_boundary_instability", grp)
+ 
+     # FIG 8: Separated Uncertainty Classes (E5)
+-    saura_var = [h for h in e5["historical_discrete_variants"] if abs(h["nominal_value"]) > 1e-6][0]
+-    gum_jun_delhi = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Delhi" in g["case_id"]][0]
+-    gum_jun_chennai = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Chennai" in g["case_id"]][0]
++    gum_jun_delhi = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Delhi" in g["case_id"] and g["coord_box_arcmin"] == 1.0][0]
++    gum_jun_chennai = [g for g in e5["gum_city_sensitivities"] if g["date_iso"] == "2026-06-21" and "Chennai" in g["case_id"] and g["coord_box_arcmin"] == 1.0][0]
+     u_rows = [
+         {"label": "Numerical Tol (1e-3s)", "half_width_s": e5["tolerance_sweeps"][0]["half_width_seconds"], "class": "Numerical Bound"},
+         {"label": "GUM Rect ±1' (Chennai Jun 21)", "half_width_s": gum_jun_chennai["half_width_seconds"], "class": "Probabilistic GUM"},
+         {"label": "GUM Rect ±1' (Delhi Jun 21)", "half_width_s": gum_jun_delhi["half_width_seconds"], "class": "Probabilistic GUM"},
+-        {"label": "Saura Mandocca 77.13 vs 77.28", "half_width_s": abs(saura_var["nominal_value"]), "class": "Discrete Variant"},
++        *[{"label": h["case_id"].removeprefix("TEXT-VAR-"), "half_width_s": abs(h["nominal_value"]), "class": "Discrete Variant"}
++          for h in e5["historical_discrete_variants"] if abs(h["nominal_value"]) > 1e-6],
+         {"label": "Sunrise 47' vs 50' Scenario", "half_width_s": abs(e5["discrete_sunrise_scenarios"][1]["nominal_value"]), "class": "Discrete Scenario"},
+     ]
+     fig8_df = pd.DataFrame(u_rows)
+diff --git a/tests/integration/test_api.py b/tests/integration/test_api.py
+index 526d6f1..a6e1be4 100644
+--- a/tests/integration/test_api.py
++++ b/tests/integration/test_api.py
+@@ -91,7 +91,7 @@ def test_api_core_endpoints():
+     assert r_exports.status_code == 200
+     exp_sum = r_exports.json()
+     assert len(exp_sum["tables"]) == 12
+-    assert len(exp_sum["figures"]) == 10
++    assert len(exp_sum["figures"]) == 13
+ 
+     # Smoke-test POST /api/runs and clean up synthetic run record to preserve canonical archive
+     root = Path(__file__).resolve().parents[2]
+diff --git a/tests/unit/test_coverage_and_eop_invariants.py b/tests/unit/test_coverage_and_eop_invariants.py
+index 07fd2a9..531719b 100644
+--- a/tests/unit/test_coverage_and_eop_invariants.py
++++ b/tests/unit/test_coverage_and_eop_invariants.py
+@@ -13,10 +13,18 @@ from beyond_panchanga.profiles.models import CoverageSummary
+ ROOT = Path(__file__).resolve().parents[2]
+ 
+ 
++def test_eop_metadata_distinguishes_pole_offsets_from_nutation():
++    from beyond_panchanga.provenance.models import _collect_skyfield_eop_metadata
++
++    usage = _collect_skyfield_eop_metadata(ROOT)["eop_product_usage"]
++    assert "not applied" in usage["celestial_pole_offsets_dx_dy"].lower()
++    assert "iau2000a" in usage["theoretical_nutation_model"].lower()
++
++
+ def test_coverage_summary_partition_all_profiles():
+     reg = ProfileRegistry(ROOT / "data" / "profiles")
+     profiles = reg.list_profiles()
+-    assert len(profiles) == 12
++    assert len(profiles) == 13
+     for prof in profiles:
+         s = prof.completeness_summary()
+         sc = s["status_counts"]
+diff --git a/tests/unit/test_p1_and_repro.py b/tests/unit/test_p1_and_repro.py
+index 5b28565..3d40fa2 100644
+--- a/tests/unit/test_p1_and_repro.py
++++ b/tests/unit/test_p1_and_repro.py
+@@ -24,6 +24,15 @@ def test_tolerance_for_calibration():
+     assert tolerance_for("skyfield_de440s", "astronomy_engine_vsop", "UT") == pytest.approx(6.0 / 3600.0)
+ 
+ 
++def test_sidereal_time_conversion_uses_epoch_specific_leap_seconds():
++    from beyond_panchanga.coordinates.sidereal import ayanamsa_deg
++    from beyond_panchanga.time import utc_to_tt_jd
++
++    profile = ProfileRegistry(ROOT / "data" / "profiles").get("imd_pac_variable_ayanamsa_de440_v1")
++    utc_jd = 2451545.0
++    assert ayanamsa_deg(profile, utc_jd, scale="UT") == ayanamsa_deg(profile, utc_to_tt_jd(utc_jd), scale="TT")
++
++
+ def test_verifier_config_alignment_blocks_false_positives():
+     reg = ProfileRegistry(ROOT / "data" / "profiles")
+     locs = load_benchmark_locations(ROOT)
+@@ -90,6 +99,46 @@ def test_quantize_value_preserves_structure():
+     assert q["nested"][0]["sunrise_jd_ut"] == round(rec["nested"][0]["sunrise_jd_ut"], 9)
+ 
+ 
++def test_semantic_comparison_detects_boundary_and_label_differences():
++    from beyond_panchanga.benchmark.repro_runner import compare_records
++
++    left = [{"event": {"jd_ut": 2461121.5, "name": "Caturthī"}}]
++    near = [{"event": {"jd_ut": 2461121.500000005, "name": "Caturthī"}}]
++    assert compare_records(left, near, {"[0].event.jd_ut": 1e-8}) == []
++    near[0]["event"]["name"] = "Pañcamī"
++    assert compare_records(left, near, {"[0].event.jd_ut": 1e-8}) == ["[0].event.name"]
++    assert compare_records(left, near, {}) == ["[0].event.jd_ut", "[0].event.name"]
++
++
++def test_attribution_abstains_when_counterfactual_event_is_missing(monkeypatch):
++    from beyond_panchanga.attribution import graph
++
++    reg = ProfileRegistry(ROOT / "data" / "profiles")
++    profile = reg.get("imd_pac_variable_ayanamsa_de440_v1")
++    location = load_benchmark_locations(ROOT)["IMD_Central_Station"]
++    monkeypatch.setattr(graph, "_eval_profile_metric", lambda *args: (None, "NONE"))
++    args = (ROOT, "missing", profile, profile, "tithi_boundary", 2461122.0, location)
++    for result in (graph.run_heldout_bundle_attribution(*args), graph.run_exact_bundle_shapley(*args)):
++        assert result["abstained"]
++        assert result["identifiability_status"] == "event_unavailable"
++        assert result["interaction_residual" if "interaction_residual" in result else "efficiency_residual_sec"] is None
++
++
++def test_attribution_abstains_when_only_intermediate_event_is_missing(monkeypatch):
++    from beyond_panchanga.attribution import graph
++
++    reg = ProfileRegistry(ROOT / "data" / "profiles")
++    a = reg.get("imd_pac_variable_ayanamsa_de440_v1")
++    b = reg.get("modern_de440_purnimanta_v1")
++    location = load_benchmark_locations(ROOT)["IMD_Central_Station"]
++    args = (ROOT, "missing-intermediate", a, b, "tithi_boundary", 2461122.0, location)
++    results = iter([(1.0, "A"), (2.0, "B"), (None, "NONE")])
++    monkeypatch.setattr(graph, "_eval_profile_metric", lambda *args: next(results))
++    assert graph.run_heldout_bundle_attribution(*args)["identifiability_status"] == "event_unavailable"
++    results = iter([(1.0, "A"), (None, "NONE")])
++    assert graph.run_exact_bundle_shapley(*args)["identifiability_status"] == "event_unavailable"
++
++
+ def test_uniform_normal_nll_bootstrap_and_binomial_tail():
+     rng = np.random.default_rng(42)
+     synth = rng.uniform(-30.0, 30.0, size=360) - 3.5 + rng.normal(0.0, 2.5, size=360)
+diff --git a/tests/unit/test_paper_integrity.py b/tests/unit/test_paper_integrity.py
+index 46c9918..cd11b93 100644
+--- a/tests/unit/test_paper_integrity.py
++++ b/tests/unit/test_paper_integrity.py
+@@ -2,7 +2,6 @@
+ from __future__ import annotations
+ 
+ import csv
+-import json
+ import re
+ from pathlib import Path
+ 
+@@ -33,7 +32,7 @@ def test_claims_ledger_references_valid_macros():
+     rows = list(csv.DictReader(CLAIMS_CSV.open(encoding="utf-8")))
+     assert len(rows) >= 10
+     if NUMBERS_TEX.exists():
+-        num_txt = NUMBERS_TEX.read_text(encoding="utf-8")
++        num_txt = NUMBERS_TEX.read_text(encoding="utf-8") + (NUMBERS_TEX.parent / "revision_numbers.tex").read_text(encoding="utf-8")
+         defined_macros = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", num_txt))
+         for r in rows:
+             for m in r["metric_key_or_macro"].split("/"):
+@@ -91,3 +90,25 @@ def test_manuscript_latex_integrity_and_abstract_limits():
+     for forbidden in ("Anonymous Authors", "Blind Review Draft", "double-blind", "will be populated upon acceptance"):
+         assert forbidden.lower() not in tex.lower(), f"Forbidden anonymization string present in main.tex: {forbidden}"
+     assert "sub-minute" not in tex.lower(), "m <= 0.017 deg is <= 2 min (~2.0 min), not sub-minute"
++
++
++def test_reported_event_count_uses_measured_matches():
++    from beyond_panchanga.reporting.tables_and_figures import _matched_event_count
++
++    sweep = {"sweep": [{"w_days": 0.2, "matched_events": 8, "table_events": 10}]}
++    assert _matched_event_count(sweep) == "8/10"
++
++
++def test_every_macro_used_in_the_paper_is_generated():
++    tex = MAIN_TEX.read_text(encoding="utf-8")
++    generated = NUMBERS_TEX.read_text(encoding="utf-8") + (NUMBERS_TEX.parent / "revision_numbers.tex").read_text(encoding="utf-8")
++    defined = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", generated))
++    used = set(re.findall(r"\\((?:Num|Rev)[A-Z][A-Za-z]*)", tex))
++    assert used and not used - defined, sorted(used - defined)
++
++
++def test_every_bibliography_entry_is_cited():
++    tables = "".join(f.read_text(encoding="utf-8") for f in (ROOT / "manuscript" / "generated").glob("rev_*.tex"))
++    cited = {k.strip() for g in re.findall(r"\\cite\{([^}]+)\}", MAIN_TEX.read_text(encoding="utf-8") + tables) for k in g.split(",")}
++    entries = set(re.findall(r"@\w+\{([^,]+),", BIB_TEX.read_text(encoding="utf-8")))
++    assert entries == cited, f"uncited: {sorted(entries - cited)}; undefined: {sorted(cited - entries)}"
+diff --git a/tests/unit/test_profiles_and_core.py b/tests/unit/test_profiles_and_core.py
+index 7332bb9..8235630 100644
+--- a/tests/unit/test_profiles_and_core.py
++++ b/tests/unit/test_profiles_and_core.py
+@@ -71,6 +71,7 @@ def test_attribution_multipath_and_blocked():
+     )
+     assert res_multi.identifiability_status == "multiple_admissible_paths"
+     assert len(res_multi.admissible_paths) == 2
++    assert res_multi.interaction_status == "not_tested"
+ 
+     # Blocked joint/compound transition between Saura and DE440
+     res_blocked = run_compatibility_attribution(
+@@ -79,3 +80,24 @@ def test_attribution_multipath_and_blocked():
+     )
+     assert res_blocked.identifiability_status == "joint_compound_not_identifiable"
+     assert len(res_blocked.blocked_hybrids_rejected) >= 1
++
++
++def test_root_tolerance_is_not_scaled_by_julian_date():
++    from beyond_panchanga.events.solver import _bracketed_solve
++
++    start, true_root = 2461121.0, 2461121.5 + 1 / 3
++    # A curved function, so brentq needs several steps and stops on its tolerance.
++    root, _, _ = _bracketed_solve(lambda t: (t - start) ** 3 - (true_root - start) ** 3, start, start + 1.0)
++    assert abs(root - true_root) * 86400 < 2e-4  # seconds; rtol * JD would allow 21 ms
++
++
++def test_blocked_combinations_record_why_and_never_claim_impossibility_without_reason():
++    from pathlib import Path
++
++    from beyond_panchanga.profiles import ProfileRegistry
++    from beyond_panchanga.profiles.models import CompatibilityState
++
++    graph = ProfileRegistry(Path(__file__).resolve().parents[2] / "data/profiles").graph
++    assert graph.blocked_hybrid_examples
++    assert all(b.state is CompatibilityState.UNDOCUMENTED and b.reason for b in graph.blocked_hybrid_examples)
++    assert all(e.evidence_ids for e in graph.edges if e.state is CompatibilityState.DOCUMENTED)

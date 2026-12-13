@@ -1,0 +1,4 @@
+PWD E:\IKS\manuscript
+INPUT C:\Users\chira\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
+INPUT e:\IKS\manuscript\main.tex
+OUTPUT main.log

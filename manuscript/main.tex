@@ -5,67 +5,72 @@
 \newcommand{\arcmin}{^{\prime}}
 \newcommand{\RMS}{\mathrm{RMS}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\renewcommand{\thevol}{XX}
-\renewcommand{\theyear}{XXXX}
+\renewcommand{\thevol}{14}
+\renewcommand{\theyear}{2026}
 \begin{document}
-\history{Manuscript prepared for submission.}
-\doi{Pending assignment}
+\doi{}
 \title{Beyond Panchanga Calculation: A Variant-Aware, Source-Traceable Framework for Reconstruction, Verification, and Discrepancy Attribution in Indian Lunisolar Calendars}
-\author{\uppercase{Nischitha S K}\authorrefmark{1}, \uppercase{Mayur Kumar K}\authorrefmark{2}, \uppercase{Manoj}\authorrefmark{2}, AND \uppercase{Chirag H}\authorrefmark{2}}
+\author{\uppercase{Nischitha S K}\authorrefmark{1}, \uppercase{Chirag H}\authorrefmark{2}, \uppercase{Mayur Kumar K}\authorrefmark{2}, AND \uppercase{Manoj}\authorrefmark{2}}
 \address[1]{Department of Computer Science and Engineering, RV College of Engineering, Bengaluru, 560059, Karnataka, India (e-mail: nischithask@rvce.edu.in)}
-\address[2]{Department of Artificial Intelligence and Machine Learning, RV College of Engineering, Bengaluru, 560059, Karnataka, India (e-mails: mayurkumark.ai23@rvce.edu.in; manoj.ai23@rvce.edu.in; chiragh.ai24@rvce.edu.in)}
+\address[2]{Department of Artificial Intelligence and Machine Learning, RV College of Engineering, Bengaluru, 560059, Karnataka, India (e-mails: chiragh.ai24@rvce.edu.in; mayurkumark.ai23@rvce.edu.in; manoj.ai23@rvce.edu.in)}
 \corresp{Corresponding author: Nischitha S K (e-mail: nischithask@rvce.edu.in).}
 \markboth{Nischitha S K \headeretal: Beyond Panchanga Calculation}{Nischitha S K \headeretal: Beyond Panchanga Calculation}
 \begin{abstract}
-Indian lunisolar calendars can give different results even when their calculations are correct, because they use different astronomical models and calendar rules. This makes it difficult to distinguish a software defect from a valid convention. We present a source-traceable framework that separates these choices and compares their outputs. Three classical traditions are tested against published numerical examples and independent implementations. A modern profile matches all 1,858 event endings in a held-out national almanac, with mean absolute errors of 15.00--15.83 seconds; 69 endings differ by more than 30 seconds. Residual analysis finds evidence of a rounded sidereal reference, a shifted solar evaluation time and a textbook interpolation method that reproduces 4,000 printed sunrise and sunset times. In a replay of 13 calendar software defects, systematic selection of 12 dates increases reliable detection from five to eight relative to random dates without structural checks. Convention alignment reduces the measured suite-level false-alarm probability from 100\% to 1.1\% across two ephemerides with shared calendar rules. An identified-set method reports only factors shared by all compatible configurations. On 300 newly sampled configurations of a separate astronomical implementation, it reports 1,982 factors without observed errors and fully recovers 192 configurations after 30 days. Tests outside the candidate space show that similar conventions can remain indistinguishable. The findings support convention-aware comparison while also identifying limits in historical validation and generalization to unseen defects.
+Indian lunisolar calendars (Panchangas) can give different dates even when every calculation is correct, because they use different astronomical models and calendar rules. This makes it hard to tell a software defect from a valid convention. This paper presents a source-traceable framework that records these choices separately and compares the outputs they produce. Three classical traditions were tested against published numerical examples and independent programs, and a modern profile was tested against two years of the national almanac. The modern profile matched all 1,858 printed event endings in the held-out year, with mean absolute errors of 15.00--15.83 seconds, although 69 endings differ by more than 30 seconds. Residual analysis pointed to a rounded sidereal reference, a shifted solar evaluation time and a textbook interpolation method that reproduces 4,000 printed sunrise and sunset times. In a replay of 13 real software defects, choosing 12 dates systematically raised reliable detection from five to eight, compared with random dates. Aligning conventions reduced the false-alarm probability from 100\% to 1.1\%. An identified-set method then recovered the settings of a separate program, reporting 1,982 factors on 300 new configurations without an observed error. The framework therefore supports comparing calendar software by convention, although historical validation and detection of unseen defects remain limited.
 \end{abstract}
 \begin{keywords}
-Astronomical software, calendrical computation, discrepancy attribution, Indian lunisolar calendars, partial identification, provenance, scientific software verification.
+Astronomical software, calendrical computation, discrepancy attribution, Indian lunisolar calendars, partial identification, scientific software verification.
 \end{keywords}
 \maketitle
 
 \section{Introduction}
-\PARstart{A}{n} Indian calendar, commonly called a Panchanga, describes both the motion of celestial bodies and the rules used to assign those motions to calendar dates. Its five main elements are Tithi (lunar day), Vara (weekday), Nakshatra (lunar mansion), Yoga (a division based on the sum of solar and lunar longitudes) and Karana (half of a Tithi). A lunar month is determined through further rules involving conjunctions and solar ingresses. Although the astronomical quantities are continuous, calendar labels change at specific boundaries. A small difference in a computed time can therefore change a day label, particularly when an event occurs close to sunrise.
+\PARstart{A}{n} Indian calendar, commonly called a Panchanga, records both the motion of the Sun and Moon and the rules used to turn that motion into calendar dates. It has five main elements: Tithi (lunar day), Vara (weekday), Nakshatra (lunar mansion), Yoga (a division based on the sum of solar and lunar longitudes) and Karana (half of a Tithi). Panchangas are used for festivals, rituals and other daily purposes, so the dates they give matter in everyday life \cite{r2}. The astronomical quantities change continuously, but calendar labels change only at fixed boundaries. A small error in a computed time can therefore change a day label, especially when an event falls close to sunrise.
 
-The Indian Calendar Reform Committee recommended a common astronomical basis for the national calendar \cite{r1}. Regional and historical traditions, however, continue to use different month-naming systems and astronomical conventions \cite{r2,r3}. Modern astronomical libraries can calculate celestial positions to a much finer precision than printed almanacs. The difficulty is not always a lack of numerical accuracy. For example, two programs may use the same positions of the Sun and Moon but assign the dark fortnight to different named months. A third program may produce a similar difference because it has an indexing error. Comparing the final strings alone does not establish which explanation applies.
+The Indian Calendar Reform Committee recommended a common astronomical basis for the national calendar \cite{r1}. Regional and historical traditions, however, still use different month-naming systems and astronomical conventions \cite{r2,r3}. Modern astronomy libraries can compute the positions of the Sun and Moon much more precisely than a printed almanac needs. The main difficulty is therefore not always numerical accuracy. For example, two programs may use the same Sun and Moon positions but name the dark fortnight after different months. A third program may show the same difference only because of an indexing error. Comparing the final date strings cannot tell us which of these cases we are looking at.
 
-This study treats disagreement as the main problem, rather than proposing a new astronomical theory or another general-purpose calendar calculator. A framework is needed in which the assumptions of a calculation can be inspected, changed and compared without treating every difference as a failure. We use Indian lunisolar calendars as a case study because they combine well-defined astronomical equations with several legitimate calendar traditions.
+Earlier work has mostly followed two directions. The first is calendar computation and historical astronomy. Executable calendar algorithms \cite{r4,r6}, conversion tables \cite{r8}, programs for classical constants \cite{r7} and studies of the numerical constants in Sanskrit texts \cite{r9,r10,r11,r12} give us reference calculations. The second is software testing, where metamorphic, property-based, differential and mutation testing \cite{r15,r16,r18} are used to check programs that have no trusted expected output \cite{r13,r14}. Public calendar programs \cite{r27,r28,r29,r31} are built on a few ephemeris libraries \cite{r30,r32}. A third direction, discrepancy attribution, uses delta debugging \cite{r22}, Shapley values \cite{r23} and set-membership estimation \cite{r24,r25} to explain why two outputs differ.
 
-We address three research questions:
+These methods have limits when applied to calendars. A calendar program is usually written and tested against one tradition, so a mismatch with another tradition looks like a failure. Agreement between two programs says little when they share the same assumptions or code \cite{r17}. A printed almanac gives results but not the program that produced them. To our knowledge, existing calendar software does not separate astronomical models, calendar rules and source evidence, so a disagreement cannot be tested as a defect or a valid convention.
+
+This study therefore treats disagreement as the main problem. It does not propose a new astronomical theory or another general-purpose calendar calculator. We need a framework in which the assumptions of a calculation can be inspected, changed and compared, without calling every difference a failure. Indian lunisolar calendars suit this purpose because they combine well-defined astronomical equations with several legitimate traditions.
+
+The aim of this study is to build and evaluate a framework that records the assumptions behind an Indian lunisolar calendar calculation and uses them to compare outputs, verify software and identify the cause of differences. The objectives are to: (i) reproduce published classical and modern calendar results; (ii) test which checks expose real software defects; and (iii) recover the conventions behind printed output. They correspond to three research questions:
 \begin{enumerate}
-\item \textbf{RQ1---Reconstruction:} To what extent do executable profiles of historical and modern traditions reproduce numerical results obtained outside this project? Can the remaining differences be explained through computational conventions?
-\item \textbf{RQ2---Verification:} Which verification checks and input-selection methods expose calendar software defects, and how does convention alignment affect false alarms?
-\item \textbf{RQ3---Attribution:} Which computational choices can be recovered from printed calendar output, and when is the available evidence insufficient to determine them?
+\item \textbf{RQ1---Reconstruction:} How closely do executable profiles of historical and modern traditions reproduce numerical results obtained outside this project, and can the remaining differences be explained by computational conventions?
+\item \textbf{RQ2---Verification:} Which verification checks and input-selection methods expose calendar software defects, and how does aligning conventions affect false alarms?
+\item \textbf{RQ3---Attribution:} Which computational choices can be recovered from printed calendar output, and when is the evidence too weak to decide?
 \end{enumerate}
 
-The contributions of this work are fourfold. First, we describe a profile-based representation that records astronomical assumptions, calendar rules and source evidence separately from the execution engine. Second, we test classical and modern profiles against published references and investigate residual patterns in official almanacs. Third, we examine a corpus of real calendar defects using different verification layers and compare random and systematically selected dates. Finally, we apply an identified-set method to infer the conventions behind a program, with explicit reporting of ambiguity and model-space limitations.
+The scope is limited on purpose. We study the mean-motion models and selected corrections of three classical traditions, the almanacs of the India Meteorological Department (IMD) for Saka 1946 and 1948, and a corpus of 13 known software faults. We do not cover full historical civil-day procedures, the accuracy of observed sunrise, or almanacs from other publishers. In brief, the method has four parts: a profile registry that stores each tradition separately from the engine, a JPL DE440 planetary-ephemeris engine, five layers of verification checks, and an identified-set method that keeps every configuration consistent with the printed output.
 
-The work does not claim that set-membership estimation, differential testing or interpolation are new mathematical techniques. The contribution is their use in a common framework for understanding disagreements in calendar software. We also report negative results, including faults that cannot be observed under the selected inputs and external configurations that do not have exact equivalents in the candidate space.
+The contributions are as follows. First, we describe a profile-based representation that records astronomical assumptions, calendar rules and source evidence separately from the execution engine. Second, we test classical and modern profiles against published references and study residual patterns in official almanacs. Third, we examine a corpus of real calendar defects using different verification layers and compare random with systematically chosen dates. Fourth, we apply an identified-set method to infer the conventions behind a program, and we report ambiguity and the limits of the model space openly. We do not claim that set-membership estimation, differential testing or interpolation are new techniques. The contribution is using them together to understand disagreements in calendar software. We also report negative results, such as faults that the chosen inputs cannot expose and external configurations that have no exact match in the candidate space.
+
+The rest of this paper is organized as follows. Section~II reviews related work. Section~III describes the data and the statistical methods. Section~IV presents the framework and models. Sections~V, VI and VII answer RQ1, RQ2 and RQ3, respectively. Section~VIII covers uncertainty and reproducibility, Section~IX discusses limitations, and Section~X concludes.
 
 \section{Related Work}
 \subsection{Calendar Computation and Historical Astronomy}
-Plofker \cite{r3} describes the development of mathematical astronomy in India. Dershowitz and Reingold provide executable calendar algorithms \cite{r4,r6}, while the tables of Sewell and Dikshita \cite{r8} support historical date conversion. The Pancanga program of Yano and Fushimi \cite{r7} computes historical calendars using classical astronomical constants. These works provide important reference calculations for the present study.
+Plofker \cite{r3} describes how mathematical astronomy developed in India. Dershowitz and Reingold provide executable calendar algorithms \cite{r4,r6}, and the tables of Sewell and Dikshita \cite{r8} support historical date conversion. The Pancanga program of Yano and Fushimi \cite{r7} computes historical calendars from classical astronomical constants. These works give us important reference calculations.
 
-Historical astronomical texts do not always describe a single uniform system. Duke \cite{r9} examines the relationship between mean-motion constants and planetary positions, and Pai \cite{r10} describes a lunar table encoded through memorized sentences. Cidambi, Montelle and Plofker \cite{r11} show that the Graha-laghava uses parameters from different schools. Billard \cite{r12} studied the astronomical implications of numerical constants in Sanskrit sources. These studies motivate a distinction between a documented combination of parameters, an executable combination and a combination for which the historical evidence is incomplete.
+Historical texts do not always describe one uniform system. Duke \cite{r9} studies how mean-motion constants relate to planetary positions, and Pai \cite{r10} describes a lunar table that is encoded in memorized sentences. Cidambi, Montelle and Plofker \cite{r11} show that the Graha-laghava uses parameters from different schools, and Billard \cite{r12} studied what the numerical constants in Sanskrit sources imply for astronomy. These studies lead us to separate three cases: a documented combination of parameters, an executable combination, and a combination whose historical evidence is incomplete.
 
-Our objective differs from calculating a calendar according to one selected tradition. We examine how the output changes when the model or convention changes and how those changes can be tested. Existing algorithms remain essential reference implementations; the present framework does not replace their historical scholarship.
+Our objective is different from calculating a calendar for one chosen tradition. We study how the output changes when the model or the convention changes, and how such changes can be tested. The existing algorithms remain essential reference implementations, and our framework does not replace their historical scholarship.
 
 \subsection{Verification of Scientific Software}
-A major difficulty in scientific software testing is the absence of a reliable expected output, often called the oracle problem \cite{r13,r14}. Metamorphic testing checks relationships between outputs rather than a single reference value \cite{r15}. Property-based testing checks general invariants over generated inputs \cite{r16}, and differential testing compares implementations. However, agreement between implementations is weaker evidence when they share the same assumptions or code \cite{r17}.
+Scientific software is hard to test because a reliable expected output is often missing. This is known as the oracle problem \cite{r13,r14}. Metamorphic testing checks relations between outputs instead of one reference value \cite{r15}. Property-based testing checks general rules over generated inputs \cite{r16}, and differential testing compares implementations. Agreement between implementations is weak evidence when they share the same assumptions or code \cite{r17}.
 
-Mutation testing introduces small changes to evaluate the sensitivity of a test suite \cite{r18}. Its relationship to real defects depends on the faults and programs considered \cite{r19}. For this reason, we evaluate both mutations and faults taken from published software fixes. Calendar configurations are also related to configurable software products, where feature models express valid combinations and combinatorial testing selects inputs that cover important cases \cite{r20,r21}. We extend this setting by distinguishing computational incompatibility from missing historical evidence.
+Mutation testing makes small changes to the code to measure how sensitive a test suite is \cite{r18}. How well mutants represent real defects depends on the faults and programs studied \cite{r19}, so we evaluate both mutations and faults taken from published software fixes. Calendar configurations also resemble configurable software products, where feature models describe valid combinations and combinatorial testing picks inputs that cover important cases \cite{r20,r21}. We add a distinction between combinations that cannot be computed and combinations that lack historical evidence.
 
 \subsection{Discrepancy Attribution}
-Delta debugging reduces a failing input by repeatedly running a program \cite{r22}. A printed almanac may not provide access to the program that generated it. Shapley values can divide a difference among known factors \cite{r23}, but the division does not identify an unknown configuration and may require intermediate combinations that are not executable.
+Delta debugging shrinks a failing input by running a program repeatedly \cite{r22}. A printed almanac does not give access to the program that made it. Shapley values can divide a difference among known factors \cite{r23}, but this does not identify an unknown configuration, and it may need intermediate combinations that cannot be run.
 
-Set-membership estimation and partial identification instead retain all explanations consistent with the observations and stated assumptions \cite{r24,r25}. This is useful when rounded calendar output cannot distinguish several conventions. The option to abstain rather than force a decision is also established in classification research \cite{r26}. We use these ideas for a finite set of calendrical configurations and evaluate both correct reporting and the inability to identify a unique explanation.
+Set-membership estimation and partial identification keep every explanation that is consistent with the observations and the stated assumptions \cite{r24,r25}. This is useful when rounded calendar output cannot separate several conventions. Choosing not to decide, instead of forcing an answer, is also an established idea in classification research \cite{r26}. We apply these ideas to a finite set of calendar configurations and evaluate both correct reporting and the cases where no unique explanation exists.
 
 \subsection{Existing Calendar Software}
-VedicDateTime \cite{r27}, the original drik-panchanga implementation \cite{r28} and its related repository \cite{r29} use Swiss Ephemeris \cite{r30}. The surendrajat/panchang application \cite{r31} uses Astronomy Engine \cite{r32}, which is based on the VSOP87 solar and planetary theory and the Improved Lunar Ephemeris \cite{r33,r34}. Its time and coordinate transformations use different approximations from the primary DE440-based engine in this work. These tools provide useful external comparisons, but programs based on the same underlying ephemeris cannot be treated as fully independent astronomical references.
+VedicDateTime \cite{r27}, the drik-panchanga implementation \cite{r28} and its related repository \cite{r29} use the Swiss Ephemeris \cite{r30}. The surendrajat/panchang application \cite{r31} uses Astronomy Engine \cite{r32}, which is based on the VSOP87 solar and planetary theory and the Improved Lunar Ephemeris \cite{r33,r34}. Its time and coordinate transformations use different approximations from the primary engine of this work, which is based on the JPL DE440 ephemeris. These tools give useful external comparisons. However, programs built on the same ephemeris cannot be treated as fully independent astronomical references.
 
 \section{Reference Data and Experimental Design}
 \subsection{Data Sources and Roles}
-The India Meteorological Department (IMD) is the principal source of modern almanac data. Table~\ref{tab:data} summarizes the reference sources. Development data were used to select models, set tolerances and form hypotheses. Saka 1946 (2024--25) was reserved for the original temporal holdout, whereas Saka 1948 (2026--27) was the main development year. The original holdout protocol recorded eight hypotheses, decision rules and model-file hashes before the comparison. It was an internal freeze rather than an externally registered protocol. The root-solver correction and an equivalent sunrise expression were introduced subsequently and were reported not to change the original outcomes.
+The IMD is the main source of modern almanac data. Table~\ref{tab:data} lists the reference sources. We used development data to select models, set tolerances and form hypotheses. Saka 1948 (2026--27) was the main development year. Saka 1946 (2024--25) was kept aside as a temporal holdout. Before the comparison, we recorded eight hypotheses, the decision rules and the hashes of the model files. This was an internal freeze, not an externally registered protocol. Two later changes, a correction to the root solver and an equivalent expression for sunrise, did not change the original outcomes.
 
 \begin{table*}[t]
 \caption{Reference data and their roles in the study.}
@@ -77,65 +82,64 @@ Source & Data & Experimental role \\
 \midrule
 IMD Rashtriya Panchang, Saka 1948 \cite{r38} & 365 days, event endings, month labels, longitudes, horizon times and ingresses & Development, anchor and tolerance selection \\
 IMD high-resolution longitude bulletin & 379 daily Sun and Moon longitudes printed to $0.0001\arcsec$ & Residual diagnostics \\
-IMD Rashtriya Panchang, Saka 1946 \cite{r39} & 365 days, Sanskrit edition, including equation of time and local noon & Original temporal holdout; later analyses are retrospective \\
+IMD Rashtriya Panchang, Saka 1946 \cite{r39} & 365 days, Sanskrit edition, including equation of time and local noon & Temporal holdout; later analyses are retrospective \\
 Saka 1946, printed p. 186 & Surya-siddhanta mean elements & Classical Saura comparison \\
 Aryabhatiya critical edition \cite{r40} and lunar table \cite{r10} & Mean positions for 499 CE and 30 true-Moon values & Classical reference checks; some sources also inform the profiles \\
 Khandakhadyaka \cite{r41} & Twelve corrections and a worked example & Classical Ardharatrika comparison \\
 Pancanga 3.14 \cite{r7}; original Calendrica \cite{r6} & Independent executable algorithms & Like-for-like numerical and month-rule comparisons \\
-IMD city bulletins and almanac & 4,000 printed bulletin times and 3,160 almanac times & Algorithm reconstruction; 92 later days reserved within the latter table \\
+IMD city bulletins and almanac & 4,000 printed bulletin times and 3,160 almanac times & Algorithm reconstruction; 92 later days kept aside within the latter table \\
 JPL Horizons \cite{r42,r64} & 365 inertial and ecliptic-of-date comparisons & Ephemeris and reference-frame comparison \\
 Swiss Ephemeris \cite{r30} & Hidden settings, original and fresh 300-case cohorts & Finite-grid attribution \\
-Public software fixes \cite{r28,r29,r31} & Eleven transcribed external faults, two local faults; additional upstream pairs & Verification replay and applicability investigation \\
+Public software fixes \cite{r28,r29,r31} & Eleven transcribed external faults, two local faults; additional upstream pairs & Verification replay and applicability study \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-The additional closure experiments use the earlier observations again for diagnostic analysis. These are not a second independent holdout. The fresh attribution cohort uses new configurations rather than a new almanac year. The published almanacs are calculated predictions, not observations of the sky. Agreement with them establishes computational conformity, not direct astronomical or observed-sunrise accuracy.
+Later diagnostic experiments reuse the same observations, so they are not a second independent holdout. The fresh attribution cohort uses new configurations, not a new almanac year. The published almanacs are calculated predictions, not observations of the sky. Agreement with them shows that our computation matches theirs. It does not show astronomical accuracy or the accuracy of observed sunrise. The study uses only published almanacs and public software, and no human participants or personal data were involved.
 
 \subsection{Time Scales and Reference Precision}
-Modern ephemerides use Terrestrial Time (TT). Civil timestamps are expressed in Indian Standard Time (IST), which is Coordinated Universal Time (UTC) plus 5 h 30 min. Earth rotation is represented by UT1. The conversion through TAI and UTC uses the leap-second history; TT--UTC is 69.184 s over the modern almanac period studied. Horizon calculations also use UT1--UTC from the recorded Earth-orientation series \cite{r44,r45,r46}. Polar motion and celestial-pole offsets are retained in the provenance records but not applied at the precision of the printed comparisons.
+Modern ephemerides use Terrestrial Time (TT). Civil timestamps are given in Indian Standard Time (IST), which is Coordinated Universal Time (UTC) plus 5 h 30 min. Earth rotation is represented by UT1. The conversion through International Atomic Time (TAI) and UTC uses the leap-second history, and TT--UTC is 69.184 s over the almanac period studied. Horizon calculations also use UT1--UTC from the recorded Earth-orientation series \cite{r44,r45,r46}. Polar motion and celestial-pole offsets are stored in the provenance records but are not applied, because they are too small for the printed precision.
 
-The IMD longitudes refer to 00:00 TT, printed as approximately 05:29 IST. Treating this as 05:30 IST or 00:00 UT1 leads to substantially larger lunar residuals. Fixed-TT longitude agreement does not by itself validate the later conversion of event times into civil timestamps.
+The IMD longitudes refer to 00:00 TT, which is printed as about 05:29 IST. Treating this as 05:30 IST or 00:00 UT1 gives much larger lunar residuals. Agreement of longitudes at a fixed TT instant does not by itself validate the later conversion of event times into civil timestamps.
 
 \subsection{Statistical Evaluation}
-For each matched event, the residual $e_i$ is the calculated time minus the printed reference time. Mean absolute error (MAE) is
+For each matched event, the residual $e_i$ is the calculated time minus the printed reference time. The mean absolute error (MAE) is
 \begin{equation}
  \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|e_i|.
 \end{equation}
-When an otherwise exact event time is rounded to the nearest minute and its position within the minute is uniformly distributed, the expected MAE is 15 s and the standard deviation is $30/\sqrt{3}=17.32$ s. These values are reference-resolution baselines, not guaranteed lower limits for every sample. Consequently, an MAE near 15 s cannot reliably rank the astronomical accuracy of two engines.
+Suppose an exact event time is rounded to the nearest minute and its position within the minute is uniformly distributed. The expected MAE is then 15 s and the standard deviation is $30/\sqrt{3}=17.32$ s. These values are baselines set by the printing resolution, not lower limits that every sample must respect. An MAE near 15 s therefore cannot reliably rank the astronomical accuracy of two engines.
 
-To investigate bias and extra scatter, we use the interval-censored working likelihood
+To study bias and extra scatter, we use the interval-censored working likelihood
 \begin{equation}
  L(b,\sigma)=\prod_i\left[\Phi\left(\frac{e_i-b+30}{\sigma}\right)-\Phi\left(\frac{e_i-b-30}{\sigma}\right)\right],
  \label{eq:likelihood}
 \end{equation}
-where $b$ is a timing bias, $\sigma$ is pre-rounding scatter and $\Phi$ is the standard normal distribution function. This model is used descriptively. A likelihood near one (negative log-likelihood near zero) can arise in the limit of vanishing scatter if a shared offset puts every prediction inside its printed interval.
+where $b$ is a timing bias, $\sigma$ is the scatter before rounding and $\Phi$ is the standard normal distribution function. We use this model only to describe the data. A likelihood near one (a negative log-likelihood near zero) can occur when the scatter goes to zero and a shared offset places every prediction inside its printed interval.
 
-Consecutive events are not independent. For example, the daily solar residual has a lag-one autocorrelation of approximately 0.86. We retain all events on a civil day together and use circular block bootstrap intervals \cite{r62}, with 4,000 draws and a primary block length of 28 days. Sensitivity analyses use 7, 14, 28 and 56 days. For the original eight hypotheses, we also report an adjusted interval using confidence level $1-0.05/8$. The later likelihood-ratio calibration did not establish a valid null distribution under minute rounding and serial dependence. We therefore do not report confirmatory likelihood-ratio $p$-values.
+Consecutive events are not independent. For example, the daily solar residual has a lag-one autocorrelation of about 0.86. We therefore keep all events of a civil day together and use circular block bootstrap intervals \cite{r62} with 4,000 draws and a main block length of 28 days. Sensitivity checks use block lengths of 7, 14, 28 and 56 days. For the eight original hypotheses we also report an adjusted interval at confidence level $1-0.05/8$. The later likelihood-ratio calibration did not give a valid null distribution under minute rounding and serial dependence, so we do not report likelihood-ratio $p$-values. Throughout this paper, CI means confidence interval and SD means standard deviation.
 
 \section{Framework and Computational Models}
 \subsection{Architecture and Profile Representation}
-A calendar calculation is defined by three components: an astronomical model, a set of calendar rules and an execution engine. The astronomical model determines quantities such as mean motion, corrections and sidereal longitude. Calendar rules determine which instant assigns the day label and how months are named. The engine carries out the calculation. This separation allows the same calendar rule to be used with different astronomical engines when their capabilities permit it.
+A calendar calculation has three components: an astronomical model, a set of calendar rules and an execution engine. The astronomical model gives quantities such as mean motion, corrections and sidereal longitude. The calendar rules decide which instant assigns the day label and how months are named. The engine carries out the calculation. Because of this separation, the same calendar rule can be used with different astronomical engines whenever the engines are capable of it.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.86\textwidth]{figures/architecture.png}
-\caption{Framework architecture, retained from the earlier implementation. A source ledger and profile registry describe the computation; the event and assignment layers produce outputs for verification, attribution and uncertainty analysis.}
+\caption{Architecture of the framework. A source ledger and a profile registry describe the computation. The event and assignment layers produce outputs for verification, attribution and uncertainty analysis.}
 \label{fig:architecture}
 \end{figure*}
 
-Figure~\ref{fig:architecture} shows the workflow. The source ledger links parameters to their references and records their interpretation, using concepts from the W3C provenance model \cite{r50}. Each field is classified as documented, inferred, disputed, experimental or unresolved. The framework checks the capabilities of an engine before executing a profile.
+Figure~\ref{fig:architecture} shows the workflow. The source ledger links each parameter to its reference and records how it was interpreted, using ideas from the W3C provenance model \cite{r50}. Each field is marked as documented, inferred, disputed, experimental or unresolved. Before a profile is run, the framework checks what the chosen engine can do.
 
-The registry contains 13 profiles, including eight classical or classical-derived configurations and five modern configurations. For a profile with $N$ required fields, the counts of the five evidence categories sum to $N$. Resolved coverage and documentation coverage are defined as
+The registry contains 13 profiles: eight classical or classical-derived configurations and five modern ones. For a profile with $N$ required fields, the counts of the five evidence categories add up to $N$. Resolved coverage and documentation coverage are defined as
 \begin{equation}
  C_{\mathrm{res}}=1-\frac{N_{\mathrm{unres}}}{N},\qquad C_{\mathrm{doc}}=\frac{N_{\mathrm{doc}}}{N}.
 \end{equation}
-These quantities measure completeness of documentation, not correctness. In the source-fixed Saura profile, 33 of 36 fields are documented; in the Ardharatrika profile, 27 of 36 are documented, eight are inferred and one is disputed. The strict Arya profile has four unresolved fields. The mean-only Saura profile was corrected to classify its epoch solar apogee as inferred rather than disputed, without changing the numerical value.
+These quantities measure how completely a profile is documented, not whether it is correct. In the source-fixed Saura profile, 33 of 36 fields are documented. In the Ardharatrika profile, 27 of 36 are documented, eight are inferred and one is disputed. The strict Arya profile has four unresolved fields. In the mean-only Saura profile, the epoch solar apogee is classified as inferred, not disputed, and its numerical value is unchanged.
 
-Table~\ref{tab:profiles} gives the full count of evidence statuses for the 13 profiles. Compatibility is recorded separately. A combination may be documented, computationally well-defined, undocumented, disputed or incompatible. The framework blocks three undocumented cross-school mixtures by default, but this is not a claim that such mixtures never existed. Historical texts can combine parameters from more than one tradition \cite{r11}. Published specialist readings were compared with 34 entries for numerical constants. Review of the full procedural encoding by independent specialists remains outstanding.
-
+Table~\ref{tab:profiles} gives the evidence counts for all 13 profiles. Compatibility is recorded separately. A combination of parameters may be documented, computationally well defined, undocumented, disputed or incompatible. By default the framework blocks three undocumented mixtures of different schools. This does not mean that such mixtures never existed, since historical texts can combine parameters from more than one tradition \cite{r11}. We compared published specialist readings with 34 entries for numerical constants. A review of the full procedure encoding by independent specialists has not been done yet.
 
 \begin{table*}[t]
-\caption{Profile evidence counts after the mean-only Saura metadata correction. Doc.: documented; Inf.: inferred; Disp.: disputed; Exp.: experimental; Unres.: unresolved.}
+\caption{Profile evidence counts. Doc.: documented; Inf.: inferred; Disp.: disputed; Exp.: experimental; Unres.: unresolved.}
 \label{tab:profiles}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
@@ -157,10 +161,10 @@ Saura tabular sine & 36 & 33 & 3 & 0 & 0 & 0\\\bottomrule
 \end{table*}
 
 \subsection{Classical Astronomical Models}
-The three classical traditions implemented are Arya-paksha, Ardharatrika-paksha and Saura-paksha. The source editions include the Aryabhatiya \cite{r40,r51}, Khandakhadyaka and Mahabhaskariya \cite{r41,r52,r53}, and Burgess's translation of the Surya-siddhanta \cite{r54}. Table~\ref{tab:constants} lists the core parameters. These are source-based models of the main mathematical procedures rather than complete reproductions of all historical almanac-making practices.
+We implemented three classical traditions: Arya-paksha, Ardharatrika-paksha and Saura-paksha. The source editions are the Aryabhatiya \cite{r40,r51}, the Khandakhadyaka and Mahabhaskariya \cite{r41,r52,r53}, and Burgess's translation of the Surya-siddhanta \cite{r54}. Table~\ref{tab:constants} lists the core parameters. These models follow the main mathematical procedures of the sources. They do not reproduce every practice of historical almanac making.
 
 \begin{table*}[t]
-\caption{Classical profile constants per Mahayuga (4,320,000 years). The Saura solar apogee is the Kali-epoch value, not a fixed value for all dates.}
+\caption{Classical profile constants per Mahayuga (4,320,000 years). The Saura solar apogee is the value at the Kali epoch, not a fixed value for all dates.}
 \label{tab:constants}
 \centering\footnotesize
 \begin{tabular}{@{}l l r r r r r c c@{}}
@@ -174,53 +178,53 @@ Saura & Midnight & 1,577,917,828 & 57,753,336 & 488,203 & $-232,238$ & $77.13^\c
 \end{tabular}
 \end{table*}
 
-Let $d$ denote the elapsed civil days since the Kali epoch (17/18 February 3102 BCE, Julian calendar), at the specified midnight or sunrise in mean local time at the Ujjain meridian ($75^\circ46\arcmin06\arcsec$ E). For an object making $R$ revolutions in $D$ civil days, mean longitude is
+Let $d$ be the number of civil days elapsed since the Kali epoch (17/18 February 3102 BCE, Julian calendar), counted from the specified midnight or sunrise in mean local time at the Ujjain meridian ($75^\circ46\arcmin06\arcsec$ E). For an object that makes $R$ revolutions in $D$ civil days, the mean longitude is
 \begin{equation}
  \bar{\lambda}(d)=\lambda_0+360^\circ\operatorname{frac}\left(\frac{Rd}{D}\right),
  \label{eq:mean}
 \end{equation}
-with the result normalized to $[0,360^\circ)$. Initial longitudes are zero for the Sun and Moon, $90^\circ$ for the lunar apogee and $180^\circ$ for the node. Mean motion uses exact rational arithmetic before conversion to floating point. This gives exact periodicity of the rational mean-motion term; it does not imply exact trigonometric evaluation of all outputs.
+and the result is normalized to $[0,360^\circ)$. The initial longitudes are zero for the Sun and Moon, $90^\circ$ for the lunar apogee and $180^\circ$ for the node. Mean motion is computed with exact rational arithmetic and converted to floating point at the end. This makes the rational mean-motion term exactly periodic, but it does not make the trigonometric evaluation of every output exact.
 
-The Saura solar apogee advances by 387 revolutions per Kalpa (1,000 Mahayugas). Burgess's value of $77^\circ07\arcmin48\arcsec$ at the Kali epoch and his value of approximately $77^\circ17\arcmin24\arcsec$ for 1860 describe the same moving parameter at different dates. For anomaly $\alpha=\bar\lambda-\lambda_{\mathrm{apogee}}$, the implemented epicycle correction uses
+The Saura solar apogee advances by 387 revolutions per Kalpa (1,000 Mahayugas). Burgess gives $77^\circ07\arcmin48\arcsec$ at the Kali epoch and about $77^\circ17\arcmin24\arcsec$ for 1860. These are the same moving parameter at two different dates. For the anomaly $\alpha=\bar\lambda-\lambda_{\mathrm{apogee}}$, the implemented epicycle correction is
 \begin{align}
  E(\alpha)&=E_{\mathrm{even}}-(E_{\mathrm{even}}-E_{\mathrm{odd}})|\sin\alpha|,\\
  \lambda&=\bar\lambda-\arcsin\left(\frac{E(\alpha)}{360^\circ}\sin\alpha\right).
  \label{eq:correction}
 \end{align}
-Angles in the equations are evaluated consistently in angular units. The profiles support continuous sine and a tabular sine approximation with 24 entries, radius $3438\arcmin$ and $3.75^\circ$ spacing. For Arya and Ardharatrika the two epicycle sizes are equal.
+All angles in these equations are evaluated in consistent angular units. The profiles support a continuous sine and a tabular sine approximation with 24 entries, a radius of $3438\arcmin$ and a spacing of $3.75^\circ$. For Arya and Ardharatrika the two epicycle sizes are equal.
 
-The historical profiles omit the traditional corrections for equation of time (bhujantara), daylight length (cara), later bija adjustments and some intermediate sexagesimal rounding. The classical sunrise approximation is 6 h mean local time at the observer. Hence, the validation of these profiles concerns mean positions, selected true-position corrections and month calculations, rather than all historical civil-day assignments.
+The classical profiles leave out the traditional corrections for the equation of time (bhujantara) and the length of daylight (cara), later bija adjustments and some intermediate sexagesimal rounding. The classical sunrise is approximated as 6 h of mean local time at the observer. The validation of these profiles therefore covers mean positions, selected true-position corrections and month calculations. It does not cover all historical civil-day assignments.
 
 \subsection{Modern Astronomical Models}
-The primary modern engine evaluates apparent geocentric positions from JPL DE440 using Skyfield \cite{r55,r56}. It includes light time, aberration, precession and nutation. The sidereal longitude is obtained by subtracting the ayanamsa, the angular offset between tropical and sidereal reference systems. With the value printed by IMD on 22 March 2026 at 00:00 TT as anchor, the implemented time-dependent ayanamsa is
+The primary modern engine computes apparent geocentric positions from the JPL DE440 ephemeris using Skyfield \cite{r55,r56}. It includes light time, aberration, precession and nutation. The sidereal longitude is the tropical longitude minus the ayanamsa, which is the angular offset between the tropical and sidereal reference systems. We anchor the ayanamsa to the value printed by the IMD for 22 March 2026 at 00:00 TT. The implemented time-dependent ayanamsa is
 \begin{equation}
  A(t)=24^\circ13\arcmin30\arcsec+[p(t)-p(t_0)]+[\Delta\psi(t)-\Delta\psi(t_0)],
  \label{eq:ayanamsa}
 \end{equation}
-where $p$ denotes precession and $\Delta\psi$ denotes longitude nutation.
+where $p$ is precession and $\Delta\psi$ is nutation in longitude.
 
-Two profiles serve different purposes. The IMD-compatible profile uses Lieske precession \cite{r58} and 14 terms of the International Astronomical Union (IAU) 1980 nutation series \cite{r59,r60}, while its tropical positions use the modern Skyfield model. The physically consistent profile uses IAU 2006/2000A throughout, with SOFA routines \cite{r57,r61}. In the latter, the shared nutation component cancels in sidereal longitude. The IMD-compatible profile is retained for comparison with the published convention; it is not presented as the most physically consistent model. The primary model was fixed before the original Saka 1946 evaluation.
+We use two modern profiles for different purposes. The IMD-compatible profile uses Lieske precession \cite{r58} and 14 terms of the International Astronomical Union (IAU) 1980 nutation series \cite{r59,r60}, while its tropical positions come from the modern Skyfield model. The physically consistent profile uses IAU 2006/2000A throughout, with routines from the Standards of Fundamental Astronomy (SOFA) \cite{r57,r61}. In that profile the shared nutation term cancels in the sidereal longitude. We keep the IMD-compatible profile to compare with the published convention, and we do not claim it is the most physically consistent model. The primary model was fixed before the Saka 1946 evaluation.
 
 \subsection{Event Solving and Calendar Assignment}
-Let $\lambda_S$ and $\lambda_M$ be apparent tropical solar and lunar longitudes. The angular arguments used for the events are
+Let $\lambda_S$ and $\lambda_M$ be the apparent tropical longitudes of the Sun and Moon. The angular arguments used for the events are
 \begin{align}
  q_T&=\lambda_M-\lambda_S,\\
  q_N&=\lambda_M-A,\\
  q_Y&=\lambda_M+\lambda_S-2A,\\
  q_I&=\lambda_S-A.
 \end{align}
-Tithi endings occur at multiples of $12^\circ$ of elongation; Karana endings use $6^\circ$. Nakshatra and Yoga use $13^\circ20\arcmin$ divisions of $q_N$ and $q_Y$, respectively. Solar sign ingresses occur at $30^\circ$ divisions of $q_I$. Angles are unwrapped before root solving to avoid discontinuities at $360^\circ$.
+Tithi endings occur at multiples of $12^\circ$ of elongation, and Karana endings at multiples of $6^\circ$. Nakshatra and Yoga use divisions of $13^\circ20\arcmin$ of $q_N$ and $q_Y$, respectively. Solar sign ingresses occur at multiples of $30^\circ$ of $q_I$. Angles are unwrapped before root solving so that there is no jump at $360^\circ$.
 
-The engine brackets each crossing and applies Brent's method in time relative to the bracket. An earlier implementation used a relative stopping tolerance on absolute Julian Dates. It permitted errors of up to approximately 5 ms in the measured comparison. Following correction, the largest discrepancy across 187 checked roots was approximately 0.04 ms, close to double-precision Julian Date spacing at the tested epochs. This measures solver agreement, not ephemeris accuracy.
+The engine brackets each crossing and applies Brent's method in time measured from the bracket. An earlier version used a relative stopping tolerance on absolute Julian Dates (JD), which allowed errors of up to about 5 ms in the measured comparison. After the correction, the largest difference over 187 checked roots was about 0.04 ms, which is close to the spacing of double-precision Julian Dates at the tested epochs. This measures agreement between solvers, not the accuracy of the ephemeris.
 
-A day receives the label in force at its selected critical instant, usually sunrise. In the implemented Amanta convention, lunar months begin at conjunction and are named using the relevant solar ingress. A month without an ingress is intercalary (Adhika); one with two is marked as containing a suppressed month (Kshaya). The implemented Purnimanta rule changes the dark-fortnight month name. External programs can use more detailed intercalary-month rules, so sharing a rule name does not establish identical semantics.
+A day gets the label that is in force at its selected critical instant, usually sunrise. In the implemented Amanta convention, lunar months begin at conjunction and are named after the relevant solar ingress. A month with no ingress is intercalary (Adhika), and a month with two ingresses is marked as containing a suppressed month (Kshaya). The implemented Purnimanta rule changes the month name of the dark fortnight. External programs may use more detailed rules for intercalary months, so two programs that share a rule name do not necessarily have the same rule.
 
 \section{Reconstruction and Astronomical Validation}
 \subsection{Classical Reference Comparisons}
-The classical evaluations use published numerical examples and independent software. Some of these references share the texts used to define the profiles, so agreement tests the encoding of those texts rather than independently establishing historical correctness. Other references, including the Vararuci lunar table and the executable programs, provide additional evidence. Table~\ref{tab:classical} summarizes the main comparisons.
+For the classical profiles we use published numerical examples and independent software. Some of these references share the texts that define our profiles, so agreement there tests how well we encoded the texts, not whether the history is correct. Other references, such as the Vararuci lunar table and the executable programs, add independent evidence. Table~\ref{tab:classical} summarizes the main comparisons.
 
 \begin{table*}[t]
-\caption{Classical reference comparisons. A dash indicates that a comparison was not made for that tradition. Cross-tradition differences help distinguish models rather than validate the other profiles.}
+\caption{Classical reference comparisons. A dash means that the comparison was not made for that tradition. Differences between traditions help to tell the models apart and do not validate the other profiles.}
 \label{tab:classical}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}Y l l l@{}}
@@ -239,14 +243,14 @@ Pancanga: with its own simplified epicycles and apogee & -- & 544/544 & 543/543\
 \end{tabularx}
 \end{table*}
 
-For the Arya profile, the mean positions printed for noon on 21 March 499 are reproduced to the precision of the reference. The Arya and Ardharatrika systems have different epoch times and civil-day counts, yet agree at this instant. The Vararuci lunar sentences contain a stronger test of the lunar correction. Pai prints 30 values from the 248-day cycle \cite{r10}. Using the source-fixed $31.5^\circ$ epicycle, the Arya model has a root-mean-square (RMS) error of $0.45454\arcmin$, and 28 of the 30 values agree within one arcminute. The other traditions have larger errors. Fitting one epicycle parameter to the same 30 observations reduces RMS to $0.41503\arcmin$, but this is an exploratory fit, not independent validation, and the source-fixed value is retained. The Arya solar correction has not been independently checked to the same extent as its lunar correction.
+For the Arya profile, the mean positions printed for noon on 21 March 499 are reproduced to the precision of the reference. The Arya and Ardharatrika systems have different epoch times and civil-day counts, yet they agree at this instant. The Vararuci lunar sentences are a stronger test of the lunar correction. Pai prints 30 values from the 248-day cycle \cite{r10}. With the source-fixed $31.5^\circ$ epicycle, the Arya model has a root-mean-square (RMS) error of $0.45454\arcmin$, and 28 of the 30 values agree within one arcminute. The other traditions have larger errors. Fitting one epicycle parameter to the same 30 values lowers the RMS to $0.41503\arcmin$. This fit is only exploratory and is not independent validation, so we keep the source-fixed value. The Arya solar correction has not been checked independently as thoroughly as its lunar correction.
 
-The Khandakhadyaka contains solar and lunar corrections at six anomaly values. The Ardharatrika profile reproduces 11 of the 12 values at the printed precision. The remaining row, at lunar anomaly $60^\circ$, gives $256.6062\arcmin$ against the transcribed value $256\arcmin$. The computed value rounds to 257. Its historical intermediate rounding procedure has not been independently recovered, so the discrepancy is retained rather than fitting the model to the table. A worked example in Sengupta's edition gives mean Sun and Moon differences of $0.50\arcsec$ and $0.40\arcsec$, respectively, with larger discrepancies for the apogee and node. The examples were evaluated from existing transcriptions; a full independent source-page review is still needed.
+The Khandakhadyaka gives solar and lunar corrections at six anomaly values. The Ardharatrika profile reproduces 11 of the 12 values at the printed precision. The remaining row, at lunar anomaly $60^\circ$, gives $256.6062\arcmin$ against the transcribed value $256\arcmin$, and the computed value rounds to 257. We could not recover the historical rounding procedure, so we keep the difference and do not fit the model to the table. A worked example in Sengupta's edition gives differences of $0.50\arcsec$ for the mean Sun and $0.40\arcsec$ for the mean Moon, with larger differences for the apogee and node. We evaluated these examples from existing transcriptions, and a full review of the source pages is still needed.
 
-For Saura, the comparison with the IMD classical table gives the residuals in Table~\ref{tab:saura}. The solar apogee agrees to $-0.23\arcsec$ when its secular motion is included. The mean Moon discrepancy of $+8.6103\arcsec$ is larger than the table's printed resolution. Alternative time, epoch, meridian and rounding hypotheses were tested; none of the tested shared offsets explained all five elements together. The reference page also contains inconsistent Gregorian year labels. Without the original computational trace, a unique cause cannot be assigned. The source-fixed constants are therefore unchanged.
+For Saura, the comparison with the IMD classical table gives the residuals in Table~\ref{tab:saura}. The solar apogee agrees to $-0.23\arcsec$ once its secular motion is included. The mean Moon difference of $+8.6103\arcsec$ is larger than the printed resolution of the table. We tested alternative time, epoch, meridian and rounding hypotheses, and none of the tested shared offsets explained all five elements together. The reference page also has inconsistent Gregorian year labels. Without the original computation trace, we cannot assign a unique cause, so the source-fixed constants are unchanged.
 
 \begin{table}[t]
-\caption{Saura mean elements minus the IMD classical table, using the comparison date of 21 March 2024, 05:30 IST.}
+\caption{Saura mean elements minus the IMD classical table, at the comparison date of 21 March 2024, 05:30 IST.}
 \label{tab:saura}
 \centering\footnotesize
 \begin{tabular}{@{}lr@{}}
@@ -259,15 +263,15 @@ Lunar node & $-0.69$\\\bottomrule
 \end{tabular}
 \end{table}
 
-Pancanga 3.14 was run without changing its original calendrical logic. On 2,000 dates between 500 and 1900, the mean elements agree to the precision of its arithmetic. True longitudes differ by up to $1.6\arcmin$ in Saura mode and $8.0\arcmin$ in Ardharatrika mode. Pancanga uses average epicycle sizes and a fixed solar apogee near $77^\circ17\arcmin$. When these choices are used in our engine, the month names agree for all 17,315 evaluated lunar months, including the intercalary months. With source-fixed epicycles and apogee, however, the intercalary-month agreement falls to 534/543 for Saura and 510/544 for Ardharatrika. This is an example of a legitimate model difference that can affect historical date conversion.
+We ran Pancanga 3.14 without changing its calendar logic. On 2,000 dates between 500 and 1900, the mean elements agree to the precision of its arithmetic. The true longitudes differ by up to $1.6\arcmin$ in Saura mode and $8.0\arcmin$ in Ardharatrika mode. Pancanga uses average epicycle sizes and a fixed solar apogee near $77^\circ17\arcmin$. When we use these same choices in our engine, the month names agree for all 17,315 lunar months evaluated, including the intercalary months. With the source-fixed epicycles and apogee, the agreement on intercalary months falls to 534/543 for Saura and 510/544 for Ardharatrika. This is an example of a valid model difference that can affect historical date conversion.
 
-The original Common Lisp Calendrica implementation was also executed using an adapter that preserves its calendrical logic. The study used 33 published date inputs and 2,000 deterministic dates. In the like-for-like formulation, the maximum lunar longitude difference was $4.10\times10^{-10}\,\mathrm{arcsec}$. The source-fixed Saura profile, using a different lunar apsis constant, differed by as much as $550.60\arcsec$. This comparison confirms numerical equivalence when the assumptions are aligned; it does not show that the alternative historical constants are wrong. Over the earlier numerical evaluation from approximately 4200 BCE to 2200 CE, rational mean motion differed from double precision by at most $2\times10^{-5}\,\mathrm{arcsec}$, so its main value is the explicit arithmetic invariant rather than a practical modern accuracy advantage.
+We also ran the original Common Lisp Calendrica implementation through an adapter that keeps its calendar logic. We used 33 published date inputs and 2,000 deterministic dates. When the assumptions are aligned, the largest difference in lunar longitude was $4.10\times10^{-10}\,\mathrm{arcsec}$. The source-fixed Saura profile uses a different lunar apsis constant and differed by up to $550.60\arcsec$. This comparison confirms that the two programs give the same numbers when their assumptions match. It does not show that the alternative historical constants are wrong. From about 4200 BCE to 2200 CE, rational mean motion differed from double precision by at most $2\times10^{-5}\,\mathrm{arcsec}$. Its main value is therefore the exact arithmetic property, not a practical gain in modern accuracy.
 
 \subsection{Modern Almanac Validation}
-The original held-out evaluation matched every printed ending of Tithi, Nakshatra, Yoga and Karana in Saka 1946 using a chronological matching procedure. Multiple endings on a civil day were counted separately. Table~\ref{tab:events} presents the event-level results. All 1,858 endings were matched, with MAE from 15.00 to 15.83 s. However, 69 events exceeded the nominal $\pm30$ s interval and the maximum absolute residual was 39 s. Thus, the average error is close to the minute-rounding baseline, but not every event is inside that interval.
+In the held-out evaluation, we matched every printed ending of Tithi, Nakshatra, Yoga and Karana in Saka 1946 with a chronological matching procedure. Multiple endings on one civil day were counted separately. Table~\ref{tab:events} gives the event-level results. All 1,858 endings were matched, with an MAE of 15.00 to 15.83 s. However, 69 events were outside the nominal $\pm30$ s interval, and the largest absolute residual was 39 s. The average error is thus close to the minute-rounding baseline, but not every event lies inside that interval.
 
 \begin{table*}[t]
-\caption{Event-ending residuals against printed IMD times. Saka 1946 was the original temporal holdout. Each printed ending is counted once. Intervals are the original 28-day block-bootstrap MAE intervals.}
+\caption{Event-ending residuals against printed IMD times. Saka 1946 was the temporal holdout. Each printed ending is counted once. Confidence intervals (CI) come from a 28-day block bootstrap of the MAE.}
 \label{tab:events}
 \centering\footnotesize
 \begin{tabular}{@{}llrrrrrr@{}}
@@ -285,12 +289,12 @@ Year & Element & Matched & MAE (s) & 95\% MAE CI (s) & Mean (s) & Max (s) & $|e|
 \end{tabular}
 \end{table*}
 
-The month name and sunrise Tithi agree on all 365 days of Saka 1946, including 12 repeated and 17 skipped Tithis. In Saka 1948, the model matches all 30 printed days of Adhika Jyeshtha and 364 of 365 month labels. On 8 December 2026 the archived official HTML gives Margashirsha, whereas both aligned Amanta calculations give Karttika at sunrise, about 23.88 h before conjunction. The cause is not established; the physical edition and an independent matching almanac were not verified. We treat this as a source/model discrepancy, not a proven printing error.
+The month name and the sunrise Tithi agree on all 365 days of Saka 1946, including 12 repeated and 17 skipped Tithis. In Saka 1948, the model matches all 30 printed days of Adhika Jyeshtha and 364 of the 365 month labels. On 8 December 2026 the archived official HTML page gives Margashirsha, whereas both aligned Amanta calculations give Karttika at sunrise, about 23.88 h before conjunction. We do not know the cause, because we could not check the physical edition or an independent almanac. We treat this as a difference between the source and the model, and not as a proven printing error.
 
-A retrospective solar ingress evaluation matched 25 printed entries across the two almanac editions for each profile (Table~\ref{tab:ingress}). No matched ingress exceeded 30 s. A separate stress test over 1,867 lunations from 1900 to 2050 found agreement between two ephemerides on 58 intercalary months and two suppressed months, in 1963 and 1983. This tests the stability of the implemented month rule, not historical almanac usage.
+A retrospective check of solar ingresses matched 25 printed entries across the two almanac editions for each profile (Table~\ref{tab:ingress}). No matched ingress was off by more than 30 s. A separate stress test over 1,867 lunations from 1900 to 2050 found that two ephemerides agree on 58 intercalary months and two suppressed months, in 1963 and 1983. This tests whether the implemented month rule is stable. It does not test how historical almanacs behaved.
 
 \begin{table}[t]
-\caption{Solar ingress MAE in seconds using the existing profiles. The 25 reference entries are across both years.}
+\caption{Solar ingress MAE in seconds for the two modern profiles. The 25 reference entries cover both years.}
 \label{tab:ingress}
 \centering\footnotesize
 \begin{tabular}{@{}lrr@{}}
@@ -301,7 +305,7 @@ Physically consistent & 15.16 & 11.77\\\bottomrule
 \end{table}
 
 \begin{table*}[t]
-\caption{Original hypotheses and results on the temporal holdout. These were recorded before the original evaluation; later diagnostics do not constitute another untouched test.}
+\caption{The eight original hypotheses and their results on the temporal holdout. They were recorded before the evaluation, and later diagnostics do not form another untouched test.}
 \label{tab:hypotheses}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}l Y Y l@{}}
@@ -317,13 +321,13 @@ C8 & Sunrise Tithi and Amanta labels agree & 365/365 for both & Supported\\\bott
 \end{tabularx}
 \end{table*}
 
-Table~\ref{tab:hypotheses} summarizes the eight original hypotheses. The hypothesis involving the lunar speed remains inconclusive on the earlier year's one-arcsecond reference data. The timing contrast does not survive the simultaneous interval. The evidence therefore supports several numerical predictions but not all proposed mechanisms.
+Table~\ref{tab:hypotheses} summarizes the eight original hypotheses. The hypothesis on lunar speed (C5) is inconclusive with the one-arcsecond reference data of the earlier year. The timing contrast (C2) does not survive the simultaneous interval. The evidence therefore supports several of the numerical predictions, but not every mechanism we proposed.
 
 \subsection{Residual Analysis: Ayanamsa and Timing}
-The high-resolution longitude bulletin provides 379 daily solar and lunar values at 00:00 TT. For the IMD-compatible profile, the mean solar residual is $+0.2393\arcsec$ and the mean lunar residual is $+0.0061\arcsec$. The differential residual (Moon minus Sun) is $-0.2333\arcsec$. The physically consistent profile reduces the scatter but retains nearly the same differential offset, as shown in Table~\ref{tab:longitude}.
+The high-resolution longitude bulletin gives 379 daily solar and lunar values at 00:00 TT. For the IMD-compatible profile, the mean solar residual is $+0.2393\arcsec$ and the mean lunar residual is $+0.0061\arcsec$. The difference between them (Moon minus Sun) is $-0.2333\arcsec$. The physically consistent profile has less scatter but almost the same difference, as Table~\ref{tab:longitude} shows.
 
 \begin{table}[t]
-\caption{High-resolution longitude comparison (model minus IMD). Angular entries are in arcseconds.}
+\caption{High-resolution longitude comparison (model minus IMD). Angular entries are in arcseconds. SD: standard deviation.}
 \label{tab:longitude}
 \centering\footnotesize
 \begin{tabularx}{\columnwidth}{@{}Yrr@{}}
@@ -337,23 +341,23 @@ Lunar SD after slope & 0.0170 & 0.0096\\\bottomrule
 \end{tabularx}
 \end{table}
 
-The printed ayanamsa values constrain the anchor used in Equation~\eqref{eq:ayanamsa}. Each rounded value defines a feasible interval for the underlying unrounded anchor. The combined retrospective analysis of 24 legible values, excluding one suspected misprint, allows an upward correction of $0.230$--$0.354\arcsec$ for the IMD-compatible model. For the consistent model, it allows $0.209$--$0.336\arcsec$. The difference between the anchored value and the built-in Lahiri value of Swiss Ephemeris is approximately $+0.235\arcsec$. These checks are consistent with anchor rounding as an explanation for the apparent solar bias. The combined interval uses both years and must not be confused with the original holdout protocol. No fitted anchor correction was introduced into the primary profile.
+The printed ayanamsa values limit the anchor used in Equation~\eqref{eq:ayanamsa}. Each rounded value gives a feasible interval for the unrounded anchor. A combined retrospective analysis of 24 legible values, leaving out one suspected misprint, allows an upward correction of $0.230$--$0.354\arcsec$ for the IMD-compatible model and $0.209$--$0.336\arcsec$ for the consistent model. The built-in Lahiri value of the Swiss Ephemeris differs from our anchored value by about $+0.235\arcsec$. These checks are consistent with rounding of the anchor as the reason for the solar bias. The combined interval uses both years, so it must not be confused with the original holdout protocol. We did not add any fitted anchor correction to the primary profile.
 
-Because the anchor affects both longitudes, adjusting it does not remove the differential lunar residual. A relation between the lunar residual and lunar speed on development data is consistent with a small phase difference, but the underlying lunar model used by IMD is not known. We do not assign this difference to a specific lunar theory.
+The anchor shifts both longitudes equally, so adjusting it does not remove the difference between the lunar and solar residuals. On development data, the lunar residual is related to lunar speed in a way that fits a small phase difference. However, the lunar model used by the IMD is not known, so we do not assign this difference to a specific lunar theory.
 
-The influence of angular errors on calendar event times can be estimated using a first-order expansion. If $q(t)$ is an event argument and its perturbation is $\delta q$, then
+The effect of an angular error on a calendar event time can be estimated with a first-order expansion. If $q(t)$ is an event argument and $\delta q$ is its perturbation, then
 \begin{equation}
  \delta t\simeq -\frac{\delta q}{\dot q(t)}.
 \end{equation}
-For Tithi, a common ayanamsa correction cancels; for Yoga it enters twice. The diagnostic perturbation experiment combines an anchor adjustment with the differential lunar residual and recomputes event timing. It reduces the Saka 1946 Yoga--Tithi contrast from $-2.582$ s to $-1.527$ s, accounting for approximately 1.06 s of the difference under the tested assumptions. The simultaneous interval for the original contrast is $[-5.875,1.107]$ s (ordinary 95\% interval $[-5.006,-0.113]$ s). This does not establish a separate Yoga-specific offset after adjustment for the eight hypotheses.
+For Tithi, a common ayanamsa correction cancels. For Yoga it enters twice. In a diagnostic experiment we combined an anchor adjustment with the difference between the lunar and solar residuals and recomputed the event times. This reduces the Yoga--Tithi contrast of Saka 1946 from $-2.582$ s to $-1.527$ s, which accounts for about 1.06 s of the difference under the tested assumptions. The simultaneous interval for the original contrast is $[-5.875,1.107]$ s, and the ordinary 95\% interval is $[-5.006,-0.113]$ s. After adjusting for the eight hypotheses, this does not establish a separate offset for Yoga.
 
-The descriptive censored-likelihood analysis suggests a common timing displacement of about $-2.2$ s; the development-year clock model estimates $-2.14$ s. Minute printing can confound a clock shift with a displaced rounding threshold. A dependence-aware null calibration for the likelihood-ratio comparison could not be validated. The earlier nominal significance tests are therefore withdrawn, and the remaining mechanism is unresolved.
+The descriptive censored-likelihood analysis suggests a common timing shift of about $-2.2$ s, and the development-year clock model gives $-2.14$ s. Printing to the minute can confuse a clock shift with a shifted rounding threshold. We could not validate a null calibration that accounts for dependence for the likelihood-ratio comparison, so the earlier nominal significance tests are withdrawn. The remaining mechanism is unresolved.
 
 \subsection{Sunrise and Sunset: Reconstructing Computational Choices}
-Central-station horizon times show a different pattern from the city tables. We compared the solar declination and equation of time evaluated at the event, at local noon, at fixed UT hours and at a shifted event time. Table~\ref{tab:rise} shows how many printed minutes cannot be reproduced by any single fitted clock offset. Evaluating solar quantities 5.5 h after the event reproduces every held-out central-station time with a common offset near $-2.8$ s. The noon hypothesis misses 77 times, including sunset differences. Figure~\ref{fig:rise} shows the residuals. The 5.5 h shift is consistent with passing IST to a routine expecting UT, but IMD has not confirmed its implementation. The result establishes a candidate computation that reproduces the data, not proof of an internal software defect.
+The horizon times of the central station show a different pattern from the city tables. We compared the solar declination and equation of time evaluated at the event, at local noon, at fixed UT hours and at a shifted event time. Table~\ref{tab:rise} shows how many printed minutes cannot be reproduced by any single fitted clock offset. Evaluating the solar quantities 5.5 h after the event reproduces every held-out central-station time with a common offset near $-2.8$ s. The noon hypothesis misses 77 times, including sunset differences. Figure~\ref{fig:rise} shows the residuals. The 5.5 h shift is what we would expect if IST were passed to a routine that expects UT, but the IMD has not confirmed its implementation. The result gives a candidate computation that reproduces the data. It is not proof of a software defect inside the IMD system.
 
 \begin{table}[t]
-\caption{Central-station printed sunrise/sunset times not explained by a single clock offset, out of 730 per year.}
+\caption{Central-station printed sunrise and sunset times that a single clock offset cannot explain, out of 730 per year.}
 \label{tab:rise}
 \centering\footnotesize
 \begin{tabularx}{\columnwidth}{@{}Yrr@{}}
@@ -368,29 +372,29 @@ Event plus 5.5 h & 2 & 0\\\bottomrule
 \end{table}
 \begin{figure*}[t]
 \centering\includegraphics[width=.95\textwidth]{figures/central_station.png}
-\caption{Central-station residuals in the original Saka 1946 evaluation for three solar evaluation instants. The gray band represents minute rounding around a common offset near $-2.8$ s. The shifted evaluation explains both rise and set tables at the printed precision.}
+\caption{Central-station residuals for Saka 1946 for three solar evaluation instants. The gray band shows minute rounding around a common offset near $-2.8$ s. The shifted evaluation explains both the sunrise and the sunset tables at the printed precision.}
 \label{fig:rise}
 \end{figure*}
 
-The five-city bulletin residuals show a characteristic pattern with clock time rather than season. They are near zero at the full hour and reach approximately 16 s between full hours (Fig.~\ref{fig:city}). A quadratic interpolation through three hourly values of the sine of solar altitude produces such a pattern. The leading interpolation term gives an approximate maximum root displacement of
+The residuals of the five-city bulletin follow clock time and not the season. They are near zero at the full hour and reach about 16 s between full hours (Fig.~\ref{fig:city}). A quadratic interpolation through three hourly values of the sine of the solar altitude produces this pattern. The leading interpolation term gives a maximum root displacement of about
 \begin{equation}
  \frac{1}{6}\frac{2}{3\sqrt{3}}\left(\frac{15\pi}{180}\right)^2\,\mathrm{h}\simeq15.8\ \mathrm{s}.
 \end{equation}
-Montenbruck and Pfleger give a related interpolation procedure and a two-term solar formula \cite{r63}. We implemented both without fitting the bulletin coordinates or horizon parameters. The exact-root model misses 663 of 4,000 times; the quadratic method with the DE440 Sun misses 129. Combining the textbook interpolation and its own solar formula reproduces all 4,000 printed minutes. The city data were used to find this explanation, so this is a reconstruction result. In the separate four-city almanac table, coordinates were determined using overlapping dates; the procedure then reproduced 733 of 736 times across 92 later days. These findings provide evidence of two different computational patterns within IMD products, without claiming access to their internal source code.
+Montenbruck and Pfleger give a related interpolation procedure and a two-term solar formula \cite{r63}. We implemented both without fitting the bulletin coordinates or horizon parameters. The exact-root model misses 663 of 4,000 times, and the quadratic method with the DE440 Sun misses 129. Combining the textbook interpolation with its own solar formula reproduces all 4,000 printed minutes. We used the city data to find this explanation, so it is a reconstruction result. For the separate four-city almanac table, we fixed the coordinates using overlapping dates. The procedure then reproduced 733 of 736 times over 92 later days. These findings suggest two different computation patterns inside IMD products. We have no access to their source code.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.95\textwidth]{figures/city_interpolation.png}
-\caption{Five-city bulletin residuals against clock time (original experiment). The orange curve is the interpolation error predicted by the quadratic method; the spread around it is consistent with printed-minute rounding.}
+\caption{Five-city bulletin residuals against clock time. The orange curve is the interpolation error predicted by the quadratic method. The spread around it is consistent with rounding to the printed minute.}
 \label{fig:city}
 \end{figure*}
 
 \subsection{Ephemeris and Reference-Frame Comparison}
-The original DE440--Horizons comparison produced ecliptic-of-date differences of 47 milliarcseconds for the Sun and 44 for the Moon. In a common inertial frame, geometric vectors agreed within $4\times10^{-5}$ milliarcseconds for the Sun and 1.5 milliarcseconds for the Moon in the reported experiment. Horizons documents an of-date frame based on IAU 1976/1980 conventions, with an origin difference of about 53 milliarcseconds compared with IAU 2006/2000A \cite{r64}. This supports reference-frame differences as the main explanation of the shared angular offset rather than a large difference in the ephemerides themselves.
+The DE440--Horizons comparison gave ecliptic-of-date differences of 47 milliarcseconds for the Sun and 44 milliarcseconds for the Moon. In a common inertial frame, the geometric vectors agreed within $4\times10^{-5}$ milliarcseconds for the Sun and 1.5 milliarcseconds for the Moon in the reported experiment. Horizons documents an of-date frame based on IAU 1976/1980 conventions, with an origin difference of about 53 milliarcseconds from IAU 2006/2000A \cite{r64}. This points to reference-frame differences, not a large difference between the ephemerides, as the main reason for the shared angular offset.
 
-Other calendar programs show how convention alignment changes agreement. Table~\ref{tab:programs} compares their reported results for Saka 1948. The mean Lahiri convention differs by about $-8.59\arcsec$ on average from the true anchored ayanamsa. Using it with true longitudes substantially increases Yoga error; the aligned Swiss Ephemeris and Astronomy Engine results are again near the rounding baseline. The public drik-panchanga implementation required two binding-call adaptations to run with the installed Swiss Ephemeris version. These comparisons assess computational conformity under the stated settings, not absolute physical accuracy.
+Other calendar programs show how aligning conventions changes agreement. Table~\ref{tab:programs} compares their results for Saka 1948. The mean Lahiri convention differs from the true anchored ayanamsa by about $-8.59\arcsec$ on average. Using it with true longitudes raises the Yoga error considerably. The aligned Swiss Ephemeris and Astronomy Engine results are again near the rounding baseline. The public drik-panchanga implementation needed two changes to its binding calls to run with the installed Swiss Ephemeris version. These comparisons show how well each program agrees with the almanac under the stated settings. They do not measure absolute physical accuracy.
 
 \begin{table*}[t]
-\caption{Other programs against the Saka 1948 printed event endings. Values are MAE in seconds; parentheses give counts above 30 s. Comparisons use the outputs available from each program.}
+\caption{Other programs against the printed Saka 1948 event endings. Values are MAE in seconds, and the numbers in parentheses count errors above 30 s. We used the outputs that each program provides.}
 \label{tab:programs}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}Ylrrr@{}}
@@ -404,26 +408,25 @@ webresh/drik-panchanga (adapted) & Mean Lahiri & 14.86 (13) & 19.12 (81) & 33.56
 \end{tabularx}
 \end{table*}
 
-\textit{Answer to RQ1:} The reference checks support the numerical implementation of the classical mean-motion models and several true-position corrections. The modern profile shows average agreement near the printing resolution on the original held-out year. Convention and interpolation differences explain important residual patterns, but the remaining clock displacement, selected classical residuals and complete historical civil-day reconstruction are not established.
+\textit{Answer to RQ1:} The reference checks support our implementation of the classical mean-motion models and several true-position corrections. On the held-out year, the modern profile agrees with the almanac on average to about the printing resolution. Differences in conventions and in interpolation explain important residual patterns. The remaining clock shift, some classical residuals and the full reconstruction of historical civil days are not established.
 
 \section{Convention-Aware Verification}
 \subsection{Verification Layers and Fault Corpus}
-The verifier uses five complementary checks. Golden checks compare printed reference values. Astronomical property checks test numerical ranges and physical invariants. Metamorphic checks test relationships across inputs or outputs. Differential checks compare against Astronomy Engine, while structural checks examine relationships between consecutive days, such as Tithi progression, weekday progression and month transitions. A strengthened property layer additionally checks the public output contract, including index encodings, types and event ordering.
+The verifier uses five kinds of checks. Golden checks compare printed reference values. Astronomical property checks test numerical ranges and physical rules. Metamorphic checks test relations between inputs and outputs. Differential checks compare the results with Astronomy Engine, and structural checks examine relations between consecutive days, such as Tithi progression, weekday progression and month changes. A strengthened property layer also checks the public output contract, which includes index encodings, data types and the order of events.
 
-The fault corpus contains eleven faults transcribed from the published fixes of three external calendar programs and two defects found in this project. The external programs were not used as the original replay pipeline; the faulty logic was transcribed into the local pipeline. Some transcriptions remain partial. Table~\ref{tab:fault-corpus} lists the original corpus and the corresponding fix identifiers. The original astronomical properties and metamorphic checks existed before corpus collection; golden and differential checks were developed alongside it. Structural and strengthened output-contract checks were developed after the known faults had been examined. Their results are therefore development results. Differential event tolerances were based on development-year differences between the engines plus 25\%, giving 14.1 s for events.
+The fault corpus has eleven faults transcribed from the published fixes of three external calendar programs, and two defects found in this project. We did not run the external programs themselves in the replay. We transcribed their faulty logic into our local pipeline, and some transcriptions are only partial. Table~\ref{tab:fault-corpus} lists the corpus and the fix identifiers. The astronomical property checks and the metamorphic checks existed before we collected the corpus. The golden and differential checks were developed alongside it. The structural checks and the output-contract checks were developed after we had examined the known faults, so their results are development results. The tolerance of the differential check for events is 14.1 s, which is the difference between the engines in the development year plus 25\%.
 
-For a fault detected on $k$ of $N$ eligible dates, the probability that a uniformly sampled suite of $m$ dates without replacement detects it is
+For a fault that is detected on $k$ of $N$ eligible dates, the probability that a suite of $m$ dates, sampled uniformly without replacement, detects it is
 \begin{equation}
  P_m=1-\frac{\binom{N-k}{m}}{\binom{N}{m}},
  \label{eq:detect}
 \end{equation}
-with the numerator taken as zero when there are fewer than $m$ non-detecting dates. We use $N=365$ and $m=12$ for the daily experiment. A fault is called reliably detected when $P_m\geq0.95$. Expected detections across the corpus are the sum of the individual probabilities. This does not require independence among faults, but it is not a population recall estimate.
+where the numerator is taken as zero if fewer than $m$ dates fail to detect the fault. We use $N=365$ and $m=12$ for the daily experiment. A fault counts as reliably detected when $P_m\geq0.95$. The expected number of detections over the corpus is the sum of the individual probabilities. This sum does not need the faults to be independent, but it is not an estimate of recall for a whole population of faults.
 
-The alternative date-selection method uses a greedy covering procedure over 29 cases defined by calendar branches (weekday, month, fortnight, skipped/repeated element and sunrise relative to 0 h UT). The final comparison uses 2,000 sampled greedy 12-date suites. The cases were chosen with knowledge of the fault corpus, so the covering results are retrospective.
-
+The alternative way of choosing dates is a greedy covering procedure over 29 cases defined by calendar branches (weekday, month, fortnight, skipped or repeated element, and sunrise relative to 0 h UT). The final comparison uses 2,000 sampled greedy suites of 12 dates. We chose the cases knowing the fault corpus, so the covering results are retrospective.
 
 \begin{table*}[t]
-\caption{Known fault corpus used in the local replay. External commit identifiers locate the reported fixes; the replay is a transcription of faulty logic, not a claim that every original program was independently reproduced.}
+\caption{Known fault corpus used in the local replay. The commit identifiers locate the published fixes. The replay is a transcription of the faulty logic and does not mean that every original program was reproduced independently.}
 \label{tab:fault-corpus}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}Y p{.27\textwidth}l@{}}
@@ -445,10 +448,10 @@ Root tolerance scaled by absolute Julian Date & This project & Local correction\
 \end{table*}
 
 \subsection{Corrected Fault-Replay Results}
-A later audit found that seven negative-epoch probes had been counted as detections on every Saka 1946 date. The corresponding truncation defect only changes negative non-integer elapsed dates, which are absent from that modern year. We correct the daily replay to zero for this fault and retain the seven probes as separate boundary tests. The corrected full verifier has expected detections of 7.5542 out of 13 rather than the earlier 8.5542. Table~\ref{tab:layers} gives the updated aggregate results.
+The truncation fault changes results only for negative, non-integer elapsed dates, and these do not occur in a modern year. The daily replay therefore counts no detections of this fault on any Saka 1946 date. The seven negative-epoch probes are reported separately as boundary tests. With this correction, the full verifier has 7.5542 expected detections out of 13. Table~\ref{tab:layers} gives the aggregate results.
 
 \begin{table*}[t]
-\caption{Corrected verification results for 13 known faults. Expected counts sum detection probabilities; reliable counts use a 95\% threshold. Covering suites are retrospective development experiments.}
+\caption{Verification results for the 13 known faults. Expected counts are sums of detection probabilities, and reliable counts use the 95\% threshold. The covering suites are retrospective development experiments.}
 \label{tab:layers}
 \centering\footnotesize
 \begin{tabular}{@{}lrrrr@{}}
@@ -468,25 +471,25 @@ Strengthened full & 7.5542 & 6 & 8.000 & 8\\\bottomrule
 \end{tabular}
 \end{table*}
 
-The original astronomical property checks detect no fault in the corpus, whereas the strengthened output-contract checks detect five on at least one day. The weekday-7 and month-0 faults illustrate the difference: astronomical ranges can remain valid even when a public index violates its declared encoding. Three of the five faults are reliably detected by the strengthened layer alone with random dates. However, strengthening the property layer does not raise the combined covering-suite result above eight.
+The original astronomical property checks detect none of the faults in the corpus. The strengthened output-contract checks detect five of them on at least one day. The weekday-7 and month-0 faults show the difference: an astronomical range can stay valid even when a public index breaks its declared encoding. Three of these five faults are reliably detected by the strengthened layer alone with random dates. Strengthening the property layer does not, however, raise the result of the combined covering suite above eight.
 
-The corrected comparison shows that changing from random dates without structural checks to covering dates increases reliable detections from five to eight. Structural checks improve the random-date result from five to six, but provide no additional reliable detections when the covering suite is already used. Differential verification alone also reaches eight reliably detected faults with covering dates. Thus, in this corpus, selecting informative dates has a larger effect on combined detection than adding overlapping checks. This is a characterization of the evaluated faults, not proof that one verification strategy is generally superior.
+Changing from random dates without structural checks to covering dates raises the number of reliably detected faults from five to eight. Structural checks improve the random-date result from five to six, but they add no reliable detection once the covering suite is used. Differential verification alone also reaches eight reliably detected faults with covering dates. In this corpus, then, choosing informative dates matters more for combined detection than adding overlapping checks. This describes the faults we evaluated. It does not prove that one verification strategy is better in general.
 
-Five faults have no daily detection under the evaluated checks. Some require triggering conditions absent from the selected dates; others change results by amounts below the observation resolution. The original sensitivity experiment found that a 12-date golden suite detects a constant clock shift of roughly 13 s or a lunar longitude shift of $6\arcsec$ with at least 95\% probability. Differential checks detect approximately $3\arcsec$ of ayanamsa shift under the stated setup. These are empirical thresholds for the tested perturbations, not universal error bounds.
+Five faults have no daily detection under the evaluated checks. Some need conditions that the selected dates do not trigger, and others change the results by less than the observation resolution. In the original sensitivity experiment, a golden suite of 12 dates detects a constant clock shift of about 13 s or a lunar longitude shift of $6\arcsec$ with at least 95\% probability. Differential checks detect an ayanamsa shift of about $3\arcsec$ under the stated setup. These are empirical thresholds for the perturbations we tested, not universal error bounds.
 
 \subsection{Upstream Fault Applicability}
-To test generalization beyond local transcriptions, 30 upstream pre-fix/post-fix commit pairs were executed using three frozen date populations. Thirteen pairs had named tests that failed only before the fix, and two had import failures. However, the frozen daily-output comparator found no changed records across these pairs. Conditional detection recall cannot be calculated because the observable-fault denominator is empty. Seventeen post-fix revisions produced some flags, but these are not established false positives without an independent clean truth label.
+To test whether the results carry over beyond our local transcriptions, we ran 30 upstream pre-fix and post-fix commit pairs on three frozen date populations. In 13 pairs, named tests failed only before the fix, and two pairs had import failures. The frozen daily-output comparator, however, found no changed records in these pairs. Conditional detection recall cannot be calculated, because there are no observable faults to use as the denominator. Seventeen post-fix revisions produced some flags, but without an independent clean label these cannot be called false positives.
 
-A retrospective adapter study used 29 four-day windows across 11 revisions, including boundary inputs and polar sites. Of 21 windows with changed raw fields, 18 had a discrete change or a timing difference above one second. Nine had flags only before the fix, and nine did not. A pre-only flag does not necessarily identify the original bug; independent reference tolerances were not calibrated for all new sites. No independent new cohort qualified after the adapter changes. Consequently, the prospective experiment establishes a limitation in fault reachability and observability rather than a generalized detection rate. An important lesson is that a verifier cannot detect a fault through a monitored output if the selected inputs do not activate it or if that output does not expose its effect.
+In a retrospective adapter study, we used 29 four-day windows across 11 revisions, including boundary inputs and polar sites. Of 21 windows with changed raw fields, 18 had a discrete change or a timing difference above one second. Nine windows had flags only before the fix, and nine did not. A flag that appears only before the fix does not necessarily point to the original bug, and the independent reference tolerances were not calibrated for all the new sites. No independent new cohort qualified after the adapter changes. The prospective experiment therefore shows a limit in fault reachability and observability, and it does not give a general detection rate. The practical lesson is that a verifier cannot detect a fault through a monitored output if the selected inputs do not trigger it or if that output does not show its effect.
 
 \subsection{Convention Alignment}
-The alignment experiment compares 100 legitimate configuration variants. These include different locations, sunrise conventions, ayanamsas and month systems. When compared against a fixed IMD-type reference, the calculated probability of an alarm in a 12-date suite is 100\%. Aligning the reference to the declared conventions reduces this probability to 1.1009\% in a comparison between independent ephemerides using the same calendar-rule pipeline. The same-engine tier decreases from 100\% to 0\%. The remaining alarms in the cross-ephemeris tier arise around boundaries, where small astronomical differences can affect labels. The result supports alignment under the evaluated model family, not the absence of false alarms across arbitrary independent calendar implementations.
+The alignment experiment compares 100 valid configuration variants. They differ in location, sunrise convention, ayanamsa and month system. When they are compared with a fixed IMD-type reference, the calculated probability of an alarm in a 12-date suite is 100\%. After the reference is aligned to the declared conventions, this probability falls to 1.1009\% in a comparison between independent ephemerides that use the same calendar-rule pipeline. For the same-engine tier it falls from 100\% to 0\%. The remaining alarms in the cross-ephemeris tier occur near boundaries, where small astronomical differences can change a label. The result supports alignment for the model family we evaluated. It does not show that false alarms are absent for arbitrary independent calendar programs.
 
 \subsection{Mutation Testing}
-Mutation testing complements the fault replay by exposing assertion gaps in the code. Table~\ref{tab:mutation} distinguishes the original development, historical held-out and later uncertainty cohorts. In the original untouched group, 130 uncertainty mutants survived because the selected tests did not exercise the uncertainty module; the other three modules killed 28 of 42. The historical mutation test selection differed from the baseline coverage run. The latter included uncertainty tests and reported 86.67\% statement coverage and 35\% branch coverage. Strengthening the current suite increased both reported coverage measures to 100\% for this module, which does not imply that every fault is detected.
+Mutation testing complements the fault replay by finding gaps in the assertions of the tests. Table~\ref{tab:mutation} separates the development, historical held-out and later uncertainty cohorts. In the original untouched group, 130 uncertainty mutants survived because the selected tests did not exercise the uncertainty module, and the other three modules killed 28 of 42. The test selection for the historical mutation run differed from the baseline coverage run. The coverage run included the uncertainty tests and reported 86.67\% statement coverage and 35\% branch coverage. After we strengthened the current suite, both coverage measures reached 100\% for this module. This does not mean that every fault is detected.
 
 \begin{table*}[t]
-\caption{Mutation results. Raw kill rate uses the total cohort, including timeouts. Historical and development results are kept distinct from fresh operators.}
+\caption{Mutation results. The raw kill rate uses the whole cohort, including timeouts. Historical and development results are kept apart from the fresh operators.}
 \label{tab:mutation}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
@@ -502,13 +505,13 @@ Fresh uncertainty operators, frozen tests & 70 & 69 & 1 & 50.0\\\bottomrule
 \end{tabularx}
 \end{table*}
 
-The full strengthened suite failed the unmutated historical-source control. Therefore, the 108/130 result is restricted to a compatible test subset and is not directly comparable with an evaluation of the full historical suite. In the fresh uncertainty cohort, 70 of 140 mutants were killed, 69 survived and one timed out under the 180 s limit. The completed-mutant score is 70/139, or 50.36\%. A separate longer run killed the timed-out mutant after 377.4 s, but the original aggregate is unchanged. No suspected equivalent mutants were removed from the denominator on the basis of the partial survivor review. These results show that development improvements do not translate automatically into equally strong performance on unseen mutation operators.
+The full strengthened suite failed on the unmutated historical source, which served as a control. The 108/130 result is therefore limited to a compatible subset of the tests, and it cannot be compared directly with an evaluation of the full historical suite. In the fresh uncertainty cohort, 70 of 140 mutants were killed, 69 survived and one timed out at the 180 s limit. The score over completed mutants is 70/139, or 50.36\%. A separate, longer run killed the timed-out mutant after 377.4 s, but we did not change the original totals. We did not remove any suspected equivalent mutants from the denominator on the basis of the partial review of survivors. These results show that improvements made during development do not automatically give equally strong results on unseen mutation operators.
 
-\textit{Answer to RQ2:} The study shows that reference alignment and test-date selection matter for calendar verification. Output-contract checks cover faults missed by purely astronomical properties. The known-fault and mutation studies also demonstrate overlapping detection and substantial remaining gaps. Generalized prospective real-fault recall has not been established.
+\textit{Answer to RQ2:} Aligning the reference and choosing the test dates both matter for calendar verification. Output-contract checks find faults that purely astronomical properties miss. The known-fault and mutation studies show that the checks overlap, and that substantial gaps remain. A general recall for real faults that have not been seen before has not been established.
 
 \section{Attribution of Calendar Discrepancies}
 \subsection{Identified-Set Method}
-Suppose the configuration of a program is unknown but its printed output is available. Let $X$ be a finite set of candidate configurations, and let $f_i(x)$ be the predicted output for observation $i$ under configuration $x$. The observed value is denoted by $y_i$. For a numerical observation, the tolerance $\tau_i$ covers printing resolution and expected differences between implementations. For a retained discrete label, equality is required. If the true configuration $x^*$ belongs to $X$ and satisfies every bound, then
+Suppose the configuration of a program is unknown, but its printed output is available. Let $X$ be a finite set of candidate configurations, and let $f_i(x)$ be the output predicted for observation $i$ under configuration $x$. The observed value is $y_i$. For a numerical observation, the tolerance $\tau_i$ covers the printing resolution and the expected differences between implementations. For a discrete label that we keep, an exact match is required. If the true configuration $x^*$ belongs to $X$ and satisfies every bound, then
 \begin{equation}
  |y_i-f_i(x^*)|\leq \tau_i\quad\text{for every retained }i.
 \end{equation}
@@ -517,34 +520,34 @@ The identified set is
  \mathcal I(y)=\{x\in X:\ |y_i-f_i(x)|\leq\tau_i\ \forall i\}.
  \label{eq:identified}
 \end{equation}
-For a discrete label, the inequality in this notation means an exact match. Angular comparisons, where used, must respect their circular representation. Observations close to boundaries may be omitted according to the implemented guard rules; the guarantee applies to the observations actually retained.
+For a discrete label, the inequality in this notation means an exact match. Angular comparisons must respect their circular form. Observations close to a boundary may be left out by the implemented guard rules, and the guarantee holds for the observations that are actually kept.
 
 For factor $j$, define the set of values among the surviving candidates as
 \begin{equation}
  V_j(y)=\{x_j:x\in\mathcal I(y)\}.
 \end{equation}
-The factor is reported as determined only if $\mathcal I(y)$ is nonempty and $|V_j(y)|=1$. Otherwise, the method returns the possible values or abstains. The complete set is retained because individually ambiguous factors may constrain each other. Reporting such a joint constraint is different from uniquely recovering a configuration.
+A factor is reported as determined only if $\mathcal I(y)$ is nonempty and $|V_j(y)|=1$. Otherwise, the method returns the possible values or declines to decide. We keep the complete set because factors that are ambiguous one by one may still constrain each other. Reporting such a joint constraint is not the same as recovering a configuration uniquely.
 
-\textbf{Proposition 1 (conditional identification):} Assume the true configuration belongs to $X$ and all retained observation bounds hold. Then (i) $x^*\in\mathcal I(y)$; (ii) every reported factor equals the corresponding factor of $x^*$; (iii) if a factor takes more than one value in the set, no rule relying only on the same observations and assumptions can determine that factor with certainty. If $\mathcal I(y)$ is empty, at least one of the candidate-space or observation-bound assumptions is false. Adding fixed retained observations cannot enlarge the set.
+\textbf{Proposition 1 (conditional identification):} Assume the true configuration belongs to $X$ and all retained observation bounds hold. Then (i) $x^*\in\mathcal I(y)$; (ii) every reported factor equals the corresponding factor of $x^*$; (iii) if a factor takes more than one value in the set, no rule that uses only the same observations and assumptions can determine that factor with certainty. If $\mathcal I(y)$ is empty, at least one of the assumptions on the candidate space or on the observation bounds is false. Adding fixed retained observations cannot enlarge the set.
 
-\textit{Proof:} The assumed inequalities place $x^*$ in the set by definition. If a factor has one value across the set, that value must occur in $x^*$. For an ambiguous factor, take two surviving configurations with different values. Both can produce the observations within the allowed errors; thus a deterministic answer based only on these observations cannot be correct for both. Emptiness contradicts the simultaneous assumptions of membership and valid bounds. Finally, adding an observation intersects the current set with an additional constraint and therefore cannot enlarge it. \hfill$\square$
+\textit{Proof:} By assumption, the inequalities hold for $x^*$, so $x^*$ is in the set by definition. If a factor has one value across the set, that value must occur in $x^*$. For an ambiguous factor, take two surviving configurations with different values. Both can produce the observations within the allowed errors, so a deterministic answer based only on these observations cannot be correct for both. An empty set contradicts the joint assumptions of membership and valid bounds. Finally, adding an observation intersects the current set with one more constraint, so it cannot enlarge the set. \hfill$\square$
 
-This proposition is a direct consequence of set-membership estimation \cite{r24,r25}, rather than a new general identification theorem. It explains why the algorithm is conservative under its stated assumptions. When an unlisted convention produces nearly the same output as a listed candidate, the method may report a proxy rather than reject it.
+This proposition follows directly from set-membership estimation \cite{r24,r25}. It is not a new general identification theorem. It explains why the algorithm is conservative under its stated assumptions. When an unlisted convention gives almost the same output as a listed candidate, the method may report that candidate as a proxy and not reject it.
 
 \subsection{Candidate Space and Implementation}
-The experimental grid has 1,920 configurations from seven factors: five sunrise altitude settings, three stations, two solar evaluation instants, two time-scale settings, eight sidereal settings, two critical instants and two month systems. Their product is $5\times3\times2\times2\times8\times2\times2=1,920$. Numerical tolerances are 40 s for event endings and 36 s for sunrise, fixed from development data. The method considers printed times and labels rather than access to the target program's source.
+The experimental grid has 1,920 configurations built from seven factors: five sunrise altitude settings, three stations, two solar evaluation instants, two time-scale settings, eight sidereal settings, two critical instants and two month systems. Their product is $5\times3\times2\times2\times8\times2\times2=1,920$. The numerical tolerances are 40 s for event endings and 36 s for sunrise, and they were fixed from development data. The method uses only printed times and labels, with no access to the source of the target program.
 
-Predictions are cached to avoid repeatedly calculating the same astronomical quantities. The production audit checked 564 direct and cached prediction comparisons on six dates spanning all factor values, and 120 prefix masks and reports. All matched exactly under the common production spline model. A trace recorded first violations for 7,660 candidate eliminations. Empty sets abstained, reversing candidate axes did not change reports, and prefix masks remained fixed. These are implementation consistency checks, not independent ephemeris validation.
+Predictions are cached so that the same astronomical quantities are not calculated again. The production audit compared 564 direct and cached predictions on six dates that span all factor values, and it checked 120 prefix masks and reports. All matched exactly under the common production spline model. A trace recorded the first violation for 7,660 candidate eliminations. Empty sets abstained, reversing the candidate axes did not change the reports, and the prefix masks stayed fixed. These are checks of implementation consistency. They are not an independent validation of the ephemeris.
 
-A month label is optional in the observation record; a Tithi index is required by the low-level comparator and incomplete Tithi records are removed during normalization. The Tithi boundary guard uses a $0.05^\circ$ angular threshold. The month guard combines a distance in days with a scaled angular distance under a heuristic threshold. Its scaling has not been independently validated as a physically meaningful dimensionless quantity. The formal guarantee is therefore restricted to the fixed retained observations; we do not claim that the guard is optimal or that the retained observations always contain sufficient information.
+A month label is optional in an observation record. A Tithi index is required by the low-level comparator, and incomplete Tithi records are removed during normalization. The Tithi boundary guard uses an angular threshold of $0.05^\circ$. The month guard combines a distance in days with a scaled angular distance under a heuristic threshold. We have not validated this scaling as a physically meaningful dimensionless quantity. The formal guarantee therefore applies only to the fixed retained observations. We do not claim that the guard is optimal, or that the retained observations always carry enough information.
 
 \subsection{Hidden-Program Evaluation}
-The program under test is built on Swiss Ephemeris with its own astronomical calculations and rise/set routines. It is given a selected configuration and prints calendar output to the minute for dates between 2000 and 2030. The attribution method receives only the generated observations. The original development run excluded the true configuration in 34 of 300 cases using the True Citra setting. The candidate model had omitted Spica's annual aberration (about $20\arcsec$); correcting the model and changing the random seed produced the original reported evaluation. We preserve that development outcome rather than treating it as an independent success.
+The program under test is built on the Swiss Ephemeris and has its own astronomical calculations and rise/set routines. We give it a selected configuration, and it prints calendar output to the minute for dates between 2000 and 2030. The attribution method receives only the generated observations. In the original development run, the method excluded the true configuration in 34 of 300 cases that used the True Citra setting. The candidate model had left out the annual aberration of Spica (about $20\arcsec$). After we corrected the model and changed the random seed, we obtained the originally reported evaluation. We keep this as a development result and do not treat it as an independent success.
 
-Three forced-choice baselines use the same observations and candidate predictions: a one-factor-at-a-time search, greedy search and global best fit. Table~\ref{tab:attr-old} gives the original corrected-model cohort. The percentage of reported factors increases with observation length; the complete configuration is recovered in 183 of 300 cases after 30 days. The solar evaluation instant remains among the most difficult factors because its effect can be smaller than the printed resolution.
+Three baselines that must always choose an answer use the same observations and candidate predictions: a one-factor-at-a-time search, a greedy search and a global best fit. Table~\ref{tab:attr-old} gives the results for the corrected-model cohort. The percentage of reported factors grows with the number of observed days, and the complete configuration is recovered in 183 of 300 cases after 30 days. The solar evaluation instant remains one of the hardest factors, because its effect can be smaller than the printed resolution.
 
 \begin{table*}[t]
-\caption{Original corrected-model hidden-program cohort (300 configurations). Error rates for the three original baselines use forced reporting.}
+\caption{Original corrected-model hidden-program cohort (300 configurations). The error rates of the three baselines are for forced reporting.}
 \label{tab:attr-old}
 \centering\footnotesize
 \begin{tabular}{@{}rrrrrrr@{}}
@@ -556,7 +559,7 @@ Three forced-choice baselines use the same observations and candidate prediction
 \end{tabular}
 \end{table*}
 
-A fresh cohort of 300 configurations, excluding historical combinations, was evaluated without changing the primary estimator. At 30 days, 1,982 of 2,100 factors were reported, giving 94.38\% coverage with no observed errors among the reported factors. The complete configuration was recovered in 192 cases (64\%). A matched-coverage comparison evaluates global best fit only on the exact factors reported by the identified-set method. It produced 15 errors on the same 1,982 factors (0.76\%). This controls for the reporting subset, although it is not by itself a comparison against every possible calibrated abstention method.
+We then evaluated a fresh cohort of 300 configurations, which excludes the historical combinations, without changing the primary method. At 30 days, 1,982 of 2,100 factors were reported, which is 94.38\% coverage, with no observed errors among the reported factors. The complete configuration was recovered in 192 cases (64\%). In a comparison at matched coverage, global best fit is evaluated only on the factors that the identified-set method reported. It made 15 errors on the same 1,982 factors (0.76\%). This controls for the subset that was reported, but it is not a comparison with every possible calibrated method that can abstain.
 
 \begin{table}[t]
 \caption{Thirty-day attribution results for the original and fresh cohorts. Each cohort has 300 configurations and 2,100 possible factors.}
@@ -572,26 +575,26 @@ Best-fit errors at same subset & -- & 15/1,982\\\bottomrule
 \end{tabularx}
 \end{table}
 
-Factors within a configuration are not independent trials. The historical 300-case experiment has zero configurations with an incorrect reported factor; under an independent Bernoulli sampling interpretation, its one-sided exact 95\% upper bound is $1-0.05^{1/300}=0.994\%$. This is a descriptive bound for the sampled configuration process, not a guarantee of zero error in other populations. The fresh cohort is reported separately because it excludes the historical combinations.
+Factors within one configuration are not independent trials. In the historical 300-case experiment, no configuration has an incorrect reported factor. If we treat the configurations as independent Bernoulli trials, the one-sided exact 95\% upper bound on the error rate is $1-0.05^{1/300}=0.994\%$. This bound describes the sampled configurations only. It does not guarantee zero error in other populations. We report the fresh cohort separately because it excludes the historical combinations.
 
 \subsection{Out-of-Space Sensitivity}
-The earlier test rejected 100 deliberately foreign configurations after three days, but the deviations were relatively large. To assess more difficult cases, we extended a predefined perturbation grid around 100 base scenarios. It varies clock offsets, sidereal offsets, station coordinates and sunrise altitudes. Observation lengths are 1, 3, 10 and 30 dates; the longer schedules retain the original shorter observations. The bounds remain 40 s and 36 s. The extension contains 35,200 cases, with 8,800 per prefix, including controls and cases that may overlap a listed configuration. All 15,488 overlapping short-prefix records agreed with their earlier results in set size and reported values.
+An earlier test rejected 100 deliberately foreign configurations after three days, but the deviations were fairly large. To test harder cases, we extended a predefined perturbation grid around 100 base scenarios. It varies clock offsets, sidereal offsets, station coordinates and sunrise altitudes. The observation lengths are 1, 3, 10 and 30 dates, and the longer schedules keep the shorter observations. The bounds remain 40 s and 36 s. The extension has 35,200 cases, with 8,800 per prefix, including controls and cases that may overlap a listed configuration. All 15,488 overlapping short-prefix records agreed with their earlier results in set size and reported values.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{figures/near_miss.pdf}
-\caption{Candidate-set rejection in the extended perturbation grid. Rates include controls and overlapping configurations, so they are not pure foreign-program rejection rates.}
+\centering\includegraphics[width=\columnwidth]{figures/near_miss.png}
+\caption{Candidate-set rejection in the extended perturbation grid. The rates include controls and overlapping configurations, so they are not pure rejection rates for foreign programs.}
 \label{fig:near-miss}
 \end{figure}
 
-Figure~\ref{fig:near-miss} shows that rejection becomes more frequent as observations are added. Nevertheless, neither direction of a one-arcsecond sidereal perturbation is rejected after 30 observations. For the positive one-arcsecond perturbation, 86 of 100 cases report a listed sidereal value, even though the perturbed value is outside the grid. Small clock offsets can likewise remain within all time bounds. Such results are not violations of Proposition 1 because its candidate-space assumption does not hold. They demonstrate the practical distinction between an exactly identified convention and an observationally compatible proxy.
+Figure~\ref{fig:near-miss} shows that more cases are rejected as observations are added. Even so, neither direction of a one-arcsecond sidereal perturbation is rejected after 30 observations. For the positive one-arcsecond perturbation, 86 of 100 cases report a listed sidereal value, even though the perturbed value is outside the grid. Small clock offsets can also stay within all time bounds. These results do not violate Proposition 1, because its assumption about the candidate space does not hold. They show the practical difference between an exactly identified convention and a proxy that is only compatible with the observations.
 
-The strict set is also sensitive to corrupted observations. A single incompatible printed label can eliminate every otherwise compatible configuration. The 8 December 2026 source/model month discrepancy produces this effect in the evaluated 30-day window. A day-bounded relaxation was examined separately, but a general observation-level robustness and foreign-acceptance study remains incomplete. The strict method is retained as the primary algorithm; no robustness guarantee is made for arbitrary printing errors.
+The strict set is also sensitive to corrupted observations. One incompatible printed label can eliminate every configuration that was otherwise compatible. The source/model month discrepancy of 8 December 2026 has this effect in the evaluated 30-day window. We examined a relaxation bounded to one day separately. A general study of robustness at the level of single observations and of acceptance of foreign configurations is not complete. We keep the strict method as the primary algorithm and make no robustness guarantee for arbitrary printing errors.
 
 \subsection{External Application Evaluation}
-Two public Panchanga applications were executed at pinned versions: surendrajat/panchang and webresh/drik-panchanga. The attribution method received the observable outputs, while runtime settings and source-code information were recorded separately for assessment. Four configurations were evaluated. Their candidate-set sizes are shown in Table~\ref{tab:external}. None has exact semantics for all seven factors in the grid. A selector name such as Lahiri or Purnimanta does not necessarily describe the same mathematical rule in two implementations.
+We ran two public Panchanga applications at pinned versions: surendrajat/panchang and webresh/drik-panchanga. The attribution method received only the observable outputs, and we recorded the runtime settings and source-code information separately for assessment. We evaluated four configurations, and Table~\ref{tab:external} shows the sizes of their candidate sets. None of them has exact semantics for all seven factors in the grid. A selector name such as Lahiri or Purnimanta does not necessarily describe the same mathematical rule in two implementations.
 
 \begin{table}[t]
-\caption{Surviving joint configurations for external applications at increasing observation lengths.}
+\caption{Number of joint configurations that survive for external applications at increasing observation lengths (dates).}
 \label{tab:external}
 \centering\footnotesize
 \begin{tabularx}{\columnwidth}{@{}Yrrrr@{}}
@@ -603,29 +606,29 @@ webresh default & 16 & 4 & 4 & 4\\\bottomrule
 \end{tabularx}
 \end{table}
 
-Of the 112 factor-prefix cells, 22 are exact agreements, 26 are proxy reports, 43 are ambiguous and 21 belong to rejected cases. These counts reflect both model-space limitations and limited observation resolution. They must not be interpreted as a 100\% real-world attribution accuracy result.
+Of the 112 factor-prefix cells, 22 are exact agreements, 26 are proxy reports, 43 are ambiguous and 21 belong to rejected cases. These counts reflect both the limits of the model space and the limited resolution of the observations. They must not be read as a 100\% real-world attribution accuracy.
 
-The Raman variant provides a useful diagnostic example. At the second observation (JD 2461235.5), the application retains the intercalary month name, while the remaining Purnimanta candidates advance it. Sixteen candidates are eliminated. At the third observation (JD 2461263.5), the application advances the regular month, while the remaining Amanta candidates fail the month label; eight also fail the Tithi label. Both implementations use a Raman value of approximately $22.410791^\circ$ at J2000, although their precession and nutation procedures differ. The elimination trace therefore points directly to different month treatment and does not establish an incorrect Raman constant. We retain the rejection rather than adding fitted settings solely to obtain acceptance.
+The Raman variant is a useful example. At the second observation (JD 2461235.5), the application keeps the intercalary month name, while the remaining Purnimanta candidates advance it. Sixteen candidates are eliminated. At the third observation (JD 2461263.5), the application advances the regular month, while the remaining Amanta candidates fail the month label, and eight of them also fail the Tithi label. Both implementations use a Raman value of about $22.410791^\circ$ at J2000, although their precession and nutation procedures differ. The elimination trace therefore points to a different treatment of months, and it does not show that the Raman constant is wrong. We keep the rejection and do not add fitted settings only to make the application accepted.
 
 \subsection{Recovering IMD Conventions and Dividing Differences}
-When Saka 1946 is treated as an unknown-output source, one day leaves 32 candidates and ten days leave two. The full year leaves one candidate under the tested grid, corresponding to the central station, a $-47\arcmin$ sunrise altitude, TT conversion, true Lahiri ayanamsa, sunrise assignment and Amanta month reckoning, together with the shifted solar evaluation time. The latter was included because of development-year residual analysis. Thus, the result demonstrates held-out recovery among known candidate mechanisms rather than completely blind discovery.
+When we treat Saka 1946 as an unknown-output source, one day leaves 32 candidates and ten days leave two. The full year leaves one candidate in the tested grid. It has the central station, a $-47\arcmin$ sunrise altitude, TT conversion, the true Lahiri ayanamsa, sunrise assignment and Amanta month reckoning, together with the shifted solar evaluation time. We added the shifted time because of the residual analysis of the development year. This result therefore shows recovery of held-out data among known candidate mechanisms, and not completely blind discovery.
 
-The city interpolation experiment similarly treats the root method, solar theory and horizon altitude as discrete factors. Across 200 random observation orders per city, the root method is typically determined after four days, and all three factors after about 20 days. These candidates were developed using the same bulletin data, so the result measures how much printed evidence is sufficient to distinguish them, not independent discovery of an unknown algorithm.
+The city interpolation experiment treats the root method, the solar theory and the horizon altitude as discrete factors in the same way. Over 200 random observation orders per city, the root method is typically determined after four days, and all three factors after about 20 days. We developed these candidates from the same bulletin data. The result thus measures how much printed evidence is enough to tell them apart, and it is not an independent discovery of an unknown algorithm.
 
-Once two configurations are known, their difference can be divided among changes in individual factors and their interactions. This division need not be unique: changing A before B can assign different marginal effects from changing B before A. The framework supports Shapley averaging \cite{r23} only where all required combinations of factors are executable. It declines the calculation across incompatible bundles. We treat this as a descriptive allocation of an interaction, not a proof of causation or a superior attribution algorithm.
+Once two configurations are known, their difference can be divided among changes in individual factors and their interactions. This division is not unique: changing A before B can give different marginal effects from changing B before A. The framework supports Shapley averaging \cite{r23} only where all required combinations of factors can be run, and it declines the calculation across incompatible bundles. We treat this as a description of how an interaction is shared, and not as proof of cause or as a better attribution algorithm.
 
-\textit{Answer to RQ3:} A convention is conditionally identifiable when every configuration consistent with the retained observations shares it. In the tested finite grid, a month of output often determines most factors. The external and near-miss evaluations show why an empty set, an ambiguous set and an observationally compatible proxy must be distinguished. The method does not guarantee recovery outside the candidate space.
+\textit{Answer to RQ3:} A convention can be identified, under the stated assumptions, when every configuration consistent with the retained observations shares it. In the tested finite grid, one month of output often determines most factors. The external and near-miss evaluations show why an empty set, an ambiguous set and a compatible proxy must be told apart. The method does not guarantee recovery outside the candidate space.
 
 \section{Uncertainty, Reproducibility and Supporting Results}
 \subsection{Physical Uncertainty and Boundary Risk}
-A computed calendar event may differ because of numerical uncertainty, physical input uncertainty or a different convention. These should not be combined indiscriminately. For independent rectangular input ranges of half-width $a_i$ and local sensitivities $J_i$, the linear standard uncertainty is
+A computed calendar event may differ because of numerical uncertainty, uncertainty in physical inputs or a different convention. These sources should not be mixed together. For independent rectangular input ranges with half-widths $a_i$ and local sensitivities $J_i$, the linear standard uncertainty is
 \begin{equation}
  u_c=\sqrt{\sum_i J_i^2\frac{a_i^2}{3}}.
 \end{equation}
-Monte Carlo propagation can evaluate nonlinear effects by sampling the input distributions \cite{r67,r68}. The implemented budget assumes independent inputs; correlated-input propagation is not supported. Table~\ref{tab:budget} lists representative horizon-time contributions. Atmospheric refraction is variable \cite{r66}, so the model is a simplified physical sensitivity budget, not an observational confidence interval for actual sunrise.
+Monte Carlo propagation can capture nonlinear effects by sampling the input distributions \cite{r67,r68}. The implemented budget assumes independent inputs, and correlated inputs are not supported. Table~\ref{tab:budget} lists representative contributions to the horizon time. Atmospheric refraction varies \cite{r66}, so the model is a simplified physical sensitivity budget and not an observational confidence interval for the real sunrise.
 
 \begin{table*}[t]
-\caption{Sunrise uncertainty budget. Entries are standard uncertainties in seconds unless identified as a deterministic convention difference.}
+\caption{Sunrise uncertainty budget. Entries are standard uncertainties in seconds, except where marked as a deterministic difference between conventions.}
 \label{tab:budget}
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
@@ -640,44 +643,225 @@ $47\arcmin$ vs. $50\arcmin$ convention (difference, not uncertainty) & 14.5 & 15
 \end{tabularx}
 \end{table*}
 
-The assumed temperature ranges are 5--45$^\circ$C at the low stations and $-15$--20$^\circ$C at Leh (3,500 m). Refraction scales with pressure and temperature from $34\arcmin$ at 1010 hPa and $10^\circ$C. Observer height and temperature dominate the coordinate uncertainty for these settings. Monte Carlo and linear propagation differ by less than 0.01 s for the reported coordinate contributions. In the closure checks, all 36 physical-budget comparisons agree within 0.01 s, with a maximum absolute difference of 0.00374 s. The deterministic sunrise-altitude choice remains separate from the random-input budget.
+The assumed temperature range is 5--45$^\circ$C at the low stations and $-15$--20$^\circ$C at Leh (3,500 m). Refraction scales with pressure and temperature from $34\arcmin$ at 1010 hPa and $10^\circ$C. For these settings, observer height and temperature dominate the uncertainty. Monte Carlo and linear propagation differ by less than 0.01 s for the reported coordinate contributions. In the closure checks, all 36 comparisons of the physical budget agree within 0.01 s, and the largest absolute difference is 0.00374 s. The deterministic choice of sunrise altitude is kept separate from the budget of random inputs.
 
-Boundary proximity also affects calendar labels. We estimate the probability that two astronomical engines disagree from their development-year differences, then compare with labels at two million sampled Saka 1946 instants. All 127 observed native-clock disagreements occur among the 304 instants assigned nonzero risk. However, the model predicts 176.35 disagreements, overestimating their count. Aligning the clocks at common TT reduces observed disagreements to 31 and expected disagreements to 44.37. The model still overpredicts. This supports the use of a boundary-risk indicator, but not a fully calibrated disagreement probability.
+Closeness to a boundary also affects calendar labels. We estimated the probability that two astronomical engines disagree from their differences in the development year, and we compared it with the labels at two million sampled instants of Saka 1946. All 127 observed disagreements on the native clock occur among the 304 instants that were assigned a nonzero risk. However, the model predicts 176.35 disagreements, so it overestimates the count. When we align the clocks at a common TT, the observed disagreements fall to 31 and the expected ones to 44.37, and the model still overpredicts. This supports using a boundary-risk indicator, but it is not a fully calibrated probability of disagreement.
 
 \subsection{Portability and Extensibility}
-The earlier cross-platform experiment evaluates 120 dates with each of three engines on Windows 11 and Fedora under WSL. The scientific libraries are matched, but Python minor versions differ and both environments use one physical machine. Quantized output digests agree, while strict digests differ at rounding-scale angles. The earlier comparison reports agreement in all 23,235 labels and timestamps. These results support limited cross-environment reproducibility, not universal bitwise determinism or broad hardware portability.
+The cross-platform experiment evaluates 120 dates with each of three engines on Windows 11 and Fedora under WSL. The scientific libraries are matched, but the minor versions of Python differ, and both environments run on one physical machine. The quantized output digests agree, while the strict digests differ at rounding-scale angles. The comparison reports agreement in all 23,235 labels and timestamps. These results support limited reproducibility across environments. They do not show bitwise determinism or portability across hardware.
 
-For an identical 30-day workload on one machine, the earlier measurements report approximately 1.6 ms per day for the classical engine, 8 ms for Astronomy Engine and 82 ms for DE440. Solar altitude and position evaluations dominate the latter runtime; hashing contributes about 0.03 ms per day. These timings illustrate the cost distribution under that workload, not platform-independent performance rankings.
+For the same 30-day workload on one machine, we measured about 1.6 ms per day for the classical engine, 8 ms for Astronomy Engine and 82 ms for DE440. Solar altitude and position evaluations dominate the runtime of the last one, and hashing adds about 0.03 ms per day. These timings show how the cost is distributed for this workload. They are not performance rankings that hold on every platform.
 
-The addition of Ardharatrika required 62 lines of configuration and no modification to the core equations. This establishes extension within the same parameterized equation family. Traditions with structurally different methods, such as Vakya tabular computations or Graha-laghava cycles, would require an additional engine behind the same interface. General algorithmic extensibility has not been evaluated.
+Adding Ardharatrika took 62 lines of configuration and no change to the core equations. This shows that the framework can be extended within the same parameterized family of equations. Traditions with structurally different methods, such as Vakya tabular computations or Graha-laghava cycles, would need an additional engine behind the same interface. We have not evaluated extensibility to algorithms in general.
 
 \subsection{Regression and Research Artifacts}
-The final validation run reports 84 passing tests, no failures and one dependency deprecation warning. Ten legacy experiment replays produced exact parsed-JSON agreement with the preserved results. In the closure integrity check, 120 of 121 indexed historical and replay artifacts matched their earlier hashes; the one exception is an extended mean-Moon findings note whose original content was retained as a prefix. No indexed numerical change was reported. These integrity checks do not establish that the original scientific experiments were correct; they show that their numerical outputs have been preserved.
+The final validation run reports 84 passing tests, no failures and one deprecation warning from a dependency. Ten legacy experiment replays gave exact agreement with the preserved results after parsing the JSON files. In the closure integrity check, 120 of 121 indexed historical and replay artifacts matched their earlier hashes. The one exception is a findings note on the extended mean Moon, whose original content was kept as a prefix. No indexed numerical change was reported. These checks do not show that the original scientific experiments were correct. They show that their numerical outputs have been preserved.
 
-The final evidence includes experiment manifests, raw comparison records, correction logs, a claims-to-evidence mapping and a source-file hash manifest. The manifest records a working-tree snapshot, not a clean immutable public commit. Some historical command and environment details are unavailable. Accordingly, independent public reproduction remains a requirement before release, not a completed result.
+The evidence package contains experiment manifests, raw comparison records, correction logs, a table that maps each claim to its evidence, and a manifest of source-file hashes. The hashes were taken from a working-tree snapshot, which may differ from the public commits. Some command and environment details of the early experiments were not recorded. Independent reproduction by people outside the project has not been done yet.
 
 \section{Discussion and Limitations}
-The results show why calendar software should not be assessed solely by whether its printed output matches one reference. Historical constants and calendrical conventions can legitimately vary. When these choices are explicit, a comparison can distinguish several types of differences: numerical implementation errors, model differences, boundary sensitivity and calendar-rule differences. The IMD horizon-time experiments also show that patterns in rounded output can provide evidence about the numerical procedures that generated it, even without access to the original program.
+The results show why calendar software should not be judged only by whether its output matches one reference. Historical constants and calendar conventions can differ for good reasons. When these choices are stated explicitly, a comparison can separate several kinds of differences: numerical implementation errors, model differences, sensitivity near boundaries and differences in calendar rules. The IMD horizon-time experiments also show that patterns in rounded output can give evidence about the numerical procedures behind it, even without the original program.
 
-The verification experiments have a complementary result. Purely astronomical properties are insufficient for detecting public-output encoding errors. Output contracts and structural rules help, but their contribution depends on whether faults are activated by the chosen inputs. The corrected known-fault experiment shows that covering dates can improve reliable detection from five to eight. The independent upstream evaluation could not establish prospective recall, so this conclusion must remain restricted to the replay corpus. Mutation results also reveal that a suite can achieve high statement and branch coverage while still missing many unseen mutations.
+The verification experiments give a complementary result. Purely astronomical properties are not enough to detect encoding errors in the public output. Output contracts and structural rules help, but how much they help depends on whether the chosen inputs trigger the faults. In the replay corpus, covering dates raise reliable detection from five to eight. The independent upstream evaluation could not establish prospective recall, so this conclusion must stay limited to the replay corpus. The mutation results also show that a suite can reach high statement and branch coverage and still miss many unseen mutations.
 
-The identified-set method avoids a forced explanation when several listed configurations remain consistent with the observations. Its usefulness lies in explicitly returning uncertainty rather than treating the closest configuration as necessarily correct. The fresh hidden-program cohort supports this behavior when the candidate-space and tolerance assumptions are satisfied. The external application results and small perturbation tests demonstrate what happens when these assumptions fail. In particular, a named convention may be a proxy for a different implementation, and a small off-grid difference can remain invisible at minute resolution.
+The identified-set method avoids forcing one explanation when several listed configurations remain consistent with the observations. Its value lies in returning the uncertainty openly, and not in treating the closest configuration as correct. The fresh hidden-program cohort supports this behaviour when the assumptions on the candidate space and the tolerances hold. The external applications and the small perturbation tests show what happens when they do not hold. A named convention may be a proxy for a different implementation, and a small difference outside the grid can stay invisible at minute resolution.
 
-Several limitations define the scope of the findings. First, historical validation covers constants, mean motion, selected corrections and month rules, not full historical civil-day procedures. A 95-item specialist review form exists, but independent procedural review has not been completed. The Saura mean-Moon residual and Khandakhadyaka correction discrepancy remain unresolved. Second, the modern almanacs come mainly from one institution; an earlier year held out from development does not establish generalization to other publishers. Printed predictions cannot validate observed sunrise or celestial-event accuracy. Third, the 13-fault corpus is small, some transcriptions are partial, and the prospective recall denominator is empty. Fourth, the attribution space is finite and uses fixed observation bounds and heuristic boundary guards. Near-equivalent unlisted conventions may be accepted, and corrupted observations may empty the identified set. Finally, public artifact release and independent reproduction remain outstanding. Broader evaluation should be based on independently specified sources and inputs, not on tuning the current results to obtain perfect agreement.
+The study has several limitations. First, the historical validation covers constants, mean motion, selected corrections and month rules, but not full historical civil-day procedures. A 95-item review form for specialists exists, but the independent review of the procedures is not complete. The Saura mean-Moon residual and the Khandakhadyaka correction difference are unresolved. Second, the modern almanacs come mainly from one institution. Holding out an earlier year does not show that the results hold for other publishers, and printed predictions cannot validate the accuracy of observed sunrise or celestial events. Third, the corpus of 13 faults is small, some transcriptions are partial, and the denominator for prospective recall is empty. Fourth, the attribution space is finite and uses fixed observation bounds and heuristic boundary guards. Nearly equivalent conventions that are not listed may be accepted, and corrupted observations may empty the identified set. Finally, nobody outside the project has reproduced the results yet. A broader evaluation should use independently specified sources and inputs, and it should not tune the current results to reach perfect agreement.
 
 \section{Conclusion}
-This work presents a framework for comparing Indian lunisolar calendar calculations while keeping astronomical models, calendar rules and evidence separate. Published numerical examples and independent executable algorithms support several classical model calculations. Modern event timings agree on average near the printed-minute baseline on the original held-out almanac, although 69 of 1,858 events exceed the nominal 30-second interval. Residual patterns support specific computational explanations for central-station and city horizon tables, with remaining timing mechanisms unresolved.
+This study set out to build a framework that compares Indian lunisolar calendar calculations by keeping astronomical models, calendar rules and evidence separate. It addressed three questions on reconstruction, verification and attribution. We represented each tradition as a profile, tested three classical traditions and a modern DE440-based profile against published and almanac data, replayed 13 known software faults through five verification layers, and used an identified-set method to infer the conventions of programs from printed output.
 
-The corrected verification study finds that systematic date selection improves detection of the known defects and that convention alignment reduces alarms caused by legitimate differences. It does not establish general prospective recall. The identified-set method provides a conditional guarantee for reported factors and achieved no observed reported-factor errors on the fresh 300-case hidden-program cohort. Its external evaluations also demonstrate ambiguity, proxy identification and rejection when the modeled conventions are incomplete.
+The main findings are as follows. Published numerical examples and independent executable algorithms support several classical model calculations. On the held-out almanac, modern event timings agree on average with the printed values to within the minute-rounding baseline, although 69 of 1,858 events lie outside the nominal 30-second interval. The residual patterns support specific computational explanations for the central-station and city horizon tables. In the replay corpus, choosing dates systematically raises reliable detection of the known defects from five to eight, and aligning conventions reduces alarms that come from valid differences. The identified-set method reported no incorrect factor on the fresh 300-case cohort. On external programs it showed ambiguity, proxy matches and rejection when the modeled conventions were incomplete.
 
-The main outcome is a way to investigate disagreement rather than automatically declaring one calendar correct and another incorrect. Further work requires independent historical review, broader prospective fault evaluation and externally reproducible research artifacts. The same separation of model assumptions, observable outputs and admissible explanations may be useful in other configurable scientific software, although such applications have not yet been evaluated here.
+The scientific contribution is a way to investigate a disagreement without declaring one calendar correct and another wrong. The practical value is for people who maintain calendar software or compare it with a published almanac. They can check a mismatch against stated conventions before they treat it as a defect, and they can use the date-selection and output-contract checks to test their programs. The same separation of model assumptions, observable outputs and admissible explanations may help in other configurable scientific software, but we have not evaluated this here.
+
+The limitations are those listed in Section~IX. The historical validation does not cover full civil-day procedures, the modern data come mainly from one institution, the fault corpus is small, the candidate space is finite, and the results have not been reproduced independently. Future work should therefore include a review of the profiles and procedures by independent specialists, additional engines for traditions with different methods such as Vakya and Graha-laghava, a prospective evaluation of verification on a larger set of real faults, and almanacs from other publishers.
 
 \section*{Data and Code Availability}
-The study's source code, profiles, parsed reference values, original holdout protocol, experiment results and analysis scripts are maintained in the project repository. The framework is distributed under the MIT license according to the project records. Original government almanac PDFs and third-party software are not redistributed by the project; acquisition addresses, versions and hashes are recorded where available. Swiss Ephemeris experiments are kept separate from the core package because of its licensing terms. The final public repository URL, archival DOI and immutable research release have not yet been supplied and must be added before submission. The reported closure evidence corresponds to a hashed working-tree snapshot.
+The source code, profiles, parsed reference values, holdout protocol, experiment results and analysis scripts are available in the project repository at \url{https://github.com/ChiragHariprasad/IKS} (version 0.1.0) under the MIT license. The original government almanac PDFs and third-party software are not redistributed. The scripts record download addresses, versions and hashes where available. The Swiss Ephemeris experiments are kept outside the core package because of its license terms.
 
 \section*{Acknowledgment and AI Assistance}
-This work describes calendrical traditions without recommending one over another. Google DeepMind Antigravity and Anthropic Claude were used to assist with software implementation, experimental analysis, and preparation of tables and figures. OpenAI ChatGPT was used to assist with technical review, manuscript revision, and presentation of the reported results. The authors must review the source interpretations, code, analyses and all scientific claims and confirm responsibility for the submitted version. Funding information, if applicable, is to be confirmed by the authors.
+The authors designed and carried out the study, developed the framework, ran the experiments, wrote the original manuscript and drew the conclusions. AI tools, namely Google DeepMind Antigravity, Anthropic Claude and OpenAI ChatGPT, were used to help with software implementation, data analysis, preparation of tables and figures, technical review and revision of the manuscript, including grammar and language corrections. The authors checked the results and the references and take full responsibility for the research and the final content of this manuscript. This work describes calendar traditions without recommending one over another. The authors received no specific grant for this work from any funding agency in the public, commercial or not-for-profit sectors.
 
-\input{references.tex}
+\begin{thebibliography}{59}
+\bibitem{r1}
+M. Saha and Calendar Reform Committee, ``Report of the calendar reform committee,'' Council of Scientific and Industrial Research (CSIR), Government of India, New Delhi, India, Tech. Rep., 1955.
+
+\bibitem{r2}
+S. K. Chatterjee, \emph{Indian Calendric System}. New Delhi, India: Publications Division, Ministry of Information and Broadcasting, Government of India, 1998.
+
+\bibitem{r3}
+K. Plofker, \emph{Mathematics in India}. Princeton University Press, 2009.
+
+\bibitem{r4}
+N. Dershowitz and E. M. Reingold, ``Indian calendrical calculations,'' in \emph{Ancient Indian Leaps into Mathematics}. Birkh\"auser, 2011, pp. 1--31.
+
+\bibitem{r6}
+N. Dershowitz and E. M. Reingold, \emph{Calendrical Calculations: The Ultimate Edition}, 4th ed. Cambridge University Press, 2018.
+
+\bibitem{r8}
+R. Sewell and S. B. Dikshita, \emph{The Indian Calendar, with Tables for the Conversion of Hindu and Muhammadan into A.D. Dates, and Vice Versa}. London, U.K.: Swan Sonnenschein \& Co., 1896.
+
+\bibitem{r7}
+M. Yano and M. Fushimi, ``Pancanga, version 3.14,'' 2014. [Online]. Available: \url{https://www.cc.kyoto-su.ac.jp/~yanom/pancanga/message314.html}
+
+\bibitem{r9}
+D. W. Duke, ``Mean motions and longitudes in Indian astronomy,'' \emph{Archive for History of Exact Sciences}, vol. 62, pp. 489--509, 2008.
+
+\bibitem{r10}
+V. R. Pai, ``Obtaining the longitude of the moon through mnemonics---an example from a medieval Kerala text, Drkkarana,'' \emph{Indian Journal of History of Science}, vol. 60, pp. 121--134, 2025, doi: 10.1007/s43539-025-00165-4.
+
+\bibitem{r11}
+S. Cidambi, C. Montelle, and K. Plofker, ``Astronomical handbooks in 16th-century south Asia: Analysis of mean planetary motions in the 1520 Graha-laghava of Ganesa Daivajna,'' \emph{Journal for the History of Astronomy}, vol. 55, no. 4, pp. 405--453, Oct. 2024.
+
+\bibitem{r12}
+R. Billard, \emph{L'Astronomie indienne: investigation des textes sanskrits et des donn\'ees num\'eriques}. Paris, France: \'Ecole fran\c{c}aise d'Extr\^eme-Orient, 1971.
+
+\bibitem{r13}
+U. Kanewala and J. M. Bieman, ``Testing scientific software: A systematic literature review,'' \emph{Information and Software Technology}, vol. 56, no. 10, pp. 1219--1232, Oct. 2014.
+
+\bibitem{r14}
+E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, ``The oracle problem in software testing: A survey,'' \emph{IEEE Transactions on Software Engineering}, vol. 41, no. 5, pp. 507--525, May 2015.
+
+\bibitem{r15}
+S. Segura, G. Fraser, A. B. S\'anchez, and A. Ruiz-Cort\'es, ``A survey on metamorphic testing,'' \emph{IEEE Transactions on Software Engineering}, vol. 42, no. 9, pp. 805--824, 2016.
+
+\bibitem{r16}
+D. R. MacIver, Z. Hatfield-Dodds, and Many Other Contributors, ``Hypothesis: A new approach to property-based testing,'' \emph{Journal of Open Source Software}, vol. 4, no. 43, p. 1891, 2019.
+
+\bibitem{r17}
+J. C. Knight and N. G. Leveson, ``An experimental evaluation of the assumption of independence in multiversion programming,'' \emph{IEEE Transactions on Software Engineering}, vol. SE-12, no. 1, pp. 96--109, 1986.
+
+\bibitem{r18}
+Y. Jia and M. Harman, ``An analysis and survey of the development of mutation testing,'' \emph{IEEE Transactions on Software Engineering}, vol. 37, no. 5, pp. 649--678, Sep. 2011.
+
+\bibitem{r19}
+R. Just, D. Jalali, L. Inozemtseva, M. D. Ernst, R. Holmes, and G. Fraser, ``Are mutants a valid substitute for real faults in software testing?'' in \emph{Proc. 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering}, 2014, pp. 654--665.
+
+\bibitem{r20}
+D. Benavides, S. Segura, and A. Ruiz-Cort\'es, ``Automated analysis of feature models 20 years later: A literature review,'' \emph{Information Systems}, vol. 35, no. 6, pp. 615--636, 2010.
+
+\bibitem{r21}
+C. Nie and H. Leung, ``A survey of combinatorial testing,'' \emph{ACM Computing Surveys}, vol. 43, no. 2, pp. 11:1--11:29, 2011.
+
+\bibitem{r22}
+A. Zeller and R. Hildebrandt, ``Simplifying and isolating failure-inducing input,'' \emph{IEEE Transactions on Software Engineering}, vol. 28, no. 2, pp. 183--200, 2002.
+
+\bibitem{r23}
+L. S. Shapley, ``A value for $n$-person games,'' in \emph{Contributions to the Theory of Games, Volume II}, ser. Annals of Mathematics Studies, H. W. Kuhn and A. W. Tucker, Eds. Princeton, NJ, USA: Princeton University Press, 1953, no. 28, pp. 307--317.
+
+\bibitem{r24}
+M. Milanese and A. Vicino, ``Optimal estimation theory for dynamic systems with set membership uncertainty: An overview,'' \emph{Automatica}, vol. 27, no. 6, pp. 997--1009, 1991.
+
+\bibitem{r25}
+E. Tamer, ``Partial identification in econometrics,'' \emph{Annual Review of Economics}, vol. 2, pp. 167--195, 2010.
+
+\bibitem{r26}
+C. K. Chow, ``On optimum recognition error and reject tradeoff,'' \emph{IEEE Transactions on Information Theory}, vol. 16, no. 1, pp. 41--46, 1970.
+
+\bibitem{r27}
+N. D. Bokde, P. K. Patil, S. Sengupta, M. Sawant, and A. E. Feij\'oo-Lorenzo, ``VedicDateTime: An R package to implement vedic calendar system,'' \emph{Multimedia Tools and Applications}, vol. 83, pp. 32\,141--32\,157, 2024, doi: 10.1007/s11042-023-16553-w.
+
+\bibitem{r28}
+S. B. D. and webresh, ``drik-panchanga,'' 2014, commit 325c7f37c01131d1a159d9db1cc3a2e70822ee13. [Online]. Available: \url{https://github.com/webresh/drik-panchanga}
+
+\bibitem{r29}
+bdsatish, ``drik-panchanga,'' commit history consulted Dec. 2026. [Online]. Available: \url{https://github.com/bdsatish/drik-panchanga}
+
+\bibitem{r30}
+D. Koch and A. Treindl, ``Swiss Ephemeris,'' Astrodienst AG, ver. 2.10.03. [Online]. Available: \url{https://www.astro.com/swisseph/}
+
+\bibitem{r31}
+S. Jat, ``panchang,'' commit 3945f8385d93adf62614373a73ee4cb50b229a09. [Online]. Available: \url{https://github.com/surendrajat/panchang}
+
+\bibitem{r32}
+D. Cross, ``Astronomy Engine,'' ver. 2.1.19, Dec. 2023. [Online]. Available: \url{https://github.com/cosinekitty/astronomy}
+
+\bibitem{r33}
+P. Bretagnon and G. Francou, ``Planetary theories in rectangular and spherical variables: VSOP87 solutions,'' \emph{Astronomy and Astrophysics}, vol. 202, pp. 309--315, 1988.
+
+\bibitem{r34}
+W. J. Eckert, R. Jones, and H. K. Clark, \emph{Improved Lunar Ephemeris 1952--1959}. Washington, DC, USA: U.S. Government Printing Office (Nautical Almanac Office, U.S. Naval Observatory), 1954.
+
+\bibitem{r38}
+India Meteorological Department, Positional Astronomy Centre, ``Rashtriya Panchang, Saka Era 1948 (2026--27 A.D.),'' Kolkata, India, 2026. [Online]. Available: \url{https://packolkata.imd.gov.in/panchang/en/}
+
+\bibitem{r39}
+India Meteorological Department, Positional Astronomy Centre, ``Rashtriya Panchang (Sanskrit), Saka Era 1946 (2024--25 A.D.),'' Kolkata, India, 2024. [Online]. Available: \url{https://packolkata.imd.gov.in/rashtriya-panchang-others.php}
+
+\bibitem{r40}
+K. S. Shukla and K. V. Sarma, \emph{Aryabhatiya of Aryabhata: Critically Edited with Introduction, English Translation, Notes, Comments, and Indexes}. Indian National Science Academy, 1976.
+
+\bibitem{r41}
+P. C. Sengupta, \emph{The Khandakhadyaka: An Astronomical Treatise of Brahmagupta, Translated into English with an Introduction, Notes, Illustrations and Appendices}. Calcutta, India: University of Calcutta, 1934.
+
+\bibitem{r42}
+J. D. Giorgini, D. K. Yeomans, A. B. Chamberlin, P. W. Chodas, R. A. Jacobson, M. S. Keesey, J. H. Lieske, S. J. Ostro, E. M. Standish, and R. N. Wimberly, ``JPL's on-line solar system data service,'' \emph{Bulletin of the American Astronomical Society}, vol. 28, p. 1158, 1996.
+
+\bibitem{r64}
+NASA Jet Propulsion Laboratory, ``Horizons system manual,'' reference-frame definitions. [Online]. Available: \url{https://ssd.jpl.nasa.gov/horizons/manual.html}
+
+\bibitem{r44}
+India Meteorological Department, Positional Astronomy Centre, ``The Indian Astronomical Ephemeris for the year 2026,'' Kolkata, India, 2026. [Online]. Available: \url{https://packolkata.imd.gov.in/iae.php}
+
+\bibitem{r45}
+Astropy Collaboration, A. M. Price-Whelan \emph{et al.}, ``The Astropy project: Sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package,'' \emph{The Astrophysical Journal}, vol. 935, no. 2, p. 167, 2022.
+
+\bibitem{r46}
+IERS Rapid Service/Prediction Center, U.S. Naval Observatory, ``Earth orientation parameters finals2000A.all (IAU 2000A Bulletin A),'' snapshot dated Dec. 3, 2026. [Online]. Available: \url{https://maia.usno.navy.mil/ser7/finals2000A.all}
+
+\bibitem{r62}
+H. R. K\"unsch, ``The jackknife and the bootstrap for general stationary observations,'' \emph{The Annals of Statistics}, vol. 17, no. 3, pp. 1217--1241, 1989.
+
+\bibitem{r50}
+L. Moreau and P. Missier, ``PROV-DM: The PROV data model,'' W3C Recommendation, 2013. [Online]. Available: \url{https://www.w3.org/TR/prov-dm/}
+
+\bibitem{r51}
+W. E. Clark, \emph{The Aryabhatiya of Aryabhata: An Ancient Indian Work on Mathematics and Astronomy}. University of Chicago Press, 1930.
+
+\bibitem{r52}
+Brahmagupta, \emph{The Khandakhadyaka of Brahmagupta, with the Commentary of Bhattotpala (Critical Edition and Translation)}, B. Chatterjee, Ed. Calcutta, India: Motilal Banarsidass/World Publishing, 1970.
+
+\bibitem{r53}
+Bhaskara I, \emph{Mahabhaskariya: Edited and Translated into English, with Explanatory and Critical Notes, and Comments}, K. S. Shukla, Ed. Department of Mathematics, Lucknow University, 1960.
+
+\bibitem{r54}
+E. Burgess, ``Translation of the Surya-Siddhanta, a text-book of Hindu astronomy; with notes, and an appendix,'' \emph{Journal of the American Oriental Society}, vol. 6, pp. 141--498, 1860.
+
+\bibitem{r55}
+R. S. Park, W. M. Folkner, J. G. Williams, and D. H. Boggs, ``The JPL planetary and lunar ephemerides DE440 and DE441,'' \emph{The Astronomical Journal}, vol. 161, no. 3, p. 105, 2021.
+
+\bibitem{r56}
+B. Rhodes, ``Skyfield: High precision research-grade positions for planets and Earth satellites generator,'' Astrophysics Source Code Library, record ascl:1907.024, 2019.
+
+\bibitem{r58}
+J. H. Lieske, T. Lederle, W. Fricke, and B. Morando, ``Expressions for the precession quantities based upon the IAU (1976) system of astronomical constants,'' \emph{Astronomy and Astrophysics}, vol. 58, pp. 1--16, 1977.
+
+\bibitem{r59}
+P. K. Seidelmann, ``1980 IAU nutation: The final report of the IAU working group on nutation,'' \emph{Celestial Mechanics}, vol. 27, no. 1, pp. 79--106, 1982.
+
+\bibitem{r60}
+J. Meeus, \emph{Astronomical Algorithms}, 2nd ed. Willmann-Bell, 1998.
+
+\bibitem{r57}
+P. M. Mathews, T. A. Herring, and B. A. Buffett, ``Modeling of nutation-precession: New nutation series for nonrigid Earth and insights into the Earth's interior (IAU 2000A),'' \emph{Journal of Geophysical Research: Solid Earth}, vol. 107, no. B4, p. 2068, 2002.
+
+\bibitem{r61}
+International Astronomical Union SOFA Board, ``Standards of Fundamental Astronomy (SOFA) software collection and validation vectors,'' issue 2023-10-11, 2023. [Online]. Available: \url{https://www.iausofa.org/}
+
+\bibitem{r63}
+O. Montenbruck and T. Pfleger, \emph{Astronomy on the Personal Computer}, 4th ed. Berlin, Germany: Springer-Verlag, 2000.
+
+\bibitem{r67}
+Joint Committee for Guides in Metrology (JCGM), ``Evaluation of measurement data --- guide to the expression of uncertainty in measurement (GUM),'' BIPM, Tech. Rep. JCGM 100:2008, 2008.
+
+\bibitem{r68}
+Joint Committee for Guides in Metrology (JCGM), ``Evaluation of measurement data---Supplement 1 to the Guide to the expression of uncertainty in measurement---Propagation of distributions using a Monte Carlo method,'' BIPM, JCGM 101:2008, 2008.
+
+\bibitem{r66}
+B. E. Schaefer and W. Liller, ``Refraction near the horizon,'' \emph{Publications of the Astronomical Society of the Pacific}, vol. 102, pp. 796--805, 1990.
+
+\end{thebibliography}
+
 \EOD
 \end{document}

@@ -15,11 +15,14 @@ results/raw/*.parquet
 results/raw/runs.sqlite*
 results/raw/jobs.sqlite*
 frontend/tsconfig.tsbuildinfo
-manuscript/*.aux
-manuscript/*.bbl
-manuscript/*.blg
-manuscript/*.log
-manuscript/*.out
+
+# Local writing projects, manuscript snapshots and generated TeX tables
+/latex/
+manuscript/
+*.tex
+*.pdf
+/LaTeX-source.zip
+/chirag*.zip
 
 # IMD publications: redistribution permission not established; scripts record URL and hash
 data/external_manifests/*.zip

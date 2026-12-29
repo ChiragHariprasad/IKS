@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository houses the computational framework, source-grounded profile registry, W3C PROV evidence ledger, verification suite, compatibility-constrained discrepancy attribution engine, uncertainty/sensitivity analyzer, reproducible benchmark scripts (`E1`–`E7`), FastAPI research API, React/TypeScript Research Workbench UI, and *IEEE Access* manuscript sources.
+This repository houses the computational framework, source-grounded profile registry, W3C PROV evidence ledger, verification suite, compatibility-constrained discrepancy attribution engine, uncertainty/sensitivity analyzer, reproducible benchmark scripts (`E1`–`E7`), FastAPI research API and React/TypeScript Research Workbench UI. Manuscripts are kept locally. The `latex/` and `manuscript/` directories, generated TeX tables and PDFs are ignored by Git.
 
 ## Architectural Separation
 

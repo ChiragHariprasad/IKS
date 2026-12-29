@@ -12,7 +12,7 @@ export const ExportsPage: React.FC = () => {
       <div>
         <h2 className="text-lg font-bold">Research Exports &amp; Manuscript Evidence</h2>
         <p className="text-xs text-slate-600 dark:text-slate-400">
-          Every manuscript table (CSV + LaTeX) and publication figure (PNG + SVG + source CSV) regenerated directly from stored experiment runs.
+          Tables and figures come from stored experiment runs. LaTeX downloads appear when generated locally.
         </p>
       </div>
 
@@ -45,7 +45,7 @@ export const ExportsPage: React.FC = () => {
                 <span className="mono font-bold">{tbl.name}</span>
                 <div className="flex gap-3">
                   <a href={`/api/exports/file/tables/${tbl.name}.csv`} className="text-[#0f766e] hover:underline">Download CSV</a>
-                  <a href={`/api/exports/file/tables/${tbl.name}.tex`} className="text-[#b45309] hover:underline">Download LaTeX</a>
+                  {tbl.tex_path && <a href={`/api/exports/file/tables/${tbl.name}.tex`} className="text-[#b45309] hover:underline">Download LaTeX</a>}
                 </div>
               </div>
               <table className="w-full text-left">

@@ -5,8 +5,13 @@ import csv
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
-MAIN_TEX = ROOT / "manuscript" / "main.tex"
+MAIN_TEX = ROOT / "latex" / "main.tex"
+if not MAIN_TEX.is_file():
+    MAIN_TEX = ROOT / "manuscript" / "main.tex"
+requires_manuscript = pytest.mark.skipif(not MAIN_TEX.is_file(), reason="Local manuscript not present")
 NUMBERS_TEX = ROOT / "manuscript" / "generated" / "numbers.tex"
 CLAIMS_CSV = ROOT / "docs" / "claims_ledger.csv"
 
@@ -36,9 +41,11 @@ def test_claims_ledger_references_valid_macros():
         for r in rows:
             for m in r["metric_key_or_macro"].split("/"):
                 assert m in defined_macros, f"Claim {r['claim_id']} references undefined macro \\{m}"
-            assert (ROOT / r["evidence_source_path"]).exists(), f"Missing evidence source: {r['evidence_source_path']}"
+    for r in rows:
+        assert (ROOT / r["evidence_source_path"]).exists(), f"Missing evidence source: {r['evidence_source_path']}"
 
 
+@requires_manuscript
 def test_manuscript_latex_integrity_and_abstract_limits():
     tex = MAIN_TEX.read_text(encoding="utf-8")
 
@@ -84,14 +91,18 @@ def test_reported_event_count_uses_measured_matches():
     assert _matched_event_count(sweep) == "8/10"
 
 
+@requires_manuscript
 def test_every_macro_used_in_the_paper_is_generated():
     tex = MAIN_TEX.read_text(encoding="utf-8")
+    used = set(re.findall(r"\\((?:Num|Rev)[A-Z][A-Za-z]*)", tex))
+    if not used:
+        return
     generated = NUMBERS_TEX.read_text(encoding="utf-8") + (NUMBERS_TEX.parent / "revision_numbers.tex").read_text(encoding="utf-8")
     defined = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", generated))
-    used = set(re.findall(r"\\((?:Num|Rev)[A-Z][A-Za-z]*)", tex))
     assert not used - defined, sorted(used - defined)
 
 
+@requires_manuscript
 def test_every_bibliography_entry_is_cited():
     tex = MAIN_TEX.read_text(encoding="utf-8")
     cite_groups = re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", tex)

@@ -632,7 +632,7 @@ def api_get_exports() -> dict[str, Any]:
             tables.append({
                 "name": csv_p.stem,
                 "csv_path": f"results/tables/{csv_p.name}",
-                "tex_path": f"results/tables/{csv_p.stem}.tex",
+                "tex_path": f"results/tables/{csv_p.stem}.tex" if csv_p.with_suffix(".tex").is_file() else None,
                 "rows": df.fillna("").to_dict(orient="records"),
                 "columns": list(df.columns),
             })

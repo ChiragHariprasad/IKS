@@ -33,9 +33,8 @@ for base in ("results", "manuscript", "docs", "research", "src", "scripts", "tes
         if f.is_file() and "__pycache__" not in f.parts and "final_validation" not in f.parts:
             rows.append({"path": f.relative_to(ROOT).as_posix(), "bytes": f.stat().st_size, "sha256": sha(f)})
 write_csv("baseline/artifact_inventory.csv", rows)
-for d in ("results/processed", "results/tables", "manuscript/generated"):
+for d in ("results/processed", "results/tables"):
     shutil.copytree(ROOT / d, OUT / "baseline/frozen_results" / d)
-for f in ("manuscript/main.tex", "docs/claims_ledger.csv"):
-    (OUT / "baseline/frozen_results" / f).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / f, OUT / "baseline/frozen_results" / f)
+(OUT / "baseline/frozen_results/docs").mkdir(parents=True, exist_ok=True)
+shutil.copy2(ROOT / "docs/claims_ledger.csv", OUT / "baseline/frozen_results/docs/claims_ledger.csv")
 print(len(rows), "files;", {k: v["same"] for k, v in lock.items()})

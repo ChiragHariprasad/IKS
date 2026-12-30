@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -66,6 +67,13 @@ def download_de440s() -> dict:
                     break
                 out.write(buf)
     digest = sha256_file(dest)
+    manifest_path = EXT_DIR / "de440s_manifest.json"
+    if manifest_path.is_file():
+        pinned = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if digest != pinned["sha256"]:
+            raise ValueError(f"DE440s does not match {manifest_path}. Check {dest} before retrying.")
+        print(f"Verified de440s.bsp against the pinned SHA-256 ({digest[:16]}...)")
+        return pinned
     manifest = {
         "artifact_id": "JPL-DE440S-SPK",
         "filename": "de440s.bsp",
@@ -77,7 +85,7 @@ def download_de440s() -> dict:
         "sha256": digest,
         "verified_at_utc": datetime.now(timezone.utc).isoformat(),
     }
-    (EXT_DIR / "de440s_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Verified de440s.bsp ({manifest['size_bytes']} bytes, sha256={digest[:16]}...)")
     return manifest
 
@@ -124,5 +132,9 @@ def fetch_imd_pages() -> dict:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kernel-only", action="store_true", help="Keep the archived IMD inputs unchanged")
+    args = parser.parse_args()
     download_de440s()
-    fetch_imd_pages()
+    if not args.kernel_only:
+        fetch_imd_pages()

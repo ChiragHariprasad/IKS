@@ -125,6 +125,8 @@ def execute(target, resume):
         attempt = Path(tempfile.mkdtemp(prefix=target + "-", dir=destination))
         sandbox = attempt / "checkout"
         for d in ("data", "docs", "experiments", "manuscript", "research", "results", "scripts", "src", "tests", "worker"):
+            if d == "manuscript" and not (ROOT / d).is_dir():
+                continue
             shutil.copytree(ROOT / d, sandbox / d, ignore=shutil.ignore_patterns("__pycache__"))
         for f in ("pyproject.toml", "README.md", "uv.lock", "CITATION.cff", ".gitignore", "Dockerfile", "compose.yaml"):
             shutil.copy2(ROOT / f, sandbox / f)

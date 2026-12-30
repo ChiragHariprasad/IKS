@@ -19,10 +19,18 @@ frontend/tsconfig.tsbuildinfo
 # Local writing projects, manuscript snapshots and generated TeX tables
 /latex/
 manuscript/
+/paper/
 *.tex
 *.pdf
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.aux
+*.bbl
+*.blg
 /LaTeX-source.zip
 /chirag*.zip
+/IKS-Edits-*-LaTeX.zip
 
 # IMD publications: redistribution permission not established; scripts record URL and hash
 data/external_manifests/*.zip

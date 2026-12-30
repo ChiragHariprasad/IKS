@@ -1,1 +1,8 @@
 *.pdf binary
+.serena export-ignore
+docs/superpowers export-ignore
+latex export-ignore
+manuscript export-ignore
+**/manuscript export-ignore
+*.tex export-ignore
+*.pdf export-ignore

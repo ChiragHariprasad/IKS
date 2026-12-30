@@ -25,7 +25,10 @@ jobs:
           enable-cache: true
 
       - name: Install locked dependencies
-        run: uv sync --frozen --extra dev
+        run: uv sync --frozen --group dev
+
+      - name: Acquire and verify the DE440s kernel for the tests
+        run: uv run --frozen python scripts/acquire_references.py --kernel-only
 
       - name: Static syntax & undefined-name lint
         run: uv run ruff check --select F821,E9 src tests scripts
